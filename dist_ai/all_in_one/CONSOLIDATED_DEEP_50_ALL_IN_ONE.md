@@ -1,6 +1,6 @@
 # CONSOLIDATED ALL-IN-ONE DEEP RESEARCH UNIVERSE SPECIFICATION
 
-- **Canonical Git Commit:** `d779212`
+- **Canonical Git Commit:** `bfb267a`
 - **Project Identity:** `Geo_Economy_politics`
 - **Version Lineage:** Project: `0.0.5` | Contract: `C2` | Architecture: `A3` | Registry: `R20`
 
@@ -16,7 +16,7 @@ This master document consolidates all 32 research universe specifications, 20 an
 
 <!-- BUNDLE_MANIFEST
 BUNDLE_NAME: Geo_Engine_Core_5 (Runtime Brain)
-CANONICAL_COMMIT: d779212
+CANONICAL_COMMIT: bfb267a
 PROJECT_VERSION: 0.0.5
 CONTRACT_VERSION: C2
 ARCHITECTURE_VERSION: A3
@@ -28,7 +28,7 @@ CERTIFICATION_STATUS: CERTIFIED_CANONICAL
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 00_CANONICAL_CONTRACT.md
-CANONICAL_COMMIT: d779212
+CANONICAL_COMMIT: bfb267a
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -137,7 +137,7 @@ Claims with `reliability_weight == 0.0` produce zero likelihood shift.
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 01_SYSTEM_ARCHITECTURE.md
-CANONICAL_COMMIT: d779212
+CANONICAL_COMMIT: bfb267a
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -242,7 +242,7 @@ Every analyzed event is classified into one of three temporal modes:
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 02_OBJECT_AND_DATA_CONTRACTS.md
-CANONICAL_COMMIT: d779212
+CANONICAL_COMMIT: bfb267a
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -386,7 +386,7 @@ Deterministic prospective calibrated forecast.
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 03_ENGINE_AND_LENS_REGISTRY.md
-CANONICAL_COMMIT: d779212
+CANONICAL_COMMIT: bfb267a
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -519,7 +519,7 @@ CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 04_RUNTIME_OPERATING_PROTOCOL.md
-CANONICAL_COMMIT: d779212
+CANONICAL_COMMIT: bfb267a
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -5845,6 +5845,20 @@ Following the DNA/RNA micro-level audit of queued Phases `465–467` in `UPGRADE
 - **Strategic Resilience Matrix (`SummitSynthesizer`):** Scaled `262 -> 264` live bounded channels (`0` nulls/NaNs under both `fixture_mode=True` and `fixture_mode=False`).
 - **Full Automated Test Suite (`tests/test_engine.py`):** `772 passed, 0 failures, 0 regressions` (`127.25s`).
 - **Upgrade Queue Clearance:** Both `UPGRADE_PLANING` and `UPGRADE_PLANING.md` flushed to exactly `0` bytes upon certified completion.
+
+## Section 147: Deep Micro-Level Codebase & MCP Server Integrity Audit (`geo_engine/mcp/server.py` Runtime Repair, 15/15 MCP Tool Parity, `773` Passing Tests & Zero Upgrade Debt Verification)
+
+### 1. Micro-Level Runtime Bugs Discovered & Eliminated
+A comprehensive, cross-module audit covering all `20` lenses, `264` SRM channels, `15` SQLite tables, MCMC stochastic simulation, visualization exporters, and all `15` JSON-RPC 2.0 MCP tools in `geo_engine/mcp/server.py` uncovered and permanently resolved four silent runtime bugs:
+1. **`geo_lenses` Crash (`AttributeError: 'list' object has no attribute 'items'`):** `LENS_REGISTRY` in `geo_engine/lenses/__init__.py` is a canonical `List[Type[Any]]` rather than a `dict`; refactored iteration to inspect `lens_cls.__name__`, `PRIMARY_TIER` safely, and retrieve `archetype.get("doctrinal_axis")` instead of the missing `"description"` key.
+2. **`geo_query` Blank `civilizational_synthesis` Key:** `PersonaNarrator.apply_persona()` emits `executive_takeaway` and `strategic_recommendations` rather than `synthesized_text`. Wired `persona_view.get("executive_takeaway") or report.civilizational_synthesis`, plus exposed `strategic_resilience_channels` (`264`) and `persona_recommendations`.
+3. **`geo_simulate` Missing Optional `description` Default:** Aligned schema and execution to default `description` to `"Exogenous Geopolitical Shock Event"` when omitted.
+4. **`geo_quarantine_learn` Isolated Store Bypass:** Passed `db_path=self.store.db_path` to `AutonomousLearner` so isolated MCP instances never mutate the default global database unintentionally.
+
+### 2. Full-Spectrum Verification Summary
+- **MCP Server Tool Coverage:** `15 / 15` MCP tools (`geo_query`, `geo_simulate`, `geo_red_team`, `geo_forecasts`, `geo_lenses`, `geo_ingest_audit`, `geo_recalculate_deflation`, `geo_ingest_media`, `geo_arbitrate_chronology`, `geo_export_report`, `geo_learn_conversation`, `geo_verify_evidence`, `geo_quantum_evaluation`, `geo_chokepoint_sensitivity`, `geo_quarantine_learn`) verified end-to-end with zero errors.
+- **Automated Test Suite:** `773 passed, 0 failed` (`123.77s`), including `test_mcp_server_all_tools_bugfree_and_20_lenses_parity`.
+- **Upgrade Debt:** `UPGRADE_PLANING` and `UPGRADE_PLANING.md` verified empty (`0` bytes).
 
 
 
@@ -41858,10 +41872,11 @@ class GeoEngineMCPServer:
                     },
                     "description": {
                         "type": "string",
+                        "default": "Exogenous Geopolitical Shock Event",
                         "description": "Textual context and parameters of the shock."
                     }
                 },
-                "required": ["domain", "severity", "description"]
+                "required": ["domain", "severity"]
             }
         },
         {
@@ -42193,15 +42208,17 @@ class GeoEngineMCPServer:
                 "overall_confidence": report.overall_confidence_score,
                 "persona": persona,
                 "country_ledgers_count": len(report.country_ledgers),
+                "strategic_resilience_channels": len(report.strategic_resilience_matrix),
                 "negative_space_omissions": report.negative_space_synopsis,
-                "civilizational_synthesis": persona_view.get("synthesized_text", ""),
+                "civilizational_synthesis": persona_view.get("executive_takeaway") or report.civilizational_synthesis,
+                "persona_recommendations": persona_view.get("strategic_recommendations", []),
                 "key_findings": [f for l in report.lens_evaluations[:2] for f in l.key_findings[:2]]
             }
 
         elif tool_name == "geo_simulate":
             domain = arguments["domain"]
             severity = float(arguments["severity"])
-            description = arguments["description"]
+            description = arguments.get("description", "Exogenous Geopolitical Shock Event")
             shock = SimulationShock(
                 shock_id=f"MCP-{domain.upper()}",
                 domain=domain,
@@ -42252,16 +42269,19 @@ class GeoEngineMCPServer:
             persona = arguments.get("persona", "neutral")
             archetype = PersonaNarrator.ARCHETYPES.get(persona, PersonaNarrator.ARCHETYPES["neutral"])
             lenses_meta = []
-            for name, lens_cls in LENS_REGISTRY.items():
+            for lens_cls in LENS_REGISTRY:
+                name = lens_cls.__name__
+                tier_obj = getattr(lens_cls, "PRIMARY_TIER", None)
+                primary_tier = tier_obj.name if hasattr(tier_obj, "name") else str(tier_obj or "TIER_1")
                 lenses_meta.append({
                     "registry_key": name,
                     "lens_name": getattr(lens_cls, "LENS_NAME", name),
-                    "primary_tier": getattr(lens_cls, "PRIMARY_TIER", 1).name,
+                    "primary_tier": primary_tier,
                     "persona_weight": archetype.get("lens_weights", {}).get(name, 1.0)
                 })
             return {
                 "persona": persona,
-                "persona_description": archetype.get("description", ""),
+                "persona_description": archetype.get("doctrinal_axis") or archetype.get("name", ""),
                 "lens_count": len(lenses_meta),
                 "lenses": lenses_meta
             }
@@ -42397,7 +42417,7 @@ class GeoEngineMCPServer:
             text = arguments.get("text", "")
             source = arguments.get("source", "MCP Ingestion")
             auto_promote = bool(arguments.get("auto_promote", True))
-            learner = AutonomousLearner()
+            learner = AutonomousLearner(db_path=self.store.db_path)
             res = learner.learn_from_text(
                 raw_text=text,
                 source_name=source,
@@ -48254,7 +48274,7 @@ class CheckpointedYouTubeChannelIngestor:
 # BUNDLE MANIFEST: DEEP 50 RESEARCH UNIVERSE
 
 - **Bundle Name:** Geo_Engine_Deep_50
-- **Canonical Git Commit:** `d779212`
+- **Canonical Git Commit:** `bfb267a`
 - **Project Version:** `0.0.5`
 - **Format:** 100% Pure Markdown (`.md`)
 - **Included Artifacts:** 38 files

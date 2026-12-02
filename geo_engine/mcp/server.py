@@ -66,10 +66,11 @@ class GeoEngineMCPServer:
                     },
                     "description": {
                         "type": "string",
+                        "default": "Exogenous Geopolitical Shock Event",
                         "description": "Textual context and parameters of the shock."
                     }
                 },
-                "required": ["domain", "severity", "description"]
+                "required": ["domain", "severity"]
             }
         },
         {
@@ -401,15 +402,17 @@ class GeoEngineMCPServer:
                 "overall_confidence": report.overall_confidence_score,
                 "persona": persona,
                 "country_ledgers_count": len(report.country_ledgers),
+                "strategic_resilience_channels": len(report.strategic_resilience_matrix),
                 "negative_space_omissions": report.negative_space_synopsis,
-                "civilizational_synthesis": persona_view.get("synthesized_text", ""),
+                "civilizational_synthesis": persona_view.get("executive_takeaway") or report.civilizational_synthesis,
+                "persona_recommendations": persona_view.get("strategic_recommendations", []),
                 "key_findings": [f for l in report.lens_evaluations[:2] for f in l.key_findings[:2]]
             }
 
         elif tool_name == "geo_simulate":
             domain = arguments["domain"]
             severity = float(arguments["severity"])
-            description = arguments["description"]
+            description = arguments.get("description", "Exogenous Geopolitical Shock Event")
             shock = SimulationShock(
                 shock_id=f"MCP-{domain.upper()}",
                 domain=domain,
@@ -460,16 +463,19 @@ class GeoEngineMCPServer:
             persona = arguments.get("persona", "neutral")
             archetype = PersonaNarrator.ARCHETYPES.get(persona, PersonaNarrator.ARCHETYPES["neutral"])
             lenses_meta = []
-            for name, lens_cls in LENS_REGISTRY.items():
+            for lens_cls in LENS_REGISTRY:
+                name = lens_cls.__name__
+                tier_obj = getattr(lens_cls, "PRIMARY_TIER", None)
+                primary_tier = tier_obj.name if hasattr(tier_obj, "name") else str(tier_obj or "TIER_1")
                 lenses_meta.append({
                     "registry_key": name,
                     "lens_name": getattr(lens_cls, "LENS_NAME", name),
-                    "primary_tier": getattr(lens_cls, "PRIMARY_TIER", 1).name,
+                    "primary_tier": primary_tier,
                     "persona_weight": archetype.get("lens_weights", {}).get(name, 1.0)
                 })
             return {
                 "persona": persona,
-                "persona_description": archetype.get("description", ""),
+                "persona_description": archetype.get("doctrinal_axis") or archetype.get("name", ""),
                 "lens_count": len(lenses_meta),
                 "lenses": lenses_meta
             }
@@ -605,7 +611,7 @@ class GeoEngineMCPServer:
             text = arguments.get("text", "")
             source = arguments.get("source", "MCP Ingestion")
             auto_promote = bool(arguments.get("auto_promote", True))
-            learner = AutonomousLearner()
+            learner = AutonomousLearner(db_path=self.store.db_path)
             res = learner.learn_from_text(
                 raw_text=text,
                 source_name=source,

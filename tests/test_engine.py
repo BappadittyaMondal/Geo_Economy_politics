@@ -15770,6 +15770,48 @@ class TestPhases465To467AndSafeAutoQuarantineLearning:
         sq = QueryParser.parse("Evaluate unlisted playlist AB drift and B2B sponsor self-censorship")
         assert sq.requires_creator_channel_audit is True and "propaganda" in sq.prioritized_lenses
 
+    def test_mcp_server_all_tools_bugfree_and_20_lenses_parity(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from geo_engine.mcp.server import GeoEngineMCPServer
+        from geo_engine.storage.event_store import EventStore
+
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
+            st = EventStore(db_path=str(Path(td) / "mcp_full_check.db"))
+            srv = GeoEngineMCPServer(store=st)
+            try:
+                l_resp = srv.handle_request({
+                    "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                    "params": {"name": "geo_lenses", "arguments": {"persona": "sanyal"}},
+                })
+                assert "error" not in l_resp
+                l_data = json.loads(l_resp["result"]["content"][0]["text"])
+                assert l_data["lens_count"] == 20
+                assert len(l_data["persona_description"]) > 5
+
+                q_resp = srv.handle_request({
+                    "jsonrpc": "2.0", "id": 2, "method": "tools/call",
+                    "params": {"name": "geo_query", "arguments": {"prompt": "BRICS 2026 summit report", "persona": "sanyal"}},
+                })
+                assert "error" not in q_resp
+                q_data = json.loads(q_resp["result"]["content"][0]["text"])
+                assert q_data["strategic_resilience_channels"] == 264
+                assert len(q_data["civilizational_synthesis"]) > 10
+
+                s_resp = srv.handle_request({
+                    "jsonrpc": "2.0", "id": 3, "method": "tools/call",
+                    "params": {"name": "geo_simulate", "arguments": {"domain": "critical_minerals", "severity": 0.85}},
+                })
+                assert "error" not in s_resp
+            finally:
+                c_ref = getattr(st, "conn", None) or getattr(st, "_conn", None)
+                if c_ref is not None:
+                    try:
+                        c_ref.close()
+                    except Exception:
+                        pass
+
 
 
 

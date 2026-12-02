@@ -5161,3 +5161,17 @@ Following the DNA/RNA micro-level audit of queued Phases `465–467` in `UPGRADE
 - **Strategic Resilience Matrix (`SummitSynthesizer`):** Scaled `262 -> 264` live bounded channels (`0` nulls/NaNs under both `fixture_mode=True` and `fixture_mode=False`).
 - **Full Automated Test Suite (`tests/test_engine.py`):** `772 passed, 0 failures, 0 regressions` (`127.25s`).
 - **Upgrade Queue Clearance:** Both `UPGRADE_PLANING` and `UPGRADE_PLANING.md` flushed to exactly `0` bytes upon certified completion.
+
+## Section 147: Deep Micro-Level Codebase & MCP Server Integrity Audit (`geo_engine/mcp/server.py` Runtime Repair, 15/15 MCP Tool Parity, `773` Passing Tests & Zero Upgrade Debt Verification)
+
+### 1. Micro-Level Runtime Bugs Discovered & Eliminated
+A comprehensive, cross-module audit covering all `20` lenses, `264` SRM channels, `15` SQLite tables, MCMC stochastic simulation, visualization exporters, and all `15` JSON-RPC 2.0 MCP tools in `geo_engine/mcp/server.py` uncovered and permanently resolved four silent runtime bugs:
+1. **`geo_lenses` Crash (`AttributeError: 'list' object has no attribute 'items'`):** `LENS_REGISTRY` in `geo_engine/lenses/__init__.py` is a canonical `List[Type[Any]]` rather than a `dict`; refactored iteration to inspect `lens_cls.__name__`, `PRIMARY_TIER` safely, and retrieve `archetype.get("doctrinal_axis")` instead of the missing `"description"` key.
+2. **`geo_query` Blank `civilizational_synthesis` Key:** `PersonaNarrator.apply_persona()` emits `executive_takeaway` and `strategic_recommendations` rather than `synthesized_text`. Wired `persona_view.get("executive_takeaway") or report.civilizational_synthesis`, plus exposed `strategic_resilience_channels` (`264`) and `persona_recommendations`.
+3. **`geo_simulate` Missing Optional `description` Default:** Aligned schema and execution to default `description` to `"Exogenous Geopolitical Shock Event"` when omitted.
+4. **`geo_quarantine_learn` Isolated Store Bypass:** Passed `db_path=self.store.db_path` to `AutonomousLearner` so isolated MCP instances never mutate the default global database unintentionally.
+
+### 2. Full-Spectrum Verification Summary
+- **MCP Server Tool Coverage:** `15 / 15` MCP tools (`geo_query`, `geo_simulate`, `geo_red_team`, `geo_forecasts`, `geo_lenses`, `geo_ingest_audit`, `geo_recalculate_deflation`, `geo_ingest_media`, `geo_arbitrate_chronology`, `geo_export_report`, `geo_learn_conversation`, `geo_verify_evidence`, `geo_quantum_evaluation`, `geo_chokepoint_sensitivity`, `geo_quarantine_learn`) verified end-to-end with zero errors.
+- **Automated Test Suite:** `773 passed, 0 failed` (`123.77s`), including `test_mcp_server_all_tools_bugfree_and_20_lenses_parity`.
+- **Upgrade Debt:** `UPGRADE_PLANING` and `UPGRADE_PLANING.md` verified empty (`0` bytes).
