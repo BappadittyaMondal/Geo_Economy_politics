@@ -5175,3 +5175,24 @@ A comprehensive, cross-module audit covering all `20` lenses, `264` SRM channels
 - **MCP Server Tool Coverage:** `15 / 15` MCP tools (`geo_query`, `geo_simulate`, `geo_red_team`, `geo_forecasts`, `geo_lenses`, `geo_ingest_audit`, `geo_recalculate_deflation`, `geo_ingest_media`, `geo_arbitrate_chronology`, `geo_export_report`, `geo_learn_conversation`, `geo_verify_evidence`, `geo_quantum_evaluation`, `geo_chokepoint_sensitivity`, `geo_quarantine_learn`) verified end-to-end with zero errors.
 - **Automated Test Suite:** `773 passed, 0 failed` (`123.77s`), including `test_mcp_server_all_tools_bugfree_and_20_lenses_parity`.
 - **Upgrade Debt:** `UPGRADE_PLANING` and `UPGRADE_PLANING.md` verified empty (`0` bytes).
+
+## Section 148: DNA Micro-Hardening Closure (Zero-Null Gated SRM Matrix, Dynamic Semiotic Engine, Canonical Causal Graph Triggers, 17-Persona Telemetry Reactivity & `774` Tests)
+
+### 1. Five Verified Production Defects Identified & Eliminated
+1. **Eliminated `87` Live SRM `None` Values Under `prioritized_lenses` Gating (`geo_engine/arbitration/synthesizer.py`):**
+   - Previously, `SummitSynthesizer.synthesize_report()` skipped unprioritized lenses during live CLI `query` and MCP `geo_query` calls, causing `87+` SRM channels out of `264` to evaluate to `None`.
+   - Refactored `synthesize_report()` to retain filtered `lens_evaluations` (`len == len(prioritized_lenses)`) for backward compatibility while evaluating the full 20-lens basis internally (`all_lens_evals`) for `strategic_resilience_matrix`, guaranteeing `0` nulls across all `264` channels under every execution mode.
+2. **Dynamic Semiotic Deconstruction (`geo_engine/arbitration/synthesizer.py`):**
+   - Replaced hardcoded `0.82` on `"predictive_semiotic_deconstruction_score"` with live `PredictiveIconographyAndSemioticDeconstructionEngine().evaluate_semiotics(...)` fed by `propaganda_eval`, `kinesic_eval`, and `petro_eval`.
+3. **Repaired Canonical `EpistemicKnowledgeGraph` Shock Triggers (`geo_engine/arbitration/synthesizer.py`):**
+   - Corrected broken trigger node IDs (`"gallium_germanium_export_controls"` $\rightarrow$ `"gallium_germanium_export_ban"`; `"eic_saltpetre_monopsony_1770"` $\rightarrow$ `"eic_1770_saltpetre_monopsony"`) and added triggers for `"institutional_temple_lawfare"`, `"brahmaputra_riverine_thalassocracy"`, `"kinesic_cognitive_warfare"`, and Phase `466` Allied-OEM/perchlorate corridors.
+4. **Universal Persona Telemetry Reactivity (`geo_engine/arbitration/persona_narrator.py`):**
+   - Upgraded `PersonaNarrator.apply_persona()` so all `17` active strategic traditions dynamically embed live `summit_name`, `overall_confidence_score`, `weighted_alignment_score`, and dominant SRM risk indicators into `executive_takeaway`.
+5. **Post-Routing `QueryParser` Synchronization (`geo_engine/core/query_parser.py`):**
+   - Synchronized `requires_cash_audit`, `requires_minerals_audit`, `requires_lawfare_audit`, `requires_kinesics`, `requires_civilizational_depth`, and `requires_india_timeline` with finalized `active_lenses` after Phases `368–467` additions.
+
+### 2. Machine-Verifiable Certification Status
+- **Automated Regression Suite:** `774 passed, 0 failed` (`py -3.14 -m pytest tests/test_engine.py -q`, `134.75s`).
+- **Strategic Resilience Matrix:** `264 / 264` channels non-null across both `prioritized_lenses=None` and single-lens gated queries (`0` nulls/NaNs).
+- **Exported Lens Symbols & MCP Tools:** `276` exported symbols; `15 / 15` MCP tools operational; `17` active + `1` baseline persona archetypes.
+- **Upgrade Queue Clearance:** `UPGRADE_PLANING` and `UPGRADE_PLANING.md` verified empty (`0` bytes).

@@ -1986,6 +1986,14 @@ class QueryParser:
         if req_creator_channel_audit and "propaganda" not in active_lenses:
             active_lenses.append("propaganda")
 
+        # Post-routing synchronization of forensic boolean summary flags with finalized active_lenses
+        req_kinesics = req_kinesics or ("kinesics" in active_lenses)
+        req_cash = req_cash or ("cash_flow" in active_lenses)
+        req_minerals = req_minerals or ("critical_minerals" in active_lenses)
+        req_lawfare = req_lawfare or ("institutional_lawfare" in active_lenses)
+        req_civilizational = req_civilizational or ("civilizational" in active_lenses)
+        req_timeline = req_timeline or ("india_timeline" in active_lenses)
+
         # Resolve speaker profiles
         from .speaker_profiler import EpistemicSpeakerProfiler
         resolved_profiles = []

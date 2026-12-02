@@ -15812,6 +15812,43 @@ class TestPhases465To467AndSafeAutoQuarantineLearning:
                     except Exception:
                         pass
 
+    def test_dna_micro_hardening_zero_null_gating_semiotics_causal_triggers_and_persona_reactivity(self):
+        from geo_engine.arbitration.synthesizer import SummitSynthesizer, SummitEvent
+        from geo_engine.arbitration.persona_narrator import PersonaNarrator
+        from geo_engine.core.query_parser import QueryParser
+
+        q = QueryParser.parse("Audit foreign GCC IPR drain and Herrenknecht allied OEM rare earth choke")
+        assert q.requires_cash_audit is True
+        assert q.requires_minerals_audit is True
+
+        # Prioritized gating keeps filtered lens_evaluations count while ensuring ZERO null SRM channels
+        rep_gated = SummitSynthesizer.synthesize_report(
+            SummitEvent(summit_name="Gated Micro-Audit Event 2026", year=2026),
+            prioritized_lenses=["subsea_cables"],
+            fixture_mode=False,
+        )
+        assert len(rep_gated.lens_evaluations) == 1
+        srm = rep_gated.strategic_resilience_matrix
+        assert len(srm) == 264
+        assert [k for k, v in srm.items() if v is None] == []
+        assert srm["predictive_semiotic_deconstruction_score"] != 0.82
+
+        # Canonical EpistemicKnowledgeGraph root triggers propagate cleanly for repaired node IDs
+        rep_causal = SummitSynthesizer.synthesize_report(
+            SummitEvent(summit_name="Gallium Germanium Ban, 1770 Saltpetre & Temple HR&CE", year=2026),
+            fixture_mode=False,
+        )
+        assert len(rep_causal.causal_shock_propagation) >= 6
+        assert "high_purity_wafer_deficit" in rep_causal.causal_shock_propagation
+        assert "artisan_guild_economic_collapse" in rep_causal.causal_shock_propagation
+
+        # All 17 active personas dynamically embed live audit context
+        for pkey in PersonaNarrator.ARCHETYPES:
+            if pkey in ("neutral", "sanyal"):
+                continue
+            out = PersonaNarrator.apply_persona(rep_gated, pkey)
+            assert "Gated Micro-Audit Event 2026" in out["executive_takeaway"], f"{pkey} missed live event telemetry"
+
 
 
 

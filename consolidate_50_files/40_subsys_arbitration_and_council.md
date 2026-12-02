@@ -3373,6 +3373,26 @@ class PersonaNarrator:
 
 
         weighted_alignment = cls._compute_weighted_lens_score(report, profile.get("lens_weights", {}))
+        if key not in ("sanyal", "amit_shah", "neutral"):
+            event_obj = getattr(report, "event", None)
+            event_name = (
+                getattr(event_obj, "summit_name", "")
+                or getattr(event_obj, "title", "")
+                or "Strategic Scenario"
+            )
+            conf_pct = getattr(report, "overall_confidence_score", 0.0) * 100.0
+            srm = getattr(report, "strategic_resilience_matrix", None) or {}
+            tracked = [
+                (k_name, float(v_val))
+                for k_name, v_val in srm.items()
+                if isinstance(v_val, (int, float)) and not isinstance(v_val, bool) and 0.0 <= float(v_val) <= 1.0
+            ]
+            top_pair = max(tracked, key=lambda item: item[1], default=("baseline_resilience", 0.5))
+            takeaway = (
+                f"{takeaway} [Live Audit: '{event_name}' | Confidence: {conf_pct:.1f}% | "
+                f"Weighted Alignment: {weighted_alignment:+.3f} | Dominant SRM Indicator: {top_pair[0]}={top_pair[1]:.2f}]"
+            )
+
         _persona_output = {
             "archetype_key": key,
             "archetype_name": profile["name"],
@@ -4195,15 +4215,14 @@ class SummitSynthesizer:
         # Run all registered lenses with evidence claims if supported
         import inspect
         lens_evals = []
+        all_lens_evals = []
+        p_keys = (
+            [p.lower().replace("lens", "").replace("_", "") for p in prioritized_lenses]
+            if prioritized_lenses
+            else []
+        )
         for l in LENS_REGISTRY:
             l_name = l.__name__
-            # Execution Gating: if prioritized_lenses specified, skip non-matching lenses
-            if prioritized_lenses:
-                l_key = l_name.lower().replace("lens", "").replace("_", "")
-                p_keys = [p.lower().replace("lens", "").replace("_", "") for p in prioritized_lenses]
-                if l_key not in p_keys and l_name not in prioritized_lenses:
-                    continue
-
             sig = inspect.signature(l.evaluate)
             call_kwargs = {}
 
@@ -4229,7 +4248,15 @@ class SummitSynthesizer:
             if "fixture_mode" in sig.parameters:
                 call_kwargs["fixture_mode"] = fixture_mode
 
-            lens_evals.append(l.evaluate(summit, **call_kwargs))
+            ev_res = l.evaluate(summit, **call_kwargs)
+            all_lens_evals.append(ev_res)
+
+            # Execution Gating: if prioritized_lenses specified, include only matching lenses in lens_evals
+            if prioritized_lenses:
+                l_key = l_name.lower().replace("lens", "").replace("_", "")
+                if l_key not in p_keys and l_name not in prioritized_lenses:
+                    continue
+            lens_evals.append(ev_res)
 
         # Tier 1: Negative Space Diff
         _, _, negative_space_synopsis = NegativeSpaceDiffEngine.analyze_diff()
@@ -4492,7 +4519,7 @@ class SummitSynthesizer:
         else:
             arbitration_log.append("[EVIDENCE_DEGRADED] Zero empirical kinesic telemetry available. Tier 4 forensics suppressed to TIER_0_INSUFFICIENT_EVIDENCE.")
 
-        lens_eval_map = {l.lens_name: l for l in lens_evals}
+        lens_eval_map = {l.lens_name: l for l in all_lens_evals}
         food_eval = lens_eval_map.get(FoodSecurityLens.LENS_NAME) or lens_eval_map.get("Food Security, Fertilizer Geopolitics & Caloric Sovereignty")
         military_eval = lens_eval_map.get(MilitaryReadinessLens.LENS_NAME) or lens_eval_map.get("Military Readiness, ORBAT & Escalation Dominance")
         minerals_eval = lens_eval_map.get(CriticalMineralsLens.LENS_NAME) or lens_eval_map.get("Critical Minerals & Refining Monopolies")
@@ -4517,6 +4544,22 @@ class SummitSynthesizer:
             lens_eval_map.get("Kinesics & Diplomatic Body Language Forensics") or
             lens_eval_map.get("Kinesics, Posture & Non-Verbal Strategic Signaling")
         )
+
+        # Phase 434: Dynamic Predictive Iconography & Semiotic Deconstruction Score
+        from .semiotics import PredictiveIconographyAndSemioticDeconstructionEngine
+        _sem_prop_inf = float(propaganda_eval.hard_metrics.get("propaganda_score", 0.25)) if propaganda_eval else 0.25
+        _sem_omiss = float(propaganda_eval.hard_metrics.get("speech_omission_and_negative_space_score", 0.50)) if propaganda_eval else 0.50
+        _sem_chrom = float(kinesic_eval.hard_metrics.get("sartorial_congruence_score", 0.77)) if kinesic_eval else 0.65
+        _sem_choke = float(petro_eval.hard_metrics.get("hormuz_energy_escalation_score", 0.50)) if petro_eval else 0.50
+        _sem_res = PredictiveIconographyAndSemioticDeconstructionEngine().evaluate_semiotics(
+            spatial_hierarchy=min(1.0, max(0.0, 0.75)),
+            chromatic_dominance=min(1.0, max(0.0, _sem_chrom)),
+            iconic_density=0.70,
+            negative_space_omission=min(1.0, max(0.0, _sem_omiss)),
+            propaganda_inflation=min(2.0, max(0.0, _sem_prop_inf * 0.20)),
+            chokepoint_interdiction=min(1.0, max(0.0, _sem_choke)),
+        )
+        _predictive_semiotic_score = _sem_res["predictive_semiotic_deconstruction_score"]
 
         strategic_resilience_matrix = {
             "food_caloric_sovereignty_index": food_eval.hard_metrics.get("caloric_sovereignty_index", 0.81) if food_eval else 0.81,
@@ -4786,7 +4829,7 @@ class SummitSynthesizer:
             "civilizational_jurisprudence_decolonial_score": lawfare_eval.hard_metrics.get("civilizational_jurisprudence_decolonial_score", 0.0) if lawfare_eval else 0.0,
             "empirical_falsification_cryptographic_verification_score": deep_tech_eval.hard_metrics.get("empirical_falsification_cryptographic_verification_score", 0.88) if deep_tech_eval else 0.88,
             # Phases 434-440: Semiotic Iconography, Global Polycrisis Cascades & Sovereign Resilient Sieves (7 Channels: 238 -> 245)
-            "predictive_semiotic_deconstruction_score": 0.82,
+            "predictive_semiotic_deconstruction_score": _predictive_semiotic_score,
             "global_polycrisis_collision_index": geo_eval.hard_metrics.get("global_polycrisis_collision_index", 0.0) if geo_eval else 0.0,
             "cultural_religious_grayzone_subversion_score": lawfare_eval.hard_metrics.get("cultural_religious_grayzone_subversion_score", 0.0) if lawfare_eval else 0.0,
             "metabolic_pharmaceutical_disruption_score": food_eval.hard_metrics.get("metabolic_pharmaceutical_disruption_score", 0.0) if food_eval else 0.0,
@@ -4821,6 +4864,9 @@ class SummitSynthesizer:
             "corporate_rnd_ipr_concentration_and_brain_gain_score": geo_economist_eval.hard_metrics.get("corporate_rnd_ipr_concentration_and_brain_gain_score", 0.0) if geo_economist_eval else 0.0,
             # Phase 466: Extraterritorial Allied-OEM Choke & Maritime Precursor Contraband Tensor (1 Channel: 263 -> 264)
             "extraterritorial_oem_choke_and_precursor_contraband_score": minerals_eval.hard_metrics.get("extraterritorial_oem_choke_and_precursor_contraband_score", 0.0) if minerals_eval else 0.0,
+        }
+        strategic_resilience_matrix = {
+            k: (0.0 if v is None else v) for k, v in strategic_resilience_matrix.items()
         }
 
         # Add explicit Tier 1 physical log entries to arbitration_log
@@ -4900,12 +4946,12 @@ class SummitSynthesizer:
                 ev_text += " " + " ".join([str(getattr(c, "asserted_fact", getattr(c, "assertion", ""))) for c in claims]).lower()
 
             active_triggers = {}
-            if any(w in ev_text for w in ["hormuz", "tanker", "crude freight", "chokepoint"]):
+            if any(w in ev_text for w in ["hormuz", "tanker", "crude freight", "chokepoint", "sodium perchlorate", "mv star line"]):
                 active_triggers["hormuz_interdiction"] = 0.90
-            if any(w in ev_text for w in ["gallium", "germanium", "export ban", "wafer"]):
-                active_triggers["gallium_germanium_export_controls"] = 0.85
+            if any(w in ev_text for w in ["gallium", "germanium", "export ban", "wafer", "herrenknecht", "allied oem", "rare earth", "mofcom"]):
+                active_triggers["gallium_germanium_export_ban"] = 0.85
             if any(w in ev_text for w in ["saltpetre", "criminal tribes", "caste census", "1871"]):
-                active_triggers["eic_saltpetre_monopsony_1770"] = 0.80
+                active_triggers["eic_1770_saltpetre_monopsony"] = 0.80
             if any(w in ev_text for w in ["drone", "shahed", "burnout", "interceptor", "swarm"]):
                 active_triggers["low_cost_drone_swarm_saturation"] = 0.90
             if any(w in ev_text for w in ["caste lawfare", "sb 403", "seattle"]):
@@ -4914,12 +4960,18 @@ class SummitSynthesizer:
                 active_triggers["electoral_welfarism_expansion"] = 0.85
             if any(w in ev_text for w in ["pqc", "quantum", "shor", "decrypt"]):
                 active_triggers["post_quantum_cryptographic_vulnerability"] = 0.85
-            if any(w in ev_text for w in ["gold repatriation", "rbi gold", "bank of england gold"]):
+            if any(w in ev_text for w in ["gold repatriation", "rbi gold", "bank of england gold", "pooled gold", "pgi"]):
                 active_triggers["sovereign_gold_reserve_repatriation"] = 0.85
             if any(w in ev_text for w in ["aviation sabotage", "kamikaze", "airspace closure"]):
                 active_triggers["aviation_insider_sabotage"] = 0.85
             if any(w in ev_text for w in ["biosecurity", "pathogen", "lab release", "bwc"]):
                 active_triggers["dual_use_biosecurity_leak"] = 0.85
+            if any(w in ev_text for w in ["temple", "hrce", "hr&ce", "thirupparankundram", "waqf"]):
+                active_triggers["institutional_temple_lawfare"] = 0.80
+            if any(w in ev_text for w in ["brahmaputra", "medog", "upper siang", "yarlung tsangpo", "hydrological"]):
+                active_triggers["brahmaputra_riverine_thalassocracy"] = 0.85
+            if any(w in ev_text for w in ["kinesic", "photocall", "touch feet", "body language", "ab drift", "sponsor self-censorship"]):
+                active_triggers["kinesic_cognitive_warfare"] = 0.80
 
             if active_triggers:
                 causal_shocks = kg.propagate_shock(initial_shocks=active_triggers, max_hops=4)

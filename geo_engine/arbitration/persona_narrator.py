@@ -646,6 +646,26 @@ class PersonaNarrator:
 
 
         weighted_alignment = cls._compute_weighted_lens_score(report, profile.get("lens_weights", {}))
+        if key not in ("sanyal", "amit_shah", "neutral"):
+            event_obj = getattr(report, "event", None)
+            event_name = (
+                getattr(event_obj, "summit_name", "")
+                or getattr(event_obj, "title", "")
+                or "Strategic Scenario"
+            )
+            conf_pct = getattr(report, "overall_confidence_score", 0.0) * 100.0
+            srm = getattr(report, "strategic_resilience_matrix", None) or {}
+            tracked = [
+                (k_name, float(v_val))
+                for k_name, v_val in srm.items()
+                if isinstance(v_val, (int, float)) and not isinstance(v_val, bool) and 0.0 <= float(v_val) <= 1.0
+            ]
+            top_pair = max(tracked, key=lambda item: item[1], default=("baseline_resilience", 0.5))
+            takeaway = (
+                f"{takeaway} [Live Audit: '{event_name}' | Confidence: {conf_pct:.1f}% | "
+                f"Weighted Alignment: {weighted_alignment:+.3f} | Dominant SRM Indicator: {top_pair[0]}={top_pair[1]:.2f}]"
+            )
+
         _persona_output = {
             "archetype_key": key,
             "archetype_name": profile["name"],
