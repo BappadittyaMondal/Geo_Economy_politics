@@ -5127,3 +5127,37 @@ Executed the full multi-stage architectural upgrade across `geo_engine/`, closin
    - Added `"geopolitics"`, `"geopolitical"`, `"diplomacy"`, `"narrative warfare"`, `"viral"`, `"fact check"` triggers in `QueryParser` and guarded `[ARBITRATION_T1_OVER_T5]` `4.2M bpd` petro log emission to `fixture_mode` or grounded energy claims.
    - Confirmed `UPGRADE_PLANING` and `UPGRADE_PLANING.md` at `0` bytes and verified all 10 Anti-Drift Quality Gates and full `pytest` regression suite cleanly prior to GitHub push.
    - Repaired `GeoEngineMCPServer` (`geo_engine/mcp/server.py`) runtime contracts for `geo_simulate` (`SimulationShock` & result attributes) and `geo_red_team` (`initiator_name`/`target_name`/`action_description`) plus `geo_query` `fixture_mode` passthrough.
+
+---
+
+## 2026-12-02: Main Board Council Expansion — H.M. Amit Shah & Telemetry-Reactive Visualization Closure
+- **Main Board Archetype (`geo_engine/arbitration/persona_narrator.py`):** Added `"amit_shah"` (`Internal Security, Constitutional Floorcraft & Federal Consolidation Realist (HM Amit Shah Tradition)`) to `PersonaNarrator.ARCHETYPES` (`17 -> 18` total archetypes: `17` active + `"neutral"`).
+- **Telemetry-Reactive Projection:** Implemented `PersonaNarrator._compute_weighted_lens_score()` computing live weighted alignment scores from `report.lens_evaluations`, and wired `"amit_shah"` inside `apply_persona()` to surface `report.event.summit_name`, live `weighted_alignment_score`, and SRM metrics (`constitutional_engineering_and_grayzone_proxy_score`, `cultural_religious_grayzone_subversion_score`, `electoral_lawfare_polarization_score`).
+- **23-Member Sovereign Council Parity:** Wired `"HM_Amit_Shah"` (`22 -> 23` members) into `DharmikStatecraftPipeline` (`geo_engine/arbitration/dharmik_statecraft.py`) and `SatyamevaSuchakaPipeline` (`geo_engine/arbitration/whistleblower.py`).
+- **Visualization & CLI End-to-End Closure:** Updated `ReportAdapter.from_summit()` (`geo_engine/visualization/adapter.py`) and `MarkdownExporter._generate_summit_markdown()` (`geo_engine/visualization/markdown_exporter.py`) so non-neutral `--persona` projections (including `amit_shah`) visibly render on exported HTML/PDF dashboards and Markdown reports; updated dynamic council member counts and `--council` help metadata in `geo_engine/cli.py`.
+- **SQLite Knowledge Library Sync:** Added `"HM Amit Shah"` / `"Amit Shah"` to `COUNCIL_MENTORS` (`scripts/build_knowledge_library.py`) and re-indexed `KNOWLEDGE_LIBRARY_GEO_POLITICS.md` through **Section 202** into `knowledge_library/` and `data/events.db` (`202` total discourses).
+
+## Section 146: Phases 465–467 Split Execution (Corporate R&D/IPR & Bank RWA Contagion, Extraterritorial Allied-OEM/Precursor Choke, Checkpointed YouTube API Ingestor & Verification Stylometry), Safe Auto-Quarantine Hook, Section 202 Bundle Sync & Zero Upgrade Debt
+
+### 1. Architectural Motivation & Scope Executed
+Following the DNA/RNA micro-level audit of queued Phases `465–467` in `UPGRADE_PLANING`, each phase was executed incrementally with full unit verification and zero duplication across existing engines:
+1. **Phase 465 (`CorporateRnDIprLeakageConcentrationContagionAndBrainGainTensor` in `geo_engine/lenses/geo_economist.py`):**
+   - Captures private corporate R&D lethargy (`<1%`) vs `~1,700+` foreign Global Capability Centers (GCCs) extracting `100%` foreign-owned patents and AITIGA rules-of-origin drag, cleanly delegating baseline BPO/services AI displacement to `ServicesExportLaborDisplacementAndAISubstitutionTensor` (`Phase 442`) without duplicating math.
+   - Models single-sector CRE/borrower concentration, RWA risk-model misstatements, IG/AAA credit-spread spillover, and Western H-1B/UK remittance shortfall vs onshore deep-tech returnee absorption.
+   - Wired into `GeoEconomistLens.evaluate()`, `geo_engine/lenses/__init__.py` (`273 -> 274` symbols), SRM channel `#263` (`corporate_rnd_ipr_concentration_and_brain_gain_score` in `SummitSynthesizer`), and AST router flag `requires_corporate_rnd_ipr_contagion` (`QueryParser`).
+2. **Phase 466 (`ExtraterritorialOemSubTierChokeAndMaritimePrecursorContrabandTensor` in `geo_engine/lenses/critical_minerals.py`):**
+   - Orthogonal to `Phases 206, 374, 377, 454`: models non-Chinese allied OEMs manufacturing in China trapped by `>=1%` MOFCOM rare-earth export restrictions, Flag-of-Convenience unmanifested dual-use rocket oxidizers / dark cellular SIM maritime transit bypassing third-port IGM inspection (`Karachi–Chittagong` / `Lianyungang–Mongla`), and global data-traffic share (`~20%`) vs onshore hosting/cable-repair autonomy (`~3%`).
+   - Wired into `CriticalMineralsLens.evaluate()`, `geo_engine/lenses/__init__.py` (`274 -> 275` symbols), SRM channel `#264` (`extraterritorial_oem_choke_and_precursor_contraband_score` in `SummitSynthesizer`), and AST router flag `requires_extraterritorial_oem_precursor_choke` (`QueryParser`).
+3. **Phase 467 Architectural Split (Ingestion + Verification Routing — Zero SRM Inflation):**
+   - **Checkpointed Multi-Channel Ingestor (`geo_engine/ingestion/youtube_channel_ingestor.py`, `geo_engine/ingestion/__init__.py`, & `EventStore` table `channel_ingestion_checkpoints`):** Implemented `CheckpointedYouTubeChannelIngestor` supporting handle normalization, multi-tab enumeration (`/videos`, `/shorts`, `/streams`, `/playlists`, `/podcasts`), playlist-only unlisted A/B title drift detection, sanctioned YouTube Data API v3 (`YOUTUBE_API_KEY`) pagination with quota bucket guards (`QUOTA_PAUSED`), and SQLite resumable cursor persistence.
+   - **Verification-Routed Stylometry (`geo_engine/lenses/propaganda.py` & `geo_engine/verification/triangulator.py`):** Implemented `CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor` (`275 -> 276` lens symbols), wired into `PropagandaLens.evaluate()` and `EvidentiaryTriangulator.evaluate_creator_channel_credibility()` to modulate media source credibility weights without inflating the 264-channel state-resilience SRM. Wired AST flag `requires_creator_channel_audit` (`QueryParser`).
+
+### 2. Safe Learning Memory & Dynamic Bundle Sync
+1. **CLI Safe Auto-Quarantine Hook (`geo_engine/cli.py`):** Wired post-query safe learning (`AutonomousLearner.learn_from_text(..., auto_promote=False)` with `--no-auto-learn` escape flag) plus live CLI Query Deconstruction display for Phases `465–467` flags (`Corp R&D/IPR`, `Extraterritorial OEM`, `Creator Audit`). Candidate propositions are quarantined safely in SQLite `claim_quarantine` without blind promotion into Tier 1 ground truth.
+2. **Dynamic Knowledge Library Digest (`scripts/build_canonical_bundles.py`):** Replaced hardcoded `199` section ceiling with dynamic `max_sec` extraction (`44_knowledge_library_sections_index.md` covering `1..202`+ and `45_knowledge_library_recent_{start}_to_{max_sec}.md`), maintaining strict `<= 5` (`Core-5`: `5` files) and `<= 50` (`consolidate_50_files`: `41` files) ceilings across all 10 Anti-Drift Quality Gates.
+
+### 3. Machine-Verifiable Certification Summary
+- **Exported Lens Symbols (`geo_engine/lenses/__init__.py`):** Scaled `273 -> 276`.
+- **Strategic Resilience Matrix (`SummitSynthesizer`):** Scaled `262 -> 264` live bounded channels (`0` nulls/NaNs under both `fixture_mode=True` and `fixture_mode=False`).
+- **Full Automated Test Suite (`tests/test_engine.py`):** `772 passed, 0 failures, 0 regressions` (`127.25s`).
+- **Upgrade Queue Clearance:** Both `UPGRADE_PLANING` and `UPGRADE_PLANING.md` flushed to exactly `0` bytes upon certified completion.

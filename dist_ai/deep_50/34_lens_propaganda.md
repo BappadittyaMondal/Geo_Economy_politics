@@ -410,6 +410,33 @@ class PropagandaLens:
         )
         metrics["synchronized_media_cartel_coordination_score"] = _cartel_res["synchronized_media_cartel_coordination_score"]
 
+        # Phase 467 (Split Route -> Verification & Propaganda Stylometry, zero SRM bloat):
+        corpus_p467 = event_title
+        if claims:
+            corpus_p467 += " " + " ".join(
+                getattr(c, "asserted_fact", getattr(c, "assertion", "")).lower() for c in claims
+            )
+        p467_meta = prop_meta.get("creator_channel_stylometry", {}) if isinstance(prop_meta, dict) else {}
+        has_ab_drift = any(k in corpus_p467 for k in ("ab drift", "a/b title", "unlisted playlist", "b2b sponsor", "self-censorship", "dual register", "in-group self-critique"))
+        _p467_res = CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor.evaluate(
+            unlisted_playlist_drift=p467_meta.get("unlisted_playlist_drift", 49.0 if has_ab_drift else 8.0),
+            tab_total=p467_meta.get("tab_total", 350.0),
+            b2b_sponsor_dependence=p467_meta.get("b2b_sponsor_dependence", 0.75 if has_ab_drift else 0.35),
+            direct_accountability_rate=p467_meta.get("direct_accountability_rate", 0.25 if has_ab_drift else 0.65),
+            in_group_self_critique_ratio=p467_meta.get("in_group_self_critique_ratio", 0.45),
+            peer_data_citation_density=p467_meta.get("peer_data_citation_density", 0.60),
+            global_secular_packaging=p467_meta.get("global_secular_packaging", 0.80 if has_ab_drift else 0.50),
+            domestic_civilizational_mobilization=p467_meta.get("domestic_civilizational_mobilization", 0.35 if has_ab_drift else 0.50),
+        )
+        metrics["creator_ab_drift_sponsor_censorship_and_orthogonality_score"] = _p467_res["creator_ab_drift_sponsor_censorship_and_orthogonality_score"]
+        metrics["creator_stylometry_tier"] = _p467_res["creator_stylometry_tier"]
+        if has_ab_drift:
+            findings.insert(
+                0,
+                f"[CREATOR STYLOMETRY & A/B DRIFT AUDIT] {_p467_res['tactical_rationale']} "
+                f"Verdict: {_p467_res['operational_verdict']}."
+            )
+
         return LensEvaluation(
             lens_name=cls.LENS_NAME,
             alignment_score=alignment,
@@ -1509,6 +1536,87 @@ class SynchronizedMediaDistractionAndCartelNetworkTensor:
             "operational_verdict": verdict,
             "tactical_rationale": rationale,
             "is_media_cartel_capture_critical": score >= 0.70,
+        }
+
+
+# ============================================================================
+# Phase 467: Creator Channel Stylometry, A/B Drift & Sponsor Self-Censorship Tensor
+# ============================================================================
+
+class CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor:
+    """Phase 467 (Verification-Routed Stylometry): Quantifies enterprise B2B sponsor self-censorship,
+    playlist-only unlisted A/B title drift, principled in-group self-critique orthogonality,
+    and dual-register sacred-secular arbitrage cleanly (orthogonal to Phases 223 & 244).
+    """
+
+    @classmethod
+    def evaluate(
+        cls,
+        unlisted_playlist_drift: float = 8.0,
+        tab_total: float = 350.0,
+        b2b_sponsor_dependence: float = 0.35,
+        direct_accountability_rate: float = 0.65,
+        in_group_self_critique_ratio: float = 0.45,
+        peer_data_citation_density: float = 0.60,
+        global_secular_packaging: float = 0.50,
+        domestic_civilizational_mobilization: float = 0.50,
+    ) -> Dict[str, Any]:
+        u_drift = max(0.0, float(unlisted_playlist_drift))
+        n_tab = max(1.0, float(tab_total))
+        drift_ratio = min(1.0, u_drift / n_tab)
+        b2b_spon = float(max(0.0, min(1.0, b2b_sponsor_dependence)))
+        d_acc = float(max(0.0, min(1.0, direct_accountability_rate)))
+
+        q_crit = float(max(0.0, min(1.0, in_group_self_critique_ratio)))
+        e_cite = float(max(0.0, min(1.0, peer_data_citation_density)))
+
+        f_glob = float(max(0.0, min(1.0, global_secular_packaging)))
+        f_dom = float(max(0.0, min(1.0, domestic_civilizational_mobilization)))
+
+        z_ab = 2.4 * drift_ratio + 2.3 * b2b_spon - 2.1 * d_acc - 0.5
+        ab_drift_softening_risk = round(1.0 / (1.0 + math.exp(-z_ab)), 4)
+
+        principled_orthogonality = round(max(0.0, min(1.0, 0.55 * q_crit + 0.45 * e_cite)), 4)
+        dual_register_gap = round(abs(f_glob - f_dom), 4)
+
+        composite = round(
+            max(
+                0.0,
+                min(
+                    1.0,
+                    0.40 * (1.0 - ab_drift_softening_risk)
+                    + 0.40 * principled_orthogonality
+                    + 0.20 * (1.0 - dual_register_gap),
+                ),
+            ),
+            4,
+        )
+
+        if composite >= 0.65:
+            tier = "HIGH_ORTHOGONAL_CREDIBILITY_SIGNAL"
+            verdict = "PRESERVE_INDEPENDENT_ANALYST_SOURCE_WEIGHT"
+        elif composite >= 0.42:
+            tier = "MODERATE_SPONSOR_SOFTENING_OR_DUAL_REGISTER_DRIFT"
+            verdict = "APPLY_SPONSOR_INCENTIVE_AND_TITLE_DRIFT_DISCOUNT"
+        else:
+            tier = "SEVERE_AB_TITLE_DRIFT_AND_SELF_CENSORSHIP_CAPTURE"
+            verdict = "DOWNGRADE_MEDIA_CREDIBILITY_AND_FLAG_COMMERCIAL_FUNNEL_BIAS"
+
+        rationale = (
+            f"Creator stylometry score {composite:.4f}: A/B sponsor softening risk {ab_drift_softening_risk:.2f}, "
+            f"principled orthogonality {principled_orthogonality:.2f}, dual-register arbitrage gap {dual_register_gap:.2f}."
+        )
+
+        return {
+            "creator_ab_drift_sponsor_censorship_and_orthogonality_score": composite,
+            "ab_drift_and_sponsor_softening_risk": ab_drift_softening_risk,
+            "principled_orthogonality_index": principled_orthogonality,
+            "dual_register_arbitrage_gap": dual_register_gap,
+            "unlisted_playlist_drift_ratio": round(drift_ratio, 4),
+            "creator_stylometry_tier": tier,
+            "operational_verdict": verdict,
+            "tactical_rationale": rationale,
+            "is_sponsor_softening_dominant": ab_drift_softening_risk >= 0.60,
         }
 
 ```

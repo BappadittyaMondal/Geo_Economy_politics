@@ -272,8 +272,10 @@ def build_deep_50_bundle(commit_hash: str) -> List[str]:
         with open(kl_path, "r", encoding="utf-8") as f:
             kl_text = f.read()
         sec_matches = list(re.finditer(r"^##\s+Section\s+(\d+)[^\n]*", kl_text, flags=re.MULTILINE))
+        max_sec = max((int(m.group(1)) for m in sec_matches), default=0)
+        start_recent = max(1, max_sec - 5) if max_sec else 1
         idx_lines = [
-            "# KNOWLEDGE LIBRARY SECTIONS INDEX (SECTIONS 1 TO 199)\n",
+            f"# KNOWLEDGE LIBRARY SECTIONS INDEX (SECTIONS 1 TO {max_sec})\n",
             f"- **Total Indexed Sections:** {len(sec_matches)}",
             f"- **Source Size (bytes):** {len(kl_text.encode('utf-8'))}\n",
             "| Section # | Heading |",
@@ -286,11 +288,11 @@ def build_deep_50_bundle(commit_hash: str) -> List[str]:
             f.write("\n".join(idx_lines))
         emitted.append(dst_idx)
 
-        sec195_m = re.search(r"^##\s+Section\s+195\b", kl_text, flags=re.MULTILINE)
-        recent_slice = kl_text[sec195_m.start():] if sec195_m else kl_text[-35000:]
-        dst_rec = os.path.join(DEEP_50_DIR, "45_knowledge_library_recent_195_to_199.md")
+        sec_recent_m = re.search(rf"^##\s+Section\s+{start_recent}\b", kl_text, flags=re.MULTILINE)
+        recent_slice = kl_text[sec_recent_m.start():] if sec_recent_m else kl_text[-35000:]
+        dst_rec = os.path.join(DEEP_50_DIR, f"45_knowledge_library_recent_{start_recent}_to_{max_sec}.md")
         with open(dst_rec, "w", encoding="utf-8") as f:
-            f.write(f"# KNOWLEDGE LIBRARY RECENT DOCTRINES (SECTIONS 195-199)\n\n{recent_slice}")
+            f.write(f"# KNOWLEDGE LIBRARY RECENT DOCTRINES (SECTIONS {start_recent}-{max_sec})\n\n{recent_slice}")
         emitted.append(dst_rec)
 
     # 5. Emit Deep 50 BUNDLE_MANIFEST.md

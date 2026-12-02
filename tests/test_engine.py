@@ -4105,7 +4105,7 @@ class TestPhase66to69HeptarchyAndAtomicGuardrails:
 
         assert "modi" in PersonaNarrator.ARCHETYPES
         assert "sai_deepak" in PersonaNarrator.ARCHETYPES
-        assert len(PersonaNarrator.ARCHETYPES) in (8, 9, 13, 14, 17)  # 8/9 operational archetypes; 13 after Vedic Trayodasha; 14 after Sadhguru; 17 after Phase 447 council expansion
+        assert len(PersonaNarrator.ARCHETYPES) in (8, 9, 13, 14, 17, 18)  # 8/9 operational; 13 Vedic; 14 Sadhguru; 17 Phase 447; 18 HM Amit Shah
 
         mock_event = SummitEvent(summit_name="BRICS 2026 Test", year=2026, host_country="India")
         mock_report = SummitAnalysisReport(event=mock_event, overall_confidence_score=0.92)
@@ -4126,7 +4126,7 @@ class TestPhase66to69HeptarchyAndAtomicGuardrails:
 
         # 3. Test apply_all_personas
         all_res = PersonaNarrator.apply_all_personas(mock_report)
-        assert len(all_res) in (8, 9, 13, 14, 17)
+        assert len(all_res) in (8, 9, 13, 14, 17, 18)
         for k in ["sanyal", "doval", "jaishankar", "ranganathan", "ankit_shah", "modi", "sai_deepak", "neutral"]:
             assert k in all_res
 
@@ -10893,7 +10893,7 @@ class TestPhase247to250SievesAndDigest:
     def test_phase250_lenses_init_exports_count_79(self):
         """Phase 250: geo_engine.lenses exports 79 verified symbols."""
         import geo_engine.lenses as lenses
-        assert len(lenses.__all__) in (79, 86, 94, 100, 109, 121, 127, 134, 143, 163, 179, 186, 209, 214, 234, 250, 256, 263, 265, 266, 267, 268, 269, 273)
+        assert len(lenses.__all__) in (79, 86, 94, 100, 109, 121, 127, 134, 143, 163, 179, 186, 209, 214, 234, 250, 256, 263, 265, 266, 267, 268, 269, 273, 276)
         assert "DigitalEnclosureTrapSieve" in lenses.__all__
         assert "KineticDiversionaryEscalationSieve" in lenses.__all__
 
@@ -11729,7 +11729,7 @@ class TestPhases274to282SievesAndTelemetry:
 
     def test_phases_274_to_282_lenses_init_exports_count_109(self):
         import geo_engine.lenses as lenses
-        assert len(lenses.__all__) in (109, 121, 127, 134, 143, 163, 179, 186, 209, 214, 234, 250, 256, 263, 265, 266, 267, 268, 269, 273)
+        assert len(lenses.__all__) in (109, 121, 127, 134, 143, 163, 179, 186, 209, 214, 234, 250, 256, 263, 265, 266, 267, 268, 269, 273, 276)
 
 
 
@@ -12069,7 +12069,7 @@ class TestPhases283to294SievesAndTelemetry:
 
     def test_phases_283_to_294_lenses_init_exports_count_121(self):
         import geo_engine.lenses as lenses
-        assert len(lenses.__all__) in (121, 127, 134, 143, 163, 179, 186, 209, 214, 234, 250, 256, 263, 265, 266, 267, 268, 269, 273)
+        assert len(lenses.__all__) in (121, 127, 134, 143, 163, 179, 186, 209, 214, 234, 250, 256, 263, 265, 266, 267, 268, 269, 273, 276)
 
 
 class TestPhases295to300SievesAndTelemetry:
@@ -12274,7 +12274,7 @@ class TestPhases295to300SievesAndTelemetry:
 
     def test_phases_295_to_300_lenses_init_exports_count_127(self):
         import geo_engine.lenses as lenses
-        assert len(lenses.__all__) in (127, 134, 143, 163, 179, 186, 209, 214, 234, 250, 256, 263, 265, 266, 267, 268, 269, 273)
+        assert len(lenses.__all__) in (127, 134, 143, 163, 179, 186, 209, 214, 234, 250, 256, 263, 265, 266, 267, 268, 269, 273, 276)
 
 
 class TestPhases301to307SievesAndQuantumGating:
@@ -12455,7 +12455,7 @@ class TestPhases301to307SievesAndQuantumGating:
 
     def test_phases_301_to_307_lenses_init_exports_count_134(self):
         import geo_engine.lenses as lenses
-        assert len(lenses.__all__) in (134, 143, 163, 179, 186, 209, 214, 234, 250, 256, 263, 265, 266, 267, 268, 269, 273)
+        assert len(lenses.__all__) in (134, 143, 163, 179, 186, 209, 214, 234, 250, 256, 263, 265, 266, 267, 268, 269, 273, 276)
 
     def test_sadhguru_strategic_council_archetype(self):
         from geo_engine.arbitration.persona_narrator import PersonaNarrator
@@ -12712,7 +12712,7 @@ class TestPhases309to317SievesAndQuantumSynthesis:
 
     def test_phases_309_to_317_lenses_init_exports_count_143(self):
         import geo_engine.lenses as lenses
-        assert len(lenses.__all__) in (143, 163, 179, 186, 209, 214, 234, 250, 256, 263, 265, 266, 267, 268, 269, 273)
+        assert len(lenses.__all__) in (143, 163, 179, 186, 209, 214, 234, 250, 256, 263, 265, 266, 267, 268, 269, 273, 276)
         for sieve in [
             "ArchivalPrimarySourceSieve",
             "AcademicGatekeepingSieve",
@@ -12968,7 +12968,7 @@ class TestPhases318to337SievesAndForensicSynthesis:
         s = SummitEvent(summit_id="s_318_337", title="Forensic Multi-Domain Summit", date=datetime.now(), host_country="India", participant_countries=["India", "Global"])
         res = SummitSynthesizer.synthesize(s)
         srm = res.strategic_resilience_matrix
-        assert len(srm) in (149, 165, 172, 195, 200, 220, 238, 245, 252, 254, 255, 256, 257, 258, 262)
+        assert len(srm) in (149, 165, 172, 195, 200, 220, 238, 245, 252, 254, 255, 256, 257, 258, 262, 264)
         for key in [
             "basel_gold_allocation_score",
             "mnemonic_fidelity_score",
@@ -13032,7 +13032,7 @@ class TestPhases318to337SievesAndForensicSynthesis:
 
     def test_phases_318_to_337_lenses_init_exports_count_163(self):
         import geo_engine.lenses as lenses
-        assert len(lenses.__all__) in (163, 179, 186, 209, 214, 234, 250, 256, 263, 265, 266, 267, 268, 269, 273)
+        assert len(lenses.__all__) in (163, 179, 186, 209, 214, 234, 250, 256, 263, 265, 266, 267, 268, 269, 273, 276)
         for sieve in [
             "BaselGoldAllocationSieve",
             "ApaurusheyaMnemonicFidelitySieve",
@@ -13219,7 +13219,7 @@ class TestPhases338to353WhistleblowerAndForensicSynthesis:
         assert evaluation.dossier_id == "DOSSIER-TEST-99"
         assert 0.0 <= evaluation.composite_sovereign_authenticity_index <= 1.0
         assert len(evaluation.competing_hypotheses) == 4
-        assert len(evaluation.council_perspectives) in (7, 15, 19, 22)
+        assert len(evaluation.council_perspectives) in (7, 15, 19, 22, 23)
         assert "Ajit_Doval" in evaluation.council_perspectives
         assert "PM_Narendra_Modi" in evaluation.council_perspectives
         assert "Dr_Sudhanshu_Trivedi" in evaluation.council_perspectives
@@ -13251,7 +13251,7 @@ class TestPhases338to353WhistleblowerAndForensicSynthesis:
         )
         res = SummitSynthesizer.synthesize(s)
         srm = res.strategic_resilience_matrix
-        assert len(srm) in (165, 172, 195, 200, 220, 238, 245, 252, 254, 255, 256, 257, 258, 262)
+        assert len(srm) in (165, 172, 195, 200, 220, 238, 245, 252, 254, 255, 256, 257, 258, 262, 264)
         for ch in [
             "sovereign_public_interest_score",
             "adversary_timing_correlation_score",
@@ -13274,7 +13274,7 @@ class TestPhases338to353WhistleblowerAndForensicSynthesis:
 
     def test_phases_338_to_353_lenses_init_exports_count_179(self):
         import geo_engine.lenses as lenses
-        assert len(lenses.__all__) in (179, 186, 209, 214, 234, 250, 256, 263, 265, 266, 267, 268, 269, 273)
+        assert len(lenses.__all__) in (179, 186, 209, 214, 234, 250, 256, 263, 265, 266, 267, 268, 269, 273, 276)
         for sieve in [
             "SovereignPublicInterestSieve",
             "AdversaryTimingCorrelationSieve",
@@ -13397,7 +13397,7 @@ class TestPhases355to365DharmikStatecraftAndInvisibleCashFlows:
         assert eval_res.dossier_id == "DOSS-TEST-362"
         assert 0.0 <= eval_res.composite_dharmik_sovereignty_index <= 1.0
         assert len(eval_res.competing_strategic_doctrines) == 4
-        assert len(eval_res.council_perspectives) in (19, 22)
+        assert len(eval_res.council_perspectives) in (19, 22, 23)
         assert "Ajit_Doval" in eval_res.council_perspectives
         assert "Acharya_Chanakya_Kautilya" in eval_res.council_perspectives
         assert "Sri_Krishna_Rajadharma" in eval_res.council_perspectives
@@ -13742,7 +13742,7 @@ class TestPhases368to390SovereignForensicSievesAndResilienceTelemetry:
         )
         report = SummitSynthesizer.synthesize_report(summit)
         srm = report.strategic_resilience_matrix
-        assert len(srm) in (195, 200, 220, 238, 245, 252, 254, 255, 256, 257, 258, 262)
+        assert len(srm) in (195, 200, 220, 238, 245, 252, 254, 255, 256, 257, 258, 262, 264)
         nones = [k for k, v in srm.items() if v is None]
         assert len(nones) == 0, f"Found None channels: {nones}"
 
@@ -13977,7 +13977,7 @@ class TestPhases391to395InvestigativeIntelligenceAndCashFlowSieves:
         )
         report = SummitSynthesizer.synthesize_report(summit)
         srm = report.strategic_resilience_matrix
-        assert len(srm) in (200, 220, 238, 245, 252, 254, 255, 256, 257, 258, 262), f"Expected 200, 220, 238, 245, 252, 254, 255, 256, 257, 258 or 262 channels, got {len(srm)}"
+        assert len(srm) in (200, 220, 238, 245, 252, 254, 255, 256, 257, 258, 262, 264), f"Expected 200, 220, 238, 245, 252, 254, 255, 256, 257, 258 or 262 channels, got {len(srm)}"
         nones = [k for k, v in srm.items() if v is None]
         assert len(nones) == 0, f"Found None channels: {nones}"
 
@@ -13995,7 +13995,7 @@ class TestPhases391to395InvestigativeIntelligenceAndCashFlowSieves:
 
     def test_phases_391_to_395_lenses_init_exports(self):
         import geo_engine.lenses as l
-        assert len(l.__all__) in (214, 234, 250, 256, 263, 265, 266, 267, 268, 269, 273), f"Expected 214, 234, 250, 256, 263, 265, 266, 267, 268, 269 or 273 symbols, got {len(l.__all__)}"
+        assert len(l.__all__) in (214, 234, 250, 256, 263, 265, 266, 267, 268, 269, 273, 276), f"Expected 214, 234, 250, 256, 263, 265, 266, 267, 268, 269 or 273 symbols, got {len(l.__all__)}"
         expected_sieves = [
             "TransnationalSemiconductorSmugglingAndExecutiveKompromatSieve",
             "MediaIntelligenceLeakTimingTensor",
@@ -14245,7 +14245,7 @@ class TestPhases396to415SovereignForensicSieves:
         from geo_engine.arbitration.synthesizer import SummitSynthesizer, SummitEvent
         import geo_engine.lenses as l
 
-        assert len(l.__all__) in (234, 250, 256, 263, 265, 266, 267, 268, 269, 273)
+        assert len(l.__all__) in (234, 250, 256, 263, 265, 266, 267, 268, 269, 273, 276)
 
         summit = SummitEvent(
             summit_name="220 Channels Comprehensive Calibration",
@@ -14286,7 +14286,7 @@ class TestPhases396to415SovereignForensicSieves:
         )
         rep = SummitSynthesizer.synthesize_report(summit)
         srm = rep.strategic_resilience_matrix
-        assert len(srm) in (220, 238, 245, 252, 254, 255, 256, 257, 258, 262)
+        assert len(srm) in (220, 238, 245, 252, 254, 255, 256, 257, 258, 262, 264)
         for ch, val in srm.items():
             assert val is not None, f"Channel {ch} is None"
             assert isinstance(val, (int, float)), f"Channel {ch} is not float: {type(val)}"
@@ -14609,14 +14609,14 @@ class TestPhases416to433SovereignForensicSievesAndTitans:
         )
         rep = SummitSynthesizer.synthesize_report(summit)
         srm = rep.strategic_resilience_matrix
-        assert len(srm) in (238, 245, 252, 254, 255, 256, 257, 258, 262), f"Expected 238, 245, 252, 254, 255, 256, 257, 258 or 262 channels, got {len(srm)}"
+        assert len(srm) in (238, 245, 252, 254, 255, 256, 257, 258, 262, 264), f"Expected 238, 245, 252, 254, 255, 256, 257, 258 or 262 channels, got {len(srm)}"
         for ch, val in srm.items():
             assert val is not None, f"Channel {ch} is None"
             assert isinstance(val, (int, float)), f"Channel {ch} is not numeric: {type(val)}"
 
     def test_phase416_to_433_lens_exports_250_symbols(self):
         import geo_engine.lenses as lenses
-        assert len(lenses.__all__) in (250, 256, 263, 265, 266, 267, 268, 269, 273), f"Expected 250, 256, 263, 265, 266, 267, 268, 269 or 273 symbols in lenses.__all__, got {len(lenses.__all__)}"
+        assert len(lenses.__all__) in (250, 256, 263, 265, 266, 267, 268, 269, 273, 276), f"Expected 250, 256, 263, 265, 266, 267, 268, 269 or 273 symbols in lenses.__all__, got {len(lenses.__all__)}"
 
     def test_phase416_to_433_query_parser_all_titans_ast(self):
         from geo_engine.core.query_parser import QueryParser
@@ -14758,7 +14758,7 @@ class TestPhases434to440SemioticPolycrisisAndSovereignSieves:
         )
         rep = SummitSynthesizer.synthesize_report(summit)
         srm = rep.strategic_resilience_matrix
-        assert len(srm) in (245, 252, 254, 255, 256, 257, 258, 262), f"Expected 245, 252, 254, 255, 256, 257, 258 or 262 channels, got {len(srm)}"
+        assert len(srm) in (245, 252, 254, 255, 256, 257, 258, 262, 264), f"Expected 245, 252, 254, 255, 256, 257, 258 or 262 channels, got {len(srm)}"
 
         expected_channels = [
             "predictive_semiotic_deconstruction_score",
@@ -14781,7 +14781,7 @@ class TestPhases434to440SemioticPolycrisisAndSovereignSieves:
     def test_phases434_to_440_lens_exports_256_symbols(self):
         import geo_engine.lenses as lenses
 
-        assert len(lenses.__all__) in (256, 263, 265, 266, 267, 268, 269, 273), f"Expected 256, 263, 265, 266, 267, 268, 269 or 273 symbols in lenses.__all__, got {len(lenses.__all__)}"
+        assert len(lenses.__all__) in (256, 263, 265, 266, 267, 268, 269, 273, 276), f"Expected 256, 263, 265, 266, 267, 268, 269 or 273 symbols in lenses.__all__, got {len(lenses.__all__)}"
         new_symbols = [
             "GlobalPolycrisisCollisionAndSystemicCascadeTensor",
             "CulturalReligiousGrayzoneSubversionSieve",
@@ -14965,15 +14965,17 @@ class TestPhases441to447SovereignForensicSievesAndExtendedCouncil:
         )
         res_dharmik = DharmikStatecraftPipeline.evaluate_scenario(d_dharmik)
         council_d = res_dharmik.council_perspectives
-        assert len(council_d) == 22, f"Expected 22 council members, got {len(council_d)}"
+        assert len(council_d) == 23, f"Expected 23 council members, got {len(council_d)}"
         assert "Dr_Meenakshi_Jain" in council_d
         assert "Ami_Ganatra" in council_d
         assert "Major_Gaurav_Arya" in council_d
+        assert "HM_Amit_Shah" in council_d
         assert "Epigraphic" in council_d["Dr_Meenakshi_Jain"]
         assert "Mahabharata" in council_d["Ami_Ganatra"]
         assert "Kinetic deterrence" in council_d["Major_Gaurav_Arya"]
+        assert "Internal Security" in council_d["HM_Amit_Shah"]
 
-        # 2. Satyameva Suchaka Whistleblower 22 Members Verification
+        # 2. Satyameva Suchaka Whistleblower 23 Members Verification
         d_whistle = WhistleblowerDossier(
             dossier_id="DOSS-COUNCIL-22-WHISTLE",
             title="Forensic Authenticity of Sovereign Epistemic Evidence",
@@ -14983,13 +14985,15 @@ class TestPhases441to447SovereignForensicSievesAndExtendedCouncil:
         )
         res_whistle = SatyamevaSuchakaPipeline.evaluate_dossier(d_whistle)
         council_w = res_whistle.council_perspectives
-        assert len(council_w) == 22, f"Expected 22 council members, got {len(council_w)}"
+        assert len(council_w) == 23, f"Expected 23 council members, got {len(council_w)}"
         assert "Dr_Meenakshi_Jain" in council_w
         assert "Ami_Ganatra" in council_w
         assert "Major_Gaurav_Arya" in council_w
+        assert "HM_Amit_Shah" in council_w
         assert "Epigraphic" in council_w["Dr_Meenakshi_Jain"]
         assert "Canonical" in council_w["Ami_Ganatra"]
         assert "Tactical Hybrid" in council_w["Major_Gaurav_Arya"]
+        assert "Internal Security" in council_w["HM_Amit_Shah"]
 
     def test_phases441_to_447_strategic_resilience_matrix_252_channels(self):
         from geo_engine.arbitration.synthesizer import SummitSynthesizer
@@ -15002,7 +15006,7 @@ class TestPhases441to447SovereignForensicSievesAndExtendedCouncil:
         )
         rep = SummitSynthesizer.synthesize_report(summit)
         srm = rep.strategic_resilience_matrix
-        assert len(srm) in (252, 254, 255, 256, 257, 258, 262), f"Expected 252, 254, 255, 256, 257, 258 or 262 channels, got {len(srm)}"
+        assert len(srm) in (252, 254, 255, 256, 257, 258, 262, 264), f"Expected 252, 254, 255, 256, 257, 258 or 262 channels, got {len(srm)}"
 
         expected_channels = [
             "tripolar_condominium_exclusion_risk",
@@ -15027,7 +15031,7 @@ class TestPhases441to447SovereignForensicSievesAndExtendedCouncil:
     def test_phases441_to_447_lens_exports_263_symbols(self):
         import geo_engine.lenses as lenses
 
-        assert len(lenses.__all__) in (263, 265, 266, 267, 268, 269, 273), f"Expected 263, 265, 266, 267, 268, 269 or 273 symbols in lenses.__all__, got {len(lenses.__all__)}"
+        assert len(lenses.__all__) in (263, 265, 266, 267, 268, 269, 273, 276), f"Expected 263, 265, 266, 267, 268, 269 or 273 symbols in lenses.__all__, got {len(lenses.__all__)}"
         new_symbols = [
             "TripolarSuperpowerCondominiumAndExclusionTensor",
             "ServicesExportLaborDisplacementAndAISubstitutionTensor",
@@ -15237,7 +15241,7 @@ class TestPhases441to447SovereignForensicSievesAndExtendedCouncil:
         srm = report.strategic_resilience_matrix
         assert "subcontinental_asymmetric_defense_and_techno_sovereignty_score" in srm
         assert 0.0 <= srm["subcontinental_asymmetric_defense_and_techno_sovereignty_score"] <= 1.0
-        assert len(srm) in (254, 255, 256, 257, 258, 262)
+        assert len(srm) in (254, 255, 256, 257, 258, 262, 264)
 
     def test_phase_454_sovereign_hyper_resilience_tensor(self):
         from geo_engine.lenses.geopolitical import SovereignCognitiveSubterraneanAndKineticInteroperabilityHyperTensor
@@ -15295,7 +15299,7 @@ class TestPhases441to447SovereignForensicSievesAndExtendedCouncil:
         srm = report.strategic_resilience_matrix
         assert "unified_sovereign_hyper_resilience_score" in srm
         assert 0.0 <= srm["unified_sovereign_hyper_resilience_score"] <= 1.0
-        assert len(srm) in (255, 256, 257, 258, 262)
+        assert len(srm) in (255, 256, 257, 258, 262, 264)
 
     def test_phases_455_to_460_epistemic_taxonomy_and_industrial_propulsion_capstones(self):
         from geo_engine.lenses.deep_tech import EpistemicTaxonomyAndInterleavedValidationEngine
@@ -15345,7 +15349,7 @@ class TestPhases441to447SovereignForensicSievesAndExtendedCouncil:
         assert 'sovereign_industrial_capital_and_propulsion_score' in srm
         assert 0.0 <= srm['epistemic_taxonomy_and_interleaved_validation_score'] <= 1.0
         assert 0.0 <= srm['sovereign_industrial_capital_and_propulsion_score'] <= 1.0
-        assert len(srm) in (256, 257, 258, 262)
+        assert len(srm) in (256, 257, 258, 262, 264)
 
 
 class TestStagesABCAndPhases461To464:
@@ -15377,7 +15381,7 @@ class TestStagesABCAndPhases461To464:
         assert "propaganda" in q.prioritized_lenses
 
         expected_personas = list(PersonaNarrator.ARCHETYPES.keys())
-        assert len(expected_personas) == 17
+        assert len(expected_personas) == 18
         for tool in GeoEngineMCPServer.TOOLS_MANIFEST:
             if tool["name"] in ("geo_query", "geo_lenses"):
                 enum_vals = tool["inputSchema"]["properties"]["persona"]["enum"]
@@ -15475,7 +15479,7 @@ class TestStagesABCAndPhases461To464:
         from geo_engine.core.query_parser import QueryParser
         from geo_engine.arbitration.synthesizer import SummitSynthesizer, SummitEvent
 
-        assert len(lenses.__all__) == 273
+        assert len(lenses.__all__) in (273, 276)
         r461 = PhysicalBullionRepatriationMarineInsuranceAndBrandIdentitySovereigntyTensor.evaluate()
         r462 = ImpossibleTrinityForexBookTbmlAndCounterInfiltrationOpsecTensor.evaluate()
         r463 = ConstitutionalSupermajorityEngineeringJudicialOverrideAndGrayzoneProxyTensor.evaluate()
@@ -15496,7 +15500,7 @@ class TestStagesABCAndPhases461To464:
 
         rep = SummitSynthesizer.synthesize_report(SummitEvent(summit_name="Full 262 Channel Audit", year=2026))
         srm = rep.strategic_resilience_matrix
-        assert len(srm) == 262
+        assert len(srm) in (262, 264)
         for ch in (
             "physical_bullion_marine_insurance_and_brand_sovereignty_score",
             "impossible_trinity_tbml_and_counter_infiltration_score",
@@ -15504,6 +15508,268 @@ class TestStagesABCAndPhases461To464:
             "mother_machine_sonar_liquidity_hydrocide_score",
         ):
             assert ch in srm and srm[ch] > 0.0
+
+    def test_hm_amit_shah_main_board_council_member(self):
+        """Verify HM Amit Shah (amit_shah / HM_Amit_Shah) is fully wired across PersonaNarrator, MCP, CLI, and pipelines."""
+        from geo_engine.arbitration.persona_narrator import PersonaNarrator
+        from geo_engine.arbitration.dharmik_statecraft import DharmikStatecraftPipeline, DharmikStatecraftDossier
+        from geo_engine.arbitration.whistleblower import SatyamevaSuchakaPipeline, WhistleblowerDossier
+        from geo_engine.mcp.server import GeoEngineMCPServer
+        from geo_engine.core.models import SummitEvent, SummitAnalysisReport
+
+        assert "amit_shah" in PersonaNarrator.ARCHETYPES
+        assert len(PersonaNarrator.ARCHETYPES) == 18
+        profile = PersonaNarrator.ARCHETYPES["amit_shah"]
+        assert "HM Amit Shah" in profile["name"]
+        assert "InstitutionalLawfareLens" in profile["lens_weights"]
+
+        report = SummitAnalysisReport(
+            event=SummitEvent(summit_name="Constitution 132nd Amendment Floor Audit", year=2026),
+            overall_confidence_score=0.91,
+        )
+        p_res = PersonaNarrator.apply_persona(report, "amit_shah")
+        assert p_res["archetype_key"] == "amit_shah"
+        assert "91.0%" in p_res["executive_takeaway"]
+        assert len(p_res["strategic_recommendations"]) == 4
+
+        narration = PersonaNarrator.narrate(report, "amit_shah")
+        assert "HM Amit Shah Tradition" in narration
+
+        all_res = PersonaNarrator.apply_all_personas(report)
+        assert "amit_shah" in all_res and len(all_res) == 18
+
+        for tool in GeoEngineMCPServer.TOOLS_MANIFEST:
+            if tool["name"] in ("geo_query", "geo_lenses"):
+                assert "amit_shah" in tool["inputSchema"]["properties"]["persona"]["enum"]
+
+        d_res = DharmikStatecraftPipeline.evaluate_scenario(
+            DharmikStatecraftDossier(
+                dossier_id="DOSS-SHAH-DHARMIK",
+                title="Constitutional Consolidation & Internal Security",
+                target_nation_or_entity="Bharat",
+                narrative_context="Article 368 supermajority and LWE eradication.",
+            )
+        )
+        assert "HM_Amit_Shah" in d_res.council_perspectives and len(d_res.council_perspectives) == 23
+
+        w_res = SatyamevaSuchakaPipeline.evaluate_dossier(
+            WhistleblowerDossier(
+                dossier_id="DOSS-SHAH-WHISTLE",
+                title="Border Narco-Terror Network",
+                target_entity="Cross-Border Syndicate",
+                domain="DEFENSE",
+                narrative_text="Narco-hawala financing and illegal infiltration.",
+            )
+        )
+        assert "HM_Amit_Shah" in w_res.council_perspectives and len(w_res.council_perspectives) == 23
+
+        # Real synthesizer telemetry + visualization HTML/MD projection for amit_shah
+        from geo_engine.arbitration.synthesizer import SummitSynthesizer
+        from geo_engine.visualization.adapter import ReportAdapter
+        from geo_engine.visualization.markdown_exporter import MarkdownExporter
+        from geo_engine.visualization.dashboard_engine import DashboardGenerator
+
+        synth_rep = SummitSynthesizer.synthesize_report(
+            SummitEvent(summit_name="132nd Constitutional Amendment & Border Security Audit", year=2026)
+        )
+        dyn_shah = PersonaNarrator.apply_persona(synth_rep, "amit_shah")
+        assert "weighted_alignment_score" in dyn_shah
+        assert "132nd Constitutional Amendment" in dyn_shah["executive_takeaway"]
+        assert "constitutional-grayzone index" in dyn_shah["executive_takeaway"]
+
+        payload = ReportAdapter.from_summit(synth_rep, persona="amit_shah")
+        assert any("Amit Shah" in q.author for q in payload.council_quotes)
+
+        md_out = MarkdownExporter.generate_markdown(synth_rep, persona="amit_shah")
+        assert "Council Persona Projection" in md_out and "HM Amit Shah" in md_out
+
+        html_out = DashboardGenerator.generate_html(synth_rep, persona="amit_shah")
+        assert "HM Amit Shah" in html_out
+
+
+class TestPhases465To467AndSafeAutoQuarantineLearning:
+    """Comprehensive verification for Phases 465, 466, split Phase 467, safe auto-quarantine memory, and 264-channel SRM."""
+
+    def test_phase465_corporate_rnd_ipr_rwa_concentration_and_brain_gain(self):
+        import geo_engine.lenses as lenses
+        from geo_engine.lenses import (
+            CorporateRnDIprLeakageConcentrationContagionAndBrainGainTensor,
+            GeoEconomistLens,
+        )
+        from geo_engine.core.query_parser import QueryParser
+        from geo_engine.core.models import SummitEvent
+
+        assert len(lenses.__all__) == 276
+        r_vuln = CorporateRnDIprLeakageConcentrationContagionAndBrainGainTensor.evaluate(
+            private_rnd_ratio=0.15,
+            domestic_ipr_retention=0.10,
+            protectionist_coddling=0.85,
+            single_sector_loan_concentration=0.82,
+            rwa_model_misstatement=0.80,
+            credit_spread_contagion=0.70,
+            returnee_deeptech_absorption=0.30,
+            remittance_shortfall_drag=0.75,
+        )
+        r_strong = CorporateRnDIprLeakageConcentrationContagionAndBrainGainTensor.evaluate(
+            private_rnd_ratio=0.85,
+            domestic_ipr_retention=0.88,
+            protectionist_coddling=0.15,
+            single_sector_loan_concentration=0.20,
+            rwa_model_misstatement=0.10,
+            credit_spread_contagion=0.10,
+            returnee_deeptech_absorption=0.90,
+            remittance_shortfall_drag=0.15,
+        )
+        assert 0.0 <= r_vuln["corporate_rnd_ipr_concentration_and_brain_gain_score"] <= 1.0
+        assert r_vuln["corporate_rnd_ipr_concentration_and_brain_gain_score"] < r_strong["corporate_rnd_ipr_concentration_and_brain_gain_score"]
+        assert 0.0 <= r_vuln["delegated_phase442_ai_displacement_index"] <= 1.0
+        assert r_vuln["is_ipr_drain_and_concentration_elevated"] is True
+
+        ev = SummitEvent(summit_name="Foreign GCC IPR Drain & CGML RWA Misstatement Audit", year=2026)
+        ge_eval = GeoEconomistLens.evaluate(ev)
+        assert "corporate_rnd_ipr_concentration_and_brain_gain_score" in ge_eval.hard_metrics
+        assert any("CORPORATE R&D, BANK RWA & BRAIN-GAIN FORENSICS" in f for f in ge_eval.key_findings)
+
+        sq = QueryParser.parse("Audit foreign GCC IPR drain, AITIGA deficit, CGML RWA misstatement, and reverse migration brain gain")
+        assert sq.requires_corporate_rnd_ipr_contagion is True
+        for lname in ("geo_economist", "cash_flow", "deep_tech", "demographic_infiltration"):
+            assert lname in sq.prioritized_lenses
+
+    def test_phase466_extraterritorial_oem_choke_and_maritime_precursor_contraband(self):
+        from geo_engine.lenses import (
+            ExtraterritorialOemSubTierChokeAndMaritimePrecursorContrabandTensor,
+            CriticalMineralsLens,
+        )
+        from geo_engine.core.query_parser import QueryParser
+        from geo_engine.core.models import SummitEvent
+        from geo_engine.arbitration.synthesizer import SummitSynthesizer
+
+        r_crit = ExtraterritorialOemSubTierChokeAndMaritimePrecursorContrabandTensor.evaluate(
+            china_factory_share_of_allied_oem=0.90,
+            rare_earth_subtier_trigger=0.95,
+            domestic_heavy_machine_moat=0.10,
+            unmanifested_oxidizer_sim_volume=0.90,
+            direct_bilateral_bypass_gap=0.85,
+            naval_igm_interdiction_rate=0.20,
+            global_traffic_share=0.20,
+            onshore_capacity_share=0.03,
+            sovereign_repair_fleet=0.05,
+        )
+        r_shield = ExtraterritorialOemSubTierChokeAndMaritimePrecursorContrabandTensor.evaluate(
+            china_factory_share_of_allied_oem=0.10,
+            rare_earth_subtier_trigger=0.10,
+            domestic_heavy_machine_moat=0.85,
+            unmanifested_oxidizer_sim_volume=0.05,
+            direct_bilateral_bypass_gap=0.10,
+            naval_igm_interdiction_rate=0.90,
+            global_traffic_share=0.20,
+            onshore_capacity_share=0.20,
+            sovereign_repair_fleet=0.85,
+        )
+        assert r_crit["extraterritorial_oem_choke_and_precursor_contraband_score"] < r_shield["extraterritorial_oem_choke_and_precursor_contraband_score"]
+        assert r_crit["is_extraterritorial_choke_critical"] is True
+
+        cm_eval = CriticalMineralsLens.evaluate(
+            SummitEvent(summit_name="Herrenknecht MOFCOM Rare Earth Choke & MV Star Line Sodium Perchlorate Bypass", year=2026)
+        )
+        assert "extraterritorial_oem_choke_and_precursor_contraband_score" in cm_eval.hard_metrics
+        assert any("EXTRATERRITORIAL OEM & MARITIME PRECURSOR FORENSICS" in f for f in cm_eval.key_findings)
+
+        sq = QueryParser.parse("Assess Herrenknecht allied OEM rare earth choke, sodium perchlorate MV Star Line, and cable repair fleet parity")
+        assert sq.requires_extraterritorial_oem_precursor_choke is True
+        for lname in ("critical_minerals", "hybrid_covert", "subsea_cables"):
+            assert lname in sq.prioritized_lenses
+
+        rep = SummitSynthesizer.synthesize_report(SummitEvent(summit_name="264 Channel Terminal Matrix Audit", year=2026), fixture_mode=False)
+        srm = rep.strategic_resilience_matrix
+        assert len(srm) == 264
+        assert all(v is not None for v in srm.values())
+        assert srm["corporate_rnd_ipr_concentration_and_brain_gain_score"] > 0.0
+        assert srm["extraterritorial_oem_choke_and_precursor_contraband_score"] > 0.0
+
+    def test_phase467_split_checkpointed_ingestor_verification_stylometry_and_safe_cli_quarantine(self):
+        import tempfile
+        from pathlib import Path
+        from geo_engine.ingestion import CheckpointedYouTubeChannelIngestor
+        from geo_engine.storage.event_store import EventStore
+        from geo_engine.verification.triangulator import EvidentiaryTriangulator
+        from geo_engine.verification.learner import AutonomousLearner
+        from geo_engine.core.query_parser import QueryParser
+        from geo_engine.lenses.propaganda import PropagandaLens
+        from geo_engine.core.models import SummitEvent
+
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
+            dbp = str(Path(td) / "p467_split.db")
+            store = EventStore(db_path=dbp)
+            ing = CheckpointedYouTubeChannelIngestor(event_store=store, daily_quota_limit=10)
+            r1 = ing.ingest_channel_inventory(
+                "ThinkSchool",
+                tab_items={
+                    "videos": [{"video_id": "XtvtzFF7-Ac", "title": "One Bill, Unlimited Power?"}],
+                    "playlists": [],
+                },
+                playlist_items=[
+                    {"video_id": "XtvtzFF7-Ac", "title": "Modi's Political Disaster"},
+                    {"video_id": "39CPjv3-C5A", "title": "Old Unlisted Title"},
+                ],
+                next_page_token="page_tok_2",
+                quota_units_spent=6,
+            )
+            assert r1["channel_handle"] == "@ThinkSchool"
+            assert r1["unlisted_playlist_drift_count"] == 1
+            assert "39CPjv3-C5A" in r1["unlisted_drift_ids"]
+            assert len(r1["ab_title_rebrands"]) == 1
+
+            # Quota budget protection pauses cleanly before exhausting limit
+            r2 = ing.ingest_channel_inventory("ThinkSchool", quota_units_spent=10)
+            assert r2["status"] == "QUOTA_PAUSED"
+            assert r2["resumed_from_token"] == "page_tok_2"
+
+            # Safe quarantine capture never auto-promotes unverified user prompt claims when auto_promote=False
+            learner = AutonomousLearner(db_path=dbp)
+            qres = learner.learn_from_text(
+                raw_text="Unverified viral rumor claims treaty signed secretly yesterday.",
+                source_name="CLI Safe Quarantine Hook",
+                auto_promote=False,
+            )
+            assert qres["promoted_count"] == 0
+            assert qres["retained_in_quarantine_count"] >= 0
+            c_ref = getattr(store, "conn", None) or getattr(store, "_conn", None)
+            if c_ref is not None:
+                try:
+                    c_ref.close()
+                except Exception:
+                    pass
+
+        cred_soft = EvidentiaryTriangulator.evaluate_creator_channel_credibility(
+            base_source_weight=0.80,
+            unlisted_playlist_drift=49,
+            tab_total=200,
+            b2b_sponsor_dependence=0.85,
+            direct_accountability_rate=0.15,
+            in_group_self_critique_ratio=0.10,
+            peer_data_citation_density=0.20,
+            global_secular_packaging=0.90,
+            domestic_civilizational_mobilization=0.20,
+        )
+        cred_ortho = EvidentiaryTriangulator.evaluate_creator_channel_credibility(
+            base_source_weight=0.80,
+            unlisted_playlist_drift=0,
+            tab_total=200,
+            b2b_sponsor_dependence=0.10,
+            direct_accountability_rate=0.90,
+            in_group_self_critique_ratio=0.85,
+            peer_data_citation_density=0.85,
+            global_secular_packaging=0.50,
+            domestic_civilizational_mobilization=0.50,
+        )
+        assert cred_soft["adjusted_source_credibility"] < cred_ortho["adjusted_source_credibility"]
+
+        p_eval = PropagandaLens.evaluate(SummitEvent(summit_name="AB Drift and B2B Sponsor Self-Censorship Audit", year=2026))
+        assert "creator_ab_drift_sponsor_censorship_and_orthogonality_score" in p_eval.hard_metrics
+        sq = QueryParser.parse("Evaluate unlisted playlist AB drift and B2B sponsor self-censorship")
+        assert sq.requires_creator_channel_audit is True and "propaganda" in sq.prioritized_lenses
+
 
 
 

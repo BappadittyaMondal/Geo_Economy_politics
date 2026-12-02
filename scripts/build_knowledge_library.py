@@ -36,9 +36,9 @@ DOMAIN_FILES = {
 
 COUNCIL_MENTORS = [
     "Ajit Doval", "Dr. S. Jaishankar", "Dr. Ankit Shah", "Sanjeev Sanyal", 
-    "J. Sai Deepak", "Dr. Anand Ranganathan", "PM Narendra Modi", "Vikram Singh",
-    "Ami Ganatra", "Neeraj Atri", "Meenakshi Jain", "Sadhguru", "Abhijit Chavda",
-    "Major Gaurav Arya", "Brahma Chellaney", "Kapil Komireddi", "Rishabh Bidhuri"
+    "J. Sai Deepak", "Dr. Anand Ranganathan", "PM Narendra Modi", "HM Amit Shah", "Amit Shah",
+    "Vikram Singh", "Ami Ganatra", "Neeraj Atri", "Meenakshi Jain", "Sadhguru",
+    "Abhijit Chavda", "Major Gaurav Arya", "Brahma Chellaney", "Kapil Komireddi", "Rishabh Bidhuri"
 ]
 
 def classify_section(title: str, body: str) -> str:

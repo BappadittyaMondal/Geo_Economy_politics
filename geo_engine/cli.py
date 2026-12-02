@@ -574,7 +574,7 @@ def render_lenses_summary(summit_name: str = "BRICS 2026 Summit", persona: str =
         ))
 
 
-def render_query_pipeline(prompt: str, persona: str = "neutral", export: Optional[str] = None, output_dir: str = "reports"):
+def render_query_pipeline(prompt: str, persona: str = "neutral", export: Optional[str] = None, output_dir: str = "reports", auto_learn: bool = True):
     """Dynamically parses arbitrary user prompts, ingests open evidence, and executes calibrated forecasting."""
     # 1. Dynamic Query Deconstruction
     query = QueryParser.parse(prompt)
@@ -584,7 +584,7 @@ def render_query_pipeline(prompt: str, persona: str = "neutral", export: Optiona
         f"[bold yellow]Prompt Analyzed:[/bold yellow] \"{query.raw_prompt}\"\n\n"
         f"[bold cyan]Target Event:[/bold cyan] {query.target_summit} (Horizon: {query.year}) | "
         f"[bold cyan]Countries Detected:[/bold cyan] {', '.join(query.target_countries) if query.target_countries else 'All 10 Core Member States'}\n"
-        f"[bold cyan]Forensic Modules Required:[/bold cyan] Kinesics: {query.requires_kinesics} | Cash: {query.requires_cash_audit} | Negative Space: {query.requires_negative_space} | Civilizational: {query.requires_civilizational_depth} | India Timeline: {query.requires_india_timeline} | Demographic: {query.requires_demographic_audit} | Critical Minerals: {query.requires_minerals_audit} | Lawfare: {query.requires_lawfare_audit} | Epistemic Validation: {getattr(query, 'requires_epistemic_validation', False)} | Industrial Propulsion: {getattr(query, 'requires_industrial_propulsion', False)}",
+        f"[bold cyan]Forensic Modules Required:[/bold cyan] Kinesics: {query.requires_kinesics} | Cash: {query.requires_cash_audit} | Negative Space: {query.requires_negative_space} | Civilizational: {query.requires_civilizational_depth} | India Timeline: {query.requires_india_timeline} | Demographic: {query.requires_demographic_audit} | Critical Minerals: {query.requires_minerals_audit} | Lawfare: {query.requires_lawfare_audit} | Epistemic Validation: {getattr(query, 'requires_epistemic_validation', False)} | Industrial Propulsion: {getattr(query, 'requires_industrial_propulsion', False)} | Corp R&D/IPR: {getattr(query, 'requires_corporate_rnd_ipr_contagion', False)} | Extraterritorial OEM: {getattr(query, 'requires_extraterritorial_oem_precursor_choke', False)} | Creator Audit: {getattr(query, 'requires_creator_channel_audit', False)}",
         title="[bold white on green] 1. DYNAMIC STRATEGIC QUERY DECONSTRUCTION [/bold white on green]",
         border_style="green"
     ))
@@ -733,6 +733,22 @@ def render_query_pipeline(prompt: str, persona: str = "neutral", export: Optiona
         export=export,
         output_dir=output_dir
     )
+
+    if auto_learn:
+        try:
+            from geo_engine.verification.learner import AutonomousLearner
+            learner_res = AutonomousLearner().learn_from_text(
+                raw_text=prompt,
+                source_name="CLI Safe Quarantine Hook",
+                auto_promote=False,
+            )
+            console.print(
+                f"[dim][AUTO-QUARANTINE MEMORY] Session {learner_res['learning_session_id']} | "
+                f"Extracted: {learner_res['total_claims_extracted']} | Quarantined safely (auto_promote=False): "
+                f"{learner_res['retained_in_quarantine_count']}[/dim]"
+            )
+        except Exception:
+            pass
 
 
 def render_forecast_ledger(status: Optional[str] = None, resolve_id: Optional[str] = None, outcome: Optional[int] = None):
@@ -1629,6 +1645,7 @@ def main():
     query_parser.add_argument("--persona", default="neutral", choices=AVAILABLE_PERSONAS, help="Strategic analytical archetype projection")
     query_parser.add_argument("--export", choices=["html", "pdf", "md", "all"], default=None, help="Export format for sovereign intelligence report")
     query_parser.add_argument("--output-dir", default="reports", help="Directory to save exported files")
+    query_parser.add_argument("--no-auto-learn", action="store_true", help="Disable post-query safe claim_quarantine capture")
 
     # Command: forecasts
     fc_parser = subparsers.add_parser("forecasts", help="Inspect and resolve calibrated strategic forecasts")
@@ -1707,10 +1724,10 @@ def main():
 
     # Command: library (BSKM Knowledge Matrix)
     library_parser = subparsers.add_parser("library", help="Query and retrieve multi-domain video intelligence discourses from the BSKM Knowledge Library")
-    library_parser.add_argument("--search", "-s", default="", help="Keyword search across 157+ indexed video discourses")
+    library_parser.add_argument("--search", "-s", default="", help="Keyword search across 202+ indexed video discourses")
     library_parser.add_argument("--domain", "-d", default=None, help="Filter by domain category (e.g. cash flow, defense, deep-tech)")
-    library_parser.add_argument("--council", "-c", default=None, help="Filter by Council mentor (e.g. Jaishankar, Doval, Ankit Shah)")
-    library_parser.add_argument("--section", "-n", type=int, default=None, help="Direct retrieval of specific Section number (1 to 157)")
+    library_parser.add_argument("--council", "-c", default=None, help="Filter by Council mentor (e.g. Jaishankar, Doval, Ankit Shah, Amit Shah)")
+    library_parser.add_argument("--section", "-n", type=int, default=None, help="Direct retrieval of specific Section number")
     library_parser.add_argument("--reindex", action="store_true", help="Rebuild modular files and reindex all discourses into SQLite")
     library_parser.add_argument("--limit", type=int, default=10, help="Maximum number of discourses to display (default: 10)")
 
@@ -1742,7 +1759,8 @@ def main():
             persona = getattr(args, "persona", "neutral")
             export_fmt = getattr(args, "export", None)
             out_dir = getattr(args, "output_dir", "reports")
-            render_query_pipeline(args.prompt, persona=persona, export=export_fmt, output_dir=out_dir)
+            auto_learn = not getattr(args, "no_auto_learn", False)
+            render_query_pipeline(args.prompt, persona=persona, export=export_fmt, output_dir=out_dir, auto_learn=auto_learn)
         elif args.command == "chronology":
             event_name = getattr(args, "event", "Mahabharata War Chronology")
             render_chronology_arbitration(event_name)
@@ -1858,7 +1876,7 @@ def main():
                 t.add_row(h, f"{prob * 100:.2f}%")
             console.print(t)
 
-            tc = Table(title="Complete 22-Member Sovereign Epistemic Council Directives")
+            tc = Table(title=f"Complete {len(eval_res.council_perspectives)}-Member Sovereign Epistemic Council Directives")
             tc.add_column("Council Member", style="bold yellow")
             tc.add_column("Strategic Directive & Shastric Lens")
             for member, comment in eval_res.council_perspectives.items():

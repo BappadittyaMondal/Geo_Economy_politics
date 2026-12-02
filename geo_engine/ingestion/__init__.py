@@ -11,6 +11,7 @@ from .normalizer import IngestionNormalizer, RhetoricDeflator
 from .telemetry_adapter import MacroTelemetryAdapter
 from .macro_connectors import SovereignMacroConnectors
 from .chat_distiller import ChatConversationDistiller
+from .youtube_channel_ingestor import CheckpointedYouTubeChannelIngestor
 
 __all__ = [
     "ClaimType",
@@ -24,4 +25,5 @@ __all__ = [
     "MacroTelemetryAdapter",
     "SovereignMacroConnectors",
     "ChatConversationDistiller",
+    "CheckpointedYouTubeChannelIngestor",
 ]

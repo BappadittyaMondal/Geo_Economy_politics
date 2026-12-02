@@ -131,7 +131,7 @@ class DharmikStatecraftPipeline:
         else:
             directive = f"MAINTAIN_STRATEGIC_AMBIDEXTERITY: Saptanga index {s_saptanga:.2f} stable. Pursue {sadgunya_policy} policy equilibrium."
 
-        # 6. Complete 19-Member Sovereign Epistemic Council Projections
+        # 6. Complete 23-Member Sovereign Epistemic Council Projections
         council = {
             "Ajit_Doval": (
                 f"Intelligence Provenance: Mantra-Gupti index {d.mantra_gupti_secrecy_index:.2f}. "
@@ -209,6 +209,10 @@ class DharmikStatecraftPipeline:
             "Major_Gaurav_Arya": (
                 f"Tactical Military Ground Realism: Kinetic deterrence score {s_saptanga:.2f}. "
                 f"Impose asymmetric retaliatory costs on hostile cross-border deep-state terror infrastructure."
+            ),
+            "HM_Amit_Shah": (
+                f"Internal Security & Constitutional Floorcraft: Upadha integrity {s_upadha:.2f}, Mantra-Gupti {d.mantra_gupti_secrecy_index:.2f}. "
+                f"Neutralize border-demographic, narco-terror, and LWE fault lines while securing decisive statutory and constitutional consolidation."
             ),
         }
 

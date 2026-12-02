@@ -1,6 +1,6 @@
 # BSKM DOMAIN DOSSIER: INVISIBLE CASH FLOW, SHADOW BANKING, BULLION & GEO-ECONOMIC REALISM
 > Canonical Sub-Dossier of the Bharat-Centric Sovereign Knowledge Matrix.
-> Source: `knowledge_library/02_INVISIBLE_CASH_FLOW_AND_GEO_ECONOMICS.md` | Sections: 53
+> Source: `knowledge_library/02_INVISIBLE_CASH_FLOW_AND_GEO_ECONOMICS.md` | Sections: 54
 
 ---
 
@@ -1991,5 +1991,62 @@ Audited across 5 systemic layers: (1) Superstar Equity Mindsets, (2) Algorithmic
 ### 5. Queued Structural Upgrade Alignment (`Phase 462`)
 * **Rejected Wheel-Spinning:** Re-ingesting `qa31tANX0tU` (Section 138/198 addendum only) and repeating US tariff headline alerts already live in Phase 460 (`SovereignIndustrialCapitalAndPropulsionTensor`) are rejected.
 * **Staged True Upgrade (`Phase 462`):** `ImpossibleTrinityForexBookTbmlAndCounterInfiltrationOpsecTensor` in `UPGRADE_PLANING`—adding (1) Mundell–Fleming external reserve encumbrance (`GrossReserves - ShortForwardBook`, FEMA `15m→9m` realization tightening, FDI net drain vs FII hot-money volatility & TBML Duty-Drawback / CBS-bypass detection) and (2) Cantonment-perimeter shrine/agent cultivation anomaly detection + anti-pattern CI route entropy.
+
+---
+
+---
+
+## Section 200: Corporate R&D Defeatism vs. Lowy #3 Power Gap, APEC Shenzhen G3 & Miami G20 Dilemma, US $35B RWA / $5.9B Bank Stress & UK-US 85k Reverse Migration, and Vedic Cosmology Quarantine — 4-Target DNA/RNA Forensic Audit (`BOMBAY-PLAN-G3-CRE-BRAINGAIN-STRATAGEM`)
+
+### 1. Metadata & Source Corpus (`2026-11-30 Audit — 4 Targets`)
+* **Discourse Identifier:** `DISCOURSE-200-BOMBAY-PLAN-G3-CRE-BRAINGAIN-STRATAGEM`
+* **Extraction Integrity:** All 4 transcripts extracted cleanly (`youtube-transcript-api` + `yt-dlp`, `0` errors) and independently cross-audited against Lowy Institute Asia Power Index 2026, PIB/The Hindu FICCI Centenary Convention reports, USTR/ORF/IISS APEC Shenzhen 2026 briefs, Citigroup CGML UK filing, FDIC United Fidelity Bank receivership data, UK ONS June 2026 migration statistics, and RBI Remittance Survey.
+* **Source Videos (4 Targets):**
+  1. `eTzOeXX9Ycc` — *Coffee With Sumeet Jain* (`2026-11-29`, 1169s, 67,501 views): *"लगता है MODI ने भी हाथ खड़े कर दिए, कुछ नहीं हो सकता Bharat का ! | CWSJ-3920"* — Connects Lowy Asia Power Index 2026 (`India #3`, score `40.5`, Modi `#2` leader) vs private economic capability lag, tax-structure shift (`53%` PIT vs `47%` corporate), sluggish non-conglomerate capex (`~10%` GDP excluding Reliance/Tata/Adani), ASEAN deficit (`$33B` cited vs `~$51–52B` AITIGA FY gap), FICCI Centenary corporate rebuke, and **1944 Bombay Plan** tariff-protectionist stagnation (`<1%` R&D vs US/China/Korea, Infosys 70–80% payout/dividends, *Parle-G* 100g→20g shrinkflation).
+  2. `79y-nouc4vQ` — *DEF Talks by Aadi featuring Amb. Kanwal Sibal* (`2026-11-29`, ~34k chars): Dissects **Nov 18–19, 2026 APEC Shenzhen G3 Summit** (Trump–Xi–Putin Kylin Villa meeting, 4-point joint statement omitting Iran & Ukraine, hollow NPT P5 nuclear text while $1.5T US defense budget & hypersonic submarines expand), **Dec 2026 Miami/Florida G20** trap (hollowed development agenda, South Africa replaced by Poland, uncertainty over PM Modi 1-on-1 vs Canada transit optics), **USTR Section 301** attacking *Make in India*/PLI as "overcapacity" while US runs CHIPS Act/IRA/TSMC coercion, **Venezuelan heavy-crude refining limits** (needing multibillion capex + Indian deep-conversion refineries), West Asian oil-remittance stakes (`9–10M` diaspora), and **"Indian-faced" US Big Tech / GCC IPR capture (`100%` IP stays offshore)** + FII AI-capex equity yo-yo (`72k↔84k`).
+  3. `o1V4oaU6juI` — *The Alternate Media featuring Shamik Moitra* (`2026-11-29`, ~36k chars): Audits **Citibank UK (CGML) ~$35B RWA internal risk-model misstatement** (`$3B` parent injection, 2 MDs ousted, OCC/Fed 2020 consent-order threat), **$5.9B United Fidelity Bank FDIC receivership** (`$1.83B` DIF hit, First Citizens absorption, **~80% multifamily CRE concentration risk** mirrored across ~270–280 US regional lenders), **Bloomberg HY/IG/AAA bond spread contagion** (`+2.2%` IG yield widening on $T base), **AI capex driving ~65% of US headline GDP growth**, Big-4 asset manager reallocation (**~20% flow allocation slice to India** + defense/energy chokepoint plays), and **Reverse Immigration Wave** (`85,000` Indians departing UK [55k students + 28k workers], US H-1B/IBM layoffs, Steven Miller/ICE friction reducing US/UK remittances over 2–3 yrs while feeding India's Nvidia Hyderabad / Micron Gujarat / private jet-engine startups like *Prithvi Pundu* & *Dr. Kurlu*). Framed through conspiratorial *"Sir Saroj Khan–Prabhu Deva global choreography"* claims.
+  4. `UOAGq-y09Y0` — *SHLLOKA — Acharya Agnivrat Naishthik* (`2026-11-24`, 4924s, 123,662 views, deeper DNA re-audit of Section 199 item #12): *Manu Smriti* & Arya Samaj *Ved Vigyan Alok* cosmology rejecting Big Bang ("begins at stage 8"), rejecting Einsteinian time dilation ("only physical fields slow clocks while absolute *Kaal* never changes"), rejecting Darwinian evolution via literal **`1,96,08,53,127` year** Vedic anthropogenesis, equating 95% dark matter/energy to **"Asura matter whose work is to sabotage"**, and equating 360 *Chhandas* meters to **360 rays inside every photon**. Zero operational strategic/engineering validity; monetized via WhatsApp yoga/diet & Kailash Yatra funnel.
+
+### 2. Verified Ground-Truth vs. Quarantined Falsehoods & Bias Matrix
+| Video ID | Speaker / Channel | Reality & Logic | Ideology / Spin / Conspiracy | Verified Anchors vs. Quarantined Claims |
+| :--- | :--- | :---: | :---: | :--- |
+| `eTzOeXX9Ycc` | Sumeet Jain (`CWSJ-3920`) | **62%** | 38% (Clickbait defeatism & profanity fabrication) | **True:** Lowy #3 (`40.5`), PIT > Corporate tax (`~53%`), private R&D `<1%`, FICCI policy nudge, AITIGA ASEAN gap. **Quarantined:** Literal *"मां बहन की गालियां"* claim at FICCI is **FALSE**; *"Modi gave up / nothing can happen"* is fatalistic clickbait. |
+| `79y-nouc4vQ` | Amb. Kanwal Sibal (`DEF Talks`) | **84%** | 16% (Host sensationalism & climate skepticism) | **True:** Nov 19 Shenzhen G3 4-point statement, Florida G20 South Africa→Poland swap, USTR Section 301 PLI hypocrisy, Venezuela heavy-oil limits, GCC 100% offshore IPR capture. **Quarantined:** Host claim that Middle East oil is irrelevant / Putin is seen as weakling (corrected by Sibal). |
+| `o1V4oaU6juI` | Shamik Moitra (`Alternate Media`) | **68%** | 32% (Deep-State "fake fight" choreography) | **True:** Citi UK `$35B` RWA error, United Fidelity (`$5.9B`) CRE collapse, UK ONS `85k` Indian departures. **Quarantined:** US/India tariff fight is genuine USTR coercion (not scripted theater); Fed has Treasury/FDIC systemic backstops; actual RBI remittance shares are US `27.7% (~$36B)` & UK `10.8% (~$14B)`, not `$55B/$22B`. |
+| `UOAGq-y09Y0` | Acharya Agnivrat (`Shlloka`) | **25%** | 75% (Anti-relativity / anti-Darwin polemic) | **True:** Sanskrit ontological vocabulary (*Kaal vs Samay*, *Para–Vaikhari*, *Kalpa* = 4.32B yrs). **Quarantined:** Rejecting relativity time dilation, human origin at `1.96B` yrs, dark matter = *"Asura sabotage"*, 360 mantra rays/photon. |
+
+### 3. Complete 16-Archetype Council Directives (Plain Citizen Bullets)
+* **Dr. S. Jaishankar:** Do not boycott Miami G20 blindly nor bow for a humiliating 1% tariff sop (`17% vs 18%`); lock in EU, Canada, and Japan investment treaties so Washington never holds unilateral veto over India's industrialization.
+* **Ajit Doval:** Foreign-owned GCCs using 90% Indian faces still export 100% of IP rights and lobby Indian ministries; tighten R&D-security audits and absorb returning UK/US aerospace, semiconductor, and AI engineers into cleared sovereign startups.
+* **Dr. Ankit Shah:** Watch the crack spreading from US regional CRE banks (`United Fidelity $5.9B`) into Citigroup's `$35B` RWA error and IG/AAA bond yields—hold zero leveraged debt, verify local banking cushions, and accumulate domestic productive assets.
+* **Sanjeev Sanyal:** Sumeet Jain is right on the Bombay Plan hangover—end infinite tariff coddling where private conglomerates post fat dividends (`70–80%`) with `<1%` R&D, and shift PLI/tax incentives strictly to R&D capex, jobs, and AITIGA rules-of-origin enforcement.
+* **PM Narendra Modi:** At FICCI's centenary, New Delhi put domestic industry on clear notice—state infrastructure and FTAs exist to make Bharat globally competitive for *Viksit Bharat 2047*, not to subsidize second-grade domestic monopolies.
+* **J. Sai Deepak:** Expose USTR's double standards legally—America runs the CHIPS Act and IRA while accusing India's PLI of "overcapacity"; guard WTO/FTAs and domestic IPR law against foreign corporate legal capture.
+* **Dr. Anand Ranganathan:** Quarantine fake claims instantly—Modi used zero abusive expletives at FICCI, and Acharya Agnivrat's anti-relativity/1.96-billion-year-human claims fail elementary empirical falsifiability just as badly as woke pseudoscience.
+* **Sadhguru:** True *dhyana* explores inner consciousness; confusing poetic Vedic *Chhandas* metaphors with particle physics harms India's scientific credibility while returning diaspora youth need cultural rootedness paired with engineering rigor.
+* **Adv. Rizwan Ahmed:** Separate verifiable balance-sheet law (`$35B` Citi RWA breach, `$5.9B` CRE concentration failure, OCC consent orders) from rhetorical conspiracy—financial lawfare strikes hardest through compliance defaults, not "secret dances."
+* **Kautilya (*Arthashastra*):** Never mistake diplomatic rank (`Lowy #3`) for *Kosha* (economic strength); unless private merchants (*Vanik*) risk capital into original R&D and retain IP inside the *Janapada*, external *Ari* powers dictate terms.
+* **Shri Krishna (*Bhagavad Gita*):** Reject Sumeet Jain's *vishada* (despair—"nothing can happen in Bharat"); perform *Karmayoga*—audit weak domestic corporate discipline, cut tariff laziness, and absorb returning global talent without defeatism.
+* **Vedic Rishi:** Preserve the true philosophical beauty of *Nasadiya/Kaal–Samay* inquiry while honoring *Pramana* (direct observation & mathematical proof)—never turn living *Shruti* into anti-empirical dogma.
+* **Ram Rajya Counsel:** Economic dharma means fair wages (`>1–2%` increments), honest product quality at home (no "second-grade for Indians, export-grade for foreigners"), and protection of ordinary middle-class savers (`53%` direct-tax payers).
+* **Dr. Meenakshi Jain:** India's real 2000-year pre-colonial trade edge came from world-beating metallurgy, textiles, and shipping; Bombay Plan tariff comfort zones in 1944–1991 weakened that export DNA—only fierce global competitiveness restores it.
+* **Ami Ganatra:** Read texts (*Manu*, *Nasadiya*, *Surya Siddhanta*) accurately in context without inventing phantom science (360 photon rays), and keep analytical focus on real civilizational statecraft and factual economics.
+* **Maj. Gaurav Arya:** Trump's APEC G3 photo-op changes zero facts on the ground while US ships face 2,000km PLA anti-ship reach and Russia/US compete over Venezuela/Ukraine; returning Indian aerospace/propulsion engineers directly boost indigenous defense readiness.
+
+### 4. Strategic Thread Probabilities (12–24 Month Horizon)
+1. **Private-Capex & Tariff-Protection Reform Pivot (Conditional PLI/R&D Enforcement):** **70% Probability**
+2. **Accelerated UK/US Indian Tech-Diaspora Reverse Migration (`+100k–150k/yr` net inflow vs `-10%` to `-18%` Western remittance drag):** **78% Probability**
+3. **Additional US Regional CRE Bank Failures & Credit-Spread Widening Spillover:** **72% Probability**
+4. **Thin / Transactional India–US Interim Trade Patch (Without Full Structural Trust Reset):** **60% Probability**
+5. **Formal US-China-Russia G3 Condominium Governing Global Order:** **18% Probability** (Low; cosmetic photo-op per Amb. Sibal).
+
+### 5. Architectural Alignment & Wheel-Spinning Audit Verdict
+* **Explicit Rejections (Zero Wheel-Spinning):**
+  - *Cultural & Religious Grayzone Micro-Signal* -> **ALREADY BUILT** (`Phase 253 CulturalReligiousGrayzoneMicroSignalSieve`, `Phase 408`, `Phase 436`, `Phase 463`).
+  - *Vedic Cosmology / Anti-Evolution Polemic (`UOAGq-y09Y0`)* -> **REJECTED** (pure non-scientific polemic; already policed by `Phase 415/460` epistemic gates).
+  - *APEC G3 Exclusion (`79y-nouc4vQ`)* -> **ALREADY COVERED** (`Phase 441 TripolarSuperpowerCondominiumAndExclusionTensor`).
+  - *US Section 301 & RBI DICGC Backstops* -> **ALREADY COVERED** (`Phase 460`).
+* **Net-New Real Upgrade Queued in `UPGRADE_PLANING` (`Phase 465`):**
+  - **`CorporateRnDIprLeakageConcentrationContagionAndBrainGainTensor`** — closes the exact uncovered structural gap spanning Videos 1–3: **(1) Corporate Protectionist R&D Lethargy & Foreign GCC 100% IPR Leakage (`<1%` R&D / ~10% capex GDP vs Lowy diplomatic power)**, **(2) Regional Bank Borrower-Concentration (`80% CRE`) & RWA Internal Risk-Model Error (`$35B`) Credit Contagion**, and **(3) Reverse-Migration Brain-Gain vs. Western Remittance Decay Arbitrage (`85k` UK returnees + H-1B talent absorption vs `-$10–16B` remittance dip)**.
 
 ---

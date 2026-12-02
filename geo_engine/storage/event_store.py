@@ -169,6 +169,19 @@ class EventStore:
                     created_at TEXT NOT NULL
                 )
             """)
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS channel_ingestion_checkpoints (
+                    channel_handle TEXT PRIMARY KEY,
+                    channel_id TEXT,
+                    next_page_token TEXT,
+                    tabs_scanned TEXT,
+                    playlist_only_count INTEGER DEFAULT 0,
+                    items_indexed INTEGER DEFAULT 0,
+                    quota_used INTEGER DEFAULT 0,
+                    status TEXT DEFAULT 'ACTIVE',
+                    updated_at TEXT NOT NULL
+                )
+            """)
 
             # Seed Phase 365: Tri-Pillar Bharatiya Statecraft Anchors
             cursor.executemany("""
@@ -829,6 +842,19 @@ class EventStore:
                     strategic_doctrine TEXT,
                     content_markdown TEXT,
                     created_at TEXT NOT NULL
+                )
+            """)
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS channel_ingestion_checkpoints (
+                    channel_handle TEXT PRIMARY KEY,
+                    channel_id TEXT,
+                    next_page_token TEXT,
+                    tabs_scanned TEXT,
+                    playlist_only_count INTEGER DEFAULT 0,
+                    items_indexed INTEGER DEFAULT 0,
+                    quota_used INTEGER DEFAULT 0,
+                    status TEXT DEFAULT 'ACTIVE',
+                    updated_at TEXT NOT NULL
                 )
             """)
 
@@ -3725,6 +3751,77 @@ class EventStore:
             cursor.execute("SELECT COUNT(*) FROM knowledge_discourses")
             row = cursor.fetchone()
             return row[0] if row else 0
+
+    def upsert_channel_checkpoint(
+        self,
+        channel_handle: str,
+        channel_id: str = "",
+        next_page_token: Optional[str] = None,
+        tabs_scanned: Optional[List[str]] = None,
+        playlist_only_count: int = 0,
+        items_indexed: int = 0,
+        quota_used: int = 0,
+        status: str = "ACTIVE",
+    ) -> None:
+        """Persists resumable channel ingestion cursor and quota state in SQLite."""
+        import json
+        from datetime import datetime, timezone
+        now_iso = datetime.now(timezone.utc).isoformat()
+        tabs_json = json.dumps(list(tabs_scanned or []))
+        with self._get_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                INSERT INTO channel_ingestion_checkpoints (
+                    channel_handle, channel_id, next_page_token, tabs_scanned,
+                    playlist_only_count, items_indexed, quota_used, status, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(channel_handle) DO UPDATE SET
+                    channel_id = excluded.channel_id,
+                    next_page_token = excluded.next_page_token,
+                    tabs_scanned = excluded.tabs_scanned,
+                    playlist_only_count = excluded.playlist_only_count,
+                    items_indexed = excluded.items_indexed,
+                    quota_used = excluded.quota_used,
+                    status = excluded.status,
+                    updated_at = excluded.updated_at
+            """, (
+                channel_handle,
+                channel_id,
+                next_page_token,
+                tabs_json,
+                int(playlist_only_count),
+                int(items_indexed),
+                int(quota_used),
+                status,
+                now_iso,
+            ))
+            conn.commit()
+
+    def get_channel_checkpoint(self, channel_handle: str) -> Optional[Dict[str, Any]]:
+        """Retrieves saved resumable checkpoint for a YouTube channel handle."""
+        import json
+        with self._get_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT channel_handle, channel_id, next_page_token, tabs_scanned,
+                       playlist_only_count, items_indexed, quota_used, status, updated_at
+                FROM channel_ingestion_checkpoints
+                WHERE channel_handle = ?
+            """, (channel_handle,))
+            row = cursor.fetchone()
+            if not row:
+                return None
+            return {
+                "channel_handle": row[0],
+                "channel_id": row[1],
+                "next_page_token": row[2],
+                "tabs_scanned": json.loads(row[3] or "[]"),
+                "playlist_only_count": row[4],
+                "items_indexed": row[5],
+                "quota_used": row[6],
+                "status": row[7],
+                "updated_at": row[8],
+            }
 
 
 

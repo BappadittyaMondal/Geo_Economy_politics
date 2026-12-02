@@ -1046,6 +1046,10 @@ class SummitSynthesizer:
             "impossible_trinity_tbml_and_counter_infiltration_score": hybrid_eval.hard_metrics.get("impossible_trinity_tbml_and_counter_infiltration_score", 0.0) if hybrid_eval else 0.0,
             "constitutional_engineering_and_grayzone_proxy_score": lawfare_eval.hard_metrics.get("constitutional_engineering_and_grayzone_proxy_score", 0.0) if lawfare_eval else 0.0,
             "mother_machine_sonar_liquidity_hydrocide_score": deep_tech_eval.hard_metrics.get("mother_machine_sonar_liquidity_hydrocide_score", 0.0) if deep_tech_eval else 0.0,
+            # Phase 465: Corporate R&D/IPR Leakage, Bank RWA Concentration & Brain-Gain Tensor (1 Channel: 262 -> 263)
+            "corporate_rnd_ipr_concentration_and_brain_gain_score": geo_economist_eval.hard_metrics.get("corporate_rnd_ipr_concentration_and_brain_gain_score", 0.0) if geo_economist_eval else 0.0,
+            # Phase 466: Extraterritorial Allied-OEM Choke & Maritime Precursor Contraband Tensor (1 Channel: 263 -> 264)
+            "extraterritorial_oem_choke_and_precursor_contraband_score": minerals_eval.hard_metrics.get("extraterritorial_oem_choke_and_precursor_contraband_score", 0.0) if minerals_eval else 0.0,
         }
 
         # Add explicit Tier 1 physical log entries to arbitration_log

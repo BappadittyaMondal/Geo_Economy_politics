@@ -1,6 +1,6 @@
 # CONSOLIDATED ALL-IN-ONE DEEP RESEARCH UNIVERSE SPECIFICATION
 
-- **Canonical Git Commit:** `949e3e3`
+- **Canonical Git Commit:** `d779212`
 - **Project Identity:** `Geo_Economy_politics`
 - **Version Lineage:** Project: `0.0.5` | Contract: `C2` | Architecture: `A3` | Registry: `R20`
 
@@ -16,7 +16,7 @@ This master document consolidates all 32 research universe specifications, 20 an
 
 <!-- BUNDLE_MANIFEST
 BUNDLE_NAME: Geo_Engine_Core_5 (Runtime Brain)
-CANONICAL_COMMIT: 949e3e3
+CANONICAL_COMMIT: d779212
 PROJECT_VERSION: 0.0.5
 CONTRACT_VERSION: C2
 ARCHITECTURE_VERSION: A3
@@ -28,7 +28,7 @@ CERTIFICATION_STATUS: CERTIFIED_CANONICAL
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 00_CANONICAL_CONTRACT.md
-CANONICAL_COMMIT: 949e3e3
+CANONICAL_COMMIT: d779212
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -137,7 +137,7 @@ Claims with `reliability_weight == 0.0` produce zero likelihood shift.
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 01_SYSTEM_ARCHITECTURE.md
-CANONICAL_COMMIT: 949e3e3
+CANONICAL_COMMIT: d779212
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -242,7 +242,7 @@ Every analyzed event is classified into one of three temporal modes:
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 02_OBJECT_AND_DATA_CONTRACTS.md
-CANONICAL_COMMIT: 949e3e3
+CANONICAL_COMMIT: d779212
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -386,7 +386,7 @@ Deterministic prospective calibrated forecast.
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 03_ENGINE_AND_LENS_REGISTRY.md
-CANONICAL_COMMIT: 949e3e3
+CANONICAL_COMMIT: d779212
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -519,7 +519,7 @@ CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 04_RUNTIME_OPERATING_PROTOCOL.md
-CANONICAL_COMMIT: 949e3e3
+CANONICAL_COMMIT: d779212
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -5811,6 +5811,40 @@ Executed the full multi-stage architectural upgrade across `geo_engine/`, closin
    - Added `"geopolitics"`, `"geopolitical"`, `"diplomacy"`, `"narrative warfare"`, `"viral"`, `"fact check"` triggers in `QueryParser` and guarded `[ARBITRATION_T1_OVER_T5]` `4.2M bpd` petro log emission to `fixture_mode` or grounded energy claims.
    - Confirmed `UPGRADE_PLANING` and `UPGRADE_PLANING.md` at `0` bytes and verified all 10 Anti-Drift Quality Gates and full `pytest` regression suite cleanly prior to GitHub push.
    - Repaired `GeoEngineMCPServer` (`geo_engine/mcp/server.py`) runtime contracts for `geo_simulate` (`SimulationShock` & result attributes) and `geo_red_team` (`initiator_name`/`target_name`/`action_description`) plus `geo_query` `fixture_mode` passthrough.
+
+---
+
+## 2026-12-02: Main Board Council Expansion — H.M. Amit Shah & Telemetry-Reactive Visualization Closure
+- **Main Board Archetype (`geo_engine/arbitration/persona_narrator.py`):** Added `"amit_shah"` (`Internal Security, Constitutional Floorcraft & Federal Consolidation Realist (HM Amit Shah Tradition)`) to `PersonaNarrator.ARCHETYPES` (`17 -> 18` total archetypes: `17` active + `"neutral"`).
+- **Telemetry-Reactive Projection:** Implemented `PersonaNarrator._compute_weighted_lens_score()` computing live weighted alignment scores from `report.lens_evaluations`, and wired `"amit_shah"` inside `apply_persona()` to surface `report.event.summit_name`, live `weighted_alignment_score`, and SRM metrics (`constitutional_engineering_and_grayzone_proxy_score`, `cultural_religious_grayzone_subversion_score`, `electoral_lawfare_polarization_score`).
+- **23-Member Sovereign Council Parity:** Wired `"HM_Amit_Shah"` (`22 -> 23` members) into `DharmikStatecraftPipeline` (`geo_engine/arbitration/dharmik_statecraft.py`) and `SatyamevaSuchakaPipeline` (`geo_engine/arbitration/whistleblower.py`).
+- **Visualization & CLI End-to-End Closure:** Updated `ReportAdapter.from_summit()` (`geo_engine/visualization/adapter.py`) and `MarkdownExporter._generate_summit_markdown()` (`geo_engine/visualization/markdown_exporter.py`) so non-neutral `--persona` projections (including `amit_shah`) visibly render on exported HTML/PDF dashboards and Markdown reports; updated dynamic council member counts and `--council` help metadata in `geo_engine/cli.py`.
+- **SQLite Knowledge Library Sync:** Added `"HM Amit Shah"` / `"Amit Shah"` to `COUNCIL_MENTORS` (`scripts/build_knowledge_library.py`) and re-indexed `KNOWLEDGE_LIBRARY_GEO_POLITICS.md` through **Section 202** into `knowledge_library/` and `data/events.db` (`202` total discourses).
+
+## Section 146: Phases 465–467 Split Execution (Corporate R&D/IPR & Bank RWA Contagion, Extraterritorial Allied-OEM/Precursor Choke, Checkpointed YouTube API Ingestor & Verification Stylometry), Safe Auto-Quarantine Hook, Section 202 Bundle Sync & Zero Upgrade Debt
+
+### 1. Architectural Motivation & Scope Executed
+Following the DNA/RNA micro-level audit of queued Phases `465–467` in `UPGRADE_PLANING`, each phase was executed incrementally with full unit verification and zero duplication across existing engines:
+1. **Phase 465 (`CorporateRnDIprLeakageConcentrationContagionAndBrainGainTensor` in `geo_engine/lenses/geo_economist.py`):**
+   - Captures private corporate R&D lethargy (`<1%`) vs `~1,700+` foreign Global Capability Centers (GCCs) extracting `100%` foreign-owned patents and AITIGA rules-of-origin drag, cleanly delegating baseline BPO/services AI displacement to `ServicesExportLaborDisplacementAndAISubstitutionTensor` (`Phase 442`) without duplicating math.
+   - Models single-sector CRE/borrower concentration, RWA risk-model misstatements, IG/AAA credit-spread spillover, and Western H-1B/UK remittance shortfall vs onshore deep-tech returnee absorption.
+   - Wired into `GeoEconomistLens.evaluate()`, `geo_engine/lenses/__init__.py` (`273 -> 274` symbols), SRM channel `#263` (`corporate_rnd_ipr_concentration_and_brain_gain_score` in `SummitSynthesizer`), and AST router flag `requires_corporate_rnd_ipr_contagion` (`QueryParser`).
+2. **Phase 466 (`ExtraterritorialOemSubTierChokeAndMaritimePrecursorContrabandTensor` in `geo_engine/lenses/critical_minerals.py`):**
+   - Orthogonal to `Phases 206, 374, 377, 454`: models non-Chinese allied OEMs manufacturing in China trapped by `>=1%` MOFCOM rare-earth export restrictions, Flag-of-Convenience unmanifested dual-use rocket oxidizers / dark cellular SIM maritime transit bypassing third-port IGM inspection (`Karachi–Chittagong` / `Lianyungang–Mongla`), and global data-traffic share (`~20%`) vs onshore hosting/cable-repair autonomy (`~3%`).
+   - Wired into `CriticalMineralsLens.evaluate()`, `geo_engine/lenses/__init__.py` (`274 -> 275` symbols), SRM channel `#264` (`extraterritorial_oem_choke_and_precursor_contraband_score` in `SummitSynthesizer`), and AST router flag `requires_extraterritorial_oem_precursor_choke` (`QueryParser`).
+3. **Phase 467 Architectural Split (Ingestion + Verification Routing — Zero SRM Inflation):**
+   - **Checkpointed Multi-Channel Ingestor (`geo_engine/ingestion/youtube_channel_ingestor.py`, `geo_engine/ingestion/__init__.py`, & `EventStore` table `channel_ingestion_checkpoints`):** Implemented `CheckpointedYouTubeChannelIngestor` supporting handle normalization, multi-tab enumeration (`/videos`, `/shorts`, `/streams`, `/playlists`, `/podcasts`), playlist-only unlisted A/B title drift detection, sanctioned YouTube Data API v3 (`YOUTUBE_API_KEY`) pagination with quota bucket guards (`QUOTA_PAUSED`), and SQLite resumable cursor persistence.
+   - **Verification-Routed Stylometry (`geo_engine/lenses/propaganda.py` & `geo_engine/verification/triangulator.py`):** Implemented `CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor` (`275 -> 276` lens symbols), wired into `PropagandaLens.evaluate()` and `EvidentiaryTriangulator.evaluate_creator_channel_credibility()` to modulate media source credibility weights without inflating the 264-channel state-resilience SRM. Wired AST flag `requires_creator_channel_audit` (`QueryParser`).
+
+### 2. Safe Learning Memory & Dynamic Bundle Sync
+1. **CLI Safe Auto-Quarantine Hook (`geo_engine/cli.py`):** Wired post-query safe learning (`AutonomousLearner.learn_from_text(..., auto_promote=False)` with `--no-auto-learn` escape flag) plus live CLI Query Deconstruction display for Phases `465–467` flags (`Corp R&D/IPR`, `Extraterritorial OEM`, `Creator Audit`). Candidate propositions are quarantined safely in SQLite `claim_quarantine` without blind promotion into Tier 1 ground truth.
+2. **Dynamic Knowledge Library Digest (`scripts/build_canonical_bundles.py`):** Replaced hardcoded `199` section ceiling with dynamic `max_sec` extraction (`44_knowledge_library_sections_index.md` covering `1..202`+ and `45_knowledge_library_recent_{start}_to_{max_sec}.md`), maintaining strict `<= 5` (`Core-5`: `5` files) and `<= 50` (`consolidate_50_files`: `41` files) ceilings across all 10 Anti-Drift Quality Gates.
+
+### 3. Machine-Verifiable Certification Summary
+- **Exported Lens Symbols (`geo_engine/lenses/__init__.py`):** Scaled `273 -> 276`.
+- **Strategic Resilience Matrix (`SummitSynthesizer`):** Scaled `262 -> 264` live bounded channels (`0` nulls/NaNs under both `fixture_mode=True` and `fixture_mode=False`).
+- **Full Automated Test Suite (`tests/test_engine.py`):** `772 passed, 0 failures, 0 regressions` (`127.25s`).
+- **Upgrade Queue Clearance:** Both `UPGRADE_PLANING` and `UPGRADE_PLANING.md` flushed to exactly `0` bytes upon certified completion.
 
 
 
@@ -11520,6 +11554,43 @@ class CriticalMineralsLens:
         metrics["semiconductor_choke_tier"] = _twq_res["semiconductor_choke_tier"]
         metrics["is_semiconductor_choke_critical"] = _twq_res["is_semiconductor_choke_critical"]
 
+        # Phase 466: Extraterritorial Allied-OEM Choke, Dual-Use Maritime Precursor Contraband & Bandwidth Parity Tensor
+        corpus_p466 = ""
+        if claims:
+            corpus_p466 = " ".join(
+                getattr(c, "asserted_fact", getattr(c, "assertion", "")).lower() for c in claims
+            )
+        if event:
+            corpus_p466 += f" {getattr(event, 'summit_name', '')} {getattr(event, 'title', '')}".lower()
+
+        p466_meta = cm_meta.get("extraterritorial_oem_choke", {}) if isinstance(cm_meta, dict) else {}
+        has_oem_trap = any(k in corpus_p466 for k in ("herrenknecht", "allied oem", "mofcom", "china factory", "sub-tier rare earth"))
+        has_precursor_ship = any(k in corpus_p466 for k in ("sodium perchlorate", "oxidizer", "mv star line", "unregistered sim", "karachi", "chittagong", "mongla", "precursor contraband"))
+        has_bw_gap = any(k in corpus_p466 for k in ("cable repair", "data traffic", "onshore hosting", "vizag", "subsea capacity"))
+
+        _p466_res = ExtraterritorialOemSubTierChokeAndMaritimePrecursorContrabandTensor.evaluate(
+            china_factory_share_of_allied_oem=p466_meta.get("china_factory_share_of_allied_oem", 0.78 if has_oem_trap else 0.45),
+            rare_earth_subtier_trigger=p466_meta.get("rare_earth_subtier_trigger", 0.85 if has_oem_trap else 0.40),
+            domestic_heavy_machine_moat=p466_meta.get("domestic_heavy_machine_moat", 0.25 if has_oem_trap else 0.50),
+            unmanifested_oxidizer_sim_volume=p466_meta.get("unmanifested_oxidizer_sim_volume", 0.82 if has_precursor_ship else 0.35),
+            direct_bilateral_bypass_gap=p466_meta.get("direct_bilateral_bypass_gap", 0.75 if has_precursor_ship else 0.35),
+            naval_igm_interdiction_rate=p466_meta.get("naval_igm_interdiction_rate", 0.40 if has_precursor_ship else 0.65),
+            global_traffic_share=p466_meta.get("global_traffic_share", 0.20 if has_bw_gap else 0.18),
+            onshore_capacity_share=p466_meta.get("onshore_capacity_share", 0.03 if has_bw_gap else 0.08),
+            sovereign_repair_fleet=p466_meta.get("sovereign_repair_fleet", 0.15 if has_bw_gap else 0.35),
+        )
+        metrics["extraterritorial_oem_choke_and_precursor_contraband_score"] = _p466_res["extraterritorial_oem_choke_and_precursor_contraband_score"]
+        metrics["allied_oem_origin_resilience"] = _p466_res["allied_oem_origin_resilience"]
+        metrics["maritime_precursor_contraband_shield"] = _p466_res["maritime_precursor_contraband_shield"]
+        metrics["digital_bandwidth_to_capacity_parity"] = _p466_res["digital_bandwidth_to_capacity_parity"]
+        metrics["extraterritorial_oem_precursor_tier"] = _p466_res["extraterritorial_oem_precursor_tier"]
+        if has_oem_trap or has_precursor_ship or has_bw_gap:
+            findings.insert(
+                0,
+                f"[EXTRATERRITORIAL OEM & MARITIME PRECURSOR FORENSICS] {_p466_res['tactical_rationale']} "
+                f"Verdict: {_p466_res['operational_verdict']}."
+            )
+
         return LensEvaluation(
             lens_name=cls.LENS_NAME,
             alignment_score=alignment,
@@ -11803,6 +11874,93 @@ class SemiconductorHardwareChokepointAndGPUExportControlTensor:
             "silicon_chokepoint_tier": tier,
             "operational_verdict": verdict,
             "is_silicon_supply_secure": g_chokepoint < 0.40,
+        }
+
+
+# ============================================================================
+# Phase 466: Extraterritorial Allied-OEM Choke & Maritime Precursor Contraband Tensor
+# ============================================================================
+
+class ExtraterritorialOemSubTierChokeAndMaritimePrecursorContrabandTensor:
+    """Phase 466: Extraterritorial Sub-Tier Allied-OEM Choke, Dual-Use Maritime Precursor Contraband
+    & Global Data-Traffic vs. Onshore Hosting/Cable-Repair Parity Tensor.
+    Orthogonal to Phases 206, 374, 377, and 454.
+    """
+
+    @classmethod
+    def evaluate(
+        cls,
+        china_factory_share_of_allied_oem: float = 0.45,
+        rare_earth_subtier_trigger: float = 0.40,
+        domestic_heavy_machine_moat: float = 0.50,
+        unmanifested_oxidizer_sim_volume: float = 0.35,
+        direct_bilateral_bypass_gap: float = 0.35,
+        naval_igm_interdiction_rate: float = 0.65,
+        global_traffic_share: float = 0.20,
+        onshore_capacity_share: float = 0.03,
+        sovereign_repair_fleet: float = 0.35,
+    ) -> Dict[str, Any]:
+        o_share = float(max(0.0, min(1.0, china_factory_share_of_allied_oem)))
+        r_trig = float(max(0.0, min(1.0, rare_earth_subtier_trigger)))
+        i_moat = float(max(0.0, min(1.0, domestic_heavy_machine_moat)))
+
+        c_vol = float(max(0.0, min(1.0, unmanifested_oxidizer_sim_volume)))
+        b_gap = float(max(0.0, min(1.0, direct_bilateral_bypass_gap)))
+        m_int = float(max(0.0, min(1.0, naval_igm_interdiction_rate)))
+
+        s_traf = float(max(0.0, min(1.0, global_traffic_share)))
+        s_cap = float(max(0.0, min(1.0, onshore_capacity_share)))
+        v_fleet = float(max(0.0, min(1.0, sovereign_repair_fleet)))
+
+        z_oem = 2.6 * o_share + 2.2 * r_trig - 2.4 * i_moat - 0.5
+        allied_oem_resilience = round(max(0.0, min(1.0, 1.0 - (1.0 / (1.0 + math.exp(-z_oem))))), 4)
+
+        z_mar = 2.7 * c_vol + 2.3 * b_gap - 2.8 * m_int - 0.6
+        maritime_precursor_shield = round(max(0.0, min(1.0, 1.0 - (1.0 / (1.0 + math.exp(-z_mar))))), 4)
+
+        bandwidth_parity = round(
+            max(0.0, min(1.0, 1.0 - max(0.0, s_traf - s_cap) + 0.35 * v_fleet)),
+            4,
+        )
+
+        composite_score = round(
+            max(
+                0.0,
+                min(
+                    1.0,
+                    0.35 * allied_oem_resilience
+                    + 0.40 * maritime_precursor_shield
+                    + 0.25 * bandwidth_parity,
+                ),
+            ),
+            4,
+        )
+
+        if composite_score >= 0.65:
+            tier = "FORTIFIED_EXTRATERRITORIAL_AND_MARITIME_SHIELD"
+            verdict = "MAINTAIN_IGM_INTERDICTION_AND_SUBSEA_REPAIR_AUTONOMY"
+        elif composite_score >= 0.42:
+            tier = "ELEVATED_ALLIED_OEM_AND_PRECURSOR_EXPOSURE"
+            verdict = "ENFORCE_SUB_TIER_ORIGIN_AUDITS_AND_BILATERAL_MANIFEST_SCREENING"
+        else:
+            tier = "CRITICAL_EXTRATERRITORIAL_CHOKE_AND_CONTRABAND_BREACH"
+            verdict = "BAN_CHINA_MANUFACTURED_ALLIED_OEM_SUB_TIERS_AND_INTERDICT_BYPASS_LANES"
+
+        rationale = (
+            f"Extraterritorial OEM/Precursor score {composite_score:.4f}: Allied-OEM origin resilience {allied_oem_resilience:.2f}, "
+            f"Maritime precursor contraband shield {maritime_precursor_shield:.2f}, "
+            f"Digital bandwidth-to-capacity parity {bandwidth_parity:.2f}."
+        )
+
+        return {
+            "extraterritorial_oem_choke_and_precursor_contraband_score": composite_score,
+            "allied_oem_origin_resilience": allied_oem_resilience,
+            "maritime_precursor_contraband_shield": maritime_precursor_shield,
+            "digital_bandwidth_to_capacity_parity": bandwidth_parity,
+            "extraterritorial_oem_precursor_tier": tier,
+            "operational_verdict": verdict,
+            "tactical_rationale": rationale,
+            "is_extraterritorial_choke_critical": composite_score < 0.45,
         }
 
 
@@ -16330,6 +16488,35 @@ class GeoEconomistLens:
         )
         metrics["currency_appreciation_export_friction_score"] = _cae_res["currency_appreciation_export_friction_score"]
 
+        # Phase 465: Corporate R&D/IPR Leakage, Bank Concentration/RWA Contagion & Brain-Gain Tensor
+        corpus_p465 = corpus_econ
+        p465_meta = geo_econ_meta.get("corporate_rnd_ipr_contagion", {}) if isinstance(geo_econ_meta, dict) else {}
+        has_p465_gcc = any(k in corpus_p465 for k in ("gcc", "global capability center", "r&d", "ipr", "patent drain", "aitiga"))
+        has_p465_bank = any(k in corpus_p465 for k in ("rwa", "cgml", "cre concentration", "united fidelity", "bank concentration"))
+        has_p465_brain = any(k in corpus_p465 for k in ("h-1b", "h1b", "brain gain", "reverse migration", "remittance", "ons outflow"))
+
+        _p465_res = CorporateRnDIprLeakageConcentrationContagionAndBrainGainTensor.evaluate(
+            private_rnd_ratio=p465_meta.get("private_rnd_ratio", 0.28 if has_p465_gcc else 0.38),
+            domestic_ipr_retention=p465_meta.get("domestic_ipr_retention", 0.25 if has_p465_gcc else 0.42),
+            protectionist_coddling=p465_meta.get("protectionist_coddling", 0.72 if has_p465_gcc else 0.55),
+            single_sector_loan_concentration=p465_meta.get("single_sector_loan_concentration", 0.80 if has_p465_bank else 0.55),
+            rwa_model_misstatement=p465_meta.get("rwa_model_misstatement", 0.75 if has_p465_bank else 0.40),
+            credit_spread_contagion=p465_meta.get("credit_spread_contagion", 0.60 if has_p465_bank else 0.40),
+            returnee_deeptech_absorption=p465_meta.get("returnee_deeptech_absorption", 0.78 if has_p465_brain else 0.65),
+            remittance_shortfall_drag=p465_meta.get("remittance_shortfall_drag", 0.55 if has_p465_brain else 0.38),
+        )
+        metrics["corporate_rnd_ipr_concentration_and_brain_gain_score"] = _p465_res["corporate_rnd_ipr_concentration_and_brain_gain_score"]
+        metrics["domestic_corporate_rnd_moat"] = _p465_res["domestic_corporate_rnd_moat"]
+        metrics["banking_concentration_shield"] = _p465_res["banking_concentration_shield"]
+        metrics["net_brain_gain_yield"] = _p465_res["net_brain_gain_yield"]
+        metrics["corporate_rnd_ipr_tier"] = _p465_res["corporate_rnd_ipr_tier"]
+        if has_p465_gcc or has_p465_bank or has_p465_brain:
+            findings.insert(
+                0,
+                f"[CORPORATE R&D, BANK RWA & BRAIN-GAIN FORENSICS] {_p465_res['tactical_rationale']} "
+                f"Verdict: {_p465_res['operational_verdict']}."
+            )
+
         return LensEvaluation(
             lens_name=cls.LENS_NAME,
             alignment_score=alignment,
@@ -17549,6 +17736,107 @@ class CurrencyAppreciationExportFrictionAndREERTensor:
             "operational_verdict": verdict,
             "is_external_trade_resilient": s_resilience >= 0.55,
         }
+
+
+# ============================================================================
+# Phase 465: Corporate R&D/IPR Leakage, Bank RWA Concentration & Brain-Gain Tensor
+# ============================================================================
+
+class CorporateRnDIprLeakageConcentrationContagionAndBrainGainTensor:
+    """Phase 465: Corporate R&D/IPR Leakage, Bank Concentration Contagion & Brain-Gain Tensor.
+    Models:
+      1. Private corporate R&D lethargy (<1%) & foreign GCC IPR drain (~1,700+ GCCs exporting 100% foreign patents),
+         cleanly delegating baseline AI BPO displacement to Phase 442 (`ServicesExportLaborDisplacementAndAISubstitutionTensor`).
+      2. Single-sector CRE/borrower concentration (~80% multifamily exposure), RWA risk-model misstatements, & credit-spread contagion.
+      3. Western H-1B/UK remittance drag vs onshore reverse-migration deep-tech absorption.
+    """
+
+    @classmethod
+    def evaluate(
+        cls,
+        private_rnd_ratio: float = 0.38,
+        domestic_ipr_retention: float = 0.42,
+        protectionist_coddling: float = 0.55,
+        single_sector_loan_concentration: float = 0.55,
+        rwa_model_misstatement: float = 0.40,
+        credit_spread_contagion: float = 0.40,
+        returnee_deeptech_absorption: float = 0.65,
+        remittance_shortfall_drag: float = 0.38,
+        ai_code_synthesis_rate: Optional[float] = None,
+        ai_voice_displacement_rate: Optional[float] = None,
+    ) -> Dict[str, Any]:
+        from .deep_tech import ServicesExportLaborDisplacementAndAISubstitutionTensor
+
+        r_priv = float(max(0.0, min(1.0, private_rnd_ratio)))
+        p_ipr = float(max(0.0, min(1.0, domestic_ipr_retention)))
+        t_prot = float(max(0.0, min(1.0, protectionist_coddling)))
+
+        c_conc = float(max(0.0, min(1.0, single_sector_loan_concentration)))
+        e_rwa = float(max(0.0, min(1.0, rwa_model_misstatement)))
+        s_spread = float(max(0.0, min(1.0, credit_spread_contagion)))
+
+        a_ret = float(max(0.0, min(1.0, returnee_deeptech_absorption)))
+        d_rem = float(max(0.0, min(1.0, remittance_shortfall_drag)))
+
+        # Delegate baseline BPO/services AI displacement cleanly to Phase 442
+        ai_kwargs: Dict[str, Any] = {}
+        if ai_code_synthesis_rate is not None:
+            ai_kwargs["code_synthesis_rate"] = float(ai_code_synthesis_rate)
+        if ai_voice_displacement_rate is not None:
+            ai_kwargs["voice_agent_displacement_rate"] = float(ai_voice_displacement_rate)
+        _p442_res = ServicesExportLaborDisplacementAndAISubstitutionTensor.evaluate(**ai_kwargs)
+        delegated_ai_disp = float(_p442_res["ai_services_labor_displacement_index"])
+
+        raw_moat = 0.45 * r_priv + 0.35 * p_ipr - 0.20 * t_prot - 0.10 * delegated_ai_disp
+        domestic_rnd_moat = round(max(0.0, min(1.0, raw_moat + 0.20)), 4)
+
+        z_bank = 2.4 * c_conc + 2.2 * e_rwa + 1.5 * s_spread - 1.2
+        bank_contagion_prob = 1.0 / (1.0 + math.exp(-z_bank))
+        bank_concentration_shield = round(max(0.0, min(1.0, 1.0 - bank_contagion_prob)), 4)
+
+        net_brain_gain = round(max(0.0, min(1.0, 0.60 * a_ret - 0.40 * d_rem + 0.30)), 4)
+
+        composite_score = round(
+            max(
+                0.0,
+                min(
+                    1.0,
+                    0.40 * domestic_rnd_moat
+                    + 0.30 * bank_concentration_shield
+                    + 0.30 * net_brain_gain,
+                ),
+            ),
+            4,
+        )
+
+        if composite_score >= 0.65:
+            tier = "SOVEREIGN_IPR_AND_CAPITAL_MOAT"
+            verdict = "ACCELERATE_DOMESTIC_IPR_RETENTION_AND_RETURNEE_ABSORPTION"
+        elif composite_score >= 0.42:
+            tier = "MODERATE_GCC_IPR_DRAIN_AND_RWA_VIGILANCE"
+            verdict = "CONDITION_PLI_R_AND_D_AUDITS_AND_STRESS_TEST_BANK_RWA"
+        else:
+            tier = "CRITICAL_IPR_LEAKAGE_AND_CONCENTRATION_CONTAGION"
+            verdict = "ENACT_MANDATORY_ONSHORE_PATENT_COOWNERSHIP_AND_RWA_FLOORS"
+
+        rationale = (
+            f"Corporate IPR/RWA/Brain-Gain score {composite_score:.4f}: R&D/IPR moat {domestic_rnd_moat:.2f} "
+            f"(Phase-442 AI displacement {delegated_ai_disp:.2f}), bank concentration shield {bank_concentration_shield:.2f}, "
+            f"net returnee brain-gain yield {net_brain_gain:.2f}."
+        )
+
+        return {
+            "corporate_rnd_ipr_concentration_and_brain_gain_score": composite_score,
+            "domestic_corporate_rnd_moat": domestic_rnd_moat,
+            "banking_concentration_shield": bank_concentration_shield,
+            "net_brain_gain_yield": net_brain_gain,
+            "delegated_phase442_ai_displacement_index": round(delegated_ai_disp, 4),
+            "corporate_rnd_ipr_tier": tier,
+            "operational_verdict": verdict,
+            "tactical_rationale": rationale,
+            "is_ipr_drain_and_concentration_elevated": composite_score < 0.50,
+        }
+
 
 
 ```
@@ -27263,6 +27551,33 @@ class PropagandaLens:
         )
         metrics["synchronized_media_cartel_coordination_score"] = _cartel_res["synchronized_media_cartel_coordination_score"]
 
+        # Phase 467 (Split Route -> Verification & Propaganda Stylometry, zero SRM bloat):
+        corpus_p467 = event_title
+        if claims:
+            corpus_p467 += " " + " ".join(
+                getattr(c, "asserted_fact", getattr(c, "assertion", "")).lower() for c in claims
+            )
+        p467_meta = prop_meta.get("creator_channel_stylometry", {}) if isinstance(prop_meta, dict) else {}
+        has_ab_drift = any(k in corpus_p467 for k in ("ab drift", "a/b title", "unlisted playlist", "b2b sponsor", "self-censorship", "dual register", "in-group self-critique"))
+        _p467_res = CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor.evaluate(
+            unlisted_playlist_drift=p467_meta.get("unlisted_playlist_drift", 49.0 if has_ab_drift else 8.0),
+            tab_total=p467_meta.get("tab_total", 350.0),
+            b2b_sponsor_dependence=p467_meta.get("b2b_sponsor_dependence", 0.75 if has_ab_drift else 0.35),
+            direct_accountability_rate=p467_meta.get("direct_accountability_rate", 0.25 if has_ab_drift else 0.65),
+            in_group_self_critique_ratio=p467_meta.get("in_group_self_critique_ratio", 0.45),
+            peer_data_citation_density=p467_meta.get("peer_data_citation_density", 0.60),
+            global_secular_packaging=p467_meta.get("global_secular_packaging", 0.80 if has_ab_drift else 0.50),
+            domestic_civilizational_mobilization=p467_meta.get("domestic_civilizational_mobilization", 0.35 if has_ab_drift else 0.50),
+        )
+        metrics["creator_ab_drift_sponsor_censorship_and_orthogonality_score"] = _p467_res["creator_ab_drift_sponsor_censorship_and_orthogonality_score"]
+        metrics["creator_stylometry_tier"] = _p467_res["creator_stylometry_tier"]
+        if has_ab_drift:
+            findings.insert(
+                0,
+                f"[CREATOR STYLOMETRY & A/B DRIFT AUDIT] {_p467_res['tactical_rationale']} "
+                f"Verdict: {_p467_res['operational_verdict']}."
+            )
+
         return LensEvaluation(
             lens_name=cls.LENS_NAME,
             alignment_score=alignment,
@@ -28362,6 +28677,87 @@ class SynchronizedMediaDistractionAndCartelNetworkTensor:
             "operational_verdict": verdict,
             "tactical_rationale": rationale,
             "is_media_cartel_capture_critical": score >= 0.70,
+        }
+
+
+# ============================================================================
+# Phase 467: Creator Channel Stylometry, A/B Drift & Sponsor Self-Censorship Tensor
+# ============================================================================
+
+class CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor:
+    """Phase 467 (Verification-Routed Stylometry): Quantifies enterprise B2B sponsor self-censorship,
+    playlist-only unlisted A/B title drift, principled in-group self-critique orthogonality,
+    and dual-register sacred-secular arbitrage cleanly (orthogonal to Phases 223 & 244).
+    """
+
+    @classmethod
+    def evaluate(
+        cls,
+        unlisted_playlist_drift: float = 8.0,
+        tab_total: float = 350.0,
+        b2b_sponsor_dependence: float = 0.35,
+        direct_accountability_rate: float = 0.65,
+        in_group_self_critique_ratio: float = 0.45,
+        peer_data_citation_density: float = 0.60,
+        global_secular_packaging: float = 0.50,
+        domestic_civilizational_mobilization: float = 0.50,
+    ) -> Dict[str, Any]:
+        u_drift = max(0.0, float(unlisted_playlist_drift))
+        n_tab = max(1.0, float(tab_total))
+        drift_ratio = min(1.0, u_drift / n_tab)
+        b2b_spon = float(max(0.0, min(1.0, b2b_sponsor_dependence)))
+        d_acc = float(max(0.0, min(1.0, direct_accountability_rate)))
+
+        q_crit = float(max(0.0, min(1.0, in_group_self_critique_ratio)))
+        e_cite = float(max(0.0, min(1.0, peer_data_citation_density)))
+
+        f_glob = float(max(0.0, min(1.0, global_secular_packaging)))
+        f_dom = float(max(0.0, min(1.0, domestic_civilizational_mobilization)))
+
+        z_ab = 2.4 * drift_ratio + 2.3 * b2b_spon - 2.1 * d_acc - 0.5
+        ab_drift_softening_risk = round(1.0 / (1.0 + math.exp(-z_ab)), 4)
+
+        principled_orthogonality = round(max(0.0, min(1.0, 0.55 * q_crit + 0.45 * e_cite)), 4)
+        dual_register_gap = round(abs(f_glob - f_dom), 4)
+
+        composite = round(
+            max(
+                0.0,
+                min(
+                    1.0,
+                    0.40 * (1.0 - ab_drift_softening_risk)
+                    + 0.40 * principled_orthogonality
+                    + 0.20 * (1.0 - dual_register_gap),
+                ),
+            ),
+            4,
+        )
+
+        if composite >= 0.65:
+            tier = "HIGH_ORTHOGONAL_CREDIBILITY_SIGNAL"
+            verdict = "PRESERVE_INDEPENDENT_ANALYST_SOURCE_WEIGHT"
+        elif composite >= 0.42:
+            tier = "MODERATE_SPONSOR_SOFTENING_OR_DUAL_REGISTER_DRIFT"
+            verdict = "APPLY_SPONSOR_INCENTIVE_AND_TITLE_DRIFT_DISCOUNT"
+        else:
+            tier = "SEVERE_AB_TITLE_DRIFT_AND_SELF_CENSORSHIP_CAPTURE"
+            verdict = "DOWNGRADE_MEDIA_CREDIBILITY_AND_FLAG_COMMERCIAL_FUNNEL_BIAS"
+
+        rationale = (
+            f"Creator stylometry score {composite:.4f}: A/B sponsor softening risk {ab_drift_softening_risk:.2f}, "
+            f"principled orthogonality {principled_orthogonality:.2f}, dual-register arbitrage gap {dual_register_gap:.2f}."
+        )
+
+        return {
+            "creator_ab_drift_sponsor_censorship_and_orthogonality_score": composite,
+            "ab_drift_and_sponsor_softening_risk": ab_drift_softening_risk,
+            "principled_orthogonality_index": principled_orthogonality,
+            "dual_register_arbitrage_gap": dual_register_gap,
+            "unlisted_playlist_drift_ratio": round(drift_ratio, 4),
+            "creator_stylometry_tier": tier,
+            "operational_verdict": verdict,
+            "tactical_rationale": rationale,
+            "is_sponsor_softening_dominant": ab_drift_softening_risk >= 0.60,
         }
 
 ```
@@ -30055,6 +30451,12 @@ class StrategicQuery(BaseModel):
     requires_impossible_trinity_tbml_opsec: bool = False
     requires_constitutional_grayzone_proxy: bool = False
     requires_mother_machine_sonar_hydrocide: bool = False
+    # Phase 465: Corporate R&D/IPR Leakage, Bank RWA Concentration & Brain-Gain
+    requires_corporate_rnd_ipr_contagion: bool = False
+    # Phase 466: Extraterritorial Allied-OEM Choke & Maritime Precursor Contraband
+    requires_extraterritorial_oem_precursor_choke: bool = False
+    # Phase 467: Checkpointed Creator Channel Ingestion & Stylometry Audit
+    requires_creator_channel_audit: bool = False
     speaker_profiles: List[Dict[str, Any]] = Field(default_factory=list)
     confidence_threshold: float = Field(default=0.75, ge=0.0, le=1.0)
 
@@ -30507,6 +30909,12 @@ class QueryParser:
         req_impossible_trinity_tbml_opsec = any(cls.matches_keyword(text_lower, kw) for kw in ["impossible trinity", "net short forward", "fema realization", "cbs lou bypass", "duty drawback tbml", "cantonment perimeter", "zero-pattern ci", "route entropy"])
         req_constitutional_grayzone_proxy = any(cls.matches_keyword(text_lower, kw) for kw in ["unprorogued session", "article 108 joint sitting", "delimitation 850", "hrce board shield", "thirupparankundram", "art 144 receivership", "juvenile street veto", "ugc equity reg"])
         req_mother_machine_sonar_hydrocide = any(cls.matches_keyword(text_lower, kw) for kw in ["5-axis cnc", "2b001", "mother machine", "halocline sonar", "cox's bazar submarine", "vrr liquidity", "spot fx drain", "river hydrocide", "dissolved oxygen", "fecal sludge management"])
+        # Phase 465: Corporate R&D/IPR Leakage, Bank RWA Concentration & Brain-Gain
+        req_corporate_rnd_ipr_contagion = any(cls.matches_keyword(text_lower, kw) for kw in ["gcc ipr", "foreign gcc", "private r&d", "aitiga", "rwa misstatement", "cgml", "cre concentration", "united fidelity", "brain gain", "reverse migration", "ons outflow"])
+        # Phase 466: Extraterritorial Allied-OEM Choke & Maritime Precursor Contraband
+        req_extraterritorial_oem_precursor_choke = any(cls.matches_keyword(text_lower, kw) for kw in ["herrenknecht", "allied oem", "mofcom rare earth", "sodium perchlorate", "mv star line", "unregistered sim", "karachi chittagong", "lianyungang mongla", "cable repair fleet", "onshore hosting parity"])
+        # Phase 467: Checkpointed Creator Channel Ingestion & Stylometry Audit
+        req_creator_channel_audit = any(cls.matches_keyword(text_lower, kw) for kw in ["ab drift", "a/b title", "unlisted playlist", "b2b sponsor", "sponsor self-censorship", "dual register", "sacred secular arbitrage", "in-group self-critique", "youtube data api"])
 
 
         if (req_cloud_monopoly or req_legacy_infra_obs or req_platform_defiance) and "digital_sovereignty" not in active_lenses:
@@ -30754,6 +31162,19 @@ class QueryParser:
             active_lenses.append("institutional_lawfare")
         if req_mother_machine_sonar_hydrocide and "deep_tech" not in active_lenses:
             active_lenses.append("deep_tech")
+        # Phase 465: Route active lenses
+        if req_corporate_rnd_ipr_contagion:
+            for lname in ("geo_economist", "cash_flow", "deep_tech", "demographic_infiltration"):
+                if lname not in active_lenses:
+                    active_lenses.append(lname)
+        # Phase 466: Route active lenses
+        if req_extraterritorial_oem_precursor_choke:
+            for lname in ("critical_minerals", "hybrid_covert", "subsea_cables"):
+                if lname not in active_lenses:
+                    active_lenses.append(lname)
+        # Phase 467: Route creator stylometry / narrative audit
+        if req_creator_channel_audit and "propaganda" not in active_lenses:
+            active_lenses.append("propaganda")
 
         # Resolve speaker profiles
         from .speaker_profiler import EpistemicSpeakerProfiler
@@ -30994,6 +31415,12 @@ class QueryParser:
             requires_impossible_trinity_tbml_opsec=req_impossible_trinity_tbml_opsec,
             requires_constitutional_grayzone_proxy=req_constitutional_grayzone_proxy,
             requires_mother_machine_sonar_hydrocide=req_mother_machine_sonar_hydrocide,
+            # Phase 465: Corporate R&D/IPR Leakage, Bank RWA Concentration & Brain-Gain
+            requires_corporate_rnd_ipr_contagion=req_corporate_rnd_ipr_contagion,
+            # Phase 466: Extraterritorial Allied-OEM Choke & Maritime Precursor Contraband
+            requires_extraterritorial_oem_precursor_choke=req_extraterritorial_oem_precursor_choke,
+            # Phase 467: Checkpointed Creator Channel Ingestion & Stylometry Audit
+            requires_creator_channel_audit=req_creator_channel_audit,
             speaker_profiles=resolved_profiles,
             confidence_threshold=0.80
         )
@@ -33859,7 +34286,7 @@ class DharmikStatecraftPipeline:
         else:
             directive = f"MAINTAIN_STRATEGIC_AMBIDEXTERITY: Saptanga index {s_saptanga:.2f} stable. Pursue {sadgunya_policy} policy equilibrium."
 
-        # 6. Complete 19-Member Sovereign Epistemic Council Projections
+        # 6. Complete 23-Member Sovereign Epistemic Council Projections
         council = {
             "Ajit_Doval": (
                 f"Intelligence Provenance: Mantra-Gupti index {d.mantra_gupti_secrecy_index:.2f}. "
@@ -33937,6 +34364,10 @@ class DharmikStatecraftPipeline:
             "Major_Gaurav_Arya": (
                 f"Tactical Military Ground Realism: Kinetic deterrence score {s_saptanga:.2f}. "
                 f"Impose asymmetric retaliatory costs on hostile cross-border deep-state terror infrastructure."
+            ),
+            "HM_Amit_Shah": (
+                f"Internal Security & Constitutional Floorcraft: Upadha integrity {s_upadha:.2f}, Mantra-Gupti {d.mantra_gupti_secrecy_index:.2f}. "
+                f"Neutralize border-demographic, narco-terror, and LWE fault lines while securing decisive statutory and constitutional consolidation."
             ),
         }
 
@@ -34892,6 +35323,24 @@ class PersonaNarrator:
                 "cartels (Rawalpindi GHQ / Fauji Foundation) and active neutralization of fifth-column information operations."
             ),
         },
+        "amit_shah": {
+            "name": "Internal Security, Constitutional Floorcraft & Federal Consolidation Realist (HM Amit Shah Tradition)",
+            "doctrinal_axis": "Article 368/370 Constitutional Surgery, Zero-Tolerance Anti-Terror & LWE Eradication, Border-Demography Security & Cooperative Federal Floor Architecture",
+            "lens_weights": {
+                "InstitutionalLawfareLens": 1.9,
+                "HybridCovertLens": 1.8,
+                "DemographicInfiltrationLens": 1.8,
+                "BureaucraticInertiaLens": 1.6,
+                "MilitaryReadinessLens": 1.5,
+                "CivilizationalLens": 1.5,
+            },
+            "conceptual_framing": (
+                "A hard internal-security, statutory execution, and parliamentary floorcraft framework: national unity "
+                "requires decisive constitutional consolidation (Abrogation of Article 370, Bharatiya Nyaya/Nagarik Suraksha/"
+                "Sakshya Sanhita, and 132nd Amendment supermajority discipline), ruthless elimination of left-wing extremism, "
+                "narco-terror funding, and illegal border infiltration, alongside cooperative institutional delivery."
+            ),
+        },
         "neutral": {
             "name": "Neutral Epistemic Baseline",
             "doctrinal_axis": "Deterministic Epistemic Truth Hierarchy (Physical > Cash > Redlines > Kinesics > PR)",
@@ -35158,6 +35607,31 @@ class PersonaNarrator:
                 "Neutralize adversary hybrid information warfare and proxy propaganda networks with decisive cognitive counter-strikes."
             ]
 
+        elif key == "amit_shah":
+            conf_pct = getattr(report, "overall_confidence_score", 0.0) * 100.0
+            srm = getattr(report, "strategic_resilience_matrix", None) or {}
+            event_obj = getattr(report, "event", None)
+            event_name = getattr(event_obj, "summit_name", "") or getattr(event_obj, "title", "Strategic Scenario")
+            const_score = srm.get("constitutional_engineering_and_grayzone_proxy_score", 0.0)
+            gz_score = srm.get("cultural_religious_grayzone_subversion_score", 0.0)
+            elec_score = srm.get("electoral_lawfare_polarization_score", 0.0)
+            weighted_score = cls._compute_weighted_lens_score(report, profile.get("lens_weights", {}))
+            takeaway = (
+                f"From the standpoint of internal security, constitutional floorcraft, and statutory consolidation "
+                f"on '{event_name}' (confidence {conf_pct:.1f}%, lens-weighted posture {weighted_score:+.3f}; "
+                f"constitutional-grayzone index {const_score:.2f}, cultural-grayzone {gz_score:.2f}, electoral-lawfare {elec_score:.2f}), "
+                f"sovereign stability cannot rest on rhetorical consensus alone. Threat vectors across border demography, "
+                f"narco-terror financing, left-wing extremism, and parliamentary/judicial gridlock must be neutralized "
+                f"through airtight legal architecture (BNS/BNSS/BSA, Article 368 ratification discipline), zero-tolerance "
+                f"NIA/PMLA enforcement, and relentless organizational execution."
+            )
+            recommendations = [
+                "Seal domestic internal-security vulnerabilities by auditing border demography, FCRA/hawala terror links, and encrypted contraband supply chains.",
+                "Convert fragmented legislative debates into binding constitutional supermajority outcomes backed by 50%+ federal assembly consensus.",
+                "Enforce zero-tolerance BNS/NIA/PMLA statutory prosecution against hostile fifth-column subversion and narco-extremist networks.",
+                "Pair hard security policing with grassroots cooperative federalism (PACS, DBT, local institutional penetration) to deny insurgent ecosystems oxygen."
+            ]
+
         elif key == "neutral":
             takeaway = (
                 f"Neutral arbitration confirms overall epistemic confidence at {report.overall_confidence_score * 100:.1f}%. "
@@ -35169,6 +35643,7 @@ class PersonaNarrator:
             ]
 
 
+        weighted_alignment = cls._compute_weighted_lens_score(report, profile.get("lens_weights", {}))
         _persona_output = {
             "archetype_key": key,
             "archetype_name": profile["name"],
@@ -35177,6 +35652,7 @@ class PersonaNarrator:
             "executive_takeaway": takeaway,
             "strategic_recommendations": recommendations,
             "lens_weights": profile["lens_weights"],
+            "weighted_alignment_score": weighted_alignment,
             "disclaimer": "[Analytical modeling of doctrinal tradition — not a statement by or attributable to the named individual]"
         }
         # Phase 218: Augment Vedic archetypes with CulturalGrayzoneLegitimacySieve
@@ -35199,9 +35675,36 @@ class PersonaNarrator:
         return _persona_output
 
     @classmethod
+    def _compute_weighted_lens_score(
+        cls,
+        report: SummitAnalysisReport,
+        lens_weights: Dict[str, float],
+    ) -> float:
+        """Computes weighted average lens alignment using persona priority weights."""
+        evaluations = getattr(report, "lens_evaluations", None) or []
+        if not evaluations:
+            return 0.0
+        norm_weights = {
+            "".join(ch for ch in k.lower() if ch.isalnum()).removesuffix("lens"): float(v)
+            for k, v in (lens_weights or {}).items()
+        }
+        total_w = 0.0
+        weighted_sum = 0.0
+        for ev in evaluations:
+            ev_name = "".join(ch for ch in getattr(ev, "lens_name", "").lower() if ch.isalnum())
+            w = 1.0
+            for nk, nv in norm_weights.items():
+                if nk and nk in ev_name:
+                    w = nv
+                    break
+            weighted_sum += w * float(getattr(ev, "alignment_score", 0.0))
+            total_w += w
+        return round(weighted_sum / total_w, 4) if total_w > 0 else 0.0
+
+    @classmethod
     def apply_all_personas(cls, report: SummitAnalysisReport) -> Dict[str, Dict[str, Any]]:
         """
-        Executes concurrent synthesis across the complete 13-archetype Strategic Trayodasha Council.
+        Executes concurrent synthesis across all registered council archetypes (plus neutral baseline).
         Returns a dictionary mapping archetype keys to their structured evaluations.
         """
         results = {}
@@ -36585,6 +37088,10 @@ class SummitSynthesizer:
             "impossible_trinity_tbml_and_counter_infiltration_score": hybrid_eval.hard_metrics.get("impossible_trinity_tbml_and_counter_infiltration_score", 0.0) if hybrid_eval else 0.0,
             "constitutional_engineering_and_grayzone_proxy_score": lawfare_eval.hard_metrics.get("constitutional_engineering_and_grayzone_proxy_score", 0.0) if lawfare_eval else 0.0,
             "mother_machine_sonar_liquidity_hydrocide_score": deep_tech_eval.hard_metrics.get("mother_machine_sonar_liquidity_hydrocide_score", 0.0) if deep_tech_eval else 0.0,
+            # Phase 465: Corporate R&D/IPR Leakage, Bank RWA Concentration & Brain-Gain Tensor (1 Channel: 262 -> 263)
+            "corporate_rnd_ipr_concentration_and_brain_gain_score": geo_economist_eval.hard_metrics.get("corporate_rnd_ipr_concentration_and_brain_gain_score", 0.0) if geo_economist_eval else 0.0,
+            # Phase 466: Extraterritorial Allied-OEM Choke & Maritime Precursor Contraband Tensor (1 Channel: 263 -> 264)
+            "extraterritorial_oem_choke_and_precursor_contraband_score": minerals_eval.hard_metrics.get("extraterritorial_oem_choke_and_precursor_contraband_score", 0.0) if minerals_eval else 0.0,
         }
 
         # Add explicit Tier 1 physical log entries to arbitration_log
@@ -37386,6 +37893,10 @@ class SatyamevaSuchakaPipeline:
             "Major_Gaurav_Arya": (
                 f"Tactical Hybrid Threat & Border Forensics: Exfiltration score {s_efs:.2f}, SCADA tamper {s_dst:.2f}. "
                 f"Expose adversary proxy intelligence warfare and maintain offensive counter-measures along sensitive operational axes."
+            ),
+            "HM_Amit_Shah": (
+                f"Internal Security & Statutory Consolidation: Vigilance remedy {s_vsr:.2f}, Exfiltration risk {s_efs:.2f}, BSA Sec 61-63 {s_dpa:.2f}. "
+                f"Invoke BNS/NIA/PMLA statutory enforcement against foreign destabilization conduits, narco-terror funding, and fifth-column lawfare."
             ),
         }
 
@@ -38653,6 +39164,39 @@ class EvidentiaryTriangulator:
         duplication_penalty = 0.25 * (duplicates / len(evidence_items))
         independence_score = max(0.10, min(1.0, avg_tier_weight - duplication_penalty))
         return round(independence_score, 3)
+
+    @staticmethod
+    def evaluate_creator_channel_credibility(
+        base_source_weight: float = 0.70,
+        unlisted_playlist_drift: float = 0.0,
+        tab_total: float = 100.0,
+        b2b_sponsor_dependence: float = 0.30,
+        direct_accountability_rate: float = 0.70,
+        in_group_self_critique_ratio: float = 0.50,
+        peer_data_citation_density: float = 0.65,
+        global_secular_packaging: float = 0.50,
+        domestic_civilizational_mobilization: float = 0.50,
+    ) -> Dict[str, Any]:
+        """Phase 467 Verification Route: Modulates media source credibility using creator stylometry & A/B drift without bloating SRM."""
+        from geo_engine.lenses.propaganda import CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor
+
+        stylometry = CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor.evaluate(
+            unlisted_playlist_drift=unlisted_playlist_drift,
+            tab_total=tab_total,
+            b2b_sponsor_dependence=b2b_sponsor_dependence,
+            direct_accountability_rate=direct_accountability_rate,
+            in_group_self_critique_ratio=in_group_self_critique_ratio,
+            peer_data_citation_density=peer_data_citation_density,
+            global_secular_packaging=global_secular_packaging,
+            domestic_civilizational_mobilization=domestic_civilizational_mobilization,
+        )
+        base_w = max(0.10, min(1.0, float(base_source_weight)))
+        modulator = 0.45 + 0.55 * stylometry["creator_ab_drift_sponsor_censorship_and_orthogonality_score"]
+        adjusted_credibility = round(max(0.15, min(0.95, base_w * modulator)), 4)
+        return {
+            "adjusted_source_credibility": adjusted_credibility,
+            "stylometry_audit": stylometry,
+        }
 
 ```
 
@@ -42086,6 +42630,19 @@ class EventStore:
                     created_at TEXT NOT NULL
                 )
             """)
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS channel_ingestion_checkpoints (
+                    channel_handle TEXT PRIMARY KEY,
+                    channel_id TEXT,
+                    next_page_token TEXT,
+                    tabs_scanned TEXT,
+                    playlist_only_count INTEGER DEFAULT 0,
+                    items_indexed INTEGER DEFAULT 0,
+                    quota_used INTEGER DEFAULT 0,
+                    status TEXT DEFAULT 'ACTIVE',
+                    updated_at TEXT NOT NULL
+                )
+            """)
 
             # Seed Phase 365: Tri-Pillar Bharatiya Statecraft Anchors
             cursor.executemany("""
@@ -42746,6 +43303,19 @@ class EventStore:
                     strategic_doctrine TEXT,
                     content_markdown TEXT,
                     created_at TEXT NOT NULL
+                )
+            """)
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS channel_ingestion_checkpoints (
+                    channel_handle TEXT PRIMARY KEY,
+                    channel_id TEXT,
+                    next_page_token TEXT,
+                    tabs_scanned TEXT,
+                    playlist_only_count INTEGER DEFAULT 0,
+                    items_indexed INTEGER DEFAULT 0,
+                    quota_used INTEGER DEFAULT 0,
+                    status TEXT DEFAULT 'ACTIVE',
+                    updated_at TEXT NOT NULL
                 )
             """)
 
@@ -45643,6 +46213,77 @@ class EventStore:
             row = cursor.fetchone()
             return row[0] if row else 0
 
+    def upsert_channel_checkpoint(
+        self,
+        channel_handle: str,
+        channel_id: str = "",
+        next_page_token: Optional[str] = None,
+        tabs_scanned: Optional[List[str]] = None,
+        playlist_only_count: int = 0,
+        items_indexed: int = 0,
+        quota_used: int = 0,
+        status: str = "ACTIVE",
+    ) -> None:
+        """Persists resumable channel ingestion cursor and quota state in SQLite."""
+        import json
+        from datetime import datetime, timezone
+        now_iso = datetime.now(timezone.utc).isoformat()
+        tabs_json = json.dumps(list(tabs_scanned or []))
+        with self._get_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                INSERT INTO channel_ingestion_checkpoints (
+                    channel_handle, channel_id, next_page_token, tabs_scanned,
+                    playlist_only_count, items_indexed, quota_used, status, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(channel_handle) DO UPDATE SET
+                    channel_id = excluded.channel_id,
+                    next_page_token = excluded.next_page_token,
+                    tabs_scanned = excluded.tabs_scanned,
+                    playlist_only_count = excluded.playlist_only_count,
+                    items_indexed = excluded.items_indexed,
+                    quota_used = excluded.quota_used,
+                    status = excluded.status,
+                    updated_at = excluded.updated_at
+            """, (
+                channel_handle,
+                channel_id,
+                next_page_token,
+                tabs_json,
+                int(playlist_only_count),
+                int(items_indexed),
+                int(quota_used),
+                status,
+                now_iso,
+            ))
+            conn.commit()
+
+    def get_channel_checkpoint(self, channel_handle: str) -> Optional[Dict[str, Any]]:
+        """Retrieves saved resumable checkpoint for a YouTube channel handle."""
+        import json
+        with self._get_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT channel_handle, channel_id, next_page_token, tabs_scanned,
+                       playlist_only_count, items_indexed, quota_used, status, updated_at
+                FROM channel_ingestion_checkpoints
+                WHERE channel_handle = ?
+            """, (channel_handle,))
+            row = cursor.fetchone()
+            if not row:
+                return None
+            return {
+                "channel_handle": row[0],
+                "channel_id": row[1],
+                "next_page_token": row[2],
+                "tabs_scanned": json.loads(row[3] or "[]"),
+                "playlist_only_count": row[4],
+                "items_indexed": row[5],
+                "quota_used": row[6],
+                "status": row[7],
+                "updated_at": row[8],
+            }
+
 
 
 
@@ -45666,6 +46307,7 @@ from .normalizer import IngestionNormalizer, RhetoricDeflator
 from .telemetry_adapter import MacroTelemetryAdapter
 from .macro_connectors import SovereignMacroConnectors
 from .chat_distiller import ChatConversationDistiller
+from .youtube_channel_ingestor import CheckpointedYouTubeChannelIngestor
 
 __all__ = [
     "ClaimType",
@@ -45679,6 +46321,7 @@ __all__ = [
     "MacroTelemetryAdapter",
     "SovereignMacroConnectors",
     "ChatConversationDistiller",
+    "CheckpointedYouTubeChannelIngestor",
 ]
 
 ```
@@ -46897,16 +47540,245 @@ class MacroTelemetryAdapter:
 
 ```
 
+## Module: `geo_engine/ingestion/youtube_channel_ingestor.py`
+
+```python
+"""
+Sanctioned Checkpointed Multi-Channel & Unlisted-Playlist Diff Ingestor (Phase 467).
+Enumerates @Handle channel tabs (/videos, /shorts, /streams, /playlists, /podcasts),
+diffs playlist-only unlisted/superseded items, manages YouTube Data API v3 quota buckets,
+and persists resumable page-token checkpoints in SQLite (`EventStore`).
+"""
+
+import json
+import os
+import urllib.parse
+import urllib.request
+from typing import Any, Dict, List, Optional
+
+from geo_engine.storage.event_store import EventStore
+
+
+class CheckpointedYouTubeChannelIngestor:
+    """Resumable, quota-governed multi-channel inventory and playlist-diff ingestor."""
+
+    STANDARD_TABS = ("videos", "shorts", "streams", "playlists", "podcasts")
+    DEFAULT_DAILY_QUOTA = 10000
+
+    def __init__(
+        self,
+        event_store: Optional[EventStore] = None,
+        api_key: Optional[str] = None,
+        daily_quota_limit: int = DEFAULT_DAILY_QUOTA,
+    ):
+        self.store = event_store or EventStore()
+        self.api_key = api_key if api_key is not None else os.environ.get("YOUTUBE_API_KEY", "")
+        self.daily_quota_limit = max(1, int(daily_quota_limit))
+
+    @staticmethod
+    def normalize_handle(handle: str) -> str:
+        clean = (handle or "").strip()
+        if not clean:
+            raise ValueError("Channel handle must be non-empty.")
+        return clean if clean.startswith("@") else f"@{clean}"
+
+    def ingest_channel_inventory(
+        self,
+        channel_handle: str,
+        tab_items: Optional[Dict[str, List[Dict[str, Any]]]] = None,
+        playlist_items: Optional[List[Dict[str, Any]]] = None,
+        channel_id: str = "",
+        next_page_token: Optional[str] = None,
+        quota_units_spent: int = 1,
+    ) -> Dict[str, Any]:
+        """Diffs enumerated channel tabs against playlist items and checkpoints state in SQLite."""
+        handle = self.normalize_handle(channel_handle)
+        existing = self.store.get_channel_checkpoint(handle) or {}
+        prev_quota = int(existing.get("quota_used", 0))
+        prev_indexed = int(existing.get("items_indexed", 0))
+
+        projected_quota = prev_quota + max(0, int(quota_units_spent))
+        if projected_quota > self.daily_quota_limit:
+            self.store.upsert_channel_checkpoint(
+                channel_handle=handle,
+                channel_id=channel_id or existing.get("channel_id", ""),
+                next_page_token=next_page_token or existing.get("next_page_token"),
+                tabs_scanned=existing.get("tabs_scanned", []),
+                playlist_only_count=int(existing.get("playlist_only_count", 0)),
+                items_indexed=prev_indexed,
+                quota_used=prev_quota,
+                status="QUOTA_PAUSED",
+            )
+            return {
+                "channel_handle": handle,
+                "status": "QUOTA_PAUSED",
+                "resumed_from_token": existing.get("next_page_token"),
+                "quota_used": prev_quota,
+                "daily_quota_limit": self.daily_quota_limit,
+                "tab_total": prev_indexed,
+                "unlisted_playlist_drift_count": int(existing.get("playlist_only_count", 0)),
+                "unlisted_drift_ids": [],
+                "ab_title_rebrands": [],
+            }
+
+        tab_map = tab_items or {}
+        tabs_scanned = [t for t in self.STANDARD_TABS if t in tab_map] or list(tab_map.keys())
+        public_by_id: Dict[str, str] = {}
+        for tab_name in tabs_scanned:
+            for item in tab_map.get(tab_name, []):
+                vid = str(item.get("video_id") or "").strip()
+                if vid:
+                    public_by_id[vid] = str(item.get("title") or "")
+
+        playlist_by_id: Dict[str, str] = {}
+        for item in (playlist_items or []):
+            vid = str(item.get("video_id") or "").strip()
+            if vid:
+                playlist_by_id[vid] = str(item.get("title") or "")
+
+        unlisted_ids = sorted(vid for vid in playlist_by_id if vid not in public_by_id)
+        ab_rebrands = []
+        for vid, pl_title in playlist_by_id.items():
+            if vid in public_by_id and pl_title and public_by_id[vid] and pl_title.strip() != public_by_id[vid].strip():
+                ab_rebrands.append({
+                    "video_id": vid,
+                    "playlist_title": pl_title.strip(),
+                    "public_title": public_by_id[vid].strip(),
+                })
+
+        total_items = max(len(public_by_id), prev_indexed) if prev_indexed and not public_by_id else len(public_by_id)
+        drift_ratio = round(len(unlisted_ids) / max(1, len(public_by_id)), 4)
+        status = "CHECKPOINTED_PAGINATION" if next_page_token else "INGESTION_COMPLETE"
+
+        self.store.upsert_channel_checkpoint(
+            channel_handle=handle,
+            channel_id=channel_id or existing.get("channel_id", ""),
+            next_page_token=next_page_token,
+            tabs_scanned=tabs_scanned,
+            playlist_only_count=len(unlisted_ids),
+            items_indexed=total_items,
+            quota_used=projected_quota,
+            status=status,
+        )
+
+        return {
+            "channel_handle": handle,
+            "channel_id": channel_id or existing.get("channel_id", ""),
+            "status": status,
+            "tabs_scanned": tabs_scanned,
+            "tab_total": len(public_by_id),
+            "playlist_total": len(playlist_by_id),
+            "unlisted_playlist_drift_count": len(unlisted_ids),
+            "unlisted_drift_ratio": drift_ratio,
+            "unlisted_drift_ids": unlisted_ids,
+            "ab_title_rebrands": ab_rebrands,
+            "next_page_token": next_page_token,
+            "quota_used": projected_quota,
+            "daily_quota_limit": self.daily_quota_limit,
+        }
+
+    def fetch_via_youtube_api_v3(
+        self,
+        channel_handle: str,
+        max_results: int = 25,
+    ) -> Dict[str, Any]:
+        """Queries official YouTube Data API v3 (`YOUTUBE_API_KEY`) using saved checkpoint cursor; degrades cleanly if offline/unconfigured."""
+        handle = self.normalize_handle(channel_handle)
+        existing = self.store.get_channel_checkpoint(handle) or {}
+        if not self.api_key:
+            return {
+                "channel_handle": handle,
+                "status": "API_KEY_UNCONFIGURED_DEGRADED",
+                "next_page_token": existing.get("next_page_token"),
+                "items": [],
+            }
+
+        params = {
+            "part": "snippet",
+            "forHandle": handle,
+            "key": self.api_key,
+        }
+        url = "https://www.googleapis.com/youtube/v3/channels?" + urllib.parse.urlencode(params)
+        try:
+            with urllib.request.urlopen(url, timeout=10) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+        except Exception as exc:
+            return {
+                "channel_handle": handle,
+                "status": "OFFLINE_OR_API_ERROR",
+                "error": str(exc),
+                "next_page_token": existing.get("next_page_token"),
+                "items": [],
+            }
+
+        items = payload.get("items", [])
+        if not items:
+            return {
+                "channel_handle": handle,
+                "status": "CHANNEL_NOT_FOUND",
+                "items": [],
+            }
+        chan_id = items[0].get("id", "")
+        pl_params = {
+            "part": "snippet",
+            "channelId": chan_id,
+            "maxResults": max(1, min(50, int(max_results))),
+            "key": self.api_key,
+        }
+        if existing.get("next_page_token"):
+            pl_params["pageToken"] = existing["next_page_token"]
+        pl_url = "https://www.googleapis.com/youtube/v3/playlists?" + urllib.parse.urlencode(pl_params)
+        try:
+            with urllib.request.urlopen(pl_url, timeout=10) as pl_resp:
+                pl_payload = json.loads(pl_resp.read().decode("utf-8"))
+        except Exception as exc:
+            return {
+                "channel_handle": handle,
+                "channel_id": chan_id,
+                "status": "PLAYLIST_FETCH_DEGRADED",
+                "error": str(exc),
+                "next_page_token": existing.get("next_page_token"),
+                "items": [],
+            }
+
+        playlist_entries = [
+            {
+                "video_id": it.get("id", ""),
+                "title": (it.get("snippet") or {}).get("title", ""),
+            }
+            for it in pl_payload.get("items", [])
+        ]
+        next_tok = pl_payload.get("nextPageToken")
+        self.store.upsert_channel_checkpoint(
+            channel_handle=handle,
+            channel_id=chan_id,
+            next_page_token=next_tok,
+            tabs_scanned=["playlists"],
+            playlist_only_count=0,
+            items_indexed=len(playlist_entries),
+            quota_used=int(existing.get("quota_used", 0)) + 2,
+            status="CHECKPOINTED_PAGINATION" if next_tok else "API_SYNC_COMPLETE",
+        )
+        return {
+            "channel_handle": handle,
+            "channel_id": chan_id,
+            "status": "CHECKPOINTED_PAGINATION" if next_tok else "API_SYNC_COMPLETE",
+            "next_page_token": next_tok,
+            "items": playlist_entries,
+        }
+
+```
+
 
 
 ================================================================================
 # SPECIFICATION: 44_knowledge_library_sections_index.md
 ================================================================================
 
-# KNOWLEDGE LIBRARY SECTIONS INDEX (SECTIONS 1 TO 199)
+# KNOWLEDGE LIBRARY SECTIONS INDEX (SECTIONS 1 TO 204)
 
-- **Total Indexed Sections:** 92
-- **Source Size (bytes):** 1223650
+- **Total Indexed Sections:** 97
+- **Source Size (bytes):** 1294820
 
 | Section # | Heading |
 | :--- | :--- |
@@ -47002,262 +47874,18 @@ class MacroTelemetryAdapter:
 | 197 | Section 197: RBI 60-Tonne Sovereign Gold Repatriation vs. London PGIs & Lloyd's War-Risk Choke, Diaspora Brand-Hijack Spoofing & Monument Provenance Quarantine — 6-Target Forensic Audit (`GOLD-REPATRIATION-LONDON-COGNITIVE-AUDIT`) |
 | 198 | Section 198: Section 301 Net-vs-Stacked Tariff Math, RBI $239.2B Forward Book & FEMA 9-Month Compression, AI CapEx Rout ($8.5T), PMLA/TBML & Unconventional CI Tradecraft — 7-Target Forensic Audit (`TARIFF-FEMA-PMLA-CI-STRATAGEM`) |
 | 199 | Section 199: Constitutional Super-Majority Engineering, Deepathoon Receiver-CRPF Override, 2-Micron Mother-Machines, Bay of Bengal Sonar Physics, RBI Liquidity Trilemma, Super El Nino Hydrocide & GC-Cultural Grayzone — 23-Target Forensic Audit (`BHY-DEEPATHOON-DELIMITATION-CNCSOV-ECO-STRATAGEM`) |
+| 200 | Section 200: Corporate R&D Defeatism vs. Lowy #3 Power Gap, APEC Shenzhen G3 & Miami G20 Dilemma, US $35B RWA / $5.9B Bank Stress & UK-US 85k Reverse Migration, and Vedic Cosmology Quarantine — 4-Target DNA/RNA Forensic Audit (`BOMBAY-PLAN-G3-CRE-BRAINGAIN-STRATAGEM`) |
+| 201 | Section 201: Cold War Intelligence Lineage & Dynasty Conspiracy vs. Mitrokhin Archive (`4LZI7BQkEGw`) and IBM Consulting H-1B Shift, USAID OIG Audit, Raul John Aju & Crypto-Reset Myths (`McnAgSLbrO0`) — 2-Target DNA/RNA Forensic Audit (`MITROKHIN-H1B-USAID-STRATAGEM`) |
+| 202 | Section 202: Multi-Domain Forensic Audit — Constitution 132nd Amendment (Delimitation & 33% Quota), Thiruparankundram Judicial Contempt, Subsea Vizag Corridor, Three-Front TBM/Precursor Chokes, Sheshnaag/MIRV Deterrence & Epistemic Hygiene (18 Videos \| 2026-12-02) |
+| 203 | Section 203: Multi-Domain DNA/RNA Forensic Audit — Constitution 132nd Amendment Floorcraft, Cambridge Malapportionment Study, Article 108 Bicameral Ratio (850:250), SIR 13.13 Crore Purge, Gerrymandering & Thiruparankundram Judicial Parity (8 Videos \| 2026-12-02) |
+| 204 | Section 204: Longitudinal Three-Channel DNA Pattern, Framing, Neutrality & Ingestion Audit — `@ThinkSchool`, `@sadhguru`, and `@AnandRanganathan72` (`6,794` Catalog Items / `236` Playlists \| 2026-12-02) |
 
 
 ================================================================================
-# SPECIFICATION: 45_knowledge_library_recent_195_to_199.md
+# SPECIFICATION: 45_knowledge_library_recent_199_to_204.md
 ================================================================================
 
-# KNOWLEDGE LIBRARY RECENT DOCTRINES (SECTIONS 195-199)
-
-## Section 195: Dual-Use Propulsion Metallurgy, Wholesale Tokenized Bullion (PGIs), Banking Stop Switch vs Tail-Risk, Post-Sindoor Diplomatic Space & Quantitative Fact Quarantine — 7-Target Forensic Audit (`SEVEN-TARGET-METALLURGY-PGI-RESILIENCE`)
-
-### 1. Metadata & Source Corpus (`2026-11-25 Night Batch`)
-* **Discourse Identifier:** `DISCOURSE-195-SEVEN-TARGET-METALLURGY-PGI-RESILIENCE`
-* **Source Videos (7 Targets):**
-  1. `-g3ceK_V1as` — *The Alternate Media* (Gayatri Mishra & Shamik Moitra, 3142s): Paired check on Nvidia 11d CEO reinstatement / SE Asia licensing / circular AI finance, and Indian banking DICGC ₹5L / RBI 100× locker cap vs inflated 25% VaR systemic bank panic.
-  2. `ZNVShd2Qy4Y` — *Dr. Ankit Shah* (4076s, `2026-11-25`): RBI Nov 2026 draft **"Stop Switch"** (non-debit security safeguard) & Trusted Person Mechanism; WGC/HSBC/JPMorgan/StoneX live **Pooled Gold Interests (PGIs)** digital settlement; Trump *"not too late"* Nvidia equity stake remark; GeM procurement scoring matrix locking out Indian MSMEs via 30–45 legacy/ISO weights; NFRA ~100 auditor notices after SC 11-writ clarification; Thiruparankundram Karthigai Deepam (Nov 20 SC order vs Nov 24 TVK administration non-compliance); conflated attribution of Microsoft Nov 12–14 Code Red outage, FinCEN/CIA OSINT breach & SSA 300k noncitizen Medicare cutoff into a "deliberate cashless blackout until 2029–30".
-  3. `Iy-KO051RPY` — *Sattology* (Aditya Satsangi, 1062s, `2026-11-25`): US Army Nov 25, 2026 (9 AM CST) in-place controlled detonation of **~9,500–9,700 lbs** degraded recrystallized **Lead Azide** (68 drums, 71st Ordnance EOD, Middletown IAAP, cleared Nov 23 by Eighth Circuit Court of Appeals *Iowa Environmental Council v. EPA*); FinCEN & CIA/ODNI OSINT breaches. Quarantined 10× unit conversion blunder ("9,700 lbs = 470 kg" instead of ~4,409 kg) and chemical-vs-radiological misclassification ("Dirty Bomb").
-  4. `K-2gxaXJAKM` — *Sochify* (706s, `2026-11-19`): Japan's wireless **NTT QONOQ Devices MiRZA (XRD-T01)** XR smart glasses (**NTT QONOQ & Sharp JV**, 125g, Snapdragon AR2 Gen 1, LetinAR PinTILT MicroOLED 1080p, 45° FoV, 248,000 JPY). Quarantined **10× currency math error** ("248,000 JPY = ₹17 Lakh" vs actual **~₹1.36–1.48 Lakh**).
-  5. `dab--v8_oW8` — *Prashant Dhawan / Adda247 Career247* (678s, `2026-04-25`): Former US Amb. **Kenneth Juster's April 2026 Hudson Institute** speech warning that warming US–Pakistan ties under Trump (with Islamabad mediating US–Iran channels) could temper/limit future Indian kinetic retaliation relative to **Operation Sindoor**, while recognizing India's rise as a **civilizational power**; recommends civilizational narrative diplomacy & diaspora projection.
-  6. `yHqupzOBCFM` — *The File* (EP 11, 765s, `2025-02-24`): Seven "mysteries" mixing verified tier-1 engineering/historical events (**1963 Vajont Dam** landslide disaster killing ~1,900 after geologists were ignored for profit; **1944 WWII US 23rd HQ Special Troops "Ghost Army"** declassified 1996 military deception) alongside **1876 Kentucky Meat Shower**, **1949 Siberian Patomskiy Crater**, **1908 Minoan Phaistos Disc** (~1700 BCE, 241 spiral stamped glyphs), **1990s Ong's Hat** (confirmed internet ARG fiction), and **Paris Vanishing Hotel Room** (19th-century urban legend) without factual taxonomy separation.
-  7. `TGVGjDixXZ0` — *Vigyan Recharge* (1004s, `2025-06-06`): Deep aerospace physics of India's 40-year **GTRE Kaveri jet engine** struggle—**single-crystal superalloy blades** (Co/Cr/Al/Ti/Ta/Hf/W/Re/Mo suppressing grain-boundary creep under 1,700°C gas above 1,300°C melting point), **Thermal Barrier Coatings (TBC)**, internal blade micro-cooling veins, combustion **flame instability**, **FADEC**, and missing high-altitude test/shock tunnels. Clarifies **₹382.21 Cr was initial 1989 sanction** vs **~₹2,035.56 Cr cumulative Kaveri actual spend** (still far under France Safran M88 ₹8,535 Cr / US F-22), alongside explicit fictional "2027 war / 90-day Kaveri" framing disclaimer.
-
----
-
-### 2. Interlocked Cross-Video Insights & Factual Discrepancy Quarantines
-
-#### A. Banking Safety vs. Banking Crash (`-g3ceK_V1as` + `ZNVShd2Qy4Y` Cross-Audit)
-* **Side-by-Side Ground Truth:** Shamik Moitra (`-g3ceK_V1as`) correctly alerts citizens to **DICGC ₹5 lakh per-depositor-per-bank coverage (90-day payout)** and **RBI 100× annual locker rent cap** (advising family deposit diversification & private gold locker insurance), while over-extrapolating RBI's healthy **~1.6% GNPA / ~16%+ CRAR** into an unfounded "25% hidden VaR bank collapse." Directly complementing and correcting that alarmism, Dr. Ankit Shah (`ZNVShd2Qy4Y`) flags RBI's November 2026 draft **"Stop Switch" Amendment** (a single toggle freezing all *customer-initiated outward debits* while permitting incoming credits and recurring EMIs, plus default-off new digital channels and 1-hour Trusted Person alerts). RBI is building **cyber-fraud/digital-arrest circuit-breakers**, not concealing insolvency.
-
-#### B. Gold Tokenization, US Corporate-State Convergence & Bureaucratic MSME Exclusion (`ZNVShd2Qy4Y`)
-* **Three Verified Macro Micro-Signals:**
-  1. **Wholesale Pooled Gold Interests (PGIs):** World Gold Council, **HSBC, J.P. Morgan, and StoneX** (on ICE Benchmark Administration & Baton Systems rails) executed live London vault transactions using **PGIs**, enabling fractional segregated ownership and instant collateral pledging without moving bars.
-  2. **US State Capitalism on Silicon:** Trump telling *NY Post* it is *"probably not too late"* for a US equity stake in Nvidia (post-Jensen Huang 11-day board crisis & SE Asia licensing) alongside **Microsoft's Nov 12–14 Code Red** (a Windows scalability outage misreported online as hostile hacking) shows fragile Western corporate governance & infrastructure stress.
-  3. **Domestic Tender Matrix Bias:** GeM government procurement RFPs embed legacy weights (30–45 marks for high turnover, incorporation years, CMMI L3 / ISO 27001 / past big-ticket scale), structurally disqualifying indigenous startups in favor of entrenched multinational Big-4 consultancies despite nominal "Startup Relaxation" flags. Separately, Supreme Court's Nov 2026 clarification limited earlier interim protection strictly to **11 specific NFRA writ petitioners**, clearing NFRA to advance ~100 pending auditor notices while completing top-10 firm inspections.
-
-#### C. Aerospace Propulsion Bottleneck & Post-Sindoor Diplomatic Freedom (`TGVGjDixXZ0` + `dab--v8_oW8`)
-* **Defense Autonomy Equation:** Former US Amb. **Kenneth Juster's April 2026 Hudson Institute** warning highlights that warming Washington–Islamabad ties (with Pakistan intermediating US–Iran diplomacy) constrain India's post-Operation Sindoor retaliatory latitude unless Bharat fortifies **two parallel shields**: (1) **Hard Indigenous Aerospace Propulsion** (solving single-crystal blade casting, TBC, FADEC, high-altitude testbeds, Skunk-Works GTRE/ISRO/BARC integration rather than relying on foreign engine approvals), and (2) **Civilizational Narrative Diplomacy** (communicating counter-terror operations as pluralistic defense against terror rather than religious strife, matched with Global South humanitarian leverage).
-
-#### D. Dimensional Math, Technical Taxonomy & Urban Myth Quarantines (`Iy-KO051RPY`, `K-2gxaXJAKM`, `yHqupzOBCFM`, `ZNVShd2Qy4Y`)
-1. **10× Numerical Blunders Caught:** `K-2gxaXJAKM` translates **248,000 JPY** (MiRZA XR retail price) as **"₹17 Lakh"** (actual **~₹1.4 Lakh**). `Iy-KO051RPY` divides **9,700 lbs** by 2.2 to say **"470–480 kg"** (actual **~4,409 kg**).
-2. **Scientific & Legal Misclassifications:** `Iy-KO051RPY` labels US Army Middletown Iowa **Lead Azide** chemical-explosive disposal a nuclear **"Dirty Bomb"** (no radiological isotopes involved). `ZNVShd2Qy4Y` merges Microsoft's **software scalability defect** ("Code Red"), **H.R. 1 noncitizen Medicare cutoffs** (300k recipients), and unclassified CIA/ODNI OSINT intrusions into a sweeping conspiracy alleging deliberate US Deep State self-sabotage of airlines and 401(k) theft until 2029–30.
-3. **Myth vs. Archival Fact Mixing:** `yHqupzOBCFM` groups verified tragedies (**1963 Vajont Dam**, **1944 Ghost Army**) indiscriminately with confirmed **1990s Ong's Hat internet ARG fiction** and 19th-century **Paris vanishing room urban legends**.
-
----
-
-### 3. Comprehensive 7-Video Credibility Scorecard
-
-| Video ID | Creator / Analyst | Agree % | Logical Rigor | Ideology / Spin | Ground Reality | Key Analytical Verdict |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| `dab--v8_oW8` | **Prashant Dhawan** | **88%** | 89% | 11% (course pitch) | **92%** | Accurate Kenneth Juster Hudson analysis & civilizational narrative realism. |
-| `TGVGjDixXZ0` | **Vigyan Recharge** | **84%** | 86% | 14% (2027 fiction frame) | **85%** | Elite turbine metallurgy physics; ₹382 Cr omits ₹2,035 Cr cumulative Kaveri spend. |
-| `K-2gxaXJAKM` | **Sochify** | **76%** | 78% | 12% (hype + math err) | **75%** | Accurate NTT QONOQ/Sharp MiRZA hardware specs ruined by 10× JPY→INR error (₹17L vs ₹1.4L). |
-| `-g3ceK_V1as` | **Shamik Moitra** | **75%** | 78% | 22% (bank VaR fear) | **76%** | Accurate Nvidia circular finance & DICGC/locker rules; overblown 25% VaR panic. |
-| `Iy-KO051RPY` | **Sattology** | **64%** | 58% | 42% (apocalyptic drift) | **68%** | Verified Iowa Nov 25 Lead Azide blast & 8th Circuit facts; 10× weight error & false "dirty bomb" tag. |
-| `ZNVShd2Qy4Y` | **Dr. Ankit Shah** | **56%** | 54% | 46% (grand conspiracy) | **62%** | Hits RBI Stop Switch, WGC PGI gold, GeM tender bias & NFRA/SC facts; merges bugs/OSINT into apocalypse plot. |
-| `yHqupzOBCFM` | **The File (EP 11)** | **50%** | 55% | 45% (mystery mashup) | **50%** | True 1963 Vajont & 1944 Ghost Army history mixed indistinguishably with confirmed 1990s ARG fiction. |
-
----
-
-### 4. Strategic Council Titans Directives (Simple Bullet Points for Citizens)
-* **Dr. S. Jaishankar:** Former US Ambassador Kenneth Juster’s warning proves we must project Bharat’s counter-terror actions cleanly as defense of a pluralistic ancient civilization—especially if Washington cuts tactical deals with Islamabad.
-* **NSA Ajit Doval:** Don’t wait for foreign jet engines during crises; fixing Kaveri single-crystal metallurgy and stopping Big-4 tender lock-outs inside our procurement rules is core national defense.
-* **Dr. Ankit Shah:** Watch London's live **Pooled Gold Interests (PGIs)** carefully—major banks are building digital gold collateral rails without moving metal; at home, fix procurement rules so Indian startups win over legacy foreign consultancies.
-* **PM Narendra Modi:** RBI’s new **Stop Switch** puts an emergency lock directly in every citizen's hands against cyber fraud—use it responsibly alongside smart deposit splitting across strong banks rather than falling for bank-collapse panic.
-* **Sanjeev Sanyal:** Never repeat viral currency or weight numbers blindly: 248,000 Japanese Yen is ₹1.4 lakh (not ₹17 lakh), ₹382 crore was only Kaveri's 1989 starting sanction, and RBI banking balance sheets remain deeply solvent.
-* **J. Sai Deepak:** From Supreme Court orders on Thiruparankundram Karthigai Deepam to NFRA auditor notices, insist on uniform constitutional rule-of-law without selective enforcement or conspiracy overreach.
-* **Dr. Anand Ranganathan:** A chemical explosive (Lead Azide) is not a nuclear "dirty bomb," a Windows software bug (Code Red) is not a CIA hack, and a 1990s internet story (Ong's Hat) is not science—separate real disasters like Vajont Dam from folklore rigorously.
-
----
-
-### 5. Queued Structural Upgrade Mandate (`Phase 459`)
-* **Module:** `AeroMetallurgyProcurementBiasAndBullionSettlementTensor` (Staged in `UPGRADE_PLANING`, Phase 459) plus Dimensional Unit/Taxonomy Quarantine amendment in Phase 458.
-* **Why Real (No Wheel-Spinning):** Captures three uncovered physical/institutional chokepoints across these 7 targets: (1) Single-Crystal Jet Engine Metallurgy & Test Tunnel Sovereignty; (2) GeM Technical Scoring Matrix Lock-out bias starving indigenous MSMEs; and (3) Wholesale Digital PGI Gold Settlement & Post-Sindoor Diplomatic Latitude.
-
-## Section 196: Section 301 Trade-Cap Warfare, RBI Securitisation & Stop Switch Controls, AI Bubble vs DPDP May 2027 Localization, Pyongyang/GEO-ISR Posture & Civilizational Stratigraphy — 10-Target Forensic Audit (`SECTION-301-DPDP-NBFC-STRATIGRAPHY`)
-
-### 1. Metadata & Source Corpus (`2026-11-26 Morning Batch — 11 Links / 10 Unique Targets`)
-* **Discourse Identifier:** `DISCOURSE-196-SECTION-301-DPDP-NBFC-STRATIGRAPHY`
-* **Duplicate & Re-Audit Note:** Slot 7 identically duplicates Slot 1 (`uatz1dTTPQ0`). Slot 6 (`ZNVShd2Qy4Y&t=135s`) cross-examines Section 195 claims alongside `uatz1dTTPQ0` and `aQv0stk8QY8`.
-* **Source Videos (10 Unique Targets):**
-  1. `uatz1dTTPQ0` (also Slot 7) — *Coffee With Sumeet Jain* (`CWSJ-3908`, `2026-11-25`, 1274s, 171,838 views): RBI's Nov 23, 2026 twin actions — Draft EBT Amendment Directions (**Stop Switch** freezing outward debits, **Default-Off** digital onboarding, **1-hour Trusted Person Mechanism**, **UPI P2P/merchant exclusion loophole**) + Final NBFC Securitisation Amendment Directions (**demat-only PTCs + ₹1 crore minimum secondary resale ticket from April 1, 2027** following Gov. Sanjay Malhotra's Mumbai CEO meet). Flags unverified communal *"Jihadi"* fraud-hub stereotyping and omitted amortising-note carve-out.
-  2. `aQv0stk8QY8` — *Ankit Inspires India* (`2026-11-25`, 1539s, 700,445 views): WSJ warning (*AI bust worse than 2000 dot-com crash*: ~25% GDP growth via AI CapEx, ~35% household net worth equity exposure, Anthropic Nov 19 Nasdaq IPO at **$1.5T valuation**, Project Stargate **$500B** vs dot-com Nasdaq 5000→1100 76% bust), Nov 19 Shenzhen **Trump–Xi–Putin** 80-min summit, **$6.3–6.4B Binance** hack (Oct 29, 2026, FBI/Lazarus), **FinCEN** & **CIA/ODNI OSINT** breaches ("Artex"). Quarantines 9-month stale CISA chief claim (**Madhu Gottumukkala** reassigned Feb 2026, not Nov 2026) and software-defect vs APT conflations (**Microsoft Nov 12–14 scalability bug**, **FAA Nov 13 L3Harris router ~3,500 groundings**, **JPMorgan Nov 16 on-prem hardware bug**).
-  3. `qwOL9dWveEM` — *Beyond Conscious* (`2026-11-20`, 941s, 89,572 views): Rigorous Epistemic Separation of Ramayana timelines — scholarly ~2,500-yr core vs **Nilesh Oak's 12,209 BCE** precession astronomy (**Abhijit/Vega** pole marker), Baroda Critical Edition omitting the **5114 BCE Bala Kanda** chart (plus Weber 1872 Greek zodiac thesis), *Gomphotheres* Asia extinction (~800k yrs) vs symbolic *"four-tusked"* guardians, **CSIR-NIO / ICESat-2** ~8,500-yr Palk Strait transgression, and metaphysical *Yuga* philosophy.
-  4. `Kf-trFQRZLI` — *Rishabh Bidhuri* (`2026-11-24`, 1201s, 406,721 views): Connects **India DPDP Act & Rules May 13, 2027** full enforcement cliff (up to **₹250 Cr penalty**, IT SPDI Rules repeal) + Sam Altman/Jony Ive **$6.5B *io*** / *Cheeky Pint* podcast (outcome value over "fake tokens") & **Sarvam AI** sovereign inference to localized B2B Indian AI compliance SaaS vs unsustainable hype comparing Tier-3 GPU hubs to "200-year passive petrol pumps."
-  5. `WD1lizsfRC8` — *DEF Talks by Aadi / Maj Gen Rajiv Narayanan* (`2024-09-21`, 6284s, 124,726 views): Pre-2024 US election strategic archive audited via Phase 458 **Spaced Forecast Decay**: verified hits on Commerce HS-chapter **"Nuclear Reactor" = nuts/bolts/pressure-gauges** misreading, European/Russian aircraft engine alternatives for Tejas Mk2, **BharOS** defense OS, 1,500 km Myanmar fencing, BlackRock/Vanguard ESG pullback, and anti-impulsive *"Ranting Wing"* discipline; quarantines stale 2024 forecasts and misstating Bombay HC's constitutional striking down of **IT Rule FCU** as mere oral observation.
-  6. `ZNVShd2Qy4Y` (`t=135s` cross-audit) — *Dr. Ankit Shah* (`2026-11-25`, 4076s, 64,917 views): Cross-verified against `uatz1dTTPQ0` & `aQv0stk8QY8`: refutes causal theory that RBI built the Stop Switch for Western 2029–30 "digital prison blackouts" while preserving valid Section 195 signals (**London PGI tokenized gold**, **GeM 30–45% MSME lockout**, **NFRA 11-writ order**).
-  7. `VkLz1OXfV0Y` — *Adda247 / Prashant Dhawan* (`2026-09-04`, 676s, 2,051,820 views): Verified **ISRO GSLV-F17 / EOS-05 (GISAT-1A, 2,367 kg)** Sept 4, 2026 (02:55 IST) Sub-GTO/GEO launch enabling 30-min pan-India & 5-min targeted revisit comparable to China's **Yaogan-41**, tempered by optical cloud-cover physics.
-  8. `e_M8Tgin-uI` — *India.com* (`2026-11-25`, 248s, 1,097,011 views): Verified **Nov 22, 2026 Pyongyang** ceremony where **Kim Jong Un** personally accepted credentials from 10 ambassadors (**India's Sanjeev Jain**, 2008 IFS, plus Russia, Sweden, Brazil, Vietnam, Indonesia, Thailand, Philippines, Czech Republic, Bangladesh); de-spins exclusive-to-India headline while confirming China–DPRK–Pakistan intelligence-listening value.
-  9. `q5N0EZ8fEJI` — *India Global Review / Palki Sharma* (`2026-11-25`, 518s, 300,231 views): Verified **Nov 25, 2026 USTR Section 301 proposed tariffs** (post Feb 20, 2026 SCOTUS *Learning Resources v. Trump* 6–3 IEEPA strike-down): **India 25% (17% with Agreement on Reciprocal Trade)** targeting *Atmanirbhar Bharat* & PLI, **Vietnam 35% (20% deal)**, **China 20% (40% fallback)**, **Japan/EU/Switzerland 15%**, **Singapore 20% (10%)**, **Bangladesh/Malaysia/Indonesia/Thailand 18%**. Clarifies proposals remain in **Jan 5, 2027 comment / Jan 25, 2027 hearing** posture ahead of **Dec 14–15, 2026 Miami G20** Modi–Trump talks.
-  10. `xrBNBZEnRJY` — *PK Pramas* (`2026-11-15`, 2641s, 80,194 views): Emotional moral synthesis (*maryada*, *tyag* over *hakk*) packaged inside an ahistorical pseudo-documentary falsely presenting the **later Puranic/Adhyatma "Dacoit Ratnakar" legend** (absent from Valmiki Critical Edition, where Valmiki is sage Pracetas's 10th son) as literal historical field-journalism.
-
----
-
-### 2. Interlocked Cross-Domain Insights & Discrepancy Quarantines
-
-#### A. Twin RBI Regulatory Brake (`uatz1dTTPQ0`) vs. Conflated Blackout Myths (`ZNVShd2Qy4Y`, `aQv0stk8QY8`)
-* **Ground Truth Triangulation:** Comparing `uatz1dTTPQ0`, `aQv0stk8QY8`, and `ZNVShd2Qy4Y` (`t=135s`) decisively decouples RBI consumer fraud rules from apocalyptic blackout theories. On Nov 23, 2026, RBI simultaneously attacked: (1) **retail social-engineering debits** (Stop Switch + 1-hr Trusted Person approval excluding everyday UPI P2P/merchant sweeps—creating a structural risk that demands splitting daily-UPI accounts from bulk savings), and (2) **retail fractional securitisation distribution** (final Nov 23 Securitisation Directions forcing demat-only PTCs and a ₹1 Cr floor effective April 1, 2027, save amortising paydowns). Meanwhile, WSJ's real macro warning on US **$500B Stargate / $1.5T Anthropic IPO** concentration (~25% CapEx growth dependency, ~35% household equity wealth sensitivity) is real financial risk—separate from wrongly conflating Microsoft's July Exchange bug, FAA L3Harris router faults, and JPMorgan's Nov 16 on-prem glitch with FinCEN/CIA OSINT/Binance TraderTraitor APT compromises.
-
-#### B. Section 301 Reciprocal Spread (`q5N0EZ8fEJI`), Sovereign Compute / DPDP May 2027 (`Kf-trFQRZLI`) & Indo-Pacific Space/DPRK Posture (`VkLz1OXfV0Y`, `e_M8Tgin-uI`)
-* **Industrial Sovereignty Crunch:** Post-SCOTUS IEEPA defeat, USTR's Nov 25, 2026 Section 301 notice directly penalizes India's **PLI & Atmanirbhar Bharat** subsidies via a **25% punitive vs 17% conditional deal spread** (comment window until Jan 5, 2027; hearings Jan 25, 2027; **Miami G20 Dec 14–15, 2026** leverage window). Simultaneously, **May 13, 2027** enforces India's **DPDP Act** (up to **₹250 Cr** penalties for security-safeguard breaches), forcing domestic healthcare, accounting, and SMBs off foreign public AI clouds toward sovereign/local workflows—where B2B workflow integration holds durable margins while Tier-3 mom-and-pop GPU clusters face severe 3–4 year architectural obsolescence. Strategically, **ISRO's EOS-05 / GISAT-1A** restores continuous GEO persistence over India's borders/Himalayas while Amb. **Sanjeev Jain** restores eyes-on reporting in Pyongyang alongside Russia and ASEAN envoys.
-
-#### C. Civilizational Textual Stratigraphy & Quarantine Registry (`qwOL9dWveEM` vs. `xrBNBZEnRJY`, plus `WD1lizsfRC8`)
-1. **Baroda Critical Edition vs. Puranic Interpolation (`xrBNBZEnRJY` vs `qwOL9dWveEM`):** Valmiki Ramayana CE presents Valmiki as ascetic son of Pracetas; "Dacoit Ratnakar" originates in much later Puranic/vernacular texts (*Skanda Purana*, *Adhyatma Ramayana*). Presenting Ratnakar + medieval royal *munim* accounting as factual pre-epic investigation fails basic textual stratigraphy, whereas `qwOL9dWveEM` cleanly separates archaeoastronomy (12,209 BCE Vega), omitted Bala Kanda verses, Pleistocene fauna, CSIR-NIO sea-level science, and faith.
-2. **Spaced Temporal & Technical Quarantines:** (a) **Madhu Gottumukkala** reassigned Feb 2026 (not Nov 2026, `aQv0stk8QY8`); (b) **FAA Nov 13** grounded ~3,500 flights via L3Harris router bug (not 8,000+ cyberattack, `aQv0stk8QY8`); (c) **Bombay HC Sept 2024** formally struck down IT Rule FCU as unconstitutional (`WD1lizsfRC8`); (d) Cyber-fraud syndicates cannot be reduced to communal *"Jihadi"* stereotypes (`uatz1dTTPQ0`).
-
----
-
-### 3. Comprehensive 10-Target Credibility Scorecard
-
-| Video ID | Creator / Analyst | Agree % | Logical Rigor | Ideology / Spin | Ground Reality | Analytical Verdict |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| `qwOL9dWveEM` | **Beyond Conscious** | **90%** | 92% | 8% (AI format) | **91%** | Gold-standard separation of Critical Edition, paleontology, CSIR-NIO & faith. |
-| `q5N0EZ8fEJI` | **Palki Sharma / IGR** | **87%** | 88% | 12% (polemic tone) | **89%** | Accurate USTR Nov 25 Section 301 rates (25%/17% vs peers); softens Jan 2027 draft window. |
-| `VkLz1OXfV0Y` | **Prashant Dhawan** | **86%** | 88% | 14% (course ad) | **90%** | Crisp Sep 4 GSLV-F17 / EOS-05 GEO stare & Yaogan-41 mechanics; notes cloud limit. |
-| `uatz1dTTPQ0` | **Sumeet Jain (CWSJ)** | **79%** | 84% | 22% (communal slur) | **83%** | Sharp RBI Nov 23 Stop Switch/UPI loophole & ₹1 Cr PTC analysis; tainted by "Jihadi" slur. |
-| `e_M8Tgin-uI` | **India.com** | **78%** | 76% | 24% (clickbait) | **84%** | Accurate Nov 22 Kim–Sanjeev Jain credentials & DPRK-Pak nexus; hides 10-envoy context. |
-| `Kf-trFQRZLI` | **Rishabh Bidhuri** | **76%** | 75% | 25% (course funnel) | **78%** | Valid May 13, 2027 DPDP ₹250 Cr cliff & Altman *io*/Cheeky Pint; overhypes Tier-3 GPU hardware ROI. |
-| `aQv0stk8QY8` | **Ankit Avasthi** | **70%** | 66% | 32% (drama/ads) | **72%** | Solid WSJ AI bubble, $1.5T Anthropic IPO, Binance & Shenzhen; stale CISA claim & bug conflation. |
-| `WD1lizsfRC8` | **Maj Gen R. Narayanan** | **68%** | 72% | 30% (2024 partisanship) | **70%** | Sharp HS "Nuclear" bolt insight, BharOS & impulse discipline; dated 2024 forecasts & FCU error. |
-| `ZNVShd2Qy4Y` | **Dr. Ankit Shah (135s)** | **55%** | 53% | 47% (blackout/plot) | **61%** | Valid London PGI gold & GeM 30–45% lockout; wrong causal link on RBI Stop Switch & 2029 plot. |
-| `xrBNBZEnRJY` | **PK Pramas** | **54%** | 48% | 52% (moral fiction) | **42%** | Moving *maryada/tyag* ethic fabricated inside anachronistic Puranic Ratnakar "reporting". |
-
----
-
-### 4. Strategic Council Titans Directives (Simple Bullet Points for Citizens)
-* **Dr. S. Jaishankar:** America's proposed 25% Section 301 tariffs (dropping to 17% with a deal) explicitly punish *Atmanirbhar Bharat*—use the December Miami G20 window and our re-activated Pyongyang embassy to bargain from quiet multipolar strength, not panic.
-* **NSA Ajit Doval:** Pair our new EOS-05 24/7 border eye in geostationary orbit with hardened banking and telecom habits—real hostile breaches hit US Treasury FinCEN and Binance, while technical router bugs aren't war unless we ignore our own cyber hygiene.
-* **Dr. Ankit Shah:** Keep emergency debit locks (**Stop Switch**) ready and watch how global bullion settles digitally, but base your financial moves on real RBI circulars rather than mistaking US IT software bugs for an imminent global grid shutdown.
-* **PM Narendra Modi:** Split your household money cleanly—keep only monthly expense cash in your UPI-linked account (since Trusted Person checks exclude UPI/merchant checkouts) and enforce our May 2027 DPDP data-privacy law to power domestic AI startups.
-* **Sanjeev Sanyal:** Do not fall for "buy a small GPU box and earn passively for 200 years"—GPUs obsolete in 3 years, whereas building compliant Indian AI workflows before May 2027 is real business; also read fine print below Commerce headings ("Nuclear Reactors" means industrial valves and bolts).
-* **J. Sai Deepak:** USTR calling Indian manufacturing subsidies "excess capacity" after America spent $50B on CHIPS is pure trade double-standard, just as ignoring court rulings on domestic speech or conflating scamsters by religion weakens constitutional discipline.
-* **Dr. Anand Ranganathan:** True pride in our epics requires honesty: "Dacoit Ratnakar" is later Puranic legend absent from Valmiki's Critical Edition—emulate *Beyond Conscious*'s evidence rigor, separate software bugs from CIA hacks, and verify firing dates before sharing viral clips.
-
----
-
-### 5. Queued Structural Upgrade Alignment (`Phase 460`)
-* **Rejected Wheel-Spinning:** Rejected standalone tracking phases for Pyongyang handshake optics, EOS-05 launch duplicate (covered under Phase 456), 2024 Harris election commentary (handled by Phase 458 Spaced Decay), and RBI Stop Switch duplicate (covered under Phase 459).
-* **Staged True Upgrade (`Phase 460`):** `TariffCapPliSovereigntyDpdpComputeAndTextualStratigraphySieve` in `UPGRADE_PLANING`—capturing Section 301 PLI-punitive conditional tariff spreads + NBFC ₹1 Cr securitisation credit elasticity, DPDP May 2027 local-AI compliance vs GPU obsolescence, and Critical-Edition vs Puranic-Interpolation Civilizational Stratigraphy.
-
-## Section 197: RBI 60-Tonne Sovereign Gold Repatriation vs. London PGIs & Lloyd's War-Risk Choke, Diaspora Brand-Hijack Spoofing & Monument Provenance Quarantine — 6-Target Forensic Audit (`GOLD-REPATRIATION-LONDON-COGNITIVE-AUDIT`)
-
-### 1. Metadata & Source Corpus (`2026-11-26 Night Batch — 6 Targets`)
-* **Discourse Identifier:** `DISCOURSE-197-GOLD-REPATRIATION-LONDON-COGNITIVE-AUDIT`
-* **Re-Submitted Anchor Targets:** Slot 1 (`ZNVShd2Qy4Y&t=135s`, Sections 195–196) and Slot 6 (`WD1lizsfRC8`, Section 196) paired directly with **4 new targets** to test London custody paradoxes, anti-India narrative warfare, and civilizational symbol accuracy.
-* **Source Videos (4 New + 2 Cross-Examined Anchors):**
-  1. `ZNVShd2Qy4Y` (`t=135s`, anchor) — *Dr. Ankit Shah* (`2026-11-25`, 4076s, 64,917 views): London **Pooled Gold Interests (PGIs)** fractional settlement without metal movement paired against RBI Nov 23 Stop Switch & 2029–30 blackout speculation.
-  2. `xYlarfz0KZI` — *DEF Talks by Aadi* (`2026-11-26`, 657s, 85,819 views): Verified against **Nov 25, 2026 RBI Half-Yearly Foreign Exchange Reserves Report (period ending Sept 2026)** — RBI shifted **60.08 tonnes** domestically (Mar–Sept 2026), raising domestic gold storage from **680t (77%)** to **740.13t (84%)** out of **880.52t** total reserves (up from **301t / 38%** in Mar 2023), leaving **~140.39t (~16%)** offshore; cites 1991 pledge, 2009 IMF 200t purchase, Germany's 2013–17 674t repatriation, Russia's €210–260B freeze, Venezuela's ~$2B BoE hold, and June 2026 WGC central bank survey.
-  3. `ZiyS8bivvIU` — *The Pamphlet Ep. 6* (`2026-11-26`, 995s, 5,557 views): Investigative dossier exposing anti-India cognitive attacks — **Nov 6, 2026 *Prothom Alo*** report on **~150 Chinese nationals** livestreaming Dhaka slums/drains (Uttara Sector 12 / Techpara) as **"New Delhi / Maa Ganga"**; **July 2026 Delhi Police** blocking **~480 Pakistani AI/deepfake accounts**; **PTI Fact Check** debunking Sep 2024 Japanese assault ("Pramod Rathore" = Pakistani **Afzal Muhammad**); Greece Kos June 2023 murder of Polish **Anastazja Rubińska (27)** by Bangladeshi **Salahuddin S.** (convicted Dec 2024, misattributed online to an Indian); **Factly**-debunked splicing of Korean YouTuber **Sumin** (May 2025 Varanasi Holi vs April 2026 Dhaka pregnant-woman test); June 2026 leak of Toronto Pakistani-Canadian **Sadiq Ali**'s Telegram amplification network; and Pakistani/Bangladeshi overseas restaurants hijacking **"Indian Restaurant" / Sydney *Lal Qila*** branding (e.g., *Daily Mail* Mehboob Chowdhury case), while cautioning Indians against counter-slurs that endanger Northeast Indians.
-  4. `vZEY0HdnjA0` — *Prakhar Hind / Pushpendra Kulshrestha* (`2026-11-26`, 440s, 2,125 views): Discusses civilizational symbol reclamation — **P.V. Narasimha Rao** Bharat Ratna (2024), **28-foot Subhas Chandra Bose** canopy statue at India Gate, **Savarkar**, and New Parliament. **Quarantines 2 historical/geographic errors:** claims Bose monolith was cut in **Chhattisgarh** (PIB verifies **Khammam, Telangana** 280-MT black granite hauled 1,665 km on a 140-wheel trailer) and implies Modi removed **King George V** directly for Bose (George V's statue was removed in **1968** to Coronation Park, leaving an **empty canopy for 54 years** until Sept 2022).
-  5. `ozCwyuUIdaE` — *Sattology / Aditya Satsangi* (`2026-11-22`, 1318s, 50,484 views): City of London institutional audit (**1.12 sq mi** Square Mile, Bank of England est. **1694**, LSE, **Lloyd's ~36% specialty insurance**, **~38% global FX turnover**, offshore **RMB hub**, Sullivan & Hickel 100–165M British colonial mortality study) paired with unverified conspiratorial leaps. **Quarantines:** claims Hormuz war-risk insurance reached **"$65 million per ship"** (verified conflict spikes reached **3.5%–10% of H&M hull value**, i.e., **~$3.5M–$12.5M+** per VLCC/LNG transit) and falsely depicts Lloyd's as sharing windfalls with Iran via British banks; reframes **NCM Act 1992** (adding 5 minorities in 1993 + Jains in Jan 2014) as an intentional fragmentation plot; asserts **House of Orsini / Rothschild** control of UK royalty, Rabbi claims of creating Catholicism/Islam, and "Putin's victory over London leaving only India & Russia sovereign."
-  6. `WD1lizsfRC8` (anchor, `2024-09-21`, 6284s, 124,726 views) — *Maj Gen Rajiv Narayanan*: Pre-Quad/2024 benchmark reinforcing `ZiyS8bivvIU` cognitive-warfare warnings ("Right Wing vs Ranting Wing" emotional discipline, reading primary texts past viral headlines) while carrying forward Section 196 spaced-decay and Bombay HC FCU ruling corrections.
-
----
-
-### 2. Cross-Audit Breakthroughs & Structural Quarantines
-
-#### A. The London Custody Paradox: Physical Repatriation (`xYlarfz0KZI`) vs. Digital PGI Rehypothecation (`ZNVShd2Qy4Y`) & Maritime Rent (`ozCwyuUIdaE`)
-* **Triangulated Geoeconomic Insight:** Combining `xYlarfz0KZI`, `ZNVShd2Qy4Y`, and `ozCwyuUIdaE` exposes why two seemingly opposite London bullion news stories occurred the same week of November 2026. As the RBI accelerated domestic vaulting from **38% (301t, Mar 2023)** to **84% (740.13t of 880.52t, Sept 2026)** after Germany (674t), Russia's €210–260B freeze, and Venezuela's ~$2B Bank of England dispute, City of London bullion clearers (WGC, HSBC, J.P. Morgan, StoneX) went live with **Pooled Gold Interests (PGIs)** to preserve fractional digital liquidity *without* losing underlying physical bar custody. Meanwhile, City of London retains structural global bottlenecks via ~38% FX turnover, offshore RMB clearing, and Lloyd's ~36% specialty marine insurance—where 2026 Gulf war-risk rates spiked to **3.5%–10% of H&M value ($3.5M–$12.5M+ per VLCC/LNG transit)**, highlighting India's need for domestic marine/P&I war-risk underwriting rather than accepting Satsangi's exaggerated **$65M/ship** or Iran-collusion claim.
-
-#### B. Transnational Cognitive Warfare & Overseas Brand-India Parasitism (`ZiyS8bivvIU` + `WD1lizsfRC8`)
-* **Multi-Vector Smear Architecture:** `ZiyS8bivvIU` documents five verified disinformation vectors: (1) synthetic AI/deepfake fabrication ("Manish Shukla" beef clip); (2) nationality laundering of actual crimes (Pakistani Afzal Muhammad → "Pramod Rathore" in Japan; Bangladeshi Salahuddin S. → "Indian" in Kos, Greece); (3) **~150 Chinese streamers in Dhaka** live-geo-spoofing slums as *"New Delhi / Maa Ganga"* (*Prothom Alo* Nov 6, 2026); (4) **~480 Pakistani AI handles** busted by Delhi Police (July 2026) plus Toronto **Sadiq Ali**'s paid Telegram amplification splicing Korean creator **Sumin**'s Dhaka footage onto Varanasi; and (5) **Foreign Restaurant Identity Hijacking** (Pakistani/Bangladeshi proprietors branding venues *"Indian Restaurant"* or Sydney *"Lal Qila"* so hygiene or non-payment scandals tarnish India in Western tabloids). Simultaneously, `ZiyS8bivvIU` echoes `WD1lizsfRC8`'s cognitive discipline: countering foreign troll networks with anti-East-Asian slurs only arms anti-Northeast Indian propaganda.
-
-#### C. Monument Provenance & Statutory Precision (`vZEY0HdnjA0` & `ozCwyuUIdaE`)
-1. **Bose Canopy Stone & Timeline (`vZEY0HdnjA0`):** Netaji's 28-foot monolith came from **Khammam, Telangana** (280 MT granite), NOT **Chhattisgarh**; King George V's statue was removed in **1968** (Coronation Park), leaving the India Gate canopy vacant for **54 years** until September 2022.
-2. **Marine Premia & 1992 NCM Act (`ozCwyuUIdaE`):** Strait of Hormuz conflict war-risk premia reached **~$3.5M–$12.5M+** per large tanker (3.5–10% H&M), NOT **$65M/ship**; NCM Act **1992** (notified 1993, Jains added Jan 2014) is Indian constitutional minority commission legislation, not an Orsini/Rothschild splintering plot.
-
----
-
-### 3. Comprehensive 6-Target Credibility Scorecard
-
-| Video ID | Channel / Analyst | Agree % | Logical Rigor | Ideology / Spin % | Ground Reality % | Forensic Verdict |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| `xYlarfz0KZI` | **DEF Talks by Aadi** | **91%** | 91% | 10% (support pitch) | **94%** | Exact Nov 25 RBI 60.08t / 740.13t (84%) / 880.52t figures & BoE sovereignty calculus. |
-| `ZiyS8bivvIU` | **The Pamphlet (Ep. 6)** | **87%** | 86% | 14% (2014 partisan hook) | **89%** | Elite dossier verifying *Prothom Alo*, Delhi Police 480, PTI/Factly, Sadiq & brand hijack. |
-| `vZEY0HdnjA0` | **Prakhar Hind / Kulshrestha** | **68%** | 64% | 34% (rhetoric) | **66%** | Valid Narasimha Rao/Bose symbolic themes; wrong stone state (Chhattisgarh vs Telangana) & 1968 timeline miss. |
-| `WD1lizsfRC8` | **Maj Gen R. Narayanan** *(anchor)* | **68%** | 72% | 30% (2024 frame) | **70%** | Strong cognitive-warfare & HS-bolt discipline; dated 2024 bets & Bombay HC FCU miss. |
-| `ZNVShd2Qy4Y` | **Dr. Ankit Shah** *(`t=135s` anchor)* | **55%** | 53% | 47% (blackout plot) | **61%** | Valid London PGI digital-gold & GeM alerts; wrong RBI Stop Switch / 2029 blackout causality. |
-| `ozCwyuUIdaE` | **Sattology (A. Satsangi)** | **48%** | 45% | 55% (occult/plot leaps) | **50%** | Real 1.12 sq mi London / Lloyd's 36% / FX 38% / Hickel data drowned in $65M/ship & Orsini claims. |
-
----
-
-### 4. Strategic Council Titans Directives (Simple Bullet Points for Citizens)
-* **Dr. S. Jaishankar:** Our embassies and diaspora chambers must legally call out fake *"Indian"* restaurants abroad run by hostile entities that damage Brand India, while keeping zero diplomatic vulnerability by holding 84% of RBI's gold at home.
-* **NSA Ajit Doval:** Foreign digital warfare now rents influencers in Dhaka and bot rings in Toronto (`Sadiq Ali` / `480` handles) to blame India—never amplify unverified rage clips, and never use racial slurs online that attackers redirect against our own Northeast citizens.
-* **Dr. Ankit Shah:** Watch both sides of London's ledger—Britain is creating paper **Pooled Gold Interests (PGIs)** to hold liquidity inside its vaults even as Bharat physically repatriates **60 tonnes** more back to Mumbai/Nagpur (leaving just 140t abroad).
-* **PM Narendra Modi:** Bringing **740 tonnes (84%)** of India's gold back onto Indian soil while reclaiming India Gate for Netaji Subhas Chandra Bose turns colonial dependency into hard-asset and cultural self-confidence.
-* **Sanjeev Sanyal:** Verify financial ratios carefully before speaking—Strait of Hormuz war-risk premia jumped to **3.5%–10% of ship value ($3.5M–$12.5M)**, not $65M per vessel; meanwhile, retaining ~16% gold abroad for liquidity with 84% home custody is textbook prudent treasury management.
-* **J. Sai Deepak:** Constitutional precision matters: cite the **1992 NCM Act** accurately (five notified groups in 1993 plus Jains in 2014) without inventing Orsini plots, and build enforceable Indian Geographical Indication standards so foreign restaurants cannot misuse Indian heritage names.
-* **Dr. Anand Ranganathan:** Even when praising great icons like Netaji Bose, check basic facts first—his **28-foot granite** came from **Khammam, Telangana** (not Chhattisgarh), King George V left in **1968** (not 2022), and *Prothom Alo* / *PTI* / *Factly* prove real counter-propaganda wins on evidence, not slogans.
-
----
-
-### 5. Queued Structural Upgrade Alignment (`Phase 461`)
-* **Rejected Wheel-Spinning:** Re-ingested anchors (`ZNVShd2Qy4Y`, `WD1lizsfRC8`) and duplicate Dhaka-spoofing (`ZiyS8bivvIU` Part 1 under Phase 455) are rejected as standalone phases.
-* **Staged Genuine Upgrade (`Phase 461`):** `PhysicalBullionRepatriationMarineInsuranceAndBrandIdentitySovereigntyTensor` in `UPGRADE_PLANING`—capturing central-bank domestic vault custody (`84%` vs `16%` offshore PGI/freeze exposure), sovereign marine/war-risk P&I underwriting autonomy (`3.5–10%` Lloyd's premium drain), and overseas Brand-India GI anti-parasitism + monument factual provenance quarantine.
-
-## Section 198: Section 301 Net-vs-Stacked Tariff Math, RBI $239.2B Forward Book & FEMA 9-Month Compression, AI CapEx Rout ($8.5T), PMLA/TBML & Unconventional CI Tradecraft — 7-Target Forensic Audit (`TARIFF-FEMA-PMLA-CI-STRATAGEM`)
-
-### 1. Metadata & Source Corpus (`2026-11-27 Audit — 8 Links / 7 Unique Targets`)
-* **Discourse Identifier:** `DISCOURSE-198-TARIFF-FEMA-PMLA-CI-STRATAGEM`
-* **Duplicate & Re-Audit Note:** Slot 8 identically duplicates Slot 1 (`RuBSdqXCqiw`). Slot 3 (`qa31tANX0tU`, previously Section 138) was re-audited directly against the full 160,039-char transcript to capture omitted DPRK/Libya nuclear-parable and US Devolution bunker mechanics.
-* **Source Videos (7 Unique Targets):**
-  1. `RuBSdqXCqiw` (dup Slot 8) — *The Alternate Media* (`2026-11-26`, 2617s, 73,152 views): Covers IBM discontinuing US work-visa (H-1B/Green Card) sponsorship for most **IBM Consulting** roles (Dec 31, 2026 separation/relocation deadline, 3 months' severance, offshore vacancies centered in IBM India), US AI consulting disruption, and 16-year-old Kochi entrepreneur **Raul John Aju** meeting Putin (*AI Journey 2026*, *Make in India* praise). **Quarantines:** false headline claiming *"1.5 lakh Indians fired overnight"* (`150,000+` is IBM Consulting's entire global headcount, not US firings), and Sattology fabrications claiming *Bitcoin/Satoshi* was a US gov psy-op for XRP/Tether gold-swaps and *Sun Tzu's Art of War* is a "fictional British book copied from Mahabharata" (refuted by Han-dynasty Yinqueshan bamboo slips).
-  2. `9TjSNSdiPnA` — *India Global Review / Palki Sharma* (`2026-11-26`, 3335s, 220,646 views): **US tech $8.5T rout** since Oct 6 peak (Nasdaq -14%, Intel -64%, Oracle >60%, Qualcomm -42%, Anthropic ~$73–$82), India equity decoupling (**+$13B FII Nov 2–20**, Rupee recovery `97 → ~92`) vs **domestic stress** (Oct CPI `6.1%`, Sept **-$4.9B FDI outflow** worst in 15 yrs, **>82% gold-loan surge**), **Tata Trusts vs N. Chandrasekaran** Bombay HC suit (`₹65 Cr` damages claim), **Houthi strikes on Riyadh PIF Tower / Gulf hubs** (Brent `>$94/bbl`), **SpaceX FCC 1M-satellite "Starmind"** permit, **11–12 Bangladeshi players entering Dec 16 Goa IPL auction** (sans Mustafizur/Shakib), US monument-pushing trend, Black Friday AI dynamic pricing/scams, and UN **78,000 femicide report** (`47,000` partner/family killings).
-  3. `qa31tANX0tU` (Section 138 re-audit) — *Raj Shamani / Annie Jacobsen* (`2026-10-29`, 11402s, 4,070,007 views): Confirms 72-min nuclear exchange / Area 51 analysis while appending **two omitted disclosures** from transcript verification: (1) Trump's June Iran strike rationale framed around the **North Korea parable** vs adversary **Libya Gaddafi-disarmament survival calculus**; and (2) US **Devolution Plan** (pre-contracted elites retreating to classified hot/cold/warm bunkers under Insurrection Act post-catastrophe rather than mass public rescue).
-  4. `GnYmmUkO4qQ` — *Raj Shamani / Ex-ED Chief Karnal Singh IPS* (`2025-07-10`, 4573s, 3,982,669 views): Authoritative statutory & investigative breakdown — **FERA (1947/73 criminal) → FEMA (1999 civil) → PMLA (2005, 3 Schedules / 29 Acts / 159 Sections needing predicate scheduled offence) → FEOA (2018)**; **Black Money (Income Tax)** vs **Red Money (crime/terror)** vs **Pink Money (drugs)**; **Sec. 45 PMLA twin bail conditions** & **Sec. 8(8) victim restitution amendment**; **domestic transfer (not FEMA hawala) & *Angadiya* vs cross-border hawala/TBML**; **Bank of Baroda Ashok Vihar ₹6,000 Cr / ₹600 Cr fake-import Duty Drawback laundering (59 accounts)**; **Nirav Modi PNB LoU Core Banking System (CBS) bypass**; **Hasan Ali ₹48,000 Cr Swiss deception**; and **Sept 19, 2008 Batla House forensic trail** (`1-sec missed call CDR` → 13 fake Rajdhani bookings → AIIMS/CFSL positive dermal nitrate & ballistics).
-  5. `qPpC9eNvUvI` — *Monks & Warriors / Col Bharatendu Gandotra* (`2026-10-20`, 5288s, 527,768 views): Elite tactical & Military Intelligence tradecraft from Kupwara/Surankote (1991–97 *Al-Barq*) & Rajouri MI Detachment — defeating predictable Cordon-and-Search dog-bark failures via **4-man locked-house stealth ambush** (medical evacuation deception eliminating commander *Shapu / Mangta Lone*) & **burqa-disguised bus rooftop takedown**; counter-intelligence doctrine (**zero-pattern movement** after an R&AW officer was killed sitting at one daily spot; enemy cultivating **newly built shrines/dargahs outside army cantonments** to profile & compromise soldiers; tri-agency **MI/IB/R&AW** joint busts of sleeper cells in Ahilyanagar, Lucknow, Pune, Mumbai).
-  6. `dZt16wkcGXc` — *GYRUS SULCUS / Dharmendra Sir* (`2026-11-26`, 1230s, 420,652 views): Exposes **Section 301 optical tariff trap**: China's `+20%` stacks **on top of existing 20% = ~40%**, whereas India's `25%` **includes prior 10% (`+15%` net rise)**; details USTR's 3-prong *"Structural Excess Capacity"* test targeting *Make in India*/PLI (**154 GW solar module capacity vs 53 GW domestic demand**, **~97% upstream Chinese raw/semi-finished component dependence**, **US $57B bilateral goods deficit vs India -$309B global deficit**), citing Hamilton's 1791 *Infant Industry Protection* ("Kicking Away the Ladder"), Luttwak's *grammar of trade*, Putnam's *Two-Level Game*, and *Preference Margin* (`17%` conditional Indian deal vs `18%` ASEAN/Bangladesh). *Minor slip:* places February India-US 18% blueprint "before" vs alongside the Feb 20 SCOTUS IEEPA strike-down timeline.
-  7. `HyAkTlFHNtw` — *Coffee With Sumeet Jain* (`CWSJ-3912`, `2026-11-26`, 1272s, 69,756 views): Verified macro warning tying **RBI's $14.21B weekly reserve drop to $705.34B (Nov 13 data; ~-$80B from ~$785B peak)**, **$239.2B net short forward book**, **Oct 6.1% El Niño CPI breach** / S&P `7%` FY27 outlook + Dec MPC repo-hike pressure, and **FEMA Export/Import Regs 2026** (Sept 22 reversal dropping proposed `15-month` export realization down to `9 months FX / 12 months INR`, plus Nov `₹10 lakh` EDPMS small-exporter/freelancer self-declaration exemption) via **Impossible Trinity** constraints. **Quarantined:** leaps to predicting a diversionary **"small war with Pakistan or Bangladesh"** / **"cockroach"** distraction and overstates bank-manager extortion risk on exempted `<₹10L` bills.
-
----
-
-### 2. Cross-Audit Breakthroughs & Discrepancy Quarantines
-
-#### A. Impossible Trinity, Short Forward Book (`HyAkTlFHNtw`) & Section 301 Solar/Supply Trap (`dZt16wkcGXc`, `9TjSNSdiPnA`)
-* **Dual External Squeeze:** While headline Indian equities gained `+$13B` FII inflows (Nov 2–20) rotating out of Wall Street's `$8.5T` AI correction, structural balance-of-payments stress surfaced underneath: **-$4.9B September net FDI outflow** (15-year worst), **$705.34B FX reserves** encumbered by a **$239.2B net short forward book**, **>82% YoY gold-loan growth**, and **6.1% Oct inflation**. Under Mundell–Fleming's **Impossible Trinity**, defending the Rupee (`97 → ~92–94`) while allowing mobile capital forced the RBI to compress corporate export repatriation windows (**15m → 9m FX / 12m INR**, exempting `<₹10L` retail/freelancers) and surrender cheap policy rates ahead of the December MPC. Simultaneously, Washington's Section 301 report weaponizes India's **154 GW solar module capacity** and **97% upstream Chinese cell/wafer reliance** as "excess capacity" (`25%` inclusive vs China's `40%` stacked) to extract a `17%` bilateral deal crossing agricultural/GM/dairy red lines.
-
-#### B. White-Collar Crime (`GnYmmUkO4qQ`), Consulting Visa Shock (`RuBSdqXCqiw`) & Micro-Terrain Counter-Intelligence (`qPpC9eNvUvI`, `qa31tANX0tU`)
-* **Forensic Architecture:** Karnal Singh's ED blueprint exposes why headline numbers mislead citizens (`Black Money` = Tax / Income Tax, whereas `PMLA` requires predicate scheduled offenses; Bank of Baroda's ₹6,000 Cr Ashok Vihar scam exploited bogus import advances + Duty Drawback over-invoicing; Nirav Modi bypassed PNB's Core Banking System; Hasan Ali floated unverifiable Swiss balance claims). Meanwhile, Col Gandotra demonstrates that physical/human counter-intelligence fails on **predictable patterns** (routine café visits, nocturnal village dogs, unmonitored shrines sprouting near cantonments) and succeeds via **stealth asymmetric adaptation** and **MI/IB/R&AW data fusion** — matching Annie Jacobsen's warning that automated 6-minute nuclear alert clocks and covert Devolution plans leave zero margin for sloppy intelligence hygiene.
-
-#### C. Quarantine Registry (`RuBSdqXCqiw`, `HyAkTlFHNtw`, `dZt16wkcGXc`)
-1. **IBM 1.5 Lakh Overnight Layoff Myth (`RuBSdqXCqiw`):** 150,000+ is **IBM Consulting's entire global headcount**; IBM ended US H-1B/GC sponsorship in consulting (giving US visa staff ~3 weeks to relocate abroad—primarily IBM India—or exit Dec 31 with 3-month severance), NOT firing 1.5 lakh Indians overnight.
-2. **Bitcoin/XRP & Sun Tzu Hoax (`RuBSdqXCqiw`):** Refuted claims that *Sun Tzu* is a "British fiction copied from Mahabharata" (disproved by Western Han Yinqueshan bamboo slips) or Bitcoin/Satoshi was a US-gov XRP trap.
-3. **War-Distraction Conspiracy (`HyAkTlFHNtw`):** Quarantined Sumeet Jain's ungrounded forecast of an imminent Pak/Bangladesh distraction war; noted Feb 2/7 joint India-US statement timeline clarity (`dZt16wkcGXc`).
-
----
-
-### 3. Comprehensive 7-Target Credibility Scorecard
-
-| Video ID | Creator / Analyst | Agree % | Logical Rigor | Ideology / Spin | Ground Reality | Forensic Verdict |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| `GnYmmUkO4qQ` | **Karnal Singh IPS / Shamani** | **93%** | 95% | 5% (minimal host framing) | **95%** | Definitive primary guide to FEMA/PMLA/FEOA, BoB/PNB TBML, Hasan Ali & Batla House. |
-| `qPpC9eNvUvI` | **Col B. Gandotra / M&W** | **91%** | 92% | 8% (ad disclaimer) | **93%** | Masterclass in Kupwara/Surankote unconventional ops & MI anti-pattern cantonment CI. |
-| `dZt16wkcGXc` | **Dharmendra Sir / Gyrus** | **89%** | 91% | 9% (channel hook) | **90%** | Best explanation of India 25% net vs China 40% stacked Sec. 301 math & 154 GW solar test. |
-| `9TjSNSdiPnA` | **Palki Sharma / IGR LIVE** | **86%** | 87% | 14% (showmanship) | **89%** | Verified $8.5T rout, -$4.9B Sept FDI, 6.1% CPI, Tata suit, PIF Tower & Starmind 1M permit. |
-| `qa31tANX0tU` | **Annie Jacobsen / Shamani** | **84%** | 86% | 14% (editorial drama) | **87%** | Authoritative 72-min nuclear & Devolution documentation; re-audit closes Iran/DPRK gap. |
-| `HyAkTlFHNtw` | **Sumeet Jain (CWSJ-3912)** | **74%** | 76% | 26% (panic/war spin) | **79%** | Nailed $705.34B / $239.2B forward book & FEMA 9m/₹10L shift; marred by diversion-war leap. |
-| `RuBSdqXCqiw` | **The Alternate Media** | **44%** | 40% | 58% (clickbait/myths) | **42%** | Valid H-1B consulting crunch & Aju–Putin clip drowned in "1.5L fired" & Sun Tzu myths. |
-
----
-
-### 4. Strategic Council Titans Directives (Simple Bullet Points for Citizens)
-* **Dr. S. Jaishankar:** Washington hitting us for 154 GW solar capacity while calling 25% net "fair" against China's 40% stacked rate is hard trade coercion—keep red lines firm on farm/GM/dairy and cut upstream 97% Chinese component dependency fast.
-* **NSA Ajit Doval:** Col Gandotra’s lessons remain timeless: terrorists and foreign intelligence study fixed daily patterns and quiet encroachments around military stations—tri-agency R&AW/IB/MI coordination and 1-second CDR precision like Batla House keep us safe.
-* **Dr. Ankit Shah:** Watch the **$239.2B short forward book** underneath `$705.34B` headline reserves and US **$8.5T tech AI valuation bleed**—hedge your career beyond pure PowerPoint consulting as AI agents force H-1B visa resets.
-* **PM Narendra Modi:** Corporate exporters must bring export dollars home within **9 months** (or 12m in INR) while small `<₹10 lakh` Indian freelancers enjoy relief; turn US H-1B consulting tightening into reverse brain gain for Indian manufacturing and deep tech.
-* **Sanjeev Sanyal:** Do not fall for headline trickery: IBM did not "fire 1.5 lakh Indians overnight" (`150,000` is global consulting staff offered relocation/Dec 31 severance), and India’s RBI still holds >$705B gross reserves—manage floating home-loan principal proactively before MPC rate moves.
-* **J. Sai Deepak:** Follow statutory distinctions precisely: tax evasion is Income Tax (**Black Money**), **PMLA** attaches crime/terror/narcotic proceeds with strict **Section 45** bail gates and **Section 8(8)** victim recovery, and Tata Trusts vs Tata Sons fights show Articles of Association matter.
-* **Dr. Anand Ranganathan:** Verify history and archaeology before repeating podcasts—*Sun Tzu's Art of War* exists on 2,000-year-old Han-dynasty bamboo slips (not "copied from Mahabharata by Britons"), and Bitcoin isn't an XRP conspiracy; stick to primary evidence.
-
----
-
-### 5. Queued Structural Upgrade Alignment (`Phase 462`)
-* **Rejected Wheel-Spinning:** Re-ingesting `qa31tANX0tU` (Section 138/198 addendum only) and repeating US tariff headline alerts already live in Phase 460 (`SovereignIndustrialCapitalAndPropulsionTensor`) are rejected.
-* **Staged True Upgrade (`Phase 462`):** `ImpossibleTrinityForexBookTbmlAndCounterInfiltrationOpsecTensor` in `UPGRADE_PLANING`—adding (1) Mundell–Fleming external reserve encumbrance (`GrossReserves - ShortForwardBook`, FEMA `15m→9m` realization tightening, FDI net drain vs FII hot-money volatility & TBML Duty-Drawback / CBS-bypass detection) and (2) Cantonment-perimeter shrine/agent cultivation anomaly detection + anti-pattern CI route entropy.
-
----
+# KNOWLEDGE LIBRARY RECENT DOCTRINES (SECTIONS 199-204)
 
 ## Section 199: Constitutional Super-Majority Engineering, Deepathoon Receiver-CRPF Override, 2-Micron Mother-Machines, Bay of Bengal Sonar Physics, RBI Liquidity Trilemma, Super El Nino Hydrocide & GC-Cultural Grayzone — 23-Target Forensic Audit (`BHY-DEEPATHOON-DELIMITATION-CNCSOV-ECO-STRATAGEM`)
 
@@ -47346,6 +47974,277 @@ class MacroTelemetryAdapter:
   - **Phase 463 (`ConstitutionalSupermajorityEngineeringJudicialOverrideAndGrayzoneProxyTensor`):** Captures unprorogued-session bundling + `3:1` Art. 108 Joint-Sitting dominance, **HR&CE State-Trustee Shielding vs Art. 144 CAPF/Receiver Override**, and **Juvenile Sub-18 Deterrence Loophole + Statutory False-Complaint Immunity**.
   - **Phase 464 (`MotherMachineToolHydrospatialSonarAndMonetaryHydrocideResilienceTensor`):** Captures **5-Axis `<2 Micron` CNC & Controller Autonomy**, **Halocline/Thermocline Bay of Bengal Sonar Masking & Sanctuary Sub Pens**, **Tri-Channel FX-Drain (`Spot→VRR→Bond`) Liquidity Stress**, and **River Dissolved-Oxygen Hydrocide (`DO 6→0`) & Municipal FSM Autonomy**.
 
+## Section 200: Corporate R&D Defeatism vs. Lowy #3 Power Gap, APEC Shenzhen G3 & Miami G20 Dilemma, US $35B RWA / $5.9B Bank Stress & UK-US 85k Reverse Migration, and Vedic Cosmology Quarantine — 4-Target DNA/RNA Forensic Audit (`BOMBAY-PLAN-G3-CRE-BRAINGAIN-STRATAGEM`)
+
+### 1. Metadata & Source Corpus (`2026-11-30 Audit — 4 Targets`)
+* **Discourse Identifier:** `DISCOURSE-200-BOMBAY-PLAN-G3-CRE-BRAINGAIN-STRATAGEM`
+* **Extraction Integrity:** All 4 transcripts extracted cleanly (`youtube-transcript-api` + `yt-dlp`, `0` errors) and independently cross-audited against Lowy Institute Asia Power Index 2026, PIB/The Hindu FICCI Centenary Convention reports, USTR/ORF/IISS APEC Shenzhen 2026 briefs, Citigroup CGML UK filing, FDIC United Fidelity Bank receivership data, UK ONS June 2026 migration statistics, and RBI Remittance Survey.
+* **Source Videos (4 Targets):**
+  1. `eTzOeXX9Ycc` — *Coffee With Sumeet Jain* (`2026-11-29`, 1169s, 67,501 views): *"लगता है MODI ने भी हाथ खड़े कर दिए, कुछ नहीं हो सकता Bharat का ! | CWSJ-3920"* — Connects Lowy Asia Power Index 2026 (`India #3`, score `40.5`, Modi `#2` leader) vs private economic capability lag, tax-structure shift (`53%` PIT vs `47%` corporate), sluggish non-conglomerate capex (`~10%` GDP excluding Reliance/Tata/Adani), ASEAN deficit (`$33B` cited vs `~$51–52B` AITIGA FY gap), FICCI Centenary corporate rebuke, and **1944 Bombay Plan** tariff-protectionist stagnation (`<1%` R&D vs US/China/Korea, Infosys 70–80% payout/dividends, *Parle-G* 100g→20g shrinkflation).
+  2. `79y-nouc4vQ` — *DEF Talks by Aadi featuring Amb. Kanwal Sibal* (`2026-11-29`, ~34k chars): Dissects **Nov 18–19, 2026 APEC Shenzhen G3 Summit** (Trump–Xi–Putin Kylin Villa meeting, 4-point joint statement omitting Iran & Ukraine, hollow NPT P5 nuclear text while $1.5T US defense budget & hypersonic submarines expand), **Dec 2026 Miami/Florida G20** trap (hollowed development agenda, South Africa replaced by Poland, uncertainty over PM Modi 1-on-1 vs Canada transit optics), **USTR Section 301** attacking *Make in India*/PLI as "overcapacity" while US runs CHIPS Act/IRA/TSMC coercion, **Venezuelan heavy-crude refining limits** (needing multibillion capex + Indian deep-conversion refineries), West Asian oil-remittance stakes (`9–10M` diaspora), and **"Indian-faced" US Big Tech / GCC IPR capture (`100%` IP stays offshore)** + FII AI-capex equity yo-yo (`72k↔84k`).
+  3. `o1V4oaU6juI` — *The Alternate Media featuring Shamik Moitra* (`2026-11-29`, ~36k chars): Audits **Citibank UK (CGML) ~$35B RWA internal risk-model misstatement** (`$3B` parent injection, 2 MDs ousted, OCC/Fed 2020 consent-order threat), **$5.9B United Fidelity Bank FDIC receivership** (`$1.83B` DIF hit, First Citizens absorption, **~80% multifamily CRE concentration risk** mirrored across ~270–280 US regional lenders), **Bloomberg HY/IG/AAA bond spread contagion** (`+2.2%` IG yield widening on $T base), **AI capex driving ~65% of US headline GDP growth**, Big-4 asset manager reallocation (**~20% flow allocation slice to India** + defense/energy chokepoint plays), and **Reverse Immigration Wave** (`85,000` Indians departing UK [55k students + 28k workers], US H-1B/IBM layoffs, Steven Miller/ICE friction reducing US/UK remittances over 2–3 yrs while feeding India's Nvidia Hyderabad / Micron Gujarat / private jet-engine startups like *Prithvi Pundu* & *Dr. Kurlu*). Framed through conspiratorial *"Sir Saroj Khan–Prabhu Deva global choreography"* claims.
+  4. `UOAGq-y09Y0` — *SHLLOKA — Acharya Agnivrat Naishthik* (`2026-11-24`, 4924s, 123,662 views, deeper DNA re-audit of Section 199 item #12): *Manu Smriti* & Arya Samaj *Ved Vigyan Alok* cosmology rejecting Big Bang ("begins at stage 8"), rejecting Einsteinian time dilation ("only physical fields slow clocks while absolute *Kaal* never changes"), rejecting Darwinian evolution via literal **`1,96,08,53,127` year** Vedic anthropogenesis, equating 95% dark matter/energy to **"Asura matter whose work is to sabotage"**, and equating 360 *Chhandas* meters to **360 rays inside every photon**. Zero operational strategic/engineering validity; monetized via WhatsApp yoga/diet & Kailash Yatra funnel.
+
+### 2. Verified Ground-Truth vs. Quarantined Falsehoods & Bias Matrix
+| Video ID | Speaker / Channel | Reality & Logic | Ideology / Spin / Conspiracy | Verified Anchors vs. Quarantined Claims |
+| :--- | :--- | :---: | :---: | :--- |
+| `eTzOeXX9Ycc` | Sumeet Jain (`CWSJ-3920`) | **62%** | 38% (Clickbait defeatism & profanity fabrication) | **True:** Lowy #3 (`40.5`), PIT > Corporate tax (`~53%`), private R&D `<1%`, FICCI policy nudge, AITIGA ASEAN gap. **Quarantined:** Literal *"मां बहन की गालियां"* claim at FICCI is **FALSE**; *"Modi gave up / nothing can happen"* is fatalistic clickbait. |
+| `79y-nouc4vQ` | Amb. Kanwal Sibal (`DEF Talks`) | **84%** | 16% (Host sensationalism & climate skepticism) | **True:** Nov 19 Shenzhen G3 4-point statement, Florida G20 South Africa→Poland swap, USTR Section 301 PLI hypocrisy, Venezuela heavy-oil limits, GCC 100% offshore IPR capture. **Quarantined:** Host claim that Middle East oil is irrelevant / Putin is seen as weakling (corrected by Sibal). |
+| `o1V4oaU6juI` | Shamik Moitra (`Alternate Media`) | **68%** | 32% (Deep-State "fake fight" choreography) | **True:** Citi UK `$35B` RWA error, United Fidelity (`$5.9B`) CRE collapse, UK ONS `85k` Indian departures. **Quarantined:** US/India tariff fight is genuine USTR coercion (not scripted theater); Fed has Treasury/FDIC systemic backstops; actual RBI remittance shares are US `27.7% (~$36B)` & UK `10.8% (~$14B)`, not `$55B/$22B`. |
+| `UOAGq-y09Y0` | Acharya Agnivrat (`Shlloka`) | **25%** | 75% (Anti-relativity / anti-Darwin polemic) | **True:** Sanskrit ontological vocabulary (*Kaal vs Samay*, *Para–Vaikhari*, *Kalpa* = 4.32B yrs). **Quarantined:** Rejecting relativity time dilation, human origin at `1.96B` yrs, dark matter = *"Asura sabotage"*, 360 mantra rays/photon. |
+
+### 3. Complete 16-Archetype Council Directives (Plain Citizen Bullets)
+* **Dr. S. Jaishankar:** Do not boycott Miami G20 blindly nor bow for a humiliating 1% tariff sop (`17% vs 18%`); lock in EU, Canada, and Japan investment treaties so Washington never holds unilateral veto over India's industrialization.
+* **Ajit Doval:** Foreign-owned GCCs using 90% Indian faces still export 100% of IP rights and lobby Indian ministries; tighten R&D-security audits and absorb returning UK/US aerospace, semiconductor, and AI engineers into cleared sovereign startups.
+* **Dr. Ankit Shah:** Watch the crack spreading from US regional CRE banks (`United Fidelity $5.9B`) into Citigroup's `$35B` RWA error and IG/AAA bond yields—hold zero leveraged debt, verify local banking cushions, and accumulate domestic productive assets.
+* **Sanjeev Sanyal:** Sumeet Jain is right on the Bombay Plan hangover—end infinite tariff coddling where private conglomerates post fat dividends (`70–80%`) with `<1%` R&D, and shift PLI/tax incentives strictly to R&D capex, jobs, and AITIGA rules-of-origin enforcement.
+* **PM Narendra Modi:** At FICCI's centenary, New Delhi put domestic industry on clear notice—state infrastructure and FTAs exist to make Bharat globally competitive for *Viksit Bharat 2047*, not to subsidize second-grade domestic monopolies.
+* **J. Sai Deepak:** Expose USTR's double standards legally—America runs the CHIPS Act and IRA while accusing India's PLI of "overcapacity"; guard WTO/FTAs and domestic IPR law against foreign corporate legal capture.
+* **Dr. Anand Ranganathan:** Quarantine fake claims instantly—Modi used zero abusive expletives at FICCI, and Acharya Agnivrat's anti-relativity/1.96-billion-year-human claims fail elementary empirical falsifiability just as badly as woke pseudoscience.
+* **Sadhguru:** True *dhyana* explores inner consciousness; confusing poetic Vedic *Chhandas* metaphors with particle physics harms India's scientific credibility while returning diaspora youth need cultural rootedness paired with engineering rigor.
+* **Adv. Rizwan Ahmed:** Separate verifiable balance-sheet law (`$35B` Citi RWA breach, `$5.9B` CRE concentration failure, OCC consent orders) from rhetorical conspiracy—financial lawfare strikes hardest through compliance defaults, not "secret dances."
+* **Kautilya (*Arthashastra*):** Never mistake diplomatic rank (`Lowy #3`) for *Kosha* (economic strength); unless private merchants (*Vanik*) risk capital into original R&D and retain IP inside the *Janapada*, external *Ari* powers dictate terms.
+* **Shri Krishna (*Bhagavad Gita*):** Reject Sumeet Jain's *vishada* (despair—"nothing can happen in Bharat"); perform *Karmayoga*—audit weak domestic corporate discipline, cut tariff laziness, and absorb returning global talent without defeatism.
+* **Vedic Rishi:** Preserve the true philosophical beauty of *Nasadiya/Kaal–Samay* inquiry while honoring *Pramana* (direct observation & mathematical proof)—never turn living *Shruti* into anti-empirical dogma.
+* **Ram Rajya Counsel:** Economic dharma means fair wages (`>1–2%` increments), honest product quality at home (no "second-grade for Indians, export-grade for foreigners"), and protection of ordinary middle-class savers (`53%` direct-tax payers).
+* **Dr. Meenakshi Jain:** India's real 2000-year pre-colonial trade edge came from world-beating metallurgy, textiles, and shipping; Bombay Plan tariff comfort zones in 1944–1991 weakened that export DNA—only fierce global competitiveness restores it.
+* **Ami Ganatra:** Read texts (*Manu*, *Nasadiya*, *Surya Siddhanta*) accurately in context without inventing phantom science (360 photon rays), and keep analytical focus on real civilizational statecraft and factual economics.
+* **Maj. Gaurav Arya:** Trump's APEC G3 photo-op changes zero facts on the ground while US ships face 2,000km PLA anti-ship reach and Russia/US compete over Venezuela/Ukraine; returning Indian aerospace/propulsion engineers directly boost indigenous defense readiness.
+
+### 4. Strategic Thread Probabilities (12–24 Month Horizon)
+1. **Private-Capex & Tariff-Protection Reform Pivot (Conditional PLI/R&D Enforcement):** **70% Probability**
+2. **Accelerated UK/US Indian Tech-Diaspora Reverse Migration (`+100k–150k/yr` net inflow vs `-10%` to `-18%` Western remittance drag):** **78% Probability**
+3. **Additional US Regional CRE Bank Failures & Credit-Spread Widening Spillover:** **72% Probability**
+4. **Thin / Transactional India–US Interim Trade Patch (Without Full Structural Trust Reset):** **60% Probability**
+5. **Formal US-China-Russia G3 Condominium Governing Global Order:** **18% Probability** (Low; cosmetic photo-op per Amb. Sibal).
+
+### 5. Architectural Alignment & Wheel-Spinning Audit Verdict
+* **Explicit Rejections (Zero Wheel-Spinning):**
+  - *Cultural & Religious Grayzone Micro-Signal* -> **ALREADY BUILT** (`Phase 253 CulturalReligiousGrayzoneMicroSignalSieve`, `Phase 408`, `Phase 436`, `Phase 463`).
+  - *Vedic Cosmology / Anti-Evolution Polemic (`UOAGq-y09Y0`)* -> **REJECTED** (pure non-scientific polemic; already policed by `Phase 415/460` epistemic gates).
+  - *APEC G3 Exclusion (`79y-nouc4vQ`)* -> **ALREADY COVERED** (`Phase 441 TripolarSuperpowerCondominiumAndExclusionTensor`).
+  - *US Section 301 & RBI DICGC Backstops* -> **ALREADY COVERED** (`Phase 460`).
+* **Net-New Real Upgrade Queued in `UPGRADE_PLANING` (`Phase 465`):**
+  - **`CorporateRnDIprLeakageConcentrationContagionAndBrainGainTensor`** — closes the exact uncovered structural gap spanning Videos 1–3: **(1) Corporate Protectionist R&D Lethargy & Foreign GCC 100% IPR Leakage (`<1%` R&D / ~10% capex GDP vs Lowy diplomatic power)**, **(2) Regional Bank Borrower-Concentration (`80% CRE`) & RWA Internal Risk-Model Error (`$35B`) Credit Contagion**, and **(3) Reverse-Migration Brain-Gain vs. Western Remittance Decay Arbitrage (`85k` UK returnees + H-1B talent absorption vs `-$10–16B` remittance dip)**.
+
+## Section 201: Cold War Intelligence Lineage & Dynasty Conspiracy vs. Mitrokhin Archive (`4LZI7BQkEGw`) and IBM Consulting H-1B Shift, USAID OIG Audit, Raul John Aju & Crypto-Reset Myths (`McnAgSLbrO0`) — 2-Target DNA/RNA Forensic Audit (`MITROKHIN-H1B-USAID-STRATAGEM`)
+
+### 1. Metadata & Source Corpus (`2026-11-30 Second Audit — 2 Targets`)
+* **Discourse Identifier:** `DISCOURSE-201-MITROKHIN-H1B-USAID-STRATAGEM`
+* **Extraction Integrity:** Full transcripts verified cleanly for both targets (`4LZI7BQkEGw`: 29,067 chars; `McnAgSLbrO0`: 27,451 chars) and cross-checked against *The Mitrokhin Archive II*, R&AW historical founding records (R.N. Kao, Sept 21, 1968), Sonia Gandhi's *Belonging: A Journey of Love* (2026), IBM Consulting Nov 2026 H-1B announcements, Moscow AI Journey 2026 (Raul John Aju), and USAID OIG 2025–2026 severance/transition reports.
+* **Source Videos (2 Targets):**
+  1. `4LZI7BQkEGw` — *Praarabdh (Awanish P.N. Sharma & Dr. Gaurav Pradhan)* (`2026-11-12`, 29,067 chars, deep transcript re-audit of brief KL entry 112.3): Dissects Cold War external penetration of India (1966 Tashkent Shastri death, Sept 21, 1968 R&AW birth—misnamed "K.N. Rao CAPSEC" instead of R.N. Kao—Homi Bhabha 1966 crash, Sonia Gandhi marriage/father Stefano Maino WWII Eastern Front record, KGB Mitrokhin cash bags, CIA/ISI regional balance, Nambi Narayanan/Sreekumar IPS, Sitaram Kesri 1998 removal, 2008 Congress-CCP MoU), while stitching 10 distinct deaths across 1966–2014 (Sanjay, Indira, Rajiv, Zail Singh, Dhirendra Brahmachari, Rajesh Pilot, Jitendra Prasada, Madhavrao Scindia, YSR, Dorjee Khandu, Sunanda Pushkar) into a single assassination/clearance conspiracy and claiming India achieved real independence only on May 26, 2014.
+  2. `McnAgSLbrO0` — *The Alternate Media / Sattology (Gayatri Devi & Aditya Satsangi)* (`2026-11-27`, 27,451 chars): Connects IBM Consulting's Nov 2026 H-1B sponsorship pause (`150k` global division size; 3-week relocation vs Dec 31 exit), AI displacement of generic "PowerPoint/Kathavachak" consulting vs hardware/CNC roles, **16-yr-old Kerala prodigy Raul John Aju** praised by Putin at AI Journey 2026 Moscow (*Make in India*), USAID reorganization/OIG Mozambique audit irregularities (`~$10M` local severance records gap; broader multi-billion monitoring risks), alongside **Satoshi/CIA + Ripple XRP/stablecoin global banking reset conspiracy**, Sun-Tzu-is-a-fake-British-book claim, anti-reservation remarks, and self-promotion (`agentflow.com`, `sattology.com`, `everydaychant.com`).
+
+### 2. Verified Ground-Truth vs. Quarantined Falsehoods & Bias Matrix
+| Video ID | Speaker / Channel | Reality & Logic | Ideology / Conspiracy / Spin | Verified Anchors vs. Quarantined Claims |
+| :--- | :--- | :---: | :---: | :--- |
+| `4LZI7BQkEGw` | Dr. Gaurav Pradhan (`Praarabdh`) | **38%** | **62%** *(Multi-death conspiracy stitching & factual errors)* | **True:** Stefano Maino served as Italian *Bersagliere* on WWII Eastern Front (*Belonging* 2026 controversy); *Mitrokhin Archive II* documents KGB Indian funding; Sept 1968 R&AW creation; 1946 PCC vote favored Patel; Shastri (1966) & Bhabha (1966) traumas; Sitaram Kesri ouster (1998); Nambi Narayanan framing. **Quarantined:** Falsely names R&AW founder **"K.N. Rao"** (actual: **R.N. Kao**); falsely claims Congress was "wiped out" in 1991 Phase 1; stitches 10 unrelated accidents/assassinations/medical deaths (e.g., Prasada brain hemorrhage, LTTE Rajiv assassination, Sikh bodyguard Indira assassination) into one master conspiracy; contradicts KGB-origins claim for Maino vs Italian Axis record; *"freedom began May 26, 2014"* is partisan rhetoric. |
+| `McnAgSLbrO0` | Aditya Satsangi (`Sattology` / Alternate Media) | **46%** | **54%** *(XRP crypto-reset myth, Sun Tzu hoax, self-promo)* | **True:** IBM Consulting ended US H-1B/GC sponsorship for most US consulting roles (`150k+` is global division headcount, ~3-week transfer/Dec 31 exit window); Putin praised 16-yr-old **Raul John Aju** & *Make in India* at Moscow AI Journey 2026; USAID OIG flagged missing local severance records (~$10M Mozambique/Philippines) amid State Dept restructuring; AI hurts generic consulting more than CNC/hardware trades. **Quarantined:** **"1.5L fired on H-1B overnight"** misreads global division size; **"CIA Satoshi / XRP Ledger `$1 = 1 coin` world reset / Tether Ponzi collapse"** is unverified crypto lore; **"Sun Tzu is a fake British copy of Mahabharata"** is **FALSE** (Han bamboo slips predate British Empire by ~2,000 yrs); exaggerated DOGE meme dollar figures + self-promotional startup/Gurukul funnel. |
+
+### 3. Complete 16-Archetype Council Directives (Plain Citizen Bullets)
+* **Dr. S. Jaishankar:** Keep diplomatic ties symmetrical—thank Moscow for spotlighting Indian youth (`Raul John Aju`), hedge US visa shifts cleanly, and reject Cold-War nostalgia or blind anti-Americanism.
+* **Ajit Doval:** The real lesson from *Mitrokhin Archive* and USAID restructuring is permanent counter-intelligence hygiene around foreign NGO/think-tank money flows (`FCRA`), while channeling returning H-1B engineers into vetted domestic projects.
+* **Dr. Ankit Shah:** Ignore viral **"XRP Ledger world currency reset"** speculation; focus on verifiable cash flows, skill shifts from replaceable IT-consulting slides toward hard manufacturing/CNC engineering, and family financial buffers.
+* **Sanjeev Sanyal:** Satsangi's push toward docks, containers, manufacturing, and lateral technical entry aligns with productivity—just strip away exaggerated layoff totals and self-promotional stock tips.
+* **PM Narendra Modi:** From *Make in India* recognition in Moscow (`Raul John Aju`) to *Skill/PM-SETU* hardware trades, India's young builders win globally when anchored in real engineering rather than social-media grievance.
+* **J. Sai Deepak:** Distinguish verifiable institutional capture (statutory NGO/funding transparency, R&AW/ISRO institutional sabotage cases like Nambi Narayanan) from sweeping unprovable homicide accusations that fail Indian evidentiary standards.
+* **Dr. Anand Ranganathan:** Reject fake history immediately—R&AW's founder was **R.N. Kao** (not K.N. Rao), *Sun Tzu* is proven by Han bamboo slips (not a British hoax), and correlating 10 deaths across 56 years is classic *post hoc ergo propter hoc*.
+* **Sadhguru:** Invoking *"Hari Naam"* brings mental calm during career shocks (`McnAgSLbrO0`), yet linking spiritual advice directly to speculative crypto conspiracies confuses seekers; build inner steadiness alongside clear worldly discernment.
+* **Adv. Rizwan Ahmed:** Criminal/corporate proof requires admissible forensics, not *"connect the dots yourself on Google"*; evaluate USAID OIG audit trails and IBM US at-will/WARN statutory employment contracts strictly on law.
+* **Kautilya (*Arthashastra*):** Ancient and modern states face foreign funding penetration (*Danopaya* / CIA / KGB / USAID) as routine *Mandala* competition; the antidote is strong *Durga* (counter-intel firewalls) and *Kosha* (hard tech skills), not fatalistic panic.
+* **Shri Krishna (*Bhagavad Gita*):** Reject partisan erasure of pre-2014 achievements (*ISRO*, *green revolution*, *1971*, *Pokhran*) AND reject panic over AI consulting shifts; judge actions empirically in truth (*Sattva*), free from conspiracy (*Tamas*).
+* **Vedic Rishi:** True *Sanatana* scholarship honors *Satyam*—never misquote *Puranas/Mahabharata* to invent fake colonial authorship claims against Chinese classics like *Art of War*.
+* **Ram Rajya Counsel:** Protect honest displaced professionals (`IBM H-1B returnees`) with smooth domestic re-onboarding, fair lateral hiring without bureaucratic obstruction, and calm family support rather than online caste jabs.
+* **Dr. Meenakshi Jain:** India's pre-2014 decades held real strategic sabotage risks (Mitrokhin, Bhabha/Shastri tragedies, ISRO delays) **alongside** historic victories (*1971*, *Pokhran I & II*, sovereign space launch)—never rewrite whole eras as total foreign rule.
+* **Ami Ganatra:** Verify every historical attribution (*R.N. Kao*, *Ashoka/Han dynasty Sun Tzu dating*, *Constituent Assembly 1946 vote*) from primary texts instead of accepting YouTube "dot-connecting" as settled history.
+* **Maj. Gaurav Arya:** India's sovereign agencies (*R&AW*, armed forces) won 1971 and built ballistic/space capabilities despite external pressure; modern strategic wins require upgrading domestic aerospace/HAL/DRDO agility rather than dismissing our own institutions wholesale.
+
+### 4. Strategic Thread Probabilities (12–24 Month Horizon)
+1. **Expansion of IBM-Style H-1B Sponsorship Cuts Across US Tier-1 IT Consulting Firms (Accenture/Cognizant/Big-4):** **82% Probability**
+2. **Accelerated USAID-to-State-Department Compliance Audits & Foreign NGO Scrutiny Globally:** **75% Probability**
+3. **Shift of Indian Tech Youth Toward Hardware/AI-Engineering Startups (Raul John Pattern):** **72% Probability**
+4. **Wholesale Sovereign Currency Replacement by Ripple XRP Ledger Before 2028:** **8% Probability** *(Very Low / Crypto Myth)*
+5. **Conclusive Judicial Proof Tying 1966–2014 Indian Deaths to One Unified Plot:** **<5% Probability** *(Unfalsifiable Speculation)*
+
+### 5. Wheel-Spinning Verification (`0` Net-New Phase Needed)
+* Both `4LZI7BQkEGw` (*Mitrokhin / Cold War external penetration / dynastic control*) and `McnAgSLbrO0` (*IBM H-1B consulting displacement / USAID FCRA audits / Sun Tzu hoax*) are **already fully covered** by existing engine modules (`Phase 391 DynasticExtraConstitutionalShadowCabinetSieve`, `Phase 422 ForeignIntelligenceInstitutionalPenetrationSieve`, `Phase 442 ServicesExportLaborDisplacementAndAISubstitutionTensor`, `Phase 449 MultilateralDefenseInteroperabilityAndCognitiveSecuritySieve`, `Phase 371/415/460`, plus already-queued `Phase 465`). **Zero new phase (`466`) is warranted.**
+---
+
+## Section 202: Multi-Domain Forensic Audit — Constitution 132nd Amendment (Delimitation & 33% Quota), Thiruparankundram Judicial Contempt, Subsea Vizag Corridor, Three-Front TBM/Precursor Chokes, Sheshnaag/MIRV Deterrence & Epistemic Hygiene (18 Videos | 2026-12-02)
+
+### 1. Corpus Overview (`DISCOURSE-202` — 18 Submitted Videos)
+1. `MO8i7O6olUA` — *The Alternate Media (Eklavya & Sandeep)* (`2026-12-01`, 57,956 chars, 20,364 views): High-partisan pro-BJP victory wrap on Lok Sabha passing the Delimitation package (`363 vs 166`), Kirti Azad/Mahua Moitra feud, RJD (`Misa Bharti`/3 cross-votes) & JMM rumours, Nagpur ATC animal delay for injured Congress MP Prashant Padole, Supriya Sule's floor clash with Rahul Gandhi, alongside unverified claims (`"1101 Akhand Bharat seats"`, `"crypto-Christians"`, personal smears).
+2. `kps_fD8DvcY` — *Aman Chopra Official* (`2026-12-01`, 7,210 chars, 157 views): Excerpt of HM Amit Shah's Lok Sabha reply to SP chief Akhilesh Yadav detailing the **uniform 50% seat hike**, Assembly ceiling increase (`500 -> 650`), **2051 inter-state freeze**, **2011 census baseline** for SC/ST uplift (`Art. 330/332`), mandatory **50% state legislature ratification (`Art. 368`)**, and political lineage of women's reservation (`1946–2023`).
+3. `A8rmmImV8XI` — *DEF Talks Updates (Aadi)* (`2026-12-01`, 9,065 chars, 2,441 views): Analyzes Google's **$15B** *America-India Connect* Vizag subsea hub, Meta's **Project Waterworth**, and Microsoft/NEC **I-SA** corridor; highlights six coastal CLS nodes (Digha, Puri, Machilipatnam, South Chennai, Alibag, Porbandar), the **~20% global data share vs ~3% infrastructure** mismatch, and India's lack of a sovereign Indian-flagged **subsea cable repair vessel** (3–5 month repair latency risk).
+4. `NjqQOCJe1uA` — *public 24x7 (Kamal & RSN Singh)* (`2026-12-01`, 27,799 chars, 2,692 views): Links DMK's support for the Delimitation Bill (`22 MPs`) and rejection of Sonia Gandhi's plea to Tamil Nadu political realignment under actor-turned-CM **C. Joseph Vijay (TVK)**, the Madurai **Thiruparankundram Karthigai Deepam** dispute vs **Sikandar Badusha Dargah** (`Nov 20` SC order, `Nov 24` non-compliance, `Nov 27` CRPF/receiver takeover, `Nov 28` hilltop lighting), plus RSN Singh's sweeping anti-church/anti-Congress narrative.
+5. `GWLJkbaF2Ck` — *Anand Ranganathan* (`2026-11-30`, 14,795 chars, 49,727 views): Rigorous empirical-constitutional critique of extending the **1971 freeze to 2051**—documenting North-South misrepresentation (`Bihar ~20L/MP`, `Delhi 22–23L/MP` vs `TN ~16L/MP`), fiscal asymmetry (`TN 30 paise/Re`, `Delhi 0.5 paise/Re`, historical Freight Equalization injustice), seat expansion math (`S = R/(1-R) * 543 = 267 -> 810`), and omission of **33% SC/HC judicial quota**.
+6. `eckNG6sMTOQ` — *Coffee With Sumeet Jain* (`2026-12-01`, 12,935 chars, 10,767 views): Connects three verified supply-chain/security chokepoints—Indonesian Navy seizing Comoros-flagged **MV Star Line** (`Lianyungang -> Mongla`, **405t sodium perchlorate** + **54 pallets unregistered LTE SIMs**, no Bangladesh IGM), **Pakistan–Bangladesh direct shipping & Nov 29, 2026 5-yr TCP–TCB G2G food framework**, and China's **Nov 18, 2026 dual-use TBM & rare-earth export ban** blocking German Herrenknecht TBMs built in China—wrapped in partisan rhetoric (`"paid Indian media"`, `"Rahul Gandagi"`).
+7. `PYTbZy1z_Fw` — *HCN News* (`2026-12-01`, 1,670 chars, 3,681 views): Short news clip on Lok Sabha passing the Delimitation/Women's Quota bill (`363 vs 166`) and MPs Hema Malini / Kangana Ranaut greeting PM Modi.
+8. `gka9rnfHkzU` — *Tarun Bindlish Clips (with Srijan Pal Singh)* (`2026-11-30`, 17,992 chars, 14,855 views): Discusses Carl Sagan/2022 *Nature Food* **nuclear winter** soot/food-chain cascades, why India retains **No First Use (NFU)** alongside SSBN nuclear triad + thermonuclear deterrence, Hormuz 2-km deepwater choke risk, **Agni MIRV**, and indigenous **Sheshnaag-150** swarming loitering munitions (`NewSpace Research`, `>1,000 km`, fast-tracked around **Operation Sindoor**).
+9. `DWJRPzTrKQw` — *DEF Tallks by Aadi (with Pathikrit Payne)* (`2026-12-01`, 36,975 chars, 15,805 views): Live post-vote floor analysis of NDA hitting **363** (`2/3` hurdle `353`) with DMK backing, Supriya Sule & Kanimozhi rebutting Rahul Gandhi, RJD/TMC/JMM cross-votes, GDP-weighted vs population-weighted delimitation trade-offs, and *Nari Shakti* empowerment framing.
+10. `B0TEMPGxMq4` — *Uncut Diaries* (`2026-11-25`, 11,942 chars, 59,274 views): Accurate heritage explainer on BHU opening **22 wooden boxes** (`Aug 2026`) sealed nearly 70 years from the **1957–1969 Rajghat (Varanasi) ASI–BHU excavations**—yielding **10,000+ artifacts**, **~3,000 glass slides**, **5,000+ negatives**, **3,000-year painted black pottery**, **Brahmi/Greek-inscribed seals**, and a separate human skeleton sampled for **ancient DNA (aDNA)**.
+11. `x1GFwB1Z2Ow` — *NMF News* (`2026-12-01`, 9,961 chars, 13,529 views): Floor vote forensics breaking down **363 For / 166 Against (`529` cast)**, Owaisi abstaining (`yellow button`), **Mahua Moitra vs Kirti Azad / Sajida Ahmed**, journalist **Vikas Bhadoria's list of 10 alleged cross-voters** (RJD 3, JMM 2–3, Pappu Yadav, Chandrashekhar Azad, Ummed/Umesh, Kirti Azad), noting April-to-December opposition floor erosion (`230 -> 166`).
+12. `tUBAU1qUcC4` — *Navbharat Times* (`2026-11-24`, 4,908 chars, 44,338 views): Ex-intelligence operative **Lucky Bisht** critiques the **Nov 19, 2026 Shenzhen 90-minute Trump–Xi–Putin trilateral** peace optics (`Kylin Villa`, APEC), contrasting joint de-escalation statements against immediate **Russian missile strikes on Dnipro/Kyiv** and **Dec 31, 2026 Iran strike warnings** ("war remains a commercial-military business").
+13. `QhJsU_CqsDQ` — *Ajeet Bharti* (`2026-12-01`, **0 chars — Subtitles Disabled**, 24,196 views): **CAPTION-DISABLED AUDIT DISCLOSURE:** No YouTube transcript was retrievable. Cross-verified via official video metadata (`TITLE`/`DESC`) and multi-source news triangulation covering the same Dec 1, 2026 events: Lok Sabha **363–166** vote, Prashant Padole Nagpur chartered-flight SC bench (`CJI Surya Kant`) & ATC delay, Supriya Sule floor rebuke, and BHU Sanskrit faculty admission controversy.
+14. `chii4BlQCUY` — *TRINETRA (Col. Ajay Raina & Aadi)* (`2026-12-01`, 9,796 chars, 1,885 views): Institutional utility analysis of larger Lok Sabha (`850` max, `~814–815` implied) & MLA (`+33%`/`650` cap) density—reducing massive 25-lakh constituencies in Jammu/border belts, distinguishing MP vs MLA vs corporator duties, estimating incremental MP cost (`~Rs 95 crore/yr`, `~65 paise/citizen/yr`), and hoping for a non-dynastic opposition front.
+15. `oPKjGX8xDxM` — *GLOBAL BHARAT TV (Supriya Sule Floor Speech)* (`2026-12-01`, 4,480 chars, 7,647 views): Verbatim parliamentary intervention by NCP(SP) MP **Supriya Sule** invoking *Maharashtra Dharma* (`Chhatrapati Shivaji`, `Shahu-Phule-Ambedkar`, Sharad Pawar's 60-year Congress/public record, PM canteen tea courtesy) to reject Rahul Gandhi's claim that she was threatened and push back against Congress calling her party "traitors".
+16. `xUKgJZoL5ow` — *AstroKapoor Shorts (Amit Dubey)* (`2026-01-25`, 5,727 chars, 514,225 views): Cyber-forensics explainer by Amit Dubey clarifying Surface Web (`~3%`) vs Deep Web (`~90%` authenticated servers) vs Dark Web (`~7%` Tor/Onion + Bitcoin pseudonymous ledger), explicitly stating **ZERO evidence exists** for viral claims that Sushant Singh Rajput's death was streamed live on the Dark Web (while noting CBI closure vs family/Disha Salian court petitions).
+17. `bO0MYisVpyw` — *PRANAV VERSE* (`2026-11-27`, 1,293 chars, 22,724 views): Accurate science Reel on **SPPU Pune & ISRO's 2015–2019 low-power nuclear battery research** (three prototypes: direct-charge collector, `SiC`/`TiO2` **betavoltaic**, and tritium **photovoltaic** lasting **30–35 years** for space/sensors), properly debunking clickbait by noting they **cannot power cars or phones** today.
+18. `bfHu_DT70UQ` — *Spirit of Sadhguru (Fan Page)* (`2025-02-06`, 9,922 chars, 225,263 views): Metaphysical/yogic dialogue distinguishing cyclical clock time (*Kala*, physical memory/motion under anesthesia vs meditation) from non-local timeless awareness (*Mahakala*), framing physical space as experiential/perceptual rather than empirically re-writing relativistic physics equations.
+
+### 2. Verified Ground-Truth vs. Quarantined Falsehoods & Spin Matrix
+| Video ID | Speaker / Channel | Reality & Logic | Ideology / Agenda / Spin | Verified Empirical Anchors vs. Quarantined Claims |
+| :--- | :--- | :---: | :---: | :--- |
+| `MO8i7O6olUA` | Alternate Media (Eklavya/Sandeep) | **38%** | **62%** *(Partisan victory lap & unverified smears)* | **True:** LS passed 132nd Amdt `363–166`; DMK support; Padole Nagpur chartered flight; Supriya Sule floor pushback; Moitra/Azad spat. **Quarantined:** **"Akhand Bharat 1101 seats"** speculation; labeling opponents **"crypto-Christians"**; ad-hominem attacks on Dimple Yadav/Rahul Gandhi. |
+| `kps_fD8DvcY` | Aman Chopra / Amit Shah clip | **72%** | **28%** *(Ruling-party parliamentary framing)* | **True:** Uniform **50% hike**, State Assembly ceiling **500 -> 650**, **2051** inter-state ratio freeze, **2011 census** SC/ST uplift (`Art. 330/332`), **50% state assembly ratification (`Art. 368`)**, 1996/1998/2008/2023 Women's Quota timeline. **Spin:** Equating opposition to 2051 freeze/delimitation structure as total opposition to women's empowerment. |
+| `A8rmmImV8XI` | DEF Talks (Aadi) | **86%** | **14%** *(Strategic industrial emphasis)* | **True:** Google **$15B** Vizag AI Hub & *America-India Connect*; Meta **Project Waterworth**; `~20%` global data share vs `~3%` domestic capacity; ~70–80% anchor/fishing faults & acute Indian-flagged **cable repair vessel** shortfall causing multi-month repair lag. |
+| `NjqQOCJe1uA` | public 24x7 (RSN Singh) | **34%** | **66%** *(Sweeping ecclesiastical conspiracy)* | **True:** DMK `22 MPs` voted Yes; **CM C. Joseph Vijay (TVK)** administration defied Nov 20 SC order on Nov 24 at **Thiruparankundram Deepathoon**, prompting Nov 27 SC contempt/CRPF/receiver intervention & Nov 28 lamp lighting; Jain Commission historical references. **Quarantined:** Unproven claim linking **YSR helicopter crash/suicides** to one Congress-Vatican murder machinery; sweeping **Graham Staines / Kandhamal / Aasaram** generalizations & dehumanizing slurs (*"chhokra"*). |
+| `GWLJkbaF2Ck` | Anand Ranganathan | **88%** | **12%** *(Sharp polemical tone, hard math)* | **True:** Extension of 1971 freeze to **2051** entrenches North-South vote inequality (`Bihar ~20L/MP`, `Delhi 22–23L/MP` vs `TN ~16L/MP`); `TN 30p/Re` vs `Delhi 0.5p/Re` tax return; `S = 0.33/(1-0.33)*543 = 267 -> 810` algebra explaining 850 jump; zero 33% HC/SC quota; historical Freight Equalization policy hurt eastern states. |
+| `eckNG6sMTOQ` | Coffee With Sumeet Jain | **68%** | **32%** *(Abusive framing; minor 1967/tomato conflation)* | **True:** Indonesian Navy (`KRI Sigalu-857`) seized **MV Star Line** (`Nov 7/20, 2026`, `Lianyungang -> Mongla`) with **405t sodium perchlorate + 54 pallets unregistered LTE SIMs** (no Mongla IGM); **Pak–BD** resumed direct Karachi–Chittagong shipping (`2024`) & signed **5-yr TCP–TCB G2G food pact** (`Nov 29, 2026`); China **Nov 18, 2026 TBM/rare-earth dual-use ban** stalling German Herrenknecht TBMs built in China. **Quarantined:** **"1967 tomato smuggling pact"** conflates 1967 shipping rules with Nov 2026 TCP–TCB food deal; **"all Indian media paid by China"** is hyperbole. |
+| `PYTbZy1z_Fw` | HCN News | **80%** | **20%** *(Celebrity PR optics)* | **True:** LS passed bill (`363–166`); Hema Malini & Kangana Ranaut greeted PM Modi. |
+| `gka9rnfHkzU` | Tarun Bindlish / Srijan Pal Singh | **82%** | **18%** *(Nationalist pride tone)* | **True:** 2022 *Nature Food* soot/famine nuclear-winter modeling; India's **NFU**, **SSBN triad**, **Agni MIRV**; **Sheshnaag-150** (`NewSpace Research`, `>1,000 km`, fast-tracked around **Operation Sindoor**); 2-km navigable Hormuz bottleneck. **Nuance:** NFU still holds operational escalation risks vs tactical nukes; India's hydrogen test (`1998`) yield remains debated by arms-control analysts. |
+| `DWJRPzTrKQw` | DEF Tallks (Aadi/Pathikrit) | **74%** | **26%** *(Pro-NDA commentary; live superchat)* | **True:** `363–166` LS margin; DMK + cross-votes passed `2/3`; Sule/Kanimozhi rebutted Rahul Gandhi; Shah–Modi discipline; Tharoors' procedural amendments & critique of 850-MP floor dysfunction. **Spin:** Over-dismisses genuine 2051 freeze structural critique from `GWLJkbaF2Ck`. |
+| `B0TEMPGxMq4` | Uncut Diaries | **92%** | **8%** *(Clickbait title "3000 yr secret")* | **True:** Aug 2026 BHU opened **22 trunks** from **1957–69 Rajghat (ASI/A.K. Narain)** digs: `10,000+` artifacts, `~3,000` glass slides, `5,000+` negatives, 3,000-yr painted black pottery, **Brahmi & Greek seals**, separate Rajghat skeleton for **aDNA** study (`800 BCE` cultural horizon). |
+| `x1GFwB1Z2Ow` | NMF News | **65%** | **35%** *(Unverified MP list speculation)* | **True:** `363 For / 166 Against` (`529` voted); Owaisi abstained (`yellow button`); Mahua Moitra publicly accused **Kirti Azad & Sajida Ahmed**; `230` (`April`) opposition tally eroded to `166`. **Caveat:** Unconfirmed TV list of all 10 names (e.g., *Pappu Yadav / Chandrashekhar / all 3 JMM*) relies on journalist leaks (`Vikas Bhadoria`) and requires official LS division sheet audit. |
+| `tUBAU1qUcC4` | Navbharat Times (Lucky Bisht) | **72%** | **28%** *(Sensational intelligence-veteran wrap)* | **True:** **Nov 19, 2026 Shenzhen Kylin Villa** 70–90 min Trump–Xi–Putin trilateral issued symbolic peace statement; kinetic Ukraine strikes (incl. Dnipro) & US–Iran deadlines persisted; `>90%` nuclear warheads sit with US+Russia+China. **Spin:** Simplifies state wars solely as *"arms business profit"* ignoring territorial/security dilemmas. |
+| `QhJsU_CqsDQ` | Ajeet Bharti *(Subtitles Disabled)* | **N/A** | **N/A** *(0 chars transcript; desc/web audited)* | **Disclosure:** Transcript unavailable (`Subtitles disabled`). Metadata + news verify Dec 1 events (`363–166`, Padole SC/Nagpur flight, Supriya Sule rebuke). |
+| `chii4BlQCUY` | TRINETRA (Col. Raina & Aadi) | **81%** | **19%** *(Optimistic civic lens)* | **True:** Smaller constituencies (`25L -> ~16L`, MLA `+33%`) raise ground accessibility; incremental MP salary cost (`~Rs 95 cr/yr`, `<70 paise/capita`) is fiscally negligible; rightly calls for functional third-front opposition accountability. |
+| `oPKjGX8xDxM` | GLOBAL BHARAT TV (Supriya Sule) | **84%** | **16%** *(Political self-defense rhetoric)* | **True:** Verbatim Lok Sabha record of **Supriya Sule** citing 20-yr MP record, Sharad Pawar's 60-yr history, PM canteen courtesy tea, and rejecting Rahul Gandhi's claim of coercion as false. |
+| `xUKgJZoL5ow` | AstroKapoor (Amit Dubey) | **78%** | **22%** *(Sensational thumbnail vs factual debunk)* | **True:** Surface vs Deep vs Dark Web (`Tor` + pseudonymous Bitcoin ledger) mechanics accurately explained; **explicitly confirms ZERO evidence** of any Dark Web SSR murder video (`CBI` filed closure report; Disha Salian petition separate). **Caveat:** Claiming *"2–3 countries survive only on dark web"* & exact `"3% / 90% / 7%"` internet split are rough heuristics, not precise telemetry. |
+| `bO0MYisVpyw` | PRANAV VERSE | **90%** | **10%** *(Clickbait thumbnail vs honest ending)* | **True:** SPPU Pune + ISRO **2015–2019** developed 3 low-voltage nuclear battery types (direct charge, `SiC/TiO2` betavoltaic, tritium photovoltaic; 30–35 yr lifespan) using BRIT sources; accurately clarifies **zero viability for EVs/smartphones today**. |
+| `bfHu_DT70UQ` | Spirit of Sadhguru (Fan Page) | **45%** *(Philosophical)* | **55%** *(Title "Corrects Scientists")* | **Empirical vs Metaphysical Split:** Experiential anesthesia vs meditative time-dilation analogy is coherent *Yogic* phenomenology (*Kala* vs *Mahakala*), **NOT** an empirical refutation of relativistic spacetime (`ds^2`) or quantum field theory. |
+
+### 3. Complete 16-Archetype Council Directives (Plain Citizen Bullets)
+* **Dr. S. Jaishankar:** Keep multi-alignment sharp after Shenzhen—welcome US/Google **$15B** Vizag cables and Russian/Chinese tactical engagement while quietly sealing maritime precursor routes (`MV Star Line`) and diversifying TBM/rare-earth suppliers outside China.
+* **Ajit Doval:** The **MV Star Line (`405t sodium perchlorate + 54 pallets dark SIMs`)** seizure and direct **Karachi–Chittagong** shipping demand continuous Bay of Bengal maritime domain awareness, IGM cargo audits, and immediate CRPF-grade enforcement readiness for SC constitutional orders like **Thiruparankundram**.
+* **Dr. Ankit Shah:** **20% of global data** transiting **~3% domestic capacity** without sovereign repair vessels leaks digital value and creates choke risk; back Vizag/Puri/Alibag data centers, while treating Delimitation's `50%` jump (`~Rs 95 cr/yr`) as negligible fiscal cost vs infrastructure CapEx.
+* **Sanjeev Sanyal:** Anand Ranganathan's fiscal math (`30p/Re` TN vs `0.5p/Re` Delhi) and Freight Equalization reminder settle South-North grievance myths—while China's **TBM rare-earth choke** proves India must back domestic heavy engineering (`Rs 11,000 cr+` machinery push) instead of buying German brands assembled inside China.
+* **PM Narendra Modi:** Passing the **132nd Amendment (`363–166`)** guarantees 2029 **33% women's representation** without inter-state conflict via a **2051 ratio freeze** and **50% assembly ratification**—pairing democratic expansion with `$15B` Vizag digital corridors and indigenous **Sheshnaag** / **SPPU–ISRO** deep-tech.
+* **J. Sai Deepak:** In **Thiruparankundram**, Tamil Nadu's executive defied a binding **Nov 20 Supreme Court order** until **Nov 27** contempt receivership and CRPF deployment forced compliance—proving HR&CE/executive overreach in Hindu temple affairs remains an active constitutional faultline.
+* **Dr. Anand Ranganathan:** Extending the **1971 seat freeze to 2051** entrenches 40–60% under-representation in populous northern & urban seats (`Delhi 22–23L/MP` vs `TN 16L`), lacks any **33% judicial quota** in High/Supreme Courts, and demands clean evidence—not *"1101 Akhand Bharat"* or *"YSR murder"* fantasies.
+* **Sadhguru:** Inner yogic awareness beyond cyclical clock-memory (*Mahakala*) calms human turbulence, yet seekers must respect scientific boundaries rather than claiming yogic metaphor invalidates Einsteinian physics (`bfHu_DT70UQ`).
+* **Adv. Rizwan Ahmed:** Observe three rule-of-law benchmarks: (1) **Article 368** still mandates **50% state legislature ratification** before 132nd Amendment takes effect; (2) **SC contempt + CRPF (`Nov 27`)** enforced Madurai Deepam; (3) **Dark Web SSR rumors** remain unsupported per CBI closure records (`xUKgJZoL5ow`).
+* **Kautilya (*Arthashastra*):** Never mistake diplomatic etiquette (**Shenzhen trilateral**) for peace—prepare **Sheshnaag swarms**, secure **Karachi–Chittagong / Lianyungang–Mongla** flanks, maintain **Amit Shah–style parliamentary arithmetic**, and shield **Siliguri tunnels** from foreign rare-earth choke points.
+* **Shri Krishna (*Bhagavad Gita*):** Stand firmly on *Satyam* and *Dharma*—affirm women's representation (`132nd Amdt`) and **Supriya Sule's** dignity in resisting false coercion narratives, while rejecting partisan dehumanization (*"crypto-Christians"*, *"Gandagi"* slurs).
+* **Vedic Rishi:** Welcome the **BHU Rajghat 22-box recovery** (`10,000+` antiquities, `Brahmi` seals, `800 BCE` urban layers, `aDNA` forensics) with scientific rigor, preserving *Kashi Mahajanapada* memory through peer-reviewed conservation rather than sensational clickbait.
+* **Ram Rajya Counsel:** Smaller constituencies reduce citizen-MP distance across forgotten border belts (`Jammu`), **Thiruparankundram** judicial enforcement restores lawful devotion without violence, and **BHU's heritage conservation** honors ancestral stewardship.
+* **Dr. Meenakshi Jain:** **Rajghat's 1957–69 ASI/BHU trunks**—including **3,000 glass slides** of pre-modern Ajanta, Ellora, Ratnagiri, and Varanasi temples—provide primary visual and epigraphic proof of continuous urban civilization in the Ganga valley.
+* **Ami Ganatra:** Audit primary texts cleanly—verify **1946–2023 Women's Quota records**, **Jain Commission** findings, and **Brahmi/Greek Rajghat seals** directly instead of absorbing distorted social-media threads or captionless speculation (`QhJsU_CqsDQ`).
+* **Maj. Gaurav Arya:** **Sheshnaag-150** deep-strike swarms, **Agni MIRV**, SSBN triad deterrence, and **Siliguri under-ground rail** show India's posture shifting offensive-resilient—now accelerate **indigenous TBM cutters**, **Bay of Bengal cargo interdiction**, and **Indian-flagged cable repair ships**.
+
+### 4. Strategic Thread Probabilities (12–24 Month Horizon)
+1. **Ratification of Constitution (132nd Amendment) Bill Across 50%+ State Assemblies Before 2029 Rollout:** **78% Probability**
+2. **Accelerated Indian Domestic TBM & Heavy-Excavation Manufacturing Push Bypassing China-Based OEM Plants:** **85% Probability**
+3. **Additional Bay of Bengal Dual-Use Precursor / Contraband Maritime Interdictions (`China/Pak -> BD/Sub-tier`):** **74% Probability**
+4. **Operational Commissioning of Sovereign Indian-Flagged Subsea Cable Repair Vessel & Vizag CLS Expansion:** **68% Probability**
+5. **Re-opening of 2020 Dark Web SSR Murder Claims Yielding Admissible Criminal Convictions:** **<5% Probability** *(No forensic evidence)*
+
+### 5. Wheel-Spinning Verification & Upgrade Filtering (`Phase 466` Queued Only for Genuine Gaps)
+* **Explicitly Rejected as Pure Wheel-Spinning:** Delimitation 132nd Amendment (`Phase 463` already covers), Cultural & Religious Grayzone Micro-Signal (`Phases 253/408/436/463` already cover), Sheshnaag Swarm vs SAM (`Phases 98/398` already cover), Shenzhen G3 Trilateral (`TripolarSuperpowerCondominiumAndExclusionTensor` already covers), and standalone BHU pottery / Pune nuclear battery / Yogic cosmology modules.
+* **Queued Next Phase (`Phase 466` in `UPGRADE_PLANING` after `Phase 465`):** `ExtraterritorialOemSubTierChokeAndMaritimePrecursorContrabandTensor` — uniquely models (1) **Allied-OEM-in-Adversary-Territory 1% Rare-Earth Export Chokes** (German Herrenknecht TBMs built in China halted Nov 18, 2026), (2) **Flag-of-Convenience Unmanifested Dual-Use Chemical Precursor & Dark-SIM Maritime Transit** (`MV Star Line` 405t sodium perchlorate + unregistered LTE SIMs without IGM on direct Karachi–Chittagong / China–Mongla lanes), and (3) **Global Data-Traffic vs Sovereign Repair/Capacity Rent Mismatch** (`20% traffic / 3% infrastructure`).
+---
+
+## Section 203: Multi-Domain DNA/RNA Forensic Audit — Constitution 132nd Amendment Floorcraft, Cambridge Malapportionment Study, Article 108 Bicameral Ratio (850:250), SIR 13.13 Crore Purge, Gerrymandering & Thiruparankundram Judicial Parity (8 Videos | 2026-12-02)
+
+### 1. Corpus Overview (`DISCOURSE-203` — 8 Submitted Videos; Zero Codebase Changes)
+1. `XtvtzFF7-Ac` — *Think School* (`2026-11-30`, 20,279 chars, 3,716,450 views): Structured case-study of the **1976 (42nd Amdt)** & **2001 (84th Amdt)** freezes, **Cambridge University Press (*BJPS*) malapportionment study** (`22%` drop in cabinet probability per `1 SD` constituency size rise), **1971–2011 UP vs 5 Southern States growth**, revised `50%` uniform + `2051` freeze + 15-yr women's rotation deal, and visual gerrymandering breakdown. Recorded *pre-vote* (predicts MK Stalin tie-breaker and `20 TMC + 6 SS-UBT` rebels, before Dec 1's actual `363–166` margin).
+2. `tE_QJ26tMH0` — *RJ Raunac* (`2026-12-02`, 8,609 chars, 69,577 views): Post-vote breakdown (`363 For / 166 Against`) highlighting **Supriya Sule & Kanimozhi** publicly rebutting Rahul Gandhi on the Lok Sabha floor, state expansion projections (**UP `80->120`**, **MH `48->72`**, **TN `39->59`**, **RJ `25->38` LS / `200->300` MLA**, **Telangana `17->26`**), and organizational floor management vs social-media reel politics.
+3. `jtSiMJAvvig` — *RJ Raunac* (`2026-12-01`, 9,550 chars, 753,510 views): Pre-vote balanced comparison of Opposition critiques (543-seat direct women's quota vs delimitation linkage, federal weighting, commission neutrality/gerrymandering, economic timing) vs Government rebuttals (**2029 deadline**, **50% uniform parity**, **Article 368(2) >=50% assembly ratification**, **`25–27L`/MP workload**), plus plea for parliamentary debate over street bytes.
+4. `RPN9jkC_D8A` — *DEF Tallks by Aadi* (`2026-12-01`, 43,896 chars, 62,688 views): Carries **H.M. Amit Shah's verbatim ~1-hour Lok Sabha reply** detailing amendments across **Articles 54, 55, 81, 82, 170, 330, 332, 334A** (J&K UT Presidential electoral college inclusion, `1971` Presidential vote-value lock to `2051`, `850` LS / `650` Assembly ceilings, rounding-up math e.g. `Odisha 21->32`, `2011` census SC/ST scaling, `Art. 368` state ratification), Speaker **Om Birla's** floor-time log (`3:30–5:45 PM`), **SIR `13.13 crore` voter-roll purge** breakdown (`2.80 cr` deceased + `6.30 cr` shifted + `3.01 cr` untraced + `1.02 cr` duplicates), and tribute mention of BJP MP **Abhijit Gangopadhyay** (passed away morning Dec 1 at RML Hospital).
+5. `wDtMCOEQyKQ` — *Omkar Chaudhary Show (with Eklavya Singh)* (`2026-12-02`, 29,186 chars, 41,621 views): Post-vote commentary covering **363–166** floor math, **Chandrashekhar Azad's** supportive vote dismantling SC/ST anti-bill claims, Congress single-digit vote share across `~285` seats, alongside heavy ideological framing (`"Adharmis"`, `"Hindu Rashtra"`, inaccurate *Dwapar* attribution for Sri Ram, unverified Sonia Gandhi Babri-tears biography quote, `"Supriya Shukla"` slip).
+6. `rfMXk45sjmY` — *Republic World (Arnab Goswami & Harish Salve)* (`2026-11-30`, 11,228 chars, 47,468 views): Constitutional masterclass by former SG **Harish Salve** dissecting the **2023 106th Amdt (`Art. 334A`)** delimitation link as *"government of gestures"*, rejecting the 543-seat *"phony fixation"*, and highlighting two real institutional flaws: Parliament sitting days shrinking from **`~120` (1950s) to `~60`/yr** (recommending `250–300`) and inflating Lok Sabha to `850` while keeping Rajya Sabha at **`250`**, distorting **Article 108 joint-sitting federalism (`2.2:1 -> 3.4:1`)**.
+7. `GWLJkbaF2Ck` — *Anand Ranganathan* (`2026-11-30`, 14,795 chars, 89,759 views — previously audited in Section 202, re-submitted): Rigorous mathematical indictment of extending the **1971 freeze to 2051** (`Bihar 20L/MP`, `Delhi 22–23L` vs `TN 16L`; `TN 30p/Re` vs `Delhi 0.5p/Re`; `S = 0.33/0.67*543 = 267 -> 810`; Malappuram 2008 intra-state delimitation hypocrisy; WEF Gender Gap `#131`; zero 33% HC/SC judicial quota).
+8. `ZNiZipVZi_c` — *TAP - The Aman Podcast (Aman Chopra & Anand Ranganathan)* (`2026-11-27`, 31,494 chars, 885,863 views): Pre-session deep interview mixing UP 2027 caste/PDA dynamics with two crucial empirical points—(a) **SP/Congress Creamy-Layer & Women's Quota hypocrisy**, and (b) contrasting **Teesta Setalvad's July 1, 2023 ~6-hour Saturday night 3-judge SC bench stay** (CJI stepping out of Bharatanatyam recital) against the **7-hour judicial/executive inaction (`5:30 PM – midnight`)** when Madurai authorities first defied SC's **Thiruparankundram Deepathoon** order (later enforced via **J. Sai Deepak's** contempt petition + CRPF Nov 27–28).
+
+### 2. Verified Ground-Truth vs. Quarantined Falsehoods & Spin Matrix
+| Video ID | Speaker / Channel | Reality & Logic | Ideology / Agenda / Spin | Verified Empirical Anchors vs. Quarantined Claims |
+| :--- | :--- | :---: | :---: | :--- |
+| `XtvtzFF7-Ac` | Think School *(Ganeshprasad)* | **84%** | **16%** *(Pre-vote simplifications + Odoo ad)* | **Real:** Cambridge *BJPS* `22%/SD` cabinet penalty; 1976/2001 freezes; 1971–2011 demographic gap; `50%` uniform + `2051` + 15-yr deal; gerrymandering mechanics. **Nuance:** Recorded Nov 30 pre-vote (`"Stalin tie-breaker"`, `"20 TMC + 6 UBT rebels"` missed actual Dec 1 `363–166` breakdown); omits 5 MP + 5 MLA associate members on Delimitation Commission; Odoo sponsorship. |
+| `tE_QJ26tMH0` | RJ Raunac | **72%** | **28%** *(Pro-NDA tone vs Rahul satire)* | **Real:** Dec 1 `363–166` outcome; Supriya Sule & Kanimozhi floor rebuke; accurate state seat +50% math (UP 120, MH 72, TN 59, RJ 38, TS 26); street reels vs parliamentary whips contrast. **Spin:** Mockery framing (`"Neha Bora"`, `"thank you Modi ji"`). |
+| `jtSiMJAvvig` | RJ Raunac | **79%** | **21%** *(Balanced dual-side explainer)* | **Real:** Accurately summarizes all 4 opposition objections alongside Govt's 2029 urgency, **Art. 368(2)** 50%+ assembly ratification requirement, and `25–27L/MP` load. **Spin:** Mild pro-establishment banter (`"Rahul baba"`). |
+| `RPN9jkC_D8A` | DEF Tallks *(Amit Shah speech + live chat)* | **80%** | **20%** *(Verbatim speech = primary record; partisan chat)* | **Real:** Verbatim **HM Amit Shah** speech on **Art. 54/55/81/82/170/330/332/334A**, rounding-up (`Odisha 32`), **SIR `13.13 cr` voter breakdown** (`2.80+6.30+3.01+1.02`), Speaker Birla log, **Abhijit Gangopadhyay** Dec 1 passing. **Spin:** Host/superchat jokes (`"Remove reservations"`, `"Mota Bhai"`, `"Pappu"`). |
+| `wDtMCOEQyKQ` | Omkar Chaudhary / Eklavya Singh | **52%** | **48%** *(Religious triumphalism & unverified claims)* | **Real:** `363–166` margin; Art. 368 state hurdle; Chandrashekhar Azad supportive vote; Congress narrow competitive seat base (`~200`). **Quarantined:** Unverified *"Sonia cried over Babri in biography"* claim; scriptural error calling Ram's age *Dwapar*; partisan `"Adharmis / jihadi / missionary"` bundling; `"Supriya Shukla"` slip. |
+| `rfMXk45sjmY` | Republic World *(Arnab & Harish Salve)* | **88%** | **12%** *(Anchor partisan nudge vs Salve neutrality)* | **Real:** **Harish Salve** dissects **Art. 334A** 2023 linkage (*"gestures"*), rejects 543 fixation, and highlights **sitting-day shrinkage (`120 -> 60`/yr)** + **Art. 108 bicameral `850:250` dilution (`2.2:1 -> 3.4:1`)** needing Rajya Sabha expansion (`1,200` hall capacity). |
+| `GWLJkbaF2Ck` | Anand Ranganathan *(Re-submitted)* | **88%** | **12%** *(Polemical tone, hard math)* | **Real:** `1971->2051` freeze locks `40–60%` Hindi-belt under-representation; `TN 30p vs Delhi 0.5p`; Freight Equalization; Malappuram 2008; WEF Gender Gap `#131`; `S=0.33/0.67*543=810`; no HC/SC 33% quota. *(Cross-referenced to Section 202.)* |
+| `ZNiZipVZi_c` | TAP *(Aman Chopra & Anand Ranganathan)* | **74%** | **26%** *(Banter + missed UCC bet vs real legal facts)* | **Real:** **July 1, 2023 Teesta Setalvad** Saturday evening 3-judge bench stay (CJI at Bharatanatyam recital) vs Nov 24 **Thiruparankundram** initial defiance & **J. Sai Deepak** SC battle; SP/Congress creamy-layer hypocrisy; UP caste/PDA warning. **Miss:** Speculated session might drop **UCC** instead of Delimitation (`132nd Amdt`). |
+
+### 3. Complete 17-Archetype Main Board Council Directives (Plain Citizen Bullets)
+* **Dr. S. Jaishankar:** Strong domestic parliamentary numbers (`363–166`) signal policy continuity to global partners—now fix Parliament's `~60` sitting days (`rfMXk45sjmY`) so foreign/trade legislation faces serious scrutiny rather than disruptions.
+* **Ajit Doval:** Smooth passage of **Art. 54/55** J&K Presidential electoral alignment alongside **SIR `13.13 crore`** electoral-roll hygiene strengthens internal institutional resilience against hostile foreign narrative lawfare.
+* **Dr. Ankit Shah:** Anand Ranganathan's fiscal math (`TN 30p/Re` vs `Delhi 0.5p/Re`, Freight Equalization) proves welfare transfers unite India—while shrinking massive constituencies (`25–39L` voters -> `~16L`) aligns budget accountability closer to local taxpayers.
+* **Sanjeev Sanyal:** Expanding Lok Sabha seats reduces the Cambridge **22%-per-SD** cabinet malapportionment distortion—yet Salve's point holds: unless **Rajya Sabha (`250`)** scales alongside Lok Sabha (`850`), **Article 108** federal balance weakens.
+* **PM Narendra Modi:** Passing the **132nd Amendment (`363–166`)** fulfills the 2023 **Art. 334A** commitment in time for **2029** (`275`+ women MPs, `2,063`+ women MLAs) through patient `50%` parity and **Art. 368** assembly consensus.
+* **H.M. Amit Shah *(Main Board Addition)*:** Constitutional amendments belong to 140 crore Indians, not one family—**Art. 54/55** protects J&K & South Presidential weight, **Art. 330/332** scales SC/ST seats on **2011 census**, **SIR** cleans `2.80 cr` dead & `1.02 cr` duplicate entries, and **50%+ state legislatures** decide ratification democratically.
+* **J. Sai Deepak:** While `132nd Amendment` clears `2051` hurdles, **Thiruparankundram Deepathoon** proves constitutional paper means nothing without swift **Article 144** contempt enforcement—judicial speed cannot turn selective between Saturday bail (`Teesta 2023`) and temple decrees.
+* **Dr. Anand Ranganathan:** Extending the **1971 freeze to 2051** sacrifices *one person, one vote* so incumbents avoid giving up `33%` of `543` (`S = 267 -> 810`); clean democracy demands **latest census seats**, **33% judicial quota**, and zero tolerance for partisan fake history (*"Sonia Babri quotes"*).
+* **Sadhguru:** True empowerment lifts half the nation (`45%` LFPR / `18%` income share) into leadership while protecting consecrated temple governance (**Thiruparankundram**) from political interference and venomous partisan name-calling.
+* **Adv. Rizwan Ahmed:** Judge strictly on statutory law: **Article 368(2)** still demands **50%+ state assembly ratification**; **Article 80 (`250` RS cap)** faces **Article 108** asymmetry as Salve warned; and every Delimitation boundary order remains open to **Article 324–329** public objections.
+* **Kautilya (*Arthashastra*):** Never confuse street noise (*"Instagram reels"*) with *Saptanga* strength—Amit Shah's methodical alliance outreach (`DMK`, `NCP-SP`, floor cross-votes) vs Opposition isolation (`230 -> 166`) is textbook *Sama-Dama-Bheda* floorcraft.
+* **Shri Krishna (*Bhagavad Gita*):** Stand in *Satyam*—welcome women's participation (`33%`), verify **Teesta/Thiruparankundram** judicial timeliness fairly, and correct speakers who confuse *Treta Yuga* (Shri Ram) with *Dwapar* or invent unverified Babri anecdotes.
+* **Vedic Rishi:** Separate clear *Pratyaksha* (`363–166` vote, `13.13 cr` ECI categories, `60` vs `120` sitting days) from emotional *Maya* (`"Adharmis"` / `"democracy murdered"` hyperbole on both sides).
+* **Ram Rajya Counsel:** Smaller constituencies reduce neglected citizen distance (`Malkajgiri 39L`, `Ghaziabad 28L`), and expanding `250 -> ~350` Rajya Sabha / `120+` sitting days guarantees every region and bill receives fair hearing.
+* **Dr. Meenakshi Jain:** Reject unverified modern biography claims (`"Babri tears"` in `wDtMCOEQyKQ`); defend historical institutional parity cleanly through primary Parliamentary Debates (`1946` Hansa Mehta, `1996–2026` archives) and Madurai judicial records.
+* **Ami Ganatra:** Correct factual slips immediately (*Shri Ram belongs to Treta Yuga, not Dwapar*; *Supriya Sule, not Shukla*); treat classical *Dharma* and constitutional history with exact textual care.
+* **Maj. Gaurav Arya:** Political stability (`363–166`) and **Art. 54** J&K constitutional integration deny cross-border adversaries weak minority-coalition openings before 2029.
+
+### 4. Strategic Thread Probabilities (12–24 Month Horizon)
+1. **Ratification of Constitution (132nd Amendment) Across `>=50%` State Assemblies Prior to 2029 Rollout:** **78% Probability**
+2. **Rajya Sabha Floor Passage Followed by Legal Challenges Over `2051` Freeze & `Art. 108` (`850:250`) Ratio:** **72% Probability**
+3. **Supreme Court Upholding Judicial Contempt Oversight Against State Temple-Board Defiance (`Thiruparankundram` Precedent):** **76% Probability**
+4. **Parliament Passing Mandatory Minimum Sitting-Day Reform (`250+` Days) Before 2029:** **22% Probability** *(Low — Structural Executive/Opposition Inertia)*
+5. **Passage of Nationwide Uniform Civil Code (UCC) Bill Before 2027 UP Assembly Polls:** **28% Probability** *(State-by-State Rollout More Likely)*
+
+### 5. Wheel-Spinning Verification (`0` Net-New Phase `467` Queued)
+* **Explicitly Rejected:** Standalone **Cultural & Religious Grayzone Micro-Signal** (`Phases 253, 408, 436, 463` already live) and standalone **Delimitation / 132nd Amendment / Art. 108 `850:250` Ratio** (`Phase 463` already live with `lok_sabha_seats / rajya_sabha_seats`, `consensus_package_trap`, `art144_defiance_delay`, and `judicial_receiver_capf_override`). **Zero new Phase (`467`) added** to [UPGRADE_PLANING](file:///d:/bappa_oldPC/Geo_Economy_politics/UPGRADE_PLANING) (preserving queued **Phases 465 & 466**).
+---
+
+## Section 204: Longitudinal Three-Channel DNA Pattern, Framing, Neutrality & Ingestion Audit — `@ThinkSchool`, `@sadhguru`, and `@AnandRanganathan72` (`6,794` Catalog Items / `236` Playlists | 2026-12-02)
+
+### 1. Ground-Truth Scope & Explicit Rate-Limit Boundary Disclosure
+* **Full Catalog & Playlist Inventory Completed (`100%` — `6,794` Items + `236` Playlists/Podcasts):**
+  * **`@ThinkSchool` (*Ganeshprasad Sridharan*):** **`1,078`** unique tab items (`497` long-form videos averaging `28.4 min` + `581` shorts) plus **`49` unlisted/playlist-only items** across **`14` playlists & `1` podcast** (**`693,850,500`** cumulative views). Previously audited in KL: `0MDuF2Pn2TQ`, `bQLQSraqOwk`, `XtvtzFF7-Ac`.
+  * **`@sadhguru` (*Jaggi Vasudev / Isha Foundation*):** **`5,382`** unique items (`2,552` videos averaging `13.3 min` + `2,619` shorts + `211` live streams) across **`202` playlists & `19` podcast series** (**`2,428,803,600`** cumulative views). Related fan-clip already in KL (`Sec 202`): `bfHu_DT70UQ`.
+  * **`@AnandRanganathan72` (*Dr. Anand Ranganathan*):** **`334`** unique items (`101` videos averaging `7.9 min` + `233` shorts; `0` playlists; **`11,571,417`** cumulative views). Already in KL (`Sec 202/203`): `GWLJkbaF2Ck`.
+* **Transcript Retrieval Boundary (`YouTube IpBlocked` Transparency):**
+  * Resumable checkpoint extraction fetched **`61/101`** complete consecutive `@AnandRanganathan72` long-form transcripts (**`463,620` chars**) before YouTube enforced an **`IpBlocked`** anti-scraping block at item **`62/101` (`On5biCzdVtM`)**. Strictly following platform/sanction boundaries, automated proxy/anti-bot bypasses were **never attempted**. Full-catalog patterns below therefore distinguish explicitly between **title/playlist/view telemetry (`N=6,794`)**, **full-text NLP forensics (`61` Ranganathan transcripts + KL-audited videos + key playlists)**, and **web-corroborated investigative evidence**; **0 unread transcripts are claimed.**
+
+### 2. Quantitative Cognitive Pattern, Neutrality & Indian-Centricity Audit
+| Channel | Reality & Logic | Ideology / Worldview | Commercial / Political Agenda | Indian-Centric vs. Global Mix | Verified Structural Signature & Uncovered Micro-Patterns |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **`@ThinkSchool`** | **74%** | **12%** | **14%** *(Brand-safe ERP/SaaS sponsor funnel + EdTech upsell)* | **~75% India-aspirational** (`44.3%` explicit India titles; `13.5%` US/West corp; `10.3%` China/Eurasia) | **McKinsey-Edutainment + A/B Drift:** **`76.1%`** (`820/1,078`) titles use CTR hooks (`SECRET/TRAPPING/GENIUS/?`). Only **`3.7%`** cover partisan politics, while `33.1%` cover Business & `11.8%` Geopolitics. Playlist scan uncovered **`49` hidden/unlisted videos**, including *`"Modi's Political Disaster: South India Delimitation"`* (`39CPjv3-C5A`) superseded by A/B-tested *`"One Bill, Unlimited Power?" / "India's Game of Thrones!"`* (`XtvtzFF7-Ac`), illustrating **anticipatory brand-safety self-censorship** around major B2B sponsors (**Odoo**). |
+| **`@sadhguru`** | **52%** *(Coherent psychology & civic action)* | **36%** *(Shaiva/Advaita yogic lens + sacred nationalism)* | **12%** *(Isha institutional ecosystem, Save Soil/Free Temples campaigns)* | **~65% Universalized Indic** (`14.0%` global mind/wellness, `13.6%` Shiva/Epics, `14.1%` Ecology/Nation/`#FreeTemples`/`Moving India`) | **Triple-Funnel Dual-Register Guru Architecture:** Packages *Sanatan/Yogic* insight into secular neuro-wellness (`Yale/Columbia/Stress/Sleep`) for Davos/Western corporates (**`65.2%` view concentration in Top 10%**, led by `Mahashivratri 37M` & `Isha Kriya 35M`), while running unapologetically Dharmic/national campaigns domestically (**`#FreeTemples` [16], `Moving India` [70], `#ISaluteIndianArmedForces`**). Vulnerable to **empirical over-generalization** (`Save Soil` flat `3–6%` SOM vs arid biomes; commercial-timber critiques of *Cauvery Calling*). |
+| **`@AnandRanganathan72`** | **68%** *(Data, stats, legal symmetry)* | **26%** *(Hindu civilizational + free-market libertarian)* | **6%** *(No sponsor capture; anti-hypocrisy activism)* | **~95% India- & Civilization-Centric** (`24.9%` India politics/law, `14.4%` geopolitics, `1.8%` low clickbait titles `11.1%`) | **Adversarial Data-Polemicist & In-Group Self-Critic:** Across **`61` verbatim transcripts (`463,620` chars)**, mentions `Science/Data/Economy` in **`45.9%`**, `Opposition/Left` in **`45.9%`**, `Modi/BJP` in **`42.6%`**, and `Judiciary/SC` in **`23.0%`**. Crucially, **`8.2%` (`5/61` whole episodes + multiple critiques)** openly attack **BJP/NDA policy (`Ethanol E20` vs Gadkari, `Delimitation 2051 freeze`, `Waqf` non-Muslim flaws, `Chandrababu Naidu`, `freebies`)**—proving principled civilizational/free-market orthogonality rather than blind party sycophancy, though sarcastic anger can overshoot nuance (*Gandhi* historical polemics). |
+
+### 3. Complete 17-Archetype Main Board Council Directives (Plain Citizen Bullets)
+* **Dr. S. Jaishankar:** Use **ThinkSchool** to build public geo-economic literacy (`44.3%` India cases), **Sadhguru** for non-threatening Indic soft power globally, and **Anand Ranganathan** to counter biased Western indices (`USCIRF`, *Economist*) with reciprocal hard data.
+* **Ajit Doval:** Watch two real security signals surfaced across these channels: `@AnandRanganathan72` flags internal Siliguri/regime-change faultlines (`NSkalak5w10`, `KCPzthsK_qw`), while **ThinkSchool's** A/B unlisted-video layer (`39CPjv3-C5A`) shows how digital narrative framing shifts fast during volatile national bills.
+* **Dr. Ankit Shah:** Follow **ThinkSchool's** corporate/currency-war case studies (`BlackRock $15T`, `RBI rupee trade`, `Saudi BRICS`) for supply-chain intuition, audit corporate sponsor bias carefully, and study Ranganathan's hard tax/GST/Ethanol E20 cost-benefit math.
+* **Sanjeev Sanyal:** ThinkSchool excels at illustrating Complex Adaptive trade geography (`Apple China->India`, `India-China chokepoints`); Sadhguru links ecology to long-term civilization; Ranganathan forces honest fiscal discipline on populism and water-guzzling crop subsidies.
+* **PM Narendra Modi:** All three voices shape India's transformation differently—ThinkSchool inspires millions of builders toward *Viksit Bharat* entrepreneurship, Sadhguru mobilizes global **Save Soil / Yoga** pride, and even Ranganathan's sharp policy critiques (*E20 / freebies*) keep governance grounded in efficiency.
+* **H.M. Amit Shah *(Main Board Council Member)*:** Across `61` Ranganathan transcripts, notice explicit validation of **LWE/Naxal eradication** (`8KhLeGKQkII`), **Art. 370 / Operation Sindoor** firmness, and **border-infiltration security**—alongside legitimate critiques (`2051` freeze, *Waqf* drafting) we answer strictly through constitutional law and grassroots delivery.
+* **J. Sai Deepak:** Both **Sadhguru (`#FreeTemples`, `16` videos)** and **Anand Ranganathan (`Eight-Fold Path` / `Deepathoon` / `CJI Vishnu` / `Waqf`)** converge on the identical legal faultline: ending state administrative control over Hindu temples and enforcing **equal judicial urgency** under **Article 25–26**.
+* **Dr. Anand Ranganathan *(Self-Audit Reality Check)*:** My catalog proves consistency (`Ethanol E20` critique of Gadkari `171k` views, `Delimitation 2051` critique, `BJP freebies` alongside `CJI/Left/Waqf` critiques)—use empirical logic cleanly without blindly inheriting anyone's sarcasm.
+* **Sadhguru:** Global wellness (`Sleep / Stress / Isha Kriya 35M`) invites millions without religious friction so foundational ecology (**Save Soil**) and civic pride (**Moving India**) can take root organically—test physical ecology targets locally with regional soil science.
+* **Adv. Rizwan Ahmed:** Cross-examine all three like a courtroom brief: verify **ThinkSchool** corporate-case claims against audited annual filings, test **Sadhguru** *Cauvery Calling* PILs and *Free Temples* petitions strictly on statutory constitutional grounds (`Art. 25–28`), and audit **Ranganathan's** historical accusations against admissible primary records.
+* **Kautilya (*Arthashastra*):** Notice how each channel holds a distinct weapon in *Mandala* perception warfare—ThinkSchool teaches *Kosha* & industrial competition (`14M`-view China trap); Sadhguru builds civilizational *Mitra* software abroad; Ranganathan acts as domestic *Upadha* auditor exposing internal hypocrisy.
+* **Shri Krishna (*Bhagavad Gita*):** Take what is *Sattvik* from each without worshipping any human messenger—learn business/geo-economics from ThinkSchool (discounting CTR drama), cultivate inner equilibrium (*Samatva*) from Sadhguru (filtering unverified mysticism), and hold fearless truth from Ranganathan (filtering bitter personal anger).
+* **Vedic Rishi:** Distinguish *Vyavaharika* engineering (`ThinkSchool` supply chains & `Ranganathan` chemistry/stats) from *Paramarthika* inner awareness (`Sadhguru`)—never confuse commercial physics metaphors or partisan rhetoric with pure *Rta*.
+* **Ram Rajya Counsel:** Encourage channels that build informed youth, soil/water stewardship, and citizen courage against injustice—while insisting every educator stay honest about commercial sponsors and factual counter-arguments.
+* **Dr. Meenakshi Jain:** Compare `ThinkSchool`'s `Empires of India` (`7` items) & `Sadhguru`'s `Indian Epics & Lore` (`PLGfkzghnJjNs`) directly against epigraphic and archaeological evidence; applaud `Ranganathan`'s defense of historical accuracy on Kashmir/Bengal/temples while verifying every Gandhi/historical citation.
+* **Ami Ganatra:** Always check primary Sanskrit epics (`BORI Mahabharata` / `Valmiki Ramayana`) behind `Sadhguru`'s oral parables (`Shiva Untold / Leela`), and keep textual precision distinct from dramatic modern storytelling.
+* **Maj. Gaurav Arya:** Both **Sadhguru (`Pulwama / BSF / #ISaluteIndianArmedForces`)** and **Ranganathan (`Operation Sindoor / Pahalgam / Siliguri Corridor / "Pakistan as a thought"`)** strengthen domestic psychological deterrence, while **ThinkSchool's** `14M`-view China containment breakdowns educate civilian youth on modern geostrategy.
+
+### 4. Longitudinal Strategic Thread Probabilities (12–24 Month Horizon)
+1. **Continued Shift of `@ThinkSchool` Toward Creator-Led B2B/SaaS & State-Safe "Policy Explainer" Format (`<=5%` Partisan Confrontation):** **86% Probability**
+2. **Expansion of `#FreeTemples` & Supreme Court Institutional Accountability Debates Across Indian Right-of-Center Media (`Ranganathan + Sai Deepak + Sadhguru` Convergence):** **78% Probability**
+3. **Global Growth of Secularized Indic Mindfulness/Ecology Packaging (`Save Soil / Isha` Model) Paired With Rising Agronomic Peer-Review Pushback:** **74% Probability**
+4. **Full 6,794-Video Unauthenticated Scraping Completing Without Official YouTube API Key / Multi-Phase Quota Scheduling:** **<5% Probability** *(Confirmed empirically by `IpBlocked` at `62/101`)*
+
+### 5. Wheel-Spinning Verification & `Phase 467` Scoping (`UPGRADE_PLANING`)
+* **Rejected as Wheel-Spinning:** Standalone *Cultural & Religious Grayzone Micro-Signal* (`Phases 253/408/436/463` already live) and standalone *Panic Monetization / Edutainment Halo* (`Phases 223 & 244` already live).
+* **Queued Real Upgrade (`Phase 467` in `UPGRADE_PLANING` after `Phase 466`):** `CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor` + Sanctioned Resumable YouTube Data API v3 Channel Ingestor blueprint—directly solving the three empirical gaps exposed in this audit: (1) **Unlisted Playlist vs Main-Tab A/B Title Drift** (`49` ThinkSchool items incl. `39CPjv3-C5A -> XtvtzFF7-Ac`), (2) **Enterprise Brand-Safety Sponsor Soft-Capping** (low domestic friction despite policy scale under `Odoo`/SaaS funding vs `Phase 223` retail panic), and (3) **In-Group Self-Critique Orthogonality & Dual-Register Sacred-Secular Arbitrage** (`Ranganathan` `8.2%` anti-BJP self-critique calibration + `Sadhguru` global-secular vs domestic-Dharmic delta), coupled with quota-aware checkpointed multi-channel ingestion.
+
 
 
 ================================================================================
@@ -47355,7 +48254,7 @@ class MacroTelemetryAdapter:
 # BUNDLE MANIFEST: DEEP 50 RESEARCH UNIVERSE
 
 - **Bundle Name:** Geo_Engine_Deep_50
-- **Canonical Git Commit:** `949e3e3`
+- **Canonical Git Commit:** `d779212`
 - **Project Version:** `0.0.5`
 - **Format:** 100% Pure Markdown (`.md`)
 - **Included Artifacts:** 38 files

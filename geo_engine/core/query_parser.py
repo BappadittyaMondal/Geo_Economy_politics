@@ -236,6 +236,12 @@ class StrategicQuery(BaseModel):
     requires_impossible_trinity_tbml_opsec: bool = False
     requires_constitutional_grayzone_proxy: bool = False
     requires_mother_machine_sonar_hydrocide: bool = False
+    # Phase 465: Corporate R&D/IPR Leakage, Bank RWA Concentration & Brain-Gain
+    requires_corporate_rnd_ipr_contagion: bool = False
+    # Phase 466: Extraterritorial Allied-OEM Choke & Maritime Precursor Contraband
+    requires_extraterritorial_oem_precursor_choke: bool = False
+    # Phase 467: Checkpointed Creator Channel Ingestion & Stylometry Audit
+    requires_creator_channel_audit: bool = False
     speaker_profiles: List[Dict[str, Any]] = Field(default_factory=list)
     confidence_threshold: float = Field(default=0.75, ge=0.0, le=1.0)
 
@@ -688,6 +694,12 @@ class QueryParser:
         req_impossible_trinity_tbml_opsec = any(cls.matches_keyword(text_lower, kw) for kw in ["impossible trinity", "net short forward", "fema realization", "cbs lou bypass", "duty drawback tbml", "cantonment perimeter", "zero-pattern ci", "route entropy"])
         req_constitutional_grayzone_proxy = any(cls.matches_keyword(text_lower, kw) for kw in ["unprorogued session", "article 108 joint sitting", "delimitation 850", "hrce board shield", "thirupparankundram", "art 144 receivership", "juvenile street veto", "ugc equity reg"])
         req_mother_machine_sonar_hydrocide = any(cls.matches_keyword(text_lower, kw) for kw in ["5-axis cnc", "2b001", "mother machine", "halocline sonar", "cox's bazar submarine", "vrr liquidity", "spot fx drain", "river hydrocide", "dissolved oxygen", "fecal sludge management"])
+        # Phase 465: Corporate R&D/IPR Leakage, Bank RWA Concentration & Brain-Gain
+        req_corporate_rnd_ipr_contagion = any(cls.matches_keyword(text_lower, kw) for kw in ["gcc ipr", "foreign gcc", "private r&d", "aitiga", "rwa misstatement", "cgml", "cre concentration", "united fidelity", "brain gain", "reverse migration", "ons outflow"])
+        # Phase 466: Extraterritorial Allied-OEM Choke & Maritime Precursor Contraband
+        req_extraterritorial_oem_precursor_choke = any(cls.matches_keyword(text_lower, kw) for kw in ["herrenknecht", "allied oem", "mofcom rare earth", "sodium perchlorate", "mv star line", "unregistered sim", "karachi chittagong", "lianyungang mongla", "cable repair fleet", "onshore hosting parity"])
+        # Phase 467: Checkpointed Creator Channel Ingestion & Stylometry Audit
+        req_creator_channel_audit = any(cls.matches_keyword(text_lower, kw) for kw in ["ab drift", "a/b title", "unlisted playlist", "b2b sponsor", "sponsor self-censorship", "dual register", "sacred secular arbitrage", "in-group self-critique", "youtube data api"])
 
 
         if (req_cloud_monopoly or req_legacy_infra_obs or req_platform_defiance) and "digital_sovereignty" not in active_lenses:
@@ -935,6 +947,19 @@ class QueryParser:
             active_lenses.append("institutional_lawfare")
         if req_mother_machine_sonar_hydrocide and "deep_tech" not in active_lenses:
             active_lenses.append("deep_tech")
+        # Phase 465: Route active lenses
+        if req_corporate_rnd_ipr_contagion:
+            for lname in ("geo_economist", "cash_flow", "deep_tech", "demographic_infiltration"):
+                if lname not in active_lenses:
+                    active_lenses.append(lname)
+        # Phase 466: Route active lenses
+        if req_extraterritorial_oem_precursor_choke:
+            for lname in ("critical_minerals", "hybrid_covert", "subsea_cables"):
+                if lname not in active_lenses:
+                    active_lenses.append(lname)
+        # Phase 467: Route creator stylometry / narrative audit
+        if req_creator_channel_audit and "propaganda" not in active_lenses:
+            active_lenses.append("propaganda")
 
         # Resolve speaker profiles
         from .speaker_profiler import EpistemicSpeakerProfiler
@@ -1175,6 +1200,12 @@ class QueryParser:
             requires_impossible_trinity_tbml_opsec=req_impossible_trinity_tbml_opsec,
             requires_constitutional_grayzone_proxy=req_constitutional_grayzone_proxy,
             requires_mother_machine_sonar_hydrocide=req_mother_machine_sonar_hydrocide,
+            # Phase 465: Corporate R&D/IPR Leakage, Bank RWA Concentration & Brain-Gain
+            requires_corporate_rnd_ipr_contagion=req_corporate_rnd_ipr_contagion,
+            # Phase 466: Extraterritorial Allied-OEM Choke & Maritime Precursor Contraband
+            requires_extraterritorial_oem_precursor_choke=req_extraterritorial_oem_precursor_choke,
+            # Phase 467: Checkpointed Creator Channel Ingestion & Stylometry Audit
+            requires_creator_channel_audit=req_creator_channel_audit,
             speaker_profiles=resolved_profiles,
             confidence_threshold=0.80
         )

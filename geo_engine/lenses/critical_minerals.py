@@ -106,6 +106,43 @@ class CriticalMineralsLens:
         metrics["semiconductor_choke_tier"] = _twq_res["semiconductor_choke_tier"]
         metrics["is_semiconductor_choke_critical"] = _twq_res["is_semiconductor_choke_critical"]
 
+        # Phase 466: Extraterritorial Allied-OEM Choke, Dual-Use Maritime Precursor Contraband & Bandwidth Parity Tensor
+        corpus_p466 = ""
+        if claims:
+            corpus_p466 = " ".join(
+                getattr(c, "asserted_fact", getattr(c, "assertion", "")).lower() for c in claims
+            )
+        if event:
+            corpus_p466 += f" {getattr(event, 'summit_name', '')} {getattr(event, 'title', '')}".lower()
+
+        p466_meta = cm_meta.get("extraterritorial_oem_choke", {}) if isinstance(cm_meta, dict) else {}
+        has_oem_trap = any(k in corpus_p466 for k in ("herrenknecht", "allied oem", "mofcom", "china factory", "sub-tier rare earth"))
+        has_precursor_ship = any(k in corpus_p466 for k in ("sodium perchlorate", "oxidizer", "mv star line", "unregistered sim", "karachi", "chittagong", "mongla", "precursor contraband"))
+        has_bw_gap = any(k in corpus_p466 for k in ("cable repair", "data traffic", "onshore hosting", "vizag", "subsea capacity"))
+
+        _p466_res = ExtraterritorialOemSubTierChokeAndMaritimePrecursorContrabandTensor.evaluate(
+            china_factory_share_of_allied_oem=p466_meta.get("china_factory_share_of_allied_oem", 0.78 if has_oem_trap else 0.45),
+            rare_earth_subtier_trigger=p466_meta.get("rare_earth_subtier_trigger", 0.85 if has_oem_trap else 0.40),
+            domestic_heavy_machine_moat=p466_meta.get("domestic_heavy_machine_moat", 0.25 if has_oem_trap else 0.50),
+            unmanifested_oxidizer_sim_volume=p466_meta.get("unmanifested_oxidizer_sim_volume", 0.82 if has_precursor_ship else 0.35),
+            direct_bilateral_bypass_gap=p466_meta.get("direct_bilateral_bypass_gap", 0.75 if has_precursor_ship else 0.35),
+            naval_igm_interdiction_rate=p466_meta.get("naval_igm_interdiction_rate", 0.40 if has_precursor_ship else 0.65),
+            global_traffic_share=p466_meta.get("global_traffic_share", 0.20 if has_bw_gap else 0.18),
+            onshore_capacity_share=p466_meta.get("onshore_capacity_share", 0.03 if has_bw_gap else 0.08),
+            sovereign_repair_fleet=p466_meta.get("sovereign_repair_fleet", 0.15 if has_bw_gap else 0.35),
+        )
+        metrics["extraterritorial_oem_choke_and_precursor_contraband_score"] = _p466_res["extraterritorial_oem_choke_and_precursor_contraband_score"]
+        metrics["allied_oem_origin_resilience"] = _p466_res["allied_oem_origin_resilience"]
+        metrics["maritime_precursor_contraband_shield"] = _p466_res["maritime_precursor_contraband_shield"]
+        metrics["digital_bandwidth_to_capacity_parity"] = _p466_res["digital_bandwidth_to_capacity_parity"]
+        metrics["extraterritorial_oem_precursor_tier"] = _p466_res["extraterritorial_oem_precursor_tier"]
+        if has_oem_trap or has_precursor_ship or has_bw_gap:
+            findings.insert(
+                0,
+                f"[EXTRATERRITORIAL OEM & MARITIME PRECURSOR FORENSICS] {_p466_res['tactical_rationale']} "
+                f"Verdict: {_p466_res['operational_verdict']}."
+            )
+
         return LensEvaluation(
             lens_name=cls.LENS_NAME,
             alignment_score=alignment,
@@ -389,6 +426,93 @@ class SemiconductorHardwareChokepointAndGPUExportControlTensor:
             "silicon_chokepoint_tier": tier,
             "operational_verdict": verdict,
             "is_silicon_supply_secure": g_chokepoint < 0.40,
+        }
+
+
+# ============================================================================
+# Phase 466: Extraterritorial Allied-OEM Choke & Maritime Precursor Contraband Tensor
+# ============================================================================
+
+class ExtraterritorialOemSubTierChokeAndMaritimePrecursorContrabandTensor:
+    """Phase 466: Extraterritorial Sub-Tier Allied-OEM Choke, Dual-Use Maritime Precursor Contraband
+    & Global Data-Traffic vs. Onshore Hosting/Cable-Repair Parity Tensor.
+    Orthogonal to Phases 206, 374, 377, and 454.
+    """
+
+    @classmethod
+    def evaluate(
+        cls,
+        china_factory_share_of_allied_oem: float = 0.45,
+        rare_earth_subtier_trigger: float = 0.40,
+        domestic_heavy_machine_moat: float = 0.50,
+        unmanifested_oxidizer_sim_volume: float = 0.35,
+        direct_bilateral_bypass_gap: float = 0.35,
+        naval_igm_interdiction_rate: float = 0.65,
+        global_traffic_share: float = 0.20,
+        onshore_capacity_share: float = 0.03,
+        sovereign_repair_fleet: float = 0.35,
+    ) -> Dict[str, Any]:
+        o_share = float(max(0.0, min(1.0, china_factory_share_of_allied_oem)))
+        r_trig = float(max(0.0, min(1.0, rare_earth_subtier_trigger)))
+        i_moat = float(max(0.0, min(1.0, domestic_heavy_machine_moat)))
+
+        c_vol = float(max(0.0, min(1.0, unmanifested_oxidizer_sim_volume)))
+        b_gap = float(max(0.0, min(1.0, direct_bilateral_bypass_gap)))
+        m_int = float(max(0.0, min(1.0, naval_igm_interdiction_rate)))
+
+        s_traf = float(max(0.0, min(1.0, global_traffic_share)))
+        s_cap = float(max(0.0, min(1.0, onshore_capacity_share)))
+        v_fleet = float(max(0.0, min(1.0, sovereign_repair_fleet)))
+
+        z_oem = 2.6 * o_share + 2.2 * r_trig - 2.4 * i_moat - 0.5
+        allied_oem_resilience = round(max(0.0, min(1.0, 1.0 - (1.0 / (1.0 + math.exp(-z_oem))))), 4)
+
+        z_mar = 2.7 * c_vol + 2.3 * b_gap - 2.8 * m_int - 0.6
+        maritime_precursor_shield = round(max(0.0, min(1.0, 1.0 - (1.0 / (1.0 + math.exp(-z_mar))))), 4)
+
+        bandwidth_parity = round(
+            max(0.0, min(1.0, 1.0 - max(0.0, s_traf - s_cap) + 0.35 * v_fleet)),
+            4,
+        )
+
+        composite_score = round(
+            max(
+                0.0,
+                min(
+                    1.0,
+                    0.35 * allied_oem_resilience
+                    + 0.40 * maritime_precursor_shield
+                    + 0.25 * bandwidth_parity,
+                ),
+            ),
+            4,
+        )
+
+        if composite_score >= 0.65:
+            tier = "FORTIFIED_EXTRATERRITORIAL_AND_MARITIME_SHIELD"
+            verdict = "MAINTAIN_IGM_INTERDICTION_AND_SUBSEA_REPAIR_AUTONOMY"
+        elif composite_score >= 0.42:
+            tier = "ELEVATED_ALLIED_OEM_AND_PRECURSOR_EXPOSURE"
+            verdict = "ENFORCE_SUB_TIER_ORIGIN_AUDITS_AND_BILATERAL_MANIFEST_SCREENING"
+        else:
+            tier = "CRITICAL_EXTRATERRITORIAL_CHOKE_AND_CONTRABAND_BREACH"
+            verdict = "BAN_CHINA_MANUFACTURED_ALLIED_OEM_SUB_TIERS_AND_INTERDICT_BYPASS_LANES"
+
+        rationale = (
+            f"Extraterritorial OEM/Precursor score {composite_score:.4f}: Allied-OEM origin resilience {allied_oem_resilience:.2f}, "
+            f"Maritime precursor contraband shield {maritime_precursor_shield:.2f}, "
+            f"Digital bandwidth-to-capacity parity {bandwidth_parity:.2f}."
+        )
+
+        return {
+            "extraterritorial_oem_choke_and_precursor_contraband_score": composite_score,
+            "allied_oem_origin_resilience": allied_oem_resilience,
+            "maritime_precursor_contraband_shield": maritime_precursor_shield,
+            "digital_bandwidth_to_capacity_parity": bandwidth_parity,
+            "extraterritorial_oem_precursor_tier": tier,
+            "operational_verdict": verdict,
+            "tactical_rationale": rationale,
+            "is_extraterritorial_choke_critical": composite_score < 0.45,
         }
 
 

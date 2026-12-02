@@ -89,6 +89,7 @@ from .critical_minerals import (
     CriticalMineralSupplyChainWeaponizationTensor,
     TaiwanStraitQuarantineAndSemiconductorSupplyResilienceSieve,
     SemiconductorHardwareChokepointAndGPUExportControlTensor,
+    ExtraterritorialOemSubTierChokeAndMaritimePrecursorContrabandTensor,
 )
 
 from .deep_tech import (
@@ -177,6 +178,7 @@ from .geo_economist import (
     AviationTransitSlotCartelSieve,
     ComplexAdaptiveMacroeconomicAndRatingCartelSieve,
     CurrencyAppreciationExportFrictionAndREERTensor,
+    CorporateRnDIprLeakageConcentrationContagionAndBrainGainTensor,
 )
 
 from .geopolitical import (
@@ -337,6 +339,7 @@ from .propaganda import (
     AlgorithmicCognitiveSubversionSieve,
     MediaIntelligenceLeakTimingTensor,
     SynchronizedMediaDistractionAndCartelNetworkTensor,
+    CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor,
 )
 
 from .subsea_cables import (
@@ -656,4 +659,10 @@ __all__ = [
     "ImpossibleTrinityForexBookTbmlAndCounterInfiltrationOpsecTensor",
     "ConstitutionalSupermajorityEngineeringJudicialOverrideAndGrayzoneProxyTensor",
     "MotherMachineToolHydrospatialSonarAndMonetaryHydrocideResilienceTensor",
+    # Phase 465: Corporate R&D/IPR Leakage, Bank RWA Concentration & Brain-Gain Tensor
+    "CorporateRnDIprLeakageConcentrationContagionAndBrainGainTensor",
+    # Phase 466: Extraterritorial Allied-OEM Choke & Maritime Precursor Contraband Tensor
+    "ExtraterritorialOemSubTierChokeAndMaritimePrecursorContrabandTensor",
+    # Phase 467: Creator Channel Stylometry, A/B Drift & Sponsor Self-Censorship Tensor
+    "CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor",
 ]

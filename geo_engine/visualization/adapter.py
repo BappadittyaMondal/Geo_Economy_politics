@@ -231,8 +231,20 @@ class ReportAdapter:
             )
         ]
 
-        # Council Quotes
+        # Council Quotes (Project active persona + Dharmic synthesis)
         council_quotes = []
+        p_key = (persona or "neutral").lower().strip()
+        if p_key != "neutral":
+            from ..arbitration.persona_narrator import PersonaNarrator
+            if p_key in PersonaNarrator.ARCHETYPES:
+                p_view = PersonaNarrator.apply_persona(report, p_key)
+                council_quotes.append(CouncilQuoteData(
+                    author=p_view["archetype_name"],
+                    role_or_tradition=p_view["doctrinal_axis"],
+                    quote_text=p_view["executive_takeaway"],
+                    border_color="#dc2626",
+                    badge_text=f"{p_key.upper()} COUNCIL VIEW"
+                ))
         syn = report.civilizational_synthesis or {}
         if syn.get("civilizational_core"):
             council_quotes.append(CouncilQuoteData(

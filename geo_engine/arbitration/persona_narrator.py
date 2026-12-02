@@ -325,6 +325,24 @@ class PersonaNarrator:
                 "cartels (Rawalpindi GHQ / Fauji Foundation) and active neutralization of fifth-column information operations."
             ),
         },
+        "amit_shah": {
+            "name": "Internal Security, Constitutional Floorcraft & Federal Consolidation Realist (HM Amit Shah Tradition)",
+            "doctrinal_axis": "Article 368/370 Constitutional Surgery, Zero-Tolerance Anti-Terror & LWE Eradication, Border-Demography Security & Cooperative Federal Floor Architecture",
+            "lens_weights": {
+                "InstitutionalLawfareLens": 1.9,
+                "HybridCovertLens": 1.8,
+                "DemographicInfiltrationLens": 1.8,
+                "BureaucraticInertiaLens": 1.6,
+                "MilitaryReadinessLens": 1.5,
+                "CivilizationalLens": 1.5,
+            },
+            "conceptual_framing": (
+                "A hard internal-security, statutory execution, and parliamentary floorcraft framework: national unity "
+                "requires decisive constitutional consolidation (Abrogation of Article 370, Bharatiya Nyaya/Nagarik Suraksha/"
+                "Sakshya Sanhita, and 132nd Amendment supermajority discipline), ruthless elimination of left-wing extremism, "
+                "narco-terror funding, and illegal border infiltration, alongside cooperative institutional delivery."
+            ),
+        },
         "neutral": {
             "name": "Neutral Epistemic Baseline",
             "doctrinal_axis": "Deterministic Epistemic Truth Hierarchy (Physical > Cash > Redlines > Kinesics > PR)",
@@ -591,6 +609,31 @@ class PersonaNarrator:
                 "Neutralize adversary hybrid information warfare and proxy propaganda networks with decisive cognitive counter-strikes."
             ]
 
+        elif key == "amit_shah":
+            conf_pct = getattr(report, "overall_confidence_score", 0.0) * 100.0
+            srm = getattr(report, "strategic_resilience_matrix", None) or {}
+            event_obj = getattr(report, "event", None)
+            event_name = getattr(event_obj, "summit_name", "") or getattr(event_obj, "title", "Strategic Scenario")
+            const_score = srm.get("constitutional_engineering_and_grayzone_proxy_score", 0.0)
+            gz_score = srm.get("cultural_religious_grayzone_subversion_score", 0.0)
+            elec_score = srm.get("electoral_lawfare_polarization_score", 0.0)
+            weighted_score = cls._compute_weighted_lens_score(report, profile.get("lens_weights", {}))
+            takeaway = (
+                f"From the standpoint of internal security, constitutional floorcraft, and statutory consolidation "
+                f"on '{event_name}' (confidence {conf_pct:.1f}%, lens-weighted posture {weighted_score:+.3f}; "
+                f"constitutional-grayzone index {const_score:.2f}, cultural-grayzone {gz_score:.2f}, electoral-lawfare {elec_score:.2f}), "
+                f"sovereign stability cannot rest on rhetorical consensus alone. Threat vectors across border demography, "
+                f"narco-terror financing, left-wing extremism, and parliamentary/judicial gridlock must be neutralized "
+                f"through airtight legal architecture (BNS/BNSS/BSA, Article 368 ratification discipline), zero-tolerance "
+                f"NIA/PMLA enforcement, and relentless organizational execution."
+            )
+            recommendations = [
+                "Seal domestic internal-security vulnerabilities by auditing border demography, FCRA/hawala terror links, and encrypted contraband supply chains.",
+                "Convert fragmented legislative debates into binding constitutional supermajority outcomes backed by 50%+ federal assembly consensus.",
+                "Enforce zero-tolerance BNS/NIA/PMLA statutory prosecution against hostile fifth-column subversion and narco-extremist networks.",
+                "Pair hard security policing with grassroots cooperative federalism (PACS, DBT, local institutional penetration) to deny insurgent ecosystems oxygen."
+            ]
+
         elif key == "neutral":
             takeaway = (
                 f"Neutral arbitration confirms overall epistemic confidence at {report.overall_confidence_score * 100:.1f}%. "
@@ -602,6 +645,7 @@ class PersonaNarrator:
             ]
 
 
+        weighted_alignment = cls._compute_weighted_lens_score(report, profile.get("lens_weights", {}))
         _persona_output = {
             "archetype_key": key,
             "archetype_name": profile["name"],
@@ -610,6 +654,7 @@ class PersonaNarrator:
             "executive_takeaway": takeaway,
             "strategic_recommendations": recommendations,
             "lens_weights": profile["lens_weights"],
+            "weighted_alignment_score": weighted_alignment,
             "disclaimer": "[Analytical modeling of doctrinal tradition — not a statement by or attributable to the named individual]"
         }
         # Phase 218: Augment Vedic archetypes with CulturalGrayzoneLegitimacySieve
@@ -632,9 +677,36 @@ class PersonaNarrator:
         return _persona_output
 
     @classmethod
+    def _compute_weighted_lens_score(
+        cls,
+        report: SummitAnalysisReport,
+        lens_weights: Dict[str, float],
+    ) -> float:
+        """Computes weighted average lens alignment using persona priority weights."""
+        evaluations = getattr(report, "lens_evaluations", None) or []
+        if not evaluations:
+            return 0.0
+        norm_weights = {
+            "".join(ch for ch in k.lower() if ch.isalnum()).removesuffix("lens"): float(v)
+            for k, v in (lens_weights or {}).items()
+        }
+        total_w = 0.0
+        weighted_sum = 0.0
+        for ev in evaluations:
+            ev_name = "".join(ch for ch in getattr(ev, "lens_name", "").lower() if ch.isalnum())
+            w = 1.0
+            for nk, nv in norm_weights.items():
+                if nk and nk in ev_name:
+                    w = nv
+                    break
+            weighted_sum += w * float(getattr(ev, "alignment_score", 0.0))
+            total_w += w
+        return round(weighted_sum / total_w, 4) if total_w > 0 else 0.0
+
+    @classmethod
     def apply_all_personas(cls, report: SummitAnalysisReport) -> Dict[str, Dict[str, Any]]:
         """
-        Executes concurrent synthesis across the complete 13-archetype Strategic Trayodasha Council.
+        Executes concurrent synthesis across all registered council archetypes (plus neutral baseline).
         Returns a dictionary mapping archetype keys to their structured evaluations.
         """
         results = {}

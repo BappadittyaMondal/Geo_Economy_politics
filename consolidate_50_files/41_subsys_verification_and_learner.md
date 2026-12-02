@@ -1228,4 +1228,37 @@ class EvidentiaryTriangulator:
         independence_score = max(0.10, min(1.0, avg_tier_weight - duplication_penalty))
         return round(independence_score, 3)
 
+    @staticmethod
+    def evaluate_creator_channel_credibility(
+        base_source_weight: float = 0.70,
+        unlisted_playlist_drift: float = 0.0,
+        tab_total: float = 100.0,
+        b2b_sponsor_dependence: float = 0.30,
+        direct_accountability_rate: float = 0.70,
+        in_group_self_critique_ratio: float = 0.50,
+        peer_data_citation_density: float = 0.65,
+        global_secular_packaging: float = 0.50,
+        domestic_civilizational_mobilization: float = 0.50,
+    ) -> Dict[str, Any]:
+        """Phase 467 Verification Route: Modulates media source credibility using creator stylometry & A/B drift without bloating SRM."""
+        from geo_engine.lenses.propaganda import CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor
+
+        stylometry = CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor.evaluate(
+            unlisted_playlist_drift=unlisted_playlist_drift,
+            tab_total=tab_total,
+            b2b_sponsor_dependence=b2b_sponsor_dependence,
+            direct_accountability_rate=direct_accountability_rate,
+            in_group_self_critique_ratio=in_group_self_critique_ratio,
+            peer_data_citation_density=peer_data_citation_density,
+            global_secular_packaging=global_secular_packaging,
+            domestic_civilizational_mobilization=domestic_civilizational_mobilization,
+        )
+        base_w = max(0.10, min(1.0, float(base_source_weight)))
+        modulator = 0.45 + 0.55 * stylometry["creator_ab_drift_sponsor_censorship_and_orthogonality_score"]
+        adjusted_credibility = round(max(0.15, min(0.95, base_w * modulator)), 4)
+        return {
+            "adjusted_source_credibility": adjusted_credibility,
+            "stylometry_audit": stylometry,
+        }
+
 ```

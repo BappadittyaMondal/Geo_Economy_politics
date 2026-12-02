@@ -140,13 +140,35 @@ class MarkdownExporter:
             f"| **Active Lenses Evaluated** | `{len(report.lens_evaluations)}` | Multi-domain physical & sovereign matrix |",
             f"| **Member States Audited** | `{len(report.country_ledgers)}` | Balance-sheet ledger reconciliation |",
             "",
+        ]
+
+        p_key = (persona or "neutral").lower().strip()
+        if p_key != "neutral":
+            from ..arbitration.persona_narrator import PersonaNarrator
+            if p_key in PersonaNarrator.ARCHETYPES:
+                p_view = PersonaNarrator.apply_persona(report, p_key)
+                lines.extend([
+                    "---",
+                    "",
+                    f"## 1B. Council Persona Projection: {p_view['archetype_name']}",
+                    "",
+                    f"**Doctrinal Axis:** {p_view['doctrinal_axis']} | **Weighted Alignment:** `{p_view.get('weighted_alignment_score', 0.0):+.4f}`",
+                    "",
+                    f"> {p_view['executive_takeaway']}",
+                    "",
+                    "**Strategic Recommendations:**",
+                    *[f"- {rec}" for rec in p_view["strategic_recommendations"]],
+                    "",
+                ])
+
+        lines.extend([
             "---",
             "",
             "## 2. 20-Lens Matrix Evaluation & Epistemic Hierarchy",
             "",
             "| Lens / Domain | Alignment (-1.0 to +1.0) | Confidence | Epistemic Tier | Evidence Status |",
             "| :--- | :--- | :--- | :--- | :--- |",
-        ]
+        ])
 
         for le in report.lens_evaluations:
             tier_val = le.primary_epistemic_tier.name if hasattr(le.primary_epistemic_tier, "name") else str(le.primary_epistemic_tier)

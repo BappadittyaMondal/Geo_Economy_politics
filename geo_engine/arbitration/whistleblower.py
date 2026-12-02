@@ -364,6 +364,10 @@ class SatyamevaSuchakaPipeline:
                 f"Tactical Hybrid Threat & Border Forensics: Exfiltration score {s_efs:.2f}, SCADA tamper {s_dst:.2f}. "
                 f"Expose adversary proxy intelligence warfare and maintain offensive counter-measures along sensitive operational axes."
             ),
+            "HM_Amit_Shah": (
+                f"Internal Security & Statutory Consolidation: Vigilance remedy {s_vsr:.2f}, Exfiltration risk {s_efs:.2f}, BSA Sec 61-63 {s_dpa:.2f}. "
+                f"Invoke BNS/NIA/PMLA statutory enforcement against foreign destabilization conduits, narco-terror funding, and fifth-column lawfare."
+            ),
         }
 
         return WhistleblowerEvaluation(

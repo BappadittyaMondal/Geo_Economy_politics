@@ -323,6 +323,35 @@ class GeoEconomistLens:
         )
         metrics["currency_appreciation_export_friction_score"] = _cae_res["currency_appreciation_export_friction_score"]
 
+        # Phase 465: Corporate R&D/IPR Leakage, Bank Concentration/RWA Contagion & Brain-Gain Tensor
+        corpus_p465 = corpus_econ
+        p465_meta = geo_econ_meta.get("corporate_rnd_ipr_contagion", {}) if isinstance(geo_econ_meta, dict) else {}
+        has_p465_gcc = any(k in corpus_p465 for k in ("gcc", "global capability center", "r&d", "ipr", "patent drain", "aitiga"))
+        has_p465_bank = any(k in corpus_p465 for k in ("rwa", "cgml", "cre concentration", "united fidelity", "bank concentration"))
+        has_p465_brain = any(k in corpus_p465 for k in ("h-1b", "h1b", "brain gain", "reverse migration", "remittance", "ons outflow"))
+
+        _p465_res = CorporateRnDIprLeakageConcentrationContagionAndBrainGainTensor.evaluate(
+            private_rnd_ratio=p465_meta.get("private_rnd_ratio", 0.28 if has_p465_gcc else 0.38),
+            domestic_ipr_retention=p465_meta.get("domestic_ipr_retention", 0.25 if has_p465_gcc else 0.42),
+            protectionist_coddling=p465_meta.get("protectionist_coddling", 0.72 if has_p465_gcc else 0.55),
+            single_sector_loan_concentration=p465_meta.get("single_sector_loan_concentration", 0.80 if has_p465_bank else 0.55),
+            rwa_model_misstatement=p465_meta.get("rwa_model_misstatement", 0.75 if has_p465_bank else 0.40),
+            credit_spread_contagion=p465_meta.get("credit_spread_contagion", 0.60 if has_p465_bank else 0.40),
+            returnee_deeptech_absorption=p465_meta.get("returnee_deeptech_absorption", 0.78 if has_p465_brain else 0.65),
+            remittance_shortfall_drag=p465_meta.get("remittance_shortfall_drag", 0.55 if has_p465_brain else 0.38),
+        )
+        metrics["corporate_rnd_ipr_concentration_and_brain_gain_score"] = _p465_res["corporate_rnd_ipr_concentration_and_brain_gain_score"]
+        metrics["domestic_corporate_rnd_moat"] = _p465_res["domestic_corporate_rnd_moat"]
+        metrics["banking_concentration_shield"] = _p465_res["banking_concentration_shield"]
+        metrics["net_brain_gain_yield"] = _p465_res["net_brain_gain_yield"]
+        metrics["corporate_rnd_ipr_tier"] = _p465_res["corporate_rnd_ipr_tier"]
+        if has_p465_gcc or has_p465_bank or has_p465_brain:
+            findings.insert(
+                0,
+                f"[CORPORATE R&D, BANK RWA & BRAIN-GAIN FORENSICS] {_p465_res['tactical_rationale']} "
+                f"Verdict: {_p465_res['operational_verdict']}."
+            )
+
         return LensEvaluation(
             lens_name=cls.LENS_NAME,
             alignment_score=alignment,
@@ -1542,4 +1571,105 @@ class CurrencyAppreciationExportFrictionAndREERTensor:
             "operational_verdict": verdict,
             "is_external_trade_resilient": s_resilience >= 0.55,
         }
+
+
+# ============================================================================
+# Phase 465: Corporate R&D/IPR Leakage, Bank RWA Concentration & Brain-Gain Tensor
+# ============================================================================
+
+class CorporateRnDIprLeakageConcentrationContagionAndBrainGainTensor:
+    """Phase 465: Corporate R&D/IPR Leakage, Bank Concentration Contagion & Brain-Gain Tensor.
+    Models:
+      1. Private corporate R&D lethargy (<1%) & foreign GCC IPR drain (~1,700+ GCCs exporting 100% foreign patents),
+         cleanly delegating baseline AI BPO displacement to Phase 442 (`ServicesExportLaborDisplacementAndAISubstitutionTensor`).
+      2. Single-sector CRE/borrower concentration (~80% multifamily exposure), RWA risk-model misstatements, & credit-spread contagion.
+      3. Western H-1B/UK remittance drag vs onshore reverse-migration deep-tech absorption.
+    """
+
+    @classmethod
+    def evaluate(
+        cls,
+        private_rnd_ratio: float = 0.38,
+        domestic_ipr_retention: float = 0.42,
+        protectionist_coddling: float = 0.55,
+        single_sector_loan_concentration: float = 0.55,
+        rwa_model_misstatement: float = 0.40,
+        credit_spread_contagion: float = 0.40,
+        returnee_deeptech_absorption: float = 0.65,
+        remittance_shortfall_drag: float = 0.38,
+        ai_code_synthesis_rate: Optional[float] = None,
+        ai_voice_displacement_rate: Optional[float] = None,
+    ) -> Dict[str, Any]:
+        from .deep_tech import ServicesExportLaborDisplacementAndAISubstitutionTensor
+
+        r_priv = float(max(0.0, min(1.0, private_rnd_ratio)))
+        p_ipr = float(max(0.0, min(1.0, domestic_ipr_retention)))
+        t_prot = float(max(0.0, min(1.0, protectionist_coddling)))
+
+        c_conc = float(max(0.0, min(1.0, single_sector_loan_concentration)))
+        e_rwa = float(max(0.0, min(1.0, rwa_model_misstatement)))
+        s_spread = float(max(0.0, min(1.0, credit_spread_contagion)))
+
+        a_ret = float(max(0.0, min(1.0, returnee_deeptech_absorption)))
+        d_rem = float(max(0.0, min(1.0, remittance_shortfall_drag)))
+
+        # Delegate baseline BPO/services AI displacement cleanly to Phase 442
+        ai_kwargs: Dict[str, Any] = {}
+        if ai_code_synthesis_rate is not None:
+            ai_kwargs["code_synthesis_rate"] = float(ai_code_synthesis_rate)
+        if ai_voice_displacement_rate is not None:
+            ai_kwargs["voice_agent_displacement_rate"] = float(ai_voice_displacement_rate)
+        _p442_res = ServicesExportLaborDisplacementAndAISubstitutionTensor.evaluate(**ai_kwargs)
+        delegated_ai_disp = float(_p442_res["ai_services_labor_displacement_index"])
+
+        raw_moat = 0.45 * r_priv + 0.35 * p_ipr - 0.20 * t_prot - 0.10 * delegated_ai_disp
+        domestic_rnd_moat = round(max(0.0, min(1.0, raw_moat + 0.20)), 4)
+
+        z_bank = 2.4 * c_conc + 2.2 * e_rwa + 1.5 * s_spread - 1.2
+        bank_contagion_prob = 1.0 / (1.0 + math.exp(-z_bank))
+        bank_concentration_shield = round(max(0.0, min(1.0, 1.0 - bank_contagion_prob)), 4)
+
+        net_brain_gain = round(max(0.0, min(1.0, 0.60 * a_ret - 0.40 * d_rem + 0.30)), 4)
+
+        composite_score = round(
+            max(
+                0.0,
+                min(
+                    1.0,
+                    0.40 * domestic_rnd_moat
+                    + 0.30 * bank_concentration_shield
+                    + 0.30 * net_brain_gain,
+                ),
+            ),
+            4,
+        )
+
+        if composite_score >= 0.65:
+            tier = "SOVEREIGN_IPR_AND_CAPITAL_MOAT"
+            verdict = "ACCELERATE_DOMESTIC_IPR_RETENTION_AND_RETURNEE_ABSORPTION"
+        elif composite_score >= 0.42:
+            tier = "MODERATE_GCC_IPR_DRAIN_AND_RWA_VIGILANCE"
+            verdict = "CONDITION_PLI_R_AND_D_AUDITS_AND_STRESS_TEST_BANK_RWA"
+        else:
+            tier = "CRITICAL_IPR_LEAKAGE_AND_CONCENTRATION_CONTAGION"
+            verdict = "ENACT_MANDATORY_ONSHORE_PATENT_COOWNERSHIP_AND_RWA_FLOORS"
+
+        rationale = (
+            f"Corporate IPR/RWA/Brain-Gain score {composite_score:.4f}: R&D/IPR moat {domestic_rnd_moat:.2f} "
+            f"(Phase-442 AI displacement {delegated_ai_disp:.2f}), bank concentration shield {bank_concentration_shield:.2f}, "
+            f"net returnee brain-gain yield {net_brain_gain:.2f}."
+        )
+
+        return {
+            "corporate_rnd_ipr_concentration_and_brain_gain_score": composite_score,
+            "domestic_corporate_rnd_moat": domestic_rnd_moat,
+            "banking_concentration_shield": bank_concentration_shield,
+            "net_brain_gain_yield": net_brain_gain,
+            "delegated_phase442_ai_displacement_index": round(delegated_ai_disp, 4),
+            "corporate_rnd_ipr_tier": tier,
+            "operational_verdict": verdict,
+            "tactical_rationale": rationale,
+            "is_ipr_drain_and_concentration_elevated": composite_score < 0.50,
+        }
+
 
