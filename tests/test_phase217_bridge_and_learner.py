@@ -40,3 +40,6 @@ def test_knowledge_bridge_snapshot_contract_and_export():
         out_file = export_geo_sectors_snapshot(Path(tmpdir) / "snap.json")
         loaded = json.loads(out_file.read_text(encoding="utf-8"))
         assert loaded["regimes"]["US_SECTION_301_TARIFFS"]["china_stacked_tariff_pct"] == 40.0
+        assert loaded["regimes"]["CNY_INR_EXPORT_COMPETITIVENESS"]["cny_inr_current_band"] == 14.0
+        assert loaded["regimes"]["RBI_DEC2026_TIGHTENING_CYCLE"]["repo_rate_pct"] == 5.50
+        assert "Section 209" in loaded.get("extended_sections", [])

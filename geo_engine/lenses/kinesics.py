@@ -134,33 +134,114 @@ class KinesicsLens:
                     evidence_status="insufficient"
                 )
 
+        using_synthetic_baseline = False
+        if not observations and claims:
+            kinesic_claims = [c for c in claims if getattr(c, "claim_type", "") == "KINESIC_MICRO_SIGNAL"]
+            if kinesic_claims:
+                host = getattr(summit, "host_country", None) or "Sovereign Actor"
+                observations = []
+                for c in kinesic_claims:
+                    c_txt = getattr(c, "asserted_fact", getattr(c, "assertion", "Attested kinesic signal"))
+                    c_low = c_txt.lower()
+                    inferred_facs = getattr(c, "facs_action_units", None)
+                    if not inferred_facs:
+                        if any(k in c_low for k in ("jaw clench", "lip press", "brow", "antagonis", "tense")):
+                            inferred_facs = {"AU24": 0.72, "AU04": 0.55}
+                        elif any(k in c_low for k in ("mask", "pan am", "staged")):
+                            inferred_facs = {"AU12": 0.75, "AU06": 0.15}
+                        elif any(k in c_low for k in ("duchenne", "warm", "embrace", "hug")):
+                            inferred_facs = {"AU12": 0.85, "AU06": 0.78}
+                        else:
+                            inferred_facs = {"AU12": 0.45, "AU06": 0.40}
+                    inferred_sart = getattr(c, "sartorial_colour_code", None)
+                    if not inferred_sart:
+                        if "gamusa" in c_low or "gamosa" in c_low:
+                            inferred_sart = "gamusa_indigenous"
+                        elif "saffron" in c_low:
+                            inferred_sart = "saffron_civilizational"
+                        elif any(k in c_low for k in ("navy", "blue", "midnight")):
+                            inferred_sart = "midnight_institutional"
+                        elif "olive" in c_low:
+                            inferred_sart = "olive_tactical"
+                        else:
+                            inferred_sart = "neutral_charcoal"
+                    observations.append(KinesicObservation(
+                        actor_primary=getattr(c, "speaker", None) or host,
+                        actor_secondary="Bilateral Counterpart",
+                        setting="attested_micro_signal",
+                        protocol_mandated=False,
+                        handshake_torque_vector="neutral_vertical",
+                        torso_angle_degrees=15.0,
+                        residual_tension_score=0.65 if "AU24" in inferred_facs else 0.25,
+                        micro_expression_flag="jaw_clench" if "AU24" in inferred_facs else "neutral_resting",
+                        sartorial_colour_code=inferred_sart,
+                        facs_action_units=inferred_facs,
+                        notes=c_txt[:160],
+                    ))
+
         if not observations:
-            observations = [
-                KinesicObservation(
-                    actor_primary="India (PM)",
-                    actor_secondary="China (President)",
-                    setting="formal_photocall",
-                    protocol_mandated=True,
-                    handshake_torque_vector="neutral_vertical",
-                    torso_angle_degrees=25.0,
-                    residual_tension_score=0.65,
-                    micro_expression_flag="neutral_resting",
-                    facs_action_units={"AU24": 0.72, "AU04": 0.45},
-                    notes="Firm protocol handshake. Controlled eye contact; absence of spontaneous shoulder lean or side-whispering."
-                ),
-                KinesicObservation(
-                    actor_primary="India (PM)",
-                    actor_secondary="Russia (President)",
-                    setting="unscripted_corridor",
-                    protocol_mandated=False,
-                    handshake_torque_vector="proactive_forward",
-                    torso_angle_degrees=5.0,
-                    residual_tension_score=0.20,
-                    micro_expression_flag="duchenne_smile",
-                    facs_action_units={"AU12": 0.85, "AU06": 0.78},
-                    notes="Warm bilateral physical rapport; bilateral embrace, synchronized walking pace, unprompted arm grasp."
-                )
-            ]
+            raw_meta_obs = (getattr(summit, "metadata", {}) or {}).get("kinesic_observations") if summit is not None else None
+            if isinstance(raw_meta_obs, list) and raw_meta_obs:
+                parsed_obs = []
+                for item in raw_meta_obs:
+                    if isinstance(item, KinesicObservation):
+                        parsed_obs.append(item)
+                    elif isinstance(item, dict):
+                        try:
+                            parsed_obs.append(KinesicObservation(**item))
+                        except Exception:
+                            pass
+                observations = parsed_obs
+
+        if not observations:
+            using_synthetic_baseline = True
+            s_ctx = (
+                f"{getattr(summit, 'summit_name', '')} {getattr(summit, 'location', '')} "
+                + " ".join(getattr(summit, "target_countries", []) or [])
+            ).lower() if summit is not None else ""
+            if any(tok in s_ctx for tok in ("sco", "tianjin", "china", "russia")):
+                observations = [
+                    KinesicObservation(
+                        actor_primary="India (PM)",
+                        actor_secondary="China (President)",
+                        setting="formal_photocall",
+                        protocol_mandated=True,
+                        handshake_torque_vector="neutral_vertical",
+                        torso_angle_degrees=25.0,
+                        residual_tension_score=0.65,
+                        micro_expression_flag="neutral_resting",
+                        facs_action_units={"AU24": 0.72, "AU04": 0.45},
+                        notes="Firm protocol handshake. Controlled eye contact; absence of spontaneous shoulder lean or side-whispering."
+                    ),
+                    KinesicObservation(
+                        actor_primary="India (PM)",
+                        actor_secondary="Russia (President)",
+                        setting="unscripted_corridor",
+                        protocol_mandated=False,
+                        handshake_torque_vector="proactive_forward",
+                        torso_angle_degrees=5.0,
+                        residual_tension_score=0.20,
+                        micro_expression_flag="duchenne_smile",
+                        facs_action_units={"AU12": 0.85, "AU06": 0.78},
+                        notes="Warm bilateral physical rapport; bilateral embrace, synchronized walking pace, unprompted arm grasp."
+                    ),
+                ]
+            else:
+                host = (getattr(summit, "host_country", None) if summit is not None else None) or "Host State"
+                observations = [
+                    KinesicObservation(
+                        actor_primary=f"{host} (Delegation)",
+                        actor_secondary="Counterpart Delegation",
+                        setting="protocol_baseline",
+                        protocol_mandated=True,
+                        handshake_torque_vector="neutral_vertical",
+                        torso_angle_degrees=20.0,
+                        residual_tension_score=0.45,
+                        micro_expression_flag="neutral_resting",
+                        facs_action_units={"AU24": 0.35, "AU04": 0.25},
+                        notes="Calibration baseline under protocol constraints (no photographic/FACS frame override supplied)."
+                    ),
+                ]
 
         findings = []
         sartorial_counts: Dict[str, int] = {}
@@ -204,19 +285,21 @@ class KinesicsLens:
         masking = 0.55 if social_mask_count > 0 else 0.15
         attire = "gamusa_indigenous" if has_gamusa else ("saffron_civilizational" if has_saffron else "midnight_institutional")
 
+        k_meta = (getattr(summit, "metadata", {}) if summit is not None else {}) or {}
         sartorial_audit = SartorialSemioticSieve.calculate_sartorial_congruence(
             attire_type=attire,
             diplomatic_posture_dissonance=dissonance,
             semiotic_masking_score=masking,
-            prosodic_jitter=0.08
+            prosodic_jitter=float(k_meta.get("vocal_pitch_jitter", 0.08))
         )
         findings.append(f"Sartorial Micro-Signal Telemetry: {sartorial_audit['forensic_semiotic_verdict']}")
 
         metrics = {
             "protocol_discount_applied": True,
+            "using_synthetic_calibration_baseline": using_synthetic_baseline,
             "mean_residual_warmth_index": round(avg_warmth, 2),
-            "scripted_vs_spontaneous_delta": 0.45,
-            "bilateral_warmth_divergence": "High warmth in India-Russia corridors; strict protocol discipline in India-China interactions.",
+            "scripted_vs_spontaneous_delta": 0.45 if not using_synthetic_baseline else 0.0,
+            "bilateral_warmth_divergence": "High warmth in India-Russia corridors; strict protocol discipline in India-China interactions." if any(o.actor_secondary == "China (President)" for o in observations) else "Protocol-calibrated bilateral posture variance evaluated.",
             "sartorial_distribution": sartorial_counts,
             "social_masks_detected": social_mask_count,
             "concealed_antagonisms_detected": concealed_antagonism_count,
@@ -226,7 +309,6 @@ class KinesicsLens:
         }
 
         # Phase 346: Speech Kinesic and Chromatic Forensics Sieve Evaluation
-        k_meta = (getattr(event, "metadata", {}) if 'event' in locals() and event is not None else {}) or {}
         derived_deception = min(1.0, (concealed_antagonism_count * 0.35 + social_mask_count * 0.25)) if observations else 0.30
         _skc_res = SpeechKinesicAndChromaticForensicsSieve.evaluate(
             facs_deception_marker=k_meta.get("facs_deception_marker", derived_deception),

@@ -1,17 +1,17 @@
 # BSKM: MASTER EPISTEMIC INDEX & ROUTING MATRIX
 > Central Navigational Compass for the 157+ Multi-Domain Video Intelligence Dossiers.
-> Total Indexed Dossiers: 203 | Domain Files: 6
+> Total Indexed Dossiers: 210 | Domain Files: 6
 
 ## 1. Domain Dossier Inventory
 
 | File | Domain Name | Sections Covered |
 | :--- | :--- | :--- |
-| [`01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md`](01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md) | Vedic & Sanatan Civilizational Epistemology, Shastras & Historiography | 36 sections |
-| [`02_INVISIBLE_CASH_FLOW_AND_GEO_ECONOMICS.md`](02_INVISIBLE_CASH_FLOW_AND_GEO_ECONOMICS.md) | Invisible Cash Flow, Shadow Banking, Bullion & Geo-Economic Realism | 54 sections |
+| [`01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md`](01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md) | Vedic & Sanatan Civilizational Epistemology, Shastras & Historiography | 37 sections |
+| [`02_INVISIBLE_CASH_FLOW_AND_GEO_ECONOMICS.md`](02_INVISIBLE_CASH_FLOW_AND_GEO_ECONOMICS.md) | Invisible Cash Flow, Shadow Banking, Bullion & Geo-Economic Realism | 55 sections |
 | [`03_GEOPOLITICAL_REALPOLITIK_AND_DEFENSE.md`](03_GEOPOLITICAL_REALPOLITIK_AND_DEFENSE.md) | Geopolitical Realpolitik, Border Defense, Multipolar Balance & ORBAT | 51 sections |
-| [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) | Hybrid Warfare, Deep State Subversion, Honeytraps & Mobocracy | 29 sections |
+| [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) | Hybrid Warfare, Deep State Subversion, Honeytraps & Mobocracy | 32 sections |
 | [`05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md`](05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md) | Deep-Tech Sovereignty, Compute, Semiconductors & Critical Minerals | 6 sections |
-| [`06_COGNITIVE_WARFARE_AND_LAWFARE.md`](06_COGNITIVE_WARFARE_AND_LAWFARE.md) | Cognitive Warfare, Media Deconstruction, Edutainment & Institutional Lawfare | 27 sections |
+| [`06_COGNITIVE_WARFARE_AND_LAWFARE.md`](06_COGNITIVE_WARFARE_AND_LAWFARE.md) | Cognitive Warfare, Media Deconstruction, Edutainment & Institutional Lawfare | 29 sections |
 
 ## 2. Complete Chronological Video & Section Registry
 
@@ -220,3 +220,10 @@
 | Section 200: Corporate R&D Defeatism vs. Lowy #3 Power Gap, APEC Shenzhen G3 & Miami G20 Dilemma, US $35B RWA / $5.9B Bank Stress & UK-US 85k Reverse Migration, and Vedic Cosmology Quarantine — 4-Target DNA/RNA Forensic Audit (`BOMBAY-PLAN-G3-CRE-BRAINGAIN-STRATAGEM`) | `N/A` | [`02_INVISIBLE_CASH_FLOW_AND_GEO_ECONOMICS.md`](02_INVISIBLE_CASH_FLOW_AND_GEO_ECONOMICS.md) |
 | Section 201: Cold War Intelligence Lineage & Dynasty Conspiracy vs. Mitrokhin Archive (`4LZI7BQkEGw`) and IBM Consulting H-1B Shift, USAID OIG Audit, Raul John Aju & Crypto-Reset Myths (`McnAgSLbrO0`) — 2-Target DNA/RNA Forensic Audit (`MITROKHIN-H1B-USAID-STRATAGEM`) | `4LZI7BQkEGw` | [`06_COGNITIVE_WARFARE_AND_LAWFARE.md`](06_COGNITIVE_WARFARE_AND_LAWFARE.md) |
 | Section 202: Multi-Domain Forensic Audit — Constitution 132nd Amendment (Delimitation & 33% Quota), Thiruparankundram Judicial Contempt, Subsea Vizag Corridor, Three-Front TBM/Precursor Chokes, Sheshnaag/MIRV Deterrence & Epistemic Hygiene (18 Videos \| 2026-12-02) | `N/A` | [`03_GEOPOLITICAL_REALPOLITIK_AND_DEFENSE.md`](03_GEOPOLITICAL_REALPOLITIK_AND_DEFENSE.md) |
+| Section 203: Multi-Domain DNA/RNA Forensic Audit — Constitution 132nd Amendment Floorcraft, Cambridge Malapportionment Study, Article 108 Bicameral Ratio (850:250), SIR 13.13 Crore Purge, Gerrymandering & Thiruparankundram Judicial Parity (8 Videos \| 2026-12-02) | `N/A` | [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) |
+| Section 204: Longitudinal Three-Channel DNA Pattern, Framing, Neutrality & Ingestion Audit — `@ThinkSchool`, `@sadhguru`, and `@AnandRanganathan72` (`6,794` Catalog Items / `236` Playlists \| 2026-12-02) | `N/A` | [`06_COGNITIVE_WARFARE_AND_LAWFARE.md`](06_COGNITIVE_WARFARE_AND_LAWFARE.md) |
+| Section 205: Multi-Domain Forensic Audit of `4sf99y2_ET0` ("Vijay Actually Solved The Wrong Problem- Sadhguru's Epic Take"), June 2026 TN TVK HR&CE Pivot, Temporal Archive Splicing & SEO Poison-Tag Hijacking (`2026-12-02`) | `4sf99y2_ET0` | [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) |
+| Section 206: 16-Unique-Target (`17`-Link) Multi-Domain Forensic Audit — Parliamentary Delimitation Passage, Tibet/Taiwan Pivot, Deep-Tech Space & Industrial Policy, US Bank Collapse & Propaganda/Media Oligopoly Forensics (`2026-12-02`) | `N/A` | [`02_INVISIBLE_CASH_FLOW_AND_GEO_ECONOMICS.md`](02_INVISIBLE_CASH_FLOW_AND_GEO_ECONOMICS.md) |
+| Section 207: Multi-Domain DNA/RNA Forensic Audit — Delimitation Parliamentary Realignment, Defense Procurement & `@coffeewithsumeetjain` Full-Channel (`5,999`-Item) Audit (`2026-12-02`) | `N/A` | [`06_COGNITIVE_WARFARE_AND_LAWFARE.md`](06_COGNITIVE_WARFARE_AND_LAWFARE.md) |
+| Section 208: Deep DNA/RNA Audit (`7gJtoo9zbfg`, `Q2pYZ10wkBY`, `me4GoH_XnA0`) + Mandatory `Section 207 Fl0kQMmeh0M` Transcript-Unlock Revision (`2026-12-03`) | `7gJtoo9zbfg` | [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) |
+| Section 209: Deep DNA/RNA Audit — Temple Decolonization, Rajya Sabha Scriptural Rhetoric, Pakistan PoJK/Sindh Fission, Rockefeller Monopolies & Abu Dhabi–Suez Corridors (`2026-12-03`) | `N/A` | [`01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md`](01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md) |

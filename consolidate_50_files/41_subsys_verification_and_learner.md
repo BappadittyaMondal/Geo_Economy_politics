@@ -24,6 +24,7 @@ from geo_engine.verification.triangulator import EvidentiaryTriangulator
 from geo_engine.verification.engine import FactVerificationEngine
 from geo_engine.verification.sanitizer import EvidenceSanitizer
 from geo_engine.verification.learner import AutonomousLearner
+from geo_engine.lenses.propaganda import AggregatorTemporalSpliceAndSeoPoisonAttributionSieve
 
 __all__ = [
     "VerificationVerdict",
@@ -39,6 +40,7 @@ __all__ = [
     "FactVerificationEngine",
     "EvidenceSanitizer",
     "AutonomousLearner",
+    "AggregatorTemporalSpliceAndSeoPoisonAttributionSieve",
 ]
 
 ```
@@ -742,7 +744,9 @@ class AutonomousLearner:
         promoting claims with >= min_corroboration_count verified anchors to 'promoted' status.
         """
         import sqlite3
+        from datetime import datetime, timezone
         db_path = getattr(self, 'db_path', None) or getattr(self.store, 'db_path', 'data/events.db')
+        now_utc = datetime.now(timezone.utc).isoformat()
         promoted = []
         retained = []
         contradicted_retained = []
@@ -791,9 +795,9 @@ class AutonomousLearner:
 
                 if best_overlap >= min_corroboration_count and not contradiction_hit:
                     cur.execute(
-                        "UPDATE claim_quarantine SET status = 'promoted' "
-                        "WHERE quarantine_id = ?",
-                        (row_id,)
+                        "UPDATE claim_quarantine SET status = 'PROMOTED', review_required = 0, "
+                        "promoted_at = ?, reviewer_notes = ? WHERE quarantine_id = ?",
+                        (now_utc, f"Auto-harmonized ({best_overlap} corroborated tokens)", row_id)
                     )
                     promoted.append({
                         "id": row_id,
@@ -1239,6 +1243,8 @@ class EvidentiaryTriangulator:
         peer_data_citation_density: float = 0.65,
         global_secular_packaging: float = 0.50,
         domestic_civilizational_mobilization: float = 0.50,
+        stance_flip_velocity: float = 0.0,
+        abuse_density: float = 0.0,
     ) -> Dict[str, Any]:
         """Phase 467 Verification Route: Modulates media source credibility using creator stylometry & A/B drift without bloating SRM."""
         from geo_engine.lenses.propaganda import CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor
@@ -1252,13 +1258,60 @@ class EvidentiaryTriangulator:
             peer_data_citation_density=peer_data_citation_density,
             global_secular_packaging=global_secular_packaging,
             domestic_civilizational_mobilization=domestic_civilizational_mobilization,
+            stance_flip_velocity=stance_flip_velocity,
+            abuse_density=abuse_density,
         )
         base_w = max(0.10, min(1.0, float(base_source_weight)))
         modulator = 0.45 + 0.55 * stylometry["creator_ab_drift_sponsor_censorship_and_orthogonality_score"]
-        adjusted_credibility = round(max(0.15, min(0.95, base_w * modulator)), 4)
+        ceiling = float(stylometry.get("credibility_ceiling", 1.0))
+        adjusted_credibility = round(max(0.15, min(0.95, min(ceiling, base_w * modulator))), 4)
         return {
             "adjusted_source_credibility": adjusted_credibility,
             "stylometry_audit": stylometry,
+        }
+
+    @staticmethod
+    def evaluate_source_splice_attribution(
+        base_source_weight: float = 0.70,
+        d_splice: float = 0.0,
+        p_aggr: float = 0.0,
+        s_seo: float = 0.0,
+        v_meta: float = 0.80,
+        delta_t_cite_days: int = 0,
+        delta_t_event_years: float = 0.0,
+        named_entity_overlap_ratio: Optional[float] = None,
+        transcripts_disabled: bool = False,
+        is_explicitly_archival: bool = False,
+        description_tags: Optional[List[str]] = None,
+        transcript_text: str = "",
+    ) -> Dict[str, Any]:
+        """Phase 468 Verification Route: Quarantines spliced aggregator clips, stale citation lags, and untranscribed titles."""
+        from geo_engine.lenses.propaganda import AggregatorTemporalSpliceAndSeoPoisonAttributionSieve
+
+        splice_audit = AggregatorTemporalSpliceAndSeoPoisonAttributionSieve.evaluate(
+            d_splice=d_splice,
+            p_aggr=p_aggr,
+            s_seo=s_seo,
+            v_meta=v_meta,
+            delta_t_cite_days=delta_t_cite_days,
+            delta_t_event_years=delta_t_event_years,
+            named_entity_overlap_ratio=named_entity_overlap_ratio,
+            transcripts_disabled=transcripts_disabled,
+            is_explicitly_archival=is_explicitly_archival,
+            description_tags=description_tags,
+            transcript_text=transcript_text,
+        )
+        base_w = max(0.05, min(1.0, float(base_source_weight)))
+        risk = splice_audit["aggregator_splice_attribution_risk"]
+        if splice_audit["is_synthetic_splice_quarantined"]:
+            adjusted_w = round(max(0.05, base_w * (1.0 - 0.85 * risk)), 4)
+        elif splice_audit["transcripts_disabled"]:
+            adjusted_w = round(min(0.30, max(0.05, base_w * 0.35)), 4)
+        else:
+            adjusted_w = round(max(0.10, min(0.95, base_w * (1.0 - 0.30 * risk))), 4)
+        return {
+            "adjusted_attribution_weight": adjusted_w,
+            "splice_audit": splice_audit,
         }
 
 ```

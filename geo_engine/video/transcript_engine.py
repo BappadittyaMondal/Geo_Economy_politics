@@ -36,6 +36,7 @@ class TranscriptResult(BaseModel):
     language: str = "en"
     is_simulated: bool = False
     is_degraded: bool = False
+    transcripts_disabled: bool = False
     fallback_mode: Optional[str] = None
 
     @property
@@ -113,6 +114,7 @@ class VideoTranscriptEngine:
             )
 
         # Attempt dynamic extraction via youtube_transcript_api (modern and legacy interfaces)
+        transcripts_disabled_flag = bool((metadata_fallback or {}).get("transcripts_disabled", False))
         try:
             from youtube_transcript_api import YouTubeTranscriptApi
             langs = list(preferred_languages) if preferred_languages else ["en", "hi"]
@@ -133,7 +135,9 @@ class VideoTranscriptEngine:
                         transcript_obj = next(iter(t_list))
                     detected_lang = getattr(transcript_obj, "language_code", langs[0])
                     fetched = transcript_obj.fetch()
-                except Exception:
+                except Exception as inner_exc:
+                    if "TranscriptsDisabled" in type(inner_exc).__name__ or "disabled" in str(inner_exc).lower():
+                        transcripts_disabled_flag = True
                     fetched = api.fetch(video_id, languages=langs)
 
             segments = []
@@ -156,10 +160,12 @@ class VideoTranscriptEngine:
                     language=detected_lang,
                     is_simulated=False,
                     is_degraded=False,
+                    transcripts_disabled=False,
                     fallback_mode=None
                 )
-        except Exception:
-            pass
+        except Exception as outer_exc:
+            if "TranscriptsDisabled" in type(outer_exc).__name__ or "disabled" in str(outer_exc).lower():
+                transcripts_disabled_flag = True
 
         # Attempt direct web player response caption scraping if API failed
         try:
@@ -215,6 +221,12 @@ class VideoTranscriptEngine:
             desc = metadata_fallback.get("description", "")
             kws = metadata_fallback.get("keywords", [])
             meta_segments = []
+            if transcripts_disabled_flag:
+                meta_segments.append(TranscriptSegment(
+                    text="[T_UNTRANSCRIBED] Transcripts disabled; title-only spoken inference strictly quarantined.",
+                    start=0.0,
+                    duration=5.0,
+                ))
             if title:
                 meta_segments.append(TranscriptSegment(text=f"[METADATA_TITLE] {title}", start=0.0, duration=10.0))
             if desc:
@@ -229,7 +241,8 @@ class VideoTranscriptEngine:
                     language="hi" if any(ord(c) > 127 for c in title) else "en",
                     is_simulated=False,
                     is_degraded=True,
-                    fallback_mode="video_metadata"
+                    transcripts_disabled=transcripts_disabled_flag,
+                    fallback_mode="transcripts_disabled_metadata" if transcripts_disabled_flag else "video_metadata"
                 )
 
         # Resilient fallback: return structured simulated transcript with explicit simulation and degradation flags
@@ -239,5 +252,6 @@ class VideoTranscriptEngine:
             language="en",
             is_simulated=True,
             is_degraded=True,
-            fallback_mode="synthetic_offline_fixture"
+            transcripts_disabled=transcripts_disabled_flag,
+            fallback_mode="transcripts_disabled_simulated" if transcripts_disabled_flag else "synthetic_offline_fixture"
         )

@@ -2871,9 +2871,24 @@ class GeoEngineMCPServer:
                 "properties": {
                     "text": {"type": "string", "description": "Text to ingest, extract propositions, and learn from."},
                     "source": {"type": "string", "default": "MCP Ingestion", "description": "Source provenance identifier."},
-                    "auto_promote": {"type": "boolean", "default": True, "description": "Auto-promote high-confidence verified claims."}
+                    "auto_promote": {"type": "boolean", "default": True, "description": "Auto-promote high-confidence verified claims."},
+                    "harmonize": {"type": "boolean", "default": False, "description": "Trigger multi-anchor quarantine harmonization pass."}
                 },
                 "required": ["text"]
+            }
+        },
+        {
+            "name": "geo_channel_audit",
+            "description": "Checkpointed YouTube @Handle inventory diff, A/B title drift detection, and Phase 467/468 source credibility & splice attribution audit.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "channel_handle": {"type": "string", "description": "YouTube channel handle (e.g., @ThinkSchool)."},
+                    "tab_items": {"type": "object", "description": "Optional pre-supplied tab inventory map."},
+                    "playlist_items": {"type": "array", "description": "Optional pre-supplied playlist item list."},
+                    "max_results": {"type": "integer", "default": 25}
+                },
+                "required": ["channel_handle"]
             }
         }
     ]
@@ -3195,13 +3210,40 @@ class GeoEngineMCPServer:
             text = arguments.get("text", "")
             source = arguments.get("source", "MCP Ingestion")
             auto_promote = bool(arguments.get("auto_promote", True))
+            harmonize = bool(arguments.get("harmonize", False))
             learner = AutonomousLearner(db_path=self.store.db_path)
             res = learner.learn_from_text(
                 raw_text=text,
                 source_name=source,
                 auto_promote=auto_promote,
             )
+            if harmonize:
+                res["harmonization"] = learner.auto_harmonize_quarantine()
             return res
+
+        elif tool_name == "geo_channel_audit":
+            from ..ingestion import CheckpointedYouTubeChannelIngestor
+            from ..verification import EvidentiaryTriangulator
+            handle = arguments.get("channel_handle", "")
+            ingestor = CheckpointedYouTubeChannelIngestor(event_store=self.store)
+            tab_items = arguments.get("tab_items")
+            playlist_items = arguments.get("playlist_items")
+            if tab_items is not None or playlist_items is not None:
+                ingest_res = ingestor.ingest_channel_inventory(
+                    channel_handle=handle,
+                    tab_items=tab_items,
+                    playlist_items=playlist_items,
+                )
+            else:
+                ingest_res = ingestor.fetch_via_youtube_api_v3(
+                    channel_handle=handle,
+                    max_results=int(arguments.get("max_results", 25)),
+                )
+            cred = EvidentiaryTriangulator.evaluate_creator_channel_credibility(
+                unlisted_playlist_drift=float(ingest_res.get("unlisted_playlist_drift_count", 0)),
+                tab_total=max(1.0, float(ingest_res.get("tab_total", 100))),
+            )
+            return {"ingestion": ingest_res, "credibility": cred}
 
         else:
             raise ValueError(f"Unknown tool: {tool_name}")

@@ -19,6 +19,7 @@ from geo_engine.verification.triangulator import EvidentiaryTriangulator
 from geo_engine.verification.engine import FactVerificationEngine
 from geo_engine.verification.sanitizer import EvidenceSanitizer
 from geo_engine.verification.learner import AutonomousLearner
+from geo_engine.lenses.propaganda import AggregatorTemporalSpliceAndSeoPoisonAttributionSieve
 
 __all__ = [
     "VerificationVerdict",
@@ -34,4 +35,5 @@ __all__ = [
     "FactVerificationEngine",
     "EvidenceSanitizer",
     "AutonomousLearner",
+    "AggregatorTemporalSpliceAndSeoPoisonAttributionSieve",
 ]

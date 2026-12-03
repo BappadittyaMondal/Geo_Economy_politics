@@ -813,7 +813,12 @@ def render_video_intelligence(video_url: str, query: str):
         f"[bold cyan]Video ID:[/bold cyan] {report.video_id}\n"
         f"[bold cyan]Canonical URL:[/bold cyan] {report.canonical_url}\n"
         f"[bold yellow]Query Question:[/bold yellow] {report.query}\n"
-        f"[bold magenta]Transcript Mode:[/bold magenta] {'[Simulated Geopolitical Fallback]' if report.is_simulated_transcript else '[Verified Captions]'}",
+        f"[bold magenta]Transcript Mode:[/bold magenta] "
+        + (
+            "[red][T_UNTRANSCRIBED / QUARANTINED - Captions Disabled][/red]"
+            if getattr(report, "transcripts_disabled", False)
+            else ("[yellow][Simulated Offline Fallback - Unverified][/yellow]" if report.is_simulated_transcript else "[green][Verified Captions][/green]")
+        ),
         title="Question-First Video Intelligence",
         border_style="cyan"
     ))
@@ -1462,19 +1467,27 @@ def render_chokepoint_sensitivity(
 def render_quarantine_learning(
     text: str,
     source_name: str = "Conversational Stream",
-    auto_promote: bool = True
+    auto_promote: bool = True,
+    harmonize: bool = False,
 ):
     from geo_engine.verification.learner import AutonomousLearner
 
     learner = AutonomousLearner()
     res = learner.learn_from_text(raw_text=text, source_name=source_name, auto_promote=auto_promote)
+    if harmonize:
+        res["harmonization"] = learner.auto_harmonize_quarantine()
+
+    harm_line = ""
+    if "harmonization" in res:
+        h = res["harmonization"]
+        harm_line = f"\nQuarantine Harmonizer: [cyan]{h.get('harmonizer_status')}[/cyan] | Newly Promoted: [bold green]{h.get('promoted_count', 0)}[/bold green]"
 
     console.print(Panel(
         f"[bold green]GOVERNED AUTONOMOUS LEARNING & QUARANTINE PIPELINE[/bold green]\n"
         f"Session: [dim]{res['learning_session_id']}[/dim] | Source: [cyan]{res['source_name']}[/cyan]\n"
         f"Claims Extracted: [bold]{res['total_claims_extracted']}[/bold] | "
         f"Quarantined: [yellow]{res['quarantined_count']}[/yellow] | "
-        f"Promoted to Verified: [bold green]{res['promoted_count']}[/bold green]",
+        f"Promoted to Verified: [bold green]{res['promoted_count']}[/bold green]" + harm_line,
         title="[bold yellow]Autonomous Safe Learner[/bold yellow]",
         border_style="green"
     ))
@@ -1496,6 +1509,29 @@ def render_quarantine_learning(
                 f"[green]{c['learning_status']}[/green]" if "PROMOTED" in c["learning_status"] else f"[yellow]{c['learning_status']}[/yellow]"
             )
         console.print(tbl)
+
+
+def render_channel_audit(channel_handle: str, max_results: int = 25):
+    """CLI handler for Phase 467/468 checkpointed YouTube channel & stylometry audit."""
+    from geo_engine.ingestion import CheckpointedYouTubeChannelIngestor
+    from geo_engine.verification import EvidentiaryTriangulator
+
+    ingestor = CheckpointedYouTubeChannelIngestor()
+    api_res = ingestor.fetch_via_youtube_api_v3(channel_handle=channel_handle, max_results=max_results)
+    cp = ingestor.store.get_channel_checkpoint(ingestor.normalize_handle(channel_handle)) or {}
+    cred = EvidentiaryTriangulator.evaluate_creator_channel_credibility(
+        unlisted_playlist_drift=float(cp.get("playlist_only_count", 0)),
+        tab_total=max(1.0, float(cp.get("items_indexed", 100))),
+    )
+    console.print(Panel(
+        f"[bold cyan]CHECKPOINTED CHANNEL & STYLOMETRY AUDIT (PHASE 467/468)[/bold cyan]\n"
+        f"Handle: [bold yellow]{api_res.get('channel_handle')}[/bold yellow] | "
+        f"Status: [bold green]{api_res.get('status')}[/bold green]\n"
+        f"Adjusted Source Credibility: [bold]{cred['adjusted_source_credibility']:.4f}[/bold] | "
+        f"Tier: {cred['stylometry_audit']['creator_stylometry_tier']}",
+        title="YouTube Channel Provenance Checkpoint",
+        border_style="cyan",
+    ))
 
 
 def render_knowledge_library(
@@ -1609,6 +1645,7 @@ def main():
     qlearn_parser.add_argument("text", help="Text to ingest, extract propositions, quarantine, and audit")
     qlearn_parser.add_argument("--source", default="Conversational Stream", help="Source provenance identifier")
     qlearn_parser.add_argument("--no-auto-promote", action="store_true", help="Do not auto-promote high-confidence claims")
+    qlearn_parser.add_argument("--harmonize", action="store_true", help="Run corroborated quarantine harmonization scan")
 
     AVAILABLE_PERSONAS = list(PersonaNarrator.ARCHETYPES.keys())
 
@@ -1730,6 +1767,11 @@ def main():
     library_parser.add_argument("--section", "-n", type=int, default=None, help="Direct retrieval of specific Section number")
     library_parser.add_argument("--reindex", action="store_true", help="Rebuild modular files and reindex all discourses into SQLite")
     library_parser.add_argument("--limit", type=int, default=10, help="Maximum number of discourses to display (default: 10)")
+
+    # Command: channel-audit (Phase 467/468 Checkpointed Ingestor & Stylometry)
+    ch_parser = subparsers.add_parser("channel-audit", help="Audit a YouTube @Handle with SQLite checkpointed pagination and stylometry")
+    ch_parser.add_argument("handle", help="YouTube channel handle (e.g., @ThinkSchool)")
+    ch_parser.add_argument("--max-results", type=int, default=25, help="Maximum playlist items per checkpoint page")
 
     try:
 
@@ -1905,6 +1947,12 @@ def main():
                 text=args.text,
                 source_name=getattr(args, "source", "Conversational Stream"),
                 auto_promote=not getattr(args, "no_auto_promote", False),
+                harmonize=getattr(args, "harmonize", False),
+            )
+        elif args.command == "channel-audit":
+            render_channel_audit(
+                channel_handle=args.handle,
+                max_results=getattr(args, "max_results", 25),
             )
         elif args.command == "library":
             render_knowledge_library(

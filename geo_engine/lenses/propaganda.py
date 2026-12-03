@@ -434,6 +434,36 @@ class PropagandaLens:
                 f"Verdict: {_p467_res['operational_verdict']}."
             )
 
+        # Phase 468 (Verification & Ingestion Hygiene, zero SRM/Lens bloat):
+        corpus_p468 = corpus_p467
+        p468_meta = prop_meta.get("aggregator_splice_attribution", {}) if isinstance(prop_meta, dict) else {}
+        has_splice_cue = any(k in corpus_p468 for k in (
+            "archive splice", "aggregator", "seo poison", "transcriptsdisabled",
+            "t_untranscribed", "citation lag", "delta_t_cite", "delta_t_event",
+        ))
+        _p468_res = AggregatorTemporalSpliceAndSeoPoisonAttributionSieve.evaluate(
+            d_splice=p468_meta.get("d_splice", 0.75 if has_splice_cue else 0.05),
+            p_aggr=p468_meta.get("p_aggr", 0.70 if has_splice_cue else 0.05),
+            s_seo=p468_meta.get("s_seo", 0.65 if has_splice_cue else 0.05),
+            v_meta=p468_meta.get("v_meta", 0.25 if has_splice_cue else 0.85),
+            delta_t_cite_days=p468_meta.get("delta_t_cite_days", 0),
+            delta_t_event_years=p468_meta.get("delta_t_event_years", 0.0),
+            named_entity_overlap_ratio=p468_meta.get("named_entity_overlap_ratio", None),
+            transcripts_disabled=bool(p468_meta.get("transcripts_disabled", False)),
+            is_explicitly_archival=bool(p468_meta.get("is_explicitly_archival", False)),
+            description_tags=p468_meta.get("description_tags"),
+            transcript_text=p468_meta.get("transcript_text", ""),
+        )
+        metrics["aggregator_splice_attribution_risk"] = _p468_res["aggregator_splice_attribution_risk"]
+        metrics["aggregator_splice_tier"] = _p468_res["aggregator_splice_tier"]
+        metrics["transcripts_disabled_quarantined"] = _p468_res["transcripts_disabled"]
+        if _p468_res["is_synthetic_splice_quarantined"] or _p468_res["transcripts_disabled"]:
+            findings.insert(
+                0,
+                f"[PHASE 468 SPLICE & SEO ATTRIBUTION SIEVE] {_p468_res['tactical_rationale']} "
+                f"Verdict: {_p468_res['operational_verdict']}."
+            )
+
         return LensEvaluation(
             lens_name=cls.LENS_NAME,
             alignment_score=alignment,
@@ -1557,6 +1587,8 @@ class CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor:
         peer_data_citation_density: float = 0.60,
         global_secular_packaging: float = 0.50,
         domestic_civilizational_mobilization: float = 0.50,
+        stance_flip_velocity: float = 0.0,
+        abuse_density: float = 0.0,
     ) -> Dict[str, Any]:
         u_drift = max(0.0, float(unlisted_playlist_drift))
         n_tab = max(1.0, float(tab_total))
@@ -1570,22 +1602,24 @@ class CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor:
         f_glob = float(max(0.0, min(1.0, global_secular_packaging)))
         f_dom = float(max(0.0, min(1.0, domestic_civilizational_mobilization)))
 
+        w_flip = float(max(0.0, min(1.0, stance_flip_velocity)))
+        b_abuse = float(max(0.0, min(1.0, abuse_density)))
+        churn_penalty = min(0.55, 0.25 * w_flip + 0.20 * b_abuse)
+        credibility_ceiling = 0.62 if (w_flip >= 0.35 or b_abuse >= 0.30) else 1.0
+
         z_ab = 2.4 * drift_ratio + 2.3 * b2b_spon - 2.1 * d_acc - 0.5
         ab_drift_softening_risk = round(1.0 / (1.0 + math.exp(-z_ab)), 4)
 
         principled_orthogonality = round(max(0.0, min(1.0, 0.55 * q_crit + 0.45 * e_cite)), 4)
         dual_register_gap = round(abs(f_glob - f_dom), 4)
 
+        base_composite = (
+            0.40 * (1.0 - ab_drift_softening_risk)
+            + 0.40 * principled_orthogonality
+            + 0.20 * (1.0 - dual_register_gap)
+        )
         composite = round(
-            max(
-                0.0,
-                min(
-                    1.0,
-                    0.40 * (1.0 - ab_drift_softening_risk)
-                    + 0.40 * principled_orthogonality
-                    + 0.20 * (1.0 - dual_register_gap),
-                ),
-            ),
+            max(0.0, min(1.0, base_composite * (1.0 - churn_penalty))),
             4,
         )
 
@@ -1603,6 +1637,8 @@ class CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor:
             f"Creator stylometry score {composite:.4f}: A/B sponsor softening risk {ab_drift_softening_risk:.2f}, "
             f"principled orthogonality {principled_orthogonality:.2f}, dual-register arbitrage gap {dual_register_gap:.2f}."
         )
+        if credibility_ceiling < 1.0:
+            rationale += f" Flip-flop/abuse ceiling applied ({credibility_ceiling:.2f})."
 
         return {
             "creator_ab_drift_sponsor_censorship_and_orthogonality_score": composite,
@@ -1610,8 +1646,128 @@ class CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor:
             "principled_orthogonality_index": principled_orthogonality,
             "dual_register_arbitrage_gap": dual_register_gap,
             "unlisted_playlist_drift_ratio": round(drift_ratio, 4),
+            "stance_flip_velocity": round(w_flip, 4),
+            "abuse_density": round(b_abuse, 4),
+            "credibility_ceiling": credibility_ceiling,
             "creator_stylometry_tier": tier,
             "operational_verdict": verdict,
             "tactical_rationale": rationale,
             "is_sponsor_softening_dominant": ab_drift_softening_risk >= 0.60,
+        }
+
+
+# ============================================================================
+# Phase 468: Aggregator Temporal Splice, Citation Lag & SEO Poison Sieve
+# ============================================================================
+
+class AggregatorTemporalSpliceAndSeoPoisonAttributionSieve:
+    """Phase 468 (Verification & Ingestion Hygiene — zero SRM/Lens bloat):
+    Detects third-party clip-aggregator temporal splicing (D_splice), unofficial handle
+    impersonation (P_aggr), hidden description SEO poison-tag stuffing (S_seo),
+    citation date lag (delta_t_cite_days), event-hijack lag (delta_t_event_years),
+    and TranscriptsDisabled blind-title inference (T_untranscribed), with a carve-out for
+    explicitly labeled non-deceptive historical archival commentary.
+    """
+
+    @staticmethod
+    def strip_poison_seo_tags(
+        description_tags: Optional[List[str]],
+        transcript_text: str = "",
+    ) -> Dict[str, List[str]]:
+        """Separates description SEO tags grounded in transcript text from unmatched poison tags."""
+        tags = [str(t).strip() for t in (description_tags or []) if str(t).strip()]
+        if not tags or not transcript_text.strip():
+            return {"retained_tags": [], "stripped_seo_tags": tags}
+        lower_tx = transcript_text.lower()
+        retained: List[str] = []
+        stripped: List[str] = []
+        for tag in tags:
+            tokens = [w for w in tag.lower().split() if len(w) >= 4]
+            if tokens and any(tok in lower_tx for tok in tokens):
+                retained.append(tag)
+            else:
+                stripped.append(tag)
+        return {"retained_tags": retained, "stripped_seo_tags": stripped}
+
+    @classmethod
+    def evaluate(
+        cls,
+        d_splice: float = 0.0,
+        p_aggr: float = 0.0,
+        s_seo: float = 0.0,
+        v_meta: float = 0.80,
+        delta_t_cite_days: int = 0,
+        delta_t_event_years: float = 0.0,
+        named_entity_overlap_ratio: Optional[float] = None,
+        transcripts_disabled: bool = False,
+        is_explicitly_archival: bool = False,
+        description_tags: Optional[List[str]] = None,
+        transcript_text: str = "",
+    ) -> Dict[str, Any]:
+        eff_d = float(max(0.0, min(1.0, d_splice)))
+        eff_p = float(max(0.0, min(1.0, p_aggr)))
+        eff_s = float(max(0.0, min(1.0, s_seo)))
+        eff_v = float(max(0.0, min(1.0, v_meta)))
+
+        cite_days = max(0, int(delta_t_cite_days))
+        event_years = max(0.0, float(delta_t_event_years))
+
+        if named_entity_overlap_ratio is not None:
+            overlap = float(max(0.0, min(1.0, named_entity_overlap_ratio)))
+            eff_d = max(eff_d, round(1.0 - overlap, 4))
+
+        tag_audit = cls.strip_poison_seo_tags(description_tags, transcript_text)
+        if description_tags and tag_audit["stripped_seo_tags"] and transcript_text.strip():
+            poison_ratio = len(tag_audit["stripped_seo_tags"]) / max(1, len(description_tags))
+            eff_s = max(eff_s, round(poison_ratio, 4))
+
+        # Incorporate citation lag (Delta_t_cite) and internal-event lag (Delta_t_event)
+        if cite_days >= 180 and not is_explicitly_archival:
+            eff_d = max(eff_d, min(1.0, round(0.45 + cite_days / 730.0, 4)))
+        if event_years >= 2.0 and not is_explicitly_archival:
+            eff_d = max(eff_d, min(1.0, round(0.50 + event_years / 10.0, 4)))
+
+        # Non-deceptive historical archive carve-out: labeled archive with zero impersonation/SEO poison
+        if is_explicitly_archival and eff_p == 0.0 and eff_s == 0.0:
+            eff_d = min(eff_d, 0.35)
+            eff_v = max(eff_v, 0.75)
+
+        z_splice = 2.6 * eff_d + 2.2 * eff_p + 2.0 * eff_s - 2.4 * eff_v - 0.8
+        r_splice = round(1.0 / (1.0 + math.exp(-max(-20.0, min(20.0, z_splice)))), 4)
+        is_quarantined = r_splice >= 0.65
+
+        if is_quarantined:
+            tier = "SYNTHETIC_ARCHIVE_SPLICE_ATTRIBUTION"
+            verdict = "QUARANTINE_SPEAKER_ATTRIBUTION_AND_STRIP_SEO_TAGS"
+        elif transcripts_disabled:
+            tier = "TRANSCRIPTS_DISABLED_UNVERIFIED_SPOKEN_CONTENT"
+            verdict = "BAN_TITLE_TO_SPOKEN_INFERENCE_UNTIL_CAPTIONS_UNLOCKED"
+        else:
+            tier = "VERIFIED_TEMPORAL_AND_SOURCE_PROVENANCE"
+            verdict = "PERMIT_NORMAL_EVIDENTIARY_TRIANGULATION"
+
+        rationale = (
+            f"R_splice={r_splice:.4f} (z={z_splice:.2f}): D_splice={eff_d:.2f}, P_aggr={eff_p:.2f}, "
+            f"S_seo={eff_s:.2f}, V_meta={eff_v:.2f}, Δt_cite={cite_days}d, Δt_event={event_years:.1f}y"
+            + (", T_untranscribed=True" if transcripts_disabled else "")
+            + "."
+        )
+
+        return {
+            "aggregator_splice_attribution_risk": r_splice,
+            "z_splice": round(z_splice, 4),
+            "effective_d_splice": round(eff_d, 4),
+            "effective_p_aggr": round(eff_p, 4),
+            "effective_s_seo": round(eff_s, 4),
+            "effective_v_meta": round(eff_v, 4),
+            "delta_t_cite_days": cite_days,
+            "delta_t_event_years": round(event_years, 2),
+            "transcripts_disabled": bool(transcripts_disabled),
+            "is_explicitly_archival": bool(is_explicitly_archival),
+            "is_synthetic_splice_quarantined": is_quarantined,
+            "aggregator_splice_tier": tier,
+            "operational_verdict": verdict,
+            "tactical_rationale": rationale,
+            "stripped_seo_tags": tag_audit["stripped_seo_tags"] if (is_quarantined or eff_s >= 0.45) else [],
+            "retained_tags": tag_audit["retained_tags"],
         }

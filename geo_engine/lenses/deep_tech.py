@@ -1747,6 +1747,8 @@ class EpistemicTaxonomyAndInterleavedValidationEngine:
         sarvam_indiaai_rails_adoption: float = 0.80,
         gpu_debt_obsolescence_drag: float = 0.35,
         unit_currency_anomaly_detected: bool = False,
+        aum_announced_usd: float = 0.0,
+        deployed_capital_usd: float = 0.0,
     ) -> Dict[str, Any]:
         s_geo = float(max(0.0, min(1.0, geo_spoofed_disinformation)))
         l_narr = float(max(0.0, min(1.0, narrative_laundering_intensity)))
@@ -1775,11 +1777,13 @@ class EpistemicTaxonomyAndInterleavedValidationEngine:
         m_airgap = 0.35 * a_air + 0.35 * t_hunt + 0.30 * i_fw
         asymmetric_cyber_defense = round(max(0.0, min(1.0, 0.50 * m_airgap + 0.50 * (1.0 - p_subversion))), 4)
 
-        # 2. Interleaved Epistemic Retrieval & Sakshi Unit Quarantine (Phase 458)
+        # 2. Interleaved Epistemic Retrieval & Sakshi Unit Quarantine (Phase 458 + R_flow AUM-vs-Deployment Guard)
         retrieval_gain = 0.45 * i_cross + 0.35 * v_pin + 0.20 * f_comp
         z_fluency = 2.6 * b_echo + 2.3 * c_confl - 2.5 * d_decay
         p_fluency = 1.0 / (1.0 + math.exp(-z_fluency))
-        unit_penalty = 0.40 if unit_currency_anomaly_detected else 0.0
+        r_flow = round(float(aum_announced_usd) / float(deployed_capital_usd), 2) if (aum_announced_usd > 0.0 and deployed_capital_usd > 0.0) else 0.0
+        effective_unit_anomaly = bool(unit_currency_anomaly_detected) or (r_flow >= 50.0)
+        unit_penalty = 0.40 if effective_unit_anomaly else 0.0
         interleaved_score = round(max(0.0, min(1.0, retrieval_gain * (1.0 - 0.70 * p_fluency) - unit_penalty)), 4)
 
         # 3. Civilizational Stratigraphy & DPDP Sovereign Compute (Phase 460)
@@ -1814,7 +1818,8 @@ class EpistemicTaxonomyAndInterleavedValidationEngine:
             "interleaved_epistemic_score": interleaved_score,
             "civilizational_stratigraphy_index": stratigraphy_index,
             "dpdp_sovereign_compute_yield": dpdp_yield,
-            "unit_currency_taxonomy_sanitized": not unit_currency_anomaly_detected,
+            "unit_currency_taxonomy_sanitized": not effective_unit_anomaly,
+            "aum_vs_deployment_distortion_ratio": r_flow,
             "sovereign_epistemic_tier": tier,
             "operational_verdict": verdict,
             "is_epistemically_fortified": unified_score >= 0.65,

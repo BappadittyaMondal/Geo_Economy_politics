@@ -2996,7 +2996,7 @@ from __future__ import annotations
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
 
 DEFAULT_EQUITY_LAB_SNAPSHOT = (
@@ -3016,6 +3016,7 @@ def build_geo_sectors_snapshot() -> Dict[str, Any]:
         "source_repo": "Geo_Economy_politics",
         "source_document": "KNOWLEDGE_LIBRARY_GEO_POLITICS.md",
         "source_sections": ["Section 195", "Section 196", "Section 197", "Section 198"],
+        "extended_sections": ["Section 207", "Section 208", "Section 209"],
         "domestic_quarantine_export_threshold_pct": 25.0,
         "regimes": {
             "US_SECTION_301_TARIFFS": {
@@ -3065,6 +3066,25 @@ def build_geo_sectors_snapshot() -> Dict[str, Any]:
                 "india_nov_fii_inflow_usd_bn": 13.0,
                 "affected_sectors": ["IT", "SOFTWARE"],
                 "requires_export_exposure": True,
+                "severity": "MODERATE",
+            },
+            "CNY_INR_EXPORT_COMPETITIVENESS": {
+                "title": "INR Depreciation vs Chinese Yuan (CNY/INR 11.9 -> 14.0) PLI Export Advantage",
+                "cny_inr_prev_band": 11.9,
+                "cny_inr_current_band": 14.0,
+                "inr_depreciation_vs_cny_pct": 10.5,
+                "tailwind_sectors": ["CAPITAL_GOODS", "ELECTRONICS", "AUTO_ANCILLARY", "CHEMICALS", "PHARMA"],
+                "requires_export_exposure": True,
+                "severity": "MODERATE",
+            },
+            "RBI_DEC2026_TIGHTENING_CYCLE": {
+                "title": "Q2 FY27 GDP 7.9% / Nominal 12.5% & Hawkish RBI MPC (5.50%+ Tightening Bias)",
+                "q2_fy27_real_gdp_pct": 7.9,
+                "q2_fy27_nominal_gdp_pct": 12.5,
+                "repo_rate_pct": 5.50,
+                "cpi_above_tolerance_pct": 6.1,
+                "affected_sectors": ["BANKING", "NBFC", "REALTY"],
+                "requires_export_exposure": False,
                 "severity": "MODERATE",
             },
         },

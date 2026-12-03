@@ -198,7 +198,9 @@ class AutonomousLearner:
         promoting claims with >= min_corroboration_count verified anchors to 'promoted' status.
         """
         import sqlite3
+        from datetime import datetime, timezone
         db_path = getattr(self, 'db_path', None) or getattr(self.store, 'db_path', 'data/events.db')
+        now_utc = datetime.now(timezone.utc).isoformat()
         promoted = []
         retained = []
         contradicted_retained = []
@@ -247,9 +249,9 @@ class AutonomousLearner:
 
                 if best_overlap >= min_corroboration_count and not contradiction_hit:
                     cur.execute(
-                        "UPDATE claim_quarantine SET status = 'promoted' "
-                        "WHERE quarantine_id = ?",
-                        (row_id,)
+                        "UPDATE claim_quarantine SET status = 'PROMOTED', review_required = 0, "
+                        "promoted_at = ?, reviewer_notes = ? WHERE quarantine_id = ?",
+                        (now_utc, f"Auto-harmonized ({best_overlap} corroborated tokens)", row_id)
                     )
                     promoted.append({
                         "id": row_id,

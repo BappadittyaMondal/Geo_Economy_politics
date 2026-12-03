@@ -18,6 +18,7 @@ class VideoIntelligenceReport(BaseModel):
     canonical_url: str
     query: str
     is_simulated_transcript: bool
+    transcripts_disabled: bool = False
     relevant_chunks: List[VideoChunk] = Field(default_factory=list)
     cited_timestamps: List[Dict[str, str]] = Field(default_factory=list)
     prompt_envelope: str
@@ -39,7 +40,8 @@ class VideoSynthesizer:
         video_url: str,
         query: str,
         custom_segments: Optional[List[Dict[str, Any]]] = None,
-        preferred_languages: Optional[List[str]] = None
+        preferred_languages: Optional[List[str]] = None,
+        metadata_fallback: Optional[Dict[str, Any]] = None,
     ) -> VideoIntelligenceReport:
         """
         Executes question-first video intelligence:
@@ -56,7 +58,8 @@ class VideoSynthesizer:
         transcript_result: TranscriptResult = VideoTranscriptEngine.fetch_transcript(
             video_id=video_id,
             custom_segments=custom_segments,
-            preferred_languages=preferred_languages
+            preferred_languages=preferred_languages,
+            metadata_fallback=metadata_fallback,
         )
 
         # Index transcript into timestamped windows
@@ -102,26 +105,65 @@ class VideoSynthesizer:
             for item in cited_timestamps
         )
 
-        synthesis_md = (
-            f"### Video Intelligence Analysis: `{video_id}`\n\n"
-            f"**Query Focus:** *\"{query}\"*\n\n"
-            f"#### Key Timestamped Citations:\n{citations_md}\n\n"
-            f"#### Strategic Synthesis:\n"
-            f"Based on the extracted segments, the speaker directly addresses '{query}' at the referenced timestamps. "
-            f"The arguments advance specific assertions regarding regional logistics, deterrence, and sovereign autonomy. "
-            f"Each point links directly to verified playback positions above."
-        )
-
-        reality_check = (
-            f"Audited against physical metrics: Statements in `{video_id}` regarding chokepoints and bilateral currency "
-            f"align with verified Vostro settlement frameworks and Indian Ocean hydrophone defense postures."
-        )
+        if transcript_result.transcripts_disabled or transcript_result.is_simulated:
+            mode_label = (
+                "T_UNTRANSCRIBED (Transcripts Disabled)"
+                if transcript_result.transcripts_disabled
+                else f"OFFLINE_SIMULATED_FIXTURE ({transcript_result.fallback_mode or 'synthetic'})"
+            )
+            synthesis_md = (
+                f"### Video Intelligence Analysis: `{video_id}` [{mode_label}]\n\n"
+                f"**Query Focus:** *\"{query}\"*\n\n"
+                f"#### Epistemic Fail-Closed Notice (Phase 468):\n"
+                f"Verified spoken captions are unavailable (`transcripts_disabled={transcript_result.transcripts_disabled}`, "
+                f"`is_simulated={transcript_result.is_simulated}`). Spoken assertions in `{video_id}` cannot be inferred "
+                f"from upload titles or synthetic fixtures until real captions unlock.\n\n"
+                f"#### Reference Segments Returned (`{transcript_result.fallback_mode or 'fallback'}`):\n{citations_md}"
+            )
+            reality_check = (
+                f"[DEGRADED / TIER_0 VIDEO GUARD] No verified captions retrieved for `{video_id}` "
+                f"({mode_label}). Refusing ungrounded spoken attribution against physical 20-lens metrics."
+            )
+        else:
+            meta_tags = (metadata_fallback or {}).get("keywords") or (metadata_fallback or {}).get("tags") or []
+            splice_note = ""
+            if meta_tags:
+                from geo_engine.lenses.propaganda import AggregatorTemporalSpliceAndSeoPoisonAttributionSieve
+                sp_res = AggregatorTemporalSpliceAndSeoPoisonAttributionSieve.evaluate(
+                    d_splice=float((metadata_fallback or {}).get("d_splice", 0.0)),
+                    p_aggr=float((metadata_fallback or {}).get("p_aggr", 0.0)),
+                    s_seo=float((metadata_fallback or {}).get("s_seo", 0.0)),
+                    v_meta=float((metadata_fallback or {}).get("v_meta", 0.80)),
+                    delta_t_cite_days=int((metadata_fallback or {}).get("delta_t_cite_days", 0)),
+                    delta_t_event_years=float((metadata_fallback or {}).get("delta_t_event_years", 0.0)),
+                    description_tags=list(meta_tags),
+                    transcript_text=transcript_result.full_text,
+                )
+                if sp_res["is_synthetic_splice_quarantined"] or sp_res["stripped_seo_tags"]:
+                    splice_note = (
+                        f" Phase 468 Provenance Check: tier={sp_res['aggregator_splice_tier']}, "
+                        f"R_splice={sp_res['aggregator_splice_attribution_risk']}, "
+                        f"stripped_tags={len(sp_res['stripped_seo_tags'])}."
+                    )
+            synthesis_md = (
+                f"### Video Intelligence Analysis: `{video_id}`\n\n"
+                f"**Query Focus:** *\"{query}\"*\n\n"
+                f"#### Key Timestamped Citations:\n{citations_md}\n\n"
+                f"#### Strategic Synthesis:\n"
+                f"Extracted {len(selected_chunks)} verified transcript window(s) addressing '{query}'. "
+                f"Every excerpt links directly to exact playback positions above.{splice_note}"
+            )
+            reality_check = (
+                f"Audited {len(selected_chunks)} verified caption segment(s) in `{video_id}` against "
+                f"20-lens epistemic hierarchy (Physical Tier 1 > CapEx Tier 2 > Treaty Tier 3 > Rhetoric Tier 5).{splice_note}"
+            )
 
         return VideoIntelligenceReport(
             video_id=video_id,
             canonical_url=canonical_url,
             query=query,
             is_simulated_transcript=transcript_result.is_simulated,
+            transcripts_disabled=transcript_result.transcripts_disabled,
             relevant_chunks=selected_chunks,
             cited_timestamps=cited_timestamps,
             prompt_envelope=envelope_text,

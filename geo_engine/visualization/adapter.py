@@ -210,6 +210,37 @@ class ReportAdapter:
             items=ledger_items
         ))
 
+        srm = getattr(report, "strategic_resilience_matrix", {}) or {}
+        if srm:
+            key_srm_order = [
+                "sovereign_risk_composite_index",
+                "corporate_rnd_ipr_concentration_and_brain_gain_score",
+                "extraterritorial_oem_choke_and_precursor_contraband_score",
+                "mother_machine_sonar_liquidity_hydrocide_score",
+                "constitutional_engineering_and_grayzone_proxy_score",
+                "impossible_trinity_tbml_and_counter_infiltration_score",
+                "physical_bullion_marine_insurance_and_brand_sovereignty_score",
+                "food_caloric_sovereignty_index",
+                "two_front_deterrence_posture",
+                "subsea_bandwidth_dependency_pct",
+            ]
+            srm_items = []
+            for sk in key_srm_order:
+                if sk in srm and srm[sk] is not None:
+                    srm_items.append(ReportItem(
+                        title=sk.replace("_", " ").title(),
+                        subtitle=f"SRM Key: {sk}",
+                        text=f"Live calibrated channel value: {srm[sk]} (out of {len(srm)} zero-null SRM telemetry channels).",
+                        badge_text=str(srm[sk]),
+                        badge_color="blue",
+                    ))
+            sections.append(ReportSectionData(
+                id="strategic_resilience",
+                title=f"Strategic Resilience Matrix ({len(srm)} Channels)",
+                subtitle="Calibrated structural sovereignty indicators including Phases 461-466 telemetry",
+                items=srm_items,
+            ))
+
         # Visual Block: Segmented Distribution
         visual_blocks = [
             VisualBlockData(

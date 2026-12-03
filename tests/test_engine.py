@@ -15849,6 +15849,155 @@ class TestPhases465To467AndSafeAutoQuarantineLearning:
             out = PersonaNarrator.apply_persona(rep_gated, pkey)
             assert "Gated Micro-Audit Event 2026" in out["executive_takeaway"], f"{pkey} missed live event telemetry"
 
+    def test_phase468_splice_attribution_aum_guard_kinesics_harmonizer_and_dashboard_srm(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        import geo_engine.lenses as lenses
+        import geo_engine.verification as verification
+        from geo_engine.lenses import GeoEconomistLens, KinesicsLens, EpistemicTaxonomyAndInterleavedValidationEngine
+        from geo_engine.verification import EvidentiaryTriangulator, AggregatorTemporalSpliceAndSeoPoisonAttributionSieve
+        from geo_engine.verification.learner import AutonomousLearner
+        from geo_engine.video.transcript_engine import VideoTranscriptEngine
+        from geo_engine.storage.event_store import EventStore
+        from geo_engine.mcp.server import GeoEngineMCPServer
+        from geo_engine.arbitration.synthesizer import SummitSynthesizer, SummitEvent
+        from geo_engine.visualization.dashboard_engine import DashboardGenerator
+
+        assert len(lenses.__all__) == 276
+        assert "AggregatorTemporalSpliceAndSeoPoisonAttributionSieve" in verification.__all__
+
+        # 1. Phase 468: Aggregator Splice + SEO Poison + Citation/Event Lag + Non-Deception Archive Carve-Out
+        spoof = EvidentiaryTriangulator.evaluate_source_splice_attribution(
+            base_source_weight=0.80,
+            d_splice=0.85,
+            p_aggr=0.90,
+            s_seo=0.85,
+            v_meta=0.10,
+            delta_t_cite_days=823,
+            delta_t_event_years=5.0,
+            named_entity_overlap_ratio=0.0,
+            description_tags=["ayodhya ram mandir theft case", "FreeTNTemples"],
+            transcript_text="Sadhguru addressed FreeTNTemples in 2021 citing Madras HC.",
+        )
+        assert spoof["splice_audit"]["is_synthetic_splice_quarantined"] is True
+        assert spoof["adjusted_attribution_weight"] < 0.25
+        assert "ayodhya ram mandir theft case" in spoof["splice_audit"]["stripped_seo_tags"]
+
+        archive = AggregatorTemporalSpliceAndSeoPoisonAttributionSieve.evaluate(
+            d_splice=1.0, p_aggr=0.0, s_seo=0.0, v_meta=0.0,
+            delta_t_event_years=7.0, is_explicitly_archival=True,
+        )
+        assert archive["is_synthetic_splice_quarantined"] is False
+
+        # 2. Phase 467 Churn/Abuse <= 0.62 Ceiling & T_untranscribed guard & R_flow 900x AUM guard
+        churn = EvidentiaryTriangulator.evaluate_creator_channel_credibility(
+            base_source_weight=0.90, stance_flip_velocity=0.60, abuse_density=0.50
+        )
+        assert churn["adjusted_source_credibility"] <= 0.62
+
+        tr_dis = VideoTranscriptEngine.fetch_transcript(
+            "00000000000", metadata_fallback={"title": "Disabled Captions Audit", "transcripts_disabled": True}
+        )
+        assert tr_dis.transcripts_disabled is True and "T_UNTRANSCRIBED" in tr_dis.full_text
+
+        etiv_flow = EpistemicTaxonomyAndInterleavedValidationEngine.evaluate(
+            aum_announced_usd=1.8e12, deployed_capital_usd=2.0e9
+        )
+        assert etiv_flow["aum_vs_deployment_distortion_ratio"] == 900.0
+        assert etiv_flow["unit_currency_taxonomy_sanitized"] is False
+
+        # 3. Kinesics summit.metadata override & neutral non-SCO calibration baseline
+        k_quad = KinesicsLens.evaluate(SummitEvent(
+            summit_name="Quad Maritime Audit", year=2026, host_country="India",
+            metadata={"facs_deception_marker": 0.92, "vocal_pitch_jitter": 0.45}
+        ))
+        assert k_quad.hard_metrics["using_synthetic_calibration_baseline"] is True
+        assert not any("India-Russia" in f for f in k_quad.key_findings)
+
+        # 4. GeoEconomistLens consumes KnowledgeBridge regimes dynamically
+        ge = GeoEconomistLens.evaluate(SummitEvent(
+            summit_name="CNY INR export competitiveness and RBI MPC tightening", year=2026
+        ))
+        assert "CNY_INR_EXPORT_COMPETITIVENESS" in ge.hard_metrics["knowledge_bridge_regimes_active"]
+
+        # 5. Uppercase PROMOTED harmonizer + MCP geo_channel_audit + 264-ch Dashboard SRM rendering
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
+            dbp = str(Path(td) / "p468_full.db")
+            st = EventStore(db_path=dbp)
+            srv = GeoEngineMCPServer(store=st)
+            try:
+                lrn = AutonomousLearner(db_path=dbp)
+                lrn.store.quarantine_candidate_claim(
+                    quarantine_id="Q-P468-PROM", claim_id="CLM-468",
+                    raw_statement="Chabahar INSTC logistics corridor strengthens Indo-Eurasian maritime autonomy.",
+                    proposition="Chabahar INSTC logistics corridor strengthens Indo-Eurasian maritime autonomy.",
+                    domain="GEOPOLITICAL", confidence=0.90,
+                )
+                import sqlite3
+                with sqlite3.connect(dbp) as conn:
+                    conn.execute(
+                        "INSERT INTO events (event_id, date, title, actor, region, category, summary, civilizational_significance) "
+                        "VALUES ('EV-P468', '2026-12-03', 'Chabahar INSTC Maritime Corridor', 'India', 'IOR', 'MARITIME', "
+                        "'INSTC logistics corridor strengthens Indo-Eurasian maritime autonomy.', 'Connectivity')"
+                    )
+                    conn.commit()
+                h_res = lrn.auto_harmonize_quarantine(min_corroboration_count=3)
+                assert "Q-P468-PROM" in h_res["promoted_ids"]
+                prom_rows = lrn.store.list_quarantined_claims(status="PROMOTED")
+                assert any(r["quarantine_id"] == "Q-P468-PROM" and r["status"] == "PROMOTED" for r in prom_rows)
+
+                ca = srv.handle_request({
+                    "jsonrpc": "2.0", "id": 468, "method": "tools/call",
+                    "params": {
+                        "name": "geo_channel_audit",
+                        "arguments": {
+                            "channel_handle": "ThinkSchool",
+                            "tab_items": {"videos": [{"video_id": "a1", "title": "Original"}]},
+                            "playlist_items": [{"video_id": "a2", "title": "Unlisted"}],
+                        },
+                    },
+                })
+                assert "error" not in ca
+                assert json.loads(ca["result"]["content"][0]["text"])["ingestion"]["unlisted_playlist_drift_count"] == 1
+            finally:
+                c_ref = getattr(st, "conn", None) or getattr(st, "_conn", None)
+                if c_ref is not None:
+                    try: c_ref.close()
+                    except Exception: pass
+
+        rep = SummitSynthesizer.synthesize_report(SummitEvent(summit_name="Phase 468 Dashboard SRM", year=2026), fixture_mode=False)
+        assert len(rep.strategic_resilience_matrix) == 264
+        html_out = DashboardGenerator.generate_html(rep, persona="amit_shah")
+        assert "Strategic Resilience Matrix (264 Channels)" in html_out
+        assert "corporate_rnd_ipr_concentration_and_brain_gain_score" in html_out
+        assert "extraterritorial_oem_choke_and_precursor_contraband_score" in html_out
+
+        # 6. VideoSynthesizer fail-closed guard + Kinesics text FACS/Sartorial extraction
+        from geo_engine.video import VideoSynthesizer
+        from geo_engine.core.epistemic_hierarchy import TruthClaim
+        from geo_engine.core.models import EpistemicTier
+        vid_fail = VideoSynthesizer.synthesize_video_query(
+            video_url="https://www.youtube.com/watch?v=00000000000",
+            query="Does speaker confirm BRICS currency?",
+            metadata_fallback={"title": "Disabled Audio", "transcripts_disabled": True},
+        )
+        assert vid_fail.transcripts_disabled is True
+        assert "DEGRADED / TIER_0" in vid_fail.rhetoric_vs_reality_check
+        assert "cannot be inferred" in vid_fail.synthesis_markdown
+
+        k_text = KinesicsLens.evaluate(
+            SummitEvent(summit_name="Bilateral Corridor", year=2026),
+            claims=[TruthClaim(
+                lens_name="KinesicsLens",
+                tier=EpistemicTier.TIER_4_KINESICS,
+                assertion="Leader wore traditional Assamese gamusa and displayed visible jaw clench during greeting.",
+                claim_type="KINESIC_MICRO_SIGNAL",
+            )],
+        )
+        assert k_text.hard_metrics["concealed_antagonisms_detected"] == 1
+        assert "gamusa_indigenous" in k_text.hard_metrics["sartorial_distribution"]
+
 
 
 

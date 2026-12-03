@@ -355,6 +355,23 @@ class GeoEconomistLens:
                 f"Verdict: {_p465_res['operational_verdict']}."
             )
 
+        # Cross-repo Macro Regime Overlay (KnowledgeBridge Sections 195-198 & 207-209)
+        from ..knowledge_bridge import build_geo_sectors_snapshot
+        _kb_snap = build_geo_sectors_snapshot()
+        _kb_regimes = _kb_snap.get("regimes", {})
+        metrics["knowledge_bridge_regimes_active"] = sorted(_kb_regimes.keys())
+        if any(k in corpus_econ for k in ("cny", "yuan", "inr", "rbi", "mpc", "repo rate", "tightening")):
+            cny_reg = _kb_regimes.get("CNY_INR_EXPORT_COMPETITIVENESS", {})
+            rbi_reg = _kb_regimes.get("RBI_DEC2026_TIGHTENING_CYCLE", {})
+            metrics["cny_inr_export_band"] = cny_reg.get("cny_inr_current_band", 14.0)
+            metrics["rbi_repo_rate_pct"] = rbi_reg.get("repo_rate_pct", 5.50)
+            findings.insert(
+                0,
+                f"[KNOWLEDGE BRIDGE MACRO OVERLAY] CNY/INR band={metrics['cny_inr_export_band']} "
+                f"(+{cny_reg.get('inr_depreciation_vs_cny_pct', 10.5)}% PLI export edge); "
+                f"RBI MPC repo floor={metrics['rbi_repo_rate_pct']}% amid Q2 real GDP {rbi_reg.get('q2_fy27_real_gdp_pct', 7.9)}%."
+            )
+
         return LensEvaluation(
             lens_name=cls.LENS_NAME,
             alignment_score=alignment,

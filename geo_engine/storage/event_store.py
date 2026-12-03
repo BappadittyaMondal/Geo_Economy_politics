@@ -27,161 +27,181 @@ class EventStore:
             self.initialize_schema_and_seed()
         self._ensure_migrations()
 
+    @staticmethod
+    def _ensure_extension_tables(cursor) -> None:
+        """Creates extension tables idempotently for both fresh initializations and migrations."""
+        for ddl in (
+            """
+            CREATE TABLE IF NOT EXISTS lens_epistemic_reliability (
+                lens_name TEXT PRIMARY KEY,
+                total_evaluations INTEGER DEFAULT 0,
+                brier_error_sum REAL DEFAULT 0.0,
+                reliability_multiplier REAL DEFAULT 1.0,
+                last_calibrated_at TEXT
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS wargame_sessions (
+                session_id TEXT PRIMARY KEY,
+                initiator TEXT,
+                target TEXT,
+                domain TEXT,
+                action_summary TEXT,
+                counter_summary TEXT,
+                backlash_summary TEXT,
+                equilibrium_payoff REAL,
+                status TEXT,
+                created_at TEXT
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS wargame_turns (
+                turn_id TEXT PRIMARY KEY,
+                session_id TEXT,
+                turn_number INTEGER,
+                actor TEXT,
+                domain TEXT,
+                action_description TEXT,
+                severity REAL,
+                payoff REAL,
+                details_json TEXT,
+                created_at TEXT,
+                FOREIGN KEY(session_id) REFERENCES wargame_sessions(session_id)
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS prediction_scorecard (
+                prediction_id TEXT PRIMARY KEY,
+                session_label TEXT,
+                prediction_text TEXT NOT NULL,
+                domain TEXT,
+                lens_source TEXT,
+                forecast_probability REAL,
+                time_horizon_months INTEGER,
+                created_at TEXT NOT NULL,
+                outcome_recorded_at TEXT,
+                outcome_description TEXT,
+                outcome_binary INTEGER,
+                brier_score REAL,
+                status TEXT DEFAULT 'PENDING'
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS diagnostic_longitudinal_records (
+                encounter_id TEXT PRIMARY KEY,
+                session_id TEXT,
+                entity_or_subject TEXT NOT NULL,
+                query_text TEXT,
+                primary_epistemic_tier TEXT,
+                confidence REAL,
+                reality_ratio REAL,
+                propaganda_ratio REAL,
+                anomalies_detected TEXT,
+                brier_score REAL,
+                diagnostic_timestamp TEXT NOT NULL
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS cosmic_chronology_benchmarks (
+                benchmark_id TEXT PRIMARY KEY,
+                category TEXT,
+                canonical_source TEXT,
+                primary_citation TEXT,
+                temporal_epoch TEXT,
+                duration_years REAL,
+                physical_basis TEXT,
+                debunk_notes TEXT
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS media_audit_jobs (
+                job_id TEXT PRIMARY KEY,
+                source_url TEXT NOT NULL,
+                status TEXT NOT NULL,
+                progress_pct REAL DEFAULT 0.0,
+                result_json TEXT,
+                error_message TEXT,
+                created_at TEXT NOT NULL,
+                completed_at TEXT
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS claim_distillations (
+                claim_id TEXT PRIMARY KEY,
+                source_speaker TEXT,
+                raw_statement TEXT NOT NULL,
+                proposition TEXT NOT NULL,
+                epistemic_tier TEXT NOT NULL,
+                verification_status TEXT NOT NULL,
+                confidence REAL NOT NULL,
+                statutory_citation TEXT,
+                fiscal_metric TEXT,
+                causal_relation TEXT,
+                recommended_action TEXT,
+                created_at TEXT NOT NULL
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS claim_quarantine (
+                quarantine_id TEXT PRIMARY KEY,
+                claim_id TEXT NOT NULL,
+                raw_statement TEXT NOT NULL,
+                proposition TEXT NOT NULL,
+                domain TEXT NOT NULL,
+                status TEXT DEFAULT 'QUARANTINED',
+                confidence REAL NOT NULL,
+                review_required INTEGER DEFAULT 1,
+                reviewer_notes TEXT,
+                promoted_at TEXT,
+                created_at TEXT NOT NULL
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS dharmik_textual_anchors (
+                anchor_id TEXT PRIMARY KEY,
+                source_tradition TEXT NOT NULL,
+                canonical_reference TEXT NOT NULL,
+                sanskrit_text TEXT NOT NULL,
+                english_translation TEXT NOT NULL,
+                strategic_statecraft_maxim TEXT NOT NULL,
+                epistemic_tier TEXT DEFAULT 'TIER_1_CANONICAL'
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS knowledge_discourses (
+                discourse_id TEXT PRIMARY KEY,
+                section_number INTEGER,
+                title TEXT NOT NULL,
+                domain_category TEXT,
+                council_members TEXT,
+                source_speaker TEXT,
+                key_thesis TEXT,
+                strategic_doctrine TEXT,
+                content_markdown TEXT,
+                created_at TEXT NOT NULL
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS channel_ingestion_checkpoints (
+                channel_handle TEXT PRIMARY KEY,
+                channel_id TEXT,
+                next_page_token TEXT,
+                tabs_scanned TEXT,
+                playlist_only_count INTEGER DEFAULT 0,
+                items_indexed INTEGER DEFAULT 0,
+                quota_used INTEGER DEFAULT 0,
+                status TEXT DEFAULT 'ACTIVE',
+                updated_at TEXT NOT NULL
+            )
+            """,
+        ):
+            cursor.execute(ddl)
+
     def _ensure_migrations(self) -> None:
         """Applies schema migrations for tables added in later phases."""
         with self._get_connection() as conn:
             cursor = conn.cursor()
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS lens_epistemic_reliability (
-                    lens_name TEXT PRIMARY KEY,
-                    total_evaluations INTEGER DEFAULT 0,
-                    brier_error_sum REAL DEFAULT 0.0,
-                    reliability_multiplier REAL DEFAULT 1.0,
-                    last_calibrated_at TEXT
-                )
-            """)
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS wargame_sessions (
-                    session_id TEXT PRIMARY KEY,
-                    initiator TEXT,
-                    target TEXT,
-                    domain TEXT,
-                    action_summary TEXT,
-                    counter_summary TEXT,
-                    backlash_summary TEXT,
-                    equilibrium_payoff REAL,
-                    status TEXT,
-                    created_at TEXT
-                )
-            """)
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS wargame_turns (
-                    turn_id TEXT PRIMARY KEY,
-                    session_id TEXT,
-                    turn_number INTEGER,
-                    actor TEXT,
-                    domain TEXT,
-                    action_description TEXT,
-                    severity REAL,
-                    payoff REAL,
-                    details_json TEXT,
-                    created_at TEXT,
-                    FOREIGN KEY(session_id) REFERENCES wargame_sessions(session_id)
-                )
-            """)
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS prediction_scorecard (
-                    prediction_id TEXT PRIMARY KEY,
-                    session_label TEXT,
-                    prediction_text TEXT NOT NULL,
-                    domain TEXT,
-                    lens_source TEXT,
-                    forecast_probability REAL,
-                    time_horizon_months INTEGER,
-                    created_at TEXT NOT NULL,
-                    outcome_recorded_at TEXT,
-                    outcome_description TEXT,
-                    outcome_binary INTEGER,
-                    brier_score REAL,
-                    status TEXT DEFAULT 'PENDING'
-                )
-            """)
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS diagnostic_longitudinal_records (
-                    encounter_id TEXT PRIMARY KEY,
-                    session_id TEXT,
-                    entity_or_subject TEXT NOT NULL,
-                    query_text TEXT,
-                    primary_epistemic_tier TEXT,
-                    confidence REAL,
-                    reality_ratio REAL,
-                    propaganda_ratio REAL,
-                    anomalies_detected TEXT,
-                    brier_score REAL,
-                    diagnostic_timestamp TEXT NOT NULL
-                )
-            """)
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS media_audit_jobs (
-                    job_id TEXT PRIMARY KEY,
-                    source_url TEXT NOT NULL,
-                    status TEXT NOT NULL,
-                    progress_pct REAL DEFAULT 0.0,
-                    result_json TEXT,
-                    error_message TEXT,
-                    created_at TEXT NOT NULL,
-                    completed_at TEXT
-                )
-            """)
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS claim_distillations (
-                    claim_id TEXT PRIMARY KEY,
-                    source_speaker TEXT,
-                    raw_statement TEXT NOT NULL,
-                    proposition TEXT NOT NULL,
-                    epistemic_tier TEXT NOT NULL,
-                    verification_status TEXT NOT NULL,
-                    confidence REAL NOT NULL,
-                    statutory_citation TEXT,
-                    fiscal_metric TEXT,
-                    causal_relation TEXT,
-                    recommended_action TEXT,
-                    created_at TEXT NOT NULL
-                )
-            """)
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS claim_quarantine (
-                    quarantine_id TEXT PRIMARY KEY,
-                    claim_id TEXT NOT NULL,
-                    raw_statement TEXT NOT NULL,
-                    proposition TEXT NOT NULL,
-                    domain TEXT NOT NULL,
-                    status TEXT DEFAULT 'QUARANTINED',
-                    confidence REAL NOT NULL,
-                    review_required INTEGER DEFAULT 1,
-                    reviewer_notes TEXT,
-                    promoted_at TEXT,
-                    created_at TEXT NOT NULL
-                )
-            """)
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS dharmik_textual_anchors (
-                    anchor_id TEXT PRIMARY KEY,
-                    source_tradition TEXT NOT NULL,
-                    canonical_reference TEXT NOT NULL,
-                    sanskrit_text TEXT NOT NULL,
-                    english_translation TEXT NOT NULL,
-                    strategic_statecraft_maxim TEXT NOT NULL,
-                    epistemic_tier TEXT DEFAULT 'TIER_1_CANONICAL'
-                )
-            """)
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS knowledge_discourses (
-                    discourse_id TEXT PRIMARY KEY,
-                    section_number INTEGER,
-                    title TEXT NOT NULL,
-                    domain_category TEXT,
-                    council_members TEXT,
-                    source_speaker TEXT,
-                    key_thesis TEXT,
-                    strategic_doctrine TEXT,
-                    content_markdown TEXT,
-                    created_at TEXT NOT NULL
-                )
-            """)
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS channel_ingestion_checkpoints (
-                    channel_handle TEXT PRIMARY KEY,
-                    channel_id TEXT,
-                    next_page_token TEXT,
-                    tabs_scanned TEXT,
-                    playlist_only_count INTEGER DEFAULT 0,
-                    items_indexed INTEGER DEFAULT 0,
-                    quota_used INTEGER DEFAULT 0,
-                    status TEXT DEFAULT 'ACTIVE',
-                    updated_at TEXT NOT NULL
-                )
-            """)
+            self._ensure_extension_tables(cursor)
 
             # Seed Phase 365: Tri-Pillar Bharatiya Statecraft Anchors
             cursor.executemany("""
@@ -701,162 +721,8 @@ class EventStore:
                 )
             """)
 
-            # 5. Dynamic Lens Epistemic Reliability Table (Bayesian Calibration)
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS lens_epistemic_reliability (
-                    lens_name TEXT PRIMARY KEY,
-                    total_evaluations INTEGER DEFAULT 0,
-                    brier_error_sum REAL DEFAULT 0.0,
-                    reliability_multiplier REAL DEFAULT 1.0,
-                    last_calibrated_at TEXT
-                )
-            """)
-
-            # 6. Persistent Wargame Campaign Sessions & Multi-Turn State
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS wargame_sessions (
-                    session_id TEXT PRIMARY KEY,
-                    initiator TEXT,
-                    target TEXT,
-                    domain TEXT,
-                    action_summary TEXT,
-                    counter_summary TEXT,
-                    backlash_summary TEXT,
-                    equilibrium_payoff REAL,
-                    status TEXT,
-                    created_at TEXT
-                )
-            """)
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS wargame_turns (
-                    turn_id TEXT PRIMARY KEY,
-                    session_id TEXT,
-                    turn_number INTEGER,
-                    actor TEXT,
-                    domain TEXT,
-                    action_description TEXT,
-                    severity REAL,
-                    payoff REAL,
-                    details_json TEXT,
-                    created_at TEXT,
-                    FOREIGN KEY(session_id) REFERENCES wargame_sessions(session_id)
-                )
-            """)
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS prediction_scorecard (
-                    prediction_id TEXT PRIMARY KEY,
-                    session_label TEXT,
-                    prediction_text TEXT NOT NULL,
-                    domain TEXT,
-                    lens_source TEXT,
-                    forecast_probability REAL,
-                    time_horizon_months INTEGER,
-                    created_at TEXT NOT NULL,
-                    outcome_recorded_at TEXT,
-                    outcome_description TEXT,
-                    outcome_binary INTEGER,
-                    brier_score REAL,
-                    status TEXT DEFAULT 'PENDING'
-                )
-            """)
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS diagnostic_longitudinal_records (
-                    encounter_id TEXT PRIMARY KEY,
-                    session_id TEXT,
-                    entity_or_subject TEXT NOT NULL,
-                    query_text TEXT,
-                    primary_epistemic_tier TEXT,
-                    confidence REAL,
-                    reality_ratio REAL,
-                    propaganda_ratio REAL,
-                    anomalies_detected TEXT,
-                    brier_score REAL,
-                    diagnostic_timestamp TEXT NOT NULL
-                )
-            """)
-
-            # 7. Cosmic Chronology & Canonical Scriptural Benchmarks Table
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS cosmic_chronology_benchmarks (
-                    benchmark_id TEXT PRIMARY KEY,
-                    category TEXT,
-                    canonical_source TEXT,
-                    primary_citation TEXT,
-                    temporal_epoch TEXT,
-                    duration_years REAL,
-                    physical_basis TEXT,
-                    debunk_notes TEXT
-                )
-            """)
-
-            # 8. Asynchronous Media Audit Jobs Table
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS media_audit_jobs (
-                    job_id TEXT PRIMARY KEY,
-                    source_url TEXT NOT NULL,
-                    status TEXT NOT NULL,
-                    progress_pct REAL DEFAULT 0.0,
-                    result_json TEXT,
-                    error_message TEXT,
-                    created_at TEXT NOT NULL,
-                    completed_at TEXT
-                )
-            """)
-
-            # 9. Claim Quarantine Governance Table
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS claim_quarantine (
-                    quarantine_id TEXT PRIMARY KEY,
-                    claim_id TEXT NOT NULL,
-                    raw_statement TEXT NOT NULL,
-                    proposition TEXT NOT NULL,
-                    domain TEXT NOT NULL,
-                    status TEXT DEFAULT 'QUARANTINED',
-                    confidence REAL NOT NULL,
-                    review_required INTEGER DEFAULT 1,
-                    reviewer_notes TEXT,
-                    promoted_at TEXT,
-                    created_at TEXT NOT NULL
-                )
-            """)
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS dharmik_textual_anchors (
-                    anchor_id TEXT PRIMARY KEY,
-                    source_tradition TEXT NOT NULL,
-                    canonical_reference TEXT NOT NULL,
-                    sanskrit_text TEXT NOT NULL,
-                    english_translation TEXT NOT NULL,
-                    strategic_statecraft_maxim TEXT NOT NULL,
-                    epistemic_tier TEXT DEFAULT 'TIER_1_CANONICAL'
-                )
-            """)
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS knowledge_discourses (
-                    discourse_id TEXT PRIMARY KEY,
-                    section_number INTEGER,
-                    title TEXT NOT NULL,
-                    domain_category TEXT,
-                    council_members TEXT,
-                    source_speaker TEXT,
-                    key_thesis TEXT,
-                    strategic_doctrine TEXT,
-                    content_markdown TEXT,
-                    created_at TEXT NOT NULL
-                )
-            """)
-            cursor.execute("""
-                CREATE TABLE IF NOT EXISTS channel_ingestion_checkpoints (
-                    channel_handle TEXT PRIMARY KEY,
-                    channel_id TEXT,
-                    next_page_token TEXT,
-                    tabs_scanned TEXT,
-                    playlist_only_count INTEGER DEFAULT 0,
-                    items_indexed INTEGER DEFAULT 0,
-                    quota_used INTEGER DEFAULT 0,
-                    status TEXT DEFAULT 'ACTIVE',
-                    updated_at TEXT NOT NULL
-                )
-            """)
+            # 5–9. Shared Extension Tables (calibrated reliability, wargames, scorecard, longitudinal, media, quarantine, BSKM, channel checkpoints)
+            self._ensure_extension_tables(cursor)
 
             # Seed Phase 365: Tri-Pillar Bharatiya Statecraft Anchors
             cursor.executemany("""
@@ -3581,7 +3447,7 @@ class EventStore:
             cursor.execute("""
                 SELECT quarantine_id, claim_id, raw_statement, proposition, domain, status, confidence, review_required, reviewer_notes, promoted_at, created_at
                 FROM claim_quarantine
-                WHERE status = ?
+                WHERE UPPER(status) = UPPER(?)
                 ORDER BY created_at DESC
             """, (status,))
             rows = cursor.fetchall()

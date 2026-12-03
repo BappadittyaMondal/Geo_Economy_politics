@@ -5196,3 +5196,46 @@ A comprehensive, cross-module audit covering all `20` lenses, `264` SRM channels
 - **Strategic Resilience Matrix:** `264 / 264` channels non-null across both `prioritized_lenses=None` and single-lens gated queries (`0` nulls/NaNs).
 - **Exported Lens Symbols & MCP Tools:** `276` exported symbols; `15 / 15` MCP tools operational; `17` active + `1` baseline persona archetypes.
 - **Upgrade Queue Clearance:** `UPGRADE_PLANING` and `UPGRADE_PLANING.md` verified empty (`0` bytes).
+
+
+## Section 149: Phase 468 Verification Hygiene Closure, Runtime Defect Remediation, Pipeline Wiring, Frontend 264-SRM Rendering & Section 209 Sync (`777` Passing Tests)
+
+### 1. DNA-Level Architectural & Microbiological Audit Upgrades
+1. **Phase 468 (`AggregatorTemporalSpliceAndSeoPoisonAttributionSieve` in `geo_engine/lenses/propaganda.py`, `geo_engine/verification/triangulator.py`, & `geo_engine/verification/__init__.py`):**
+   - Implemented third-party clip-aggregator provenance spoofing detection: $z_{\text{splice}} = 2.6 \cdot D_{\text{splice,eff}} + 2.2 \cdot P_{\text{aggr}} + 2.0 \cdot S_{\text{seo}} - 2.4 \cdot V_{\text{meta,eff}} - 0.8$ ($R_{\text{splice}} = \sigma(z_{\text{splice}})$, hard quarantine trigger at `R_splice >= 0.65` with SEO poison-tag stripping via `strip_poison_seo_tags()`).
+   - Folded all queued verification hygiene addenda into `Phase 468` & `Phase 467` without adding a redundant `Phase 469` or inflating Lens (`20`) / SRM (`264`) / `lenses.__all__` (`276`) counts:
+     - **Citation Date-Lag (`Δt_cite`) & Event-Hijack Lag (`Δt_event`):** Integrated `delta_t_cite_days` and `delta_t_event_years` + `named_entity_overlap_ratio` alongside a **Non-Deceptive Historical Archive Carve-Out (`is_explicitly_archival`)** preventing false quarantine of genuine history lectures when metadata is minimal.
+     - **Disabled-Transcript Quarantine Guard (`T_untranscribed`):** Added `transcripts_disabled: bool` telemetry inside `geo_engine/video/transcript_engine.py` (`VideoTranscriptEngine.fetch_transcript`) and `AggregatorTemporalSpliceAndSeoPoisonAttributionSieve`, blocking spoken-endorsement inference from unverified video titles.
+     - **Longitudinal Churn (`ω_flip`) & Abuse (`β_abuse`) Ceiling:** Extended `CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor.evaluate()` and `EvidentiaryTriangulator.evaluate_creator_channel_credibility()` backward-compatibly with optional `stance_flip_velocity` and `abuse_density` enforcing `<= 0.62` source credibility capping.
+     - **`R_flow` AUM-vs-Deployment Distortion Guard (`geo_engine/lenses/deep_tech.py`):** Extended `EpistemicTaxonomyAndInterleavedValidationEngine.evaluate()` with optional `aum_announced_usd` & `deployed_capital_usd` parameters (auto-triggering `unit_currency_anomaly_detected = True` and reporting `aum_vs_deployment_distortion_ratio` when institutional AUM headline exceeds actual deployed capital by `>= 50x`).
+   - Wired `EvidentiaryTriangulator.evaluate_source_splice_attribution()` and exported `AggregatorTemporalSpliceAndSeoPoisonAttributionSieve` inside `geo_engine/verification/__init__.py` (`__all__`).
+2. **Critical Runtime Bug Fixes Across Lenses, Self-Learning & Knowledge Bridge:**
+   - **Kinesics `summit.metadata` & Non-SCO Calibration Fix (`geo_engine/lenses/kinesics.py`):** Replaced broken `'event' in locals()` lookup with `summit`, added `summit.metadata["kinesic_observations"]` & attested `KINESIC_MICRO_SIGNAL` claim parsing, wired live `vocal_pitch_jitter` into `SartorialSemioticSieve`, and isolated India–China/Russia SCO actors strictly to SCO/China/Russia contexts while using neutral host baselines elsewhere (preserving `TIER_0` text safeguard).
+   - **Quarantine Harmonizer Case-Parity (`geo_engine/verification/learner.py` & `geo_engine/storage/event_store.py`):** Repaired `AutonomousLearner.auto_harmonize_quarantine()` updating `claim_quarantine.status = 'PROMOTED'` (`review_required = 0`, `promoted_at`) in uppercase to match `EventStore.promote_quarantined_claim()`, and updated `EventStore.list_quarantined_claims()` to match case-insensitively (`UPPER(status) = UPPER(?)`).
+   - **Cross-Repo Macro Regime Consumption (`geo_engine/knowledge_bridge.py` & `geo_engine/lenses/geo_economist.py`):** Fixed missing `Optional` import in `knowledge_bridge.py`, preserved legacy `source_sections` alongside `extended_sections` (`Section 207–209`), and consumed `build_geo_sectors_snapshot()` inside `GeoEconomistLens.evaluate()` (`knowledge_bridge_regimes_active`, `CNY_INR_EXPORT_COMPETITIVENESS`, `RBI_DEC2026_TIGHTENING_CYCLE`).
+3. **End-to-End Pipeline Closure, DDL Deduplication & Frontend SRM Rendering:**
+   - **CLI & MCP Wiring (`geo_engine/cli.py` & `geo_engine/mcp/server.py`):** Wired `CheckpointedYouTubeChannelIngestor` into CLI (`channel-audit`) and MCP (`geo_channel_audit`, `16` MCP tools total) plus `--harmonize` / `"harmonize"` triggers on `quarantine-learn` / `geo_quarantine_learn`.
+   - **`EventStore` Schema DRY Refactor (`geo_engine/storage/event_store.py`):** Extracted `_ensure_extension_tables(cursor)` shared cleanly by `_ensure_migrations()` and `initialize_schema_and_seed()`, removing duplicate `CREATE TABLE IF NOT EXISTS` blocks.
+   - **Dashboard Visual 264-SRM Closure (`geo_engine/visualization/adapter.py` & `geo_engine/visualization/dashboard_engine.py`):** Populated `Strategic Resilience Matrix` section in `ReportAdapter.from_summit()` and replaced the static 1-line `#panel-resilience` HTML placeholder with live rendering of all `264` calibrated SRM channels.
+4. **Knowledge Sync (`202 -> 209`), Runtime Protocol Alignment & Canonical Bundle Certification:**
+   - Re-indexed `KNOWLEDGE_LIBRARY_GEO_POLITICS.md` (`1..209`) into `knowledge_library/` and SQLite `data/events.db` (`209` `knowledge_discourses`).
+   - Updated `04_PROTOCOLS/RUNTIME_OPERATING_PROTOCOL.md` Section 2 from `5` persona axes to all `18` `PersonaNarrator.ARCHETYPES` (`17` active traditions + `neutral`).
+   - Rebuilt `dist_ai/`, `consolidate_5_files/`, and `consolidate_50_files/` via `scripts/build_canonical_bundles.py` and verified all 10 Anti-Drift Quality Gates.
+
+### 2. Machine-Verifiable Certification Summary
+- **Automated Regression Suite:** `777 passed, 0 failed` (`py -3.14 -m pytest -q`, `126.30s`), including `test_phase468_splice_attribution_aum_guard_kinesics_harmonizer_and_dashboard_srm` and updated `tests/test_phase217_bridge_and_learner.py`.
+- **Structural Guardrails Preserved:** `20` Analytical Lenses, `264 / 264` zero-null SRM channels, `276` `geo_engine.lenses.__all__` exports intact (`+1` verification sieve export via `geo_engine.verification`), `18` `PersonaNarrator.ARCHETYPES`, `16` MCP tools, and `209` SQLite `knowledge_discourses`.
+- **Upgrade Queue Clearance:** Cleared `UPGRADE_PLANING` (and `UPGRADE_PLANING.md`) upon full verification.
+
+---
+
+## Section 150: Post-Upgrade Battle-Test Hardening (`VideoSynthesizer` Fail-Closed `T_untranscribed` & Simulated Guard, `Kinesics` Text FACS/Sartorial Extraction & Final GitHub Release Certification)
+
+### 1. Micro-Level User Battle-Test Findings & Fixes
+Live end-to-end execution across `7` CLI user tasks (`query`, `library --section 209`, `quantum`, `dharmik`, `channel-audit`, `quarantine-learn --harmonize`, `red-team --mcmc`, and `video`) caught two remaining edge defects:
+1. **`VideoSynthesizer` Fail-Closed Anti-Hallucination (`geo_engine/video/synthesizer.py` & `geo_engine/cli.py`):**
+   - Previously, `VideoSynthesizer.synthesize_video_query()` emitted static Vostro/speaker endorsement text even when `VideoTranscriptEngine.fetch_transcript()` fell back to `transcripts_disabled=True` or `is_simulated=True`.
+   - Added `transcripts_disabled: bool = False` on `VideoIntelligenceReport`, passed `metadata_fallback` through `synthesize_video_query()`, wired `AggregatorTemporalSpliceAndSeoPoisonAttributionSieve` when description tags are supplied, enforced explicit `[DEGRADED / TIER_0 VIDEO GUARD]` refusal when real captions are absent, and updated `geo_engine/cli.py` display status (`[T_UNTRANSCRIBED / QUARANTINED - Captions Disabled]`).
+2. **`KinesicsLens` Live Text FACS & Sartorial Extraction (`geo_engine/lenses/kinesics.py`):**
+   - Replaced static default `facs_action_units` on attested `KINESIC_MICRO_SIGNAL` claims with deterministic text extraction (`jaw clench` -> `AU24`/`AU04`, `social mask` -> `AU12`/`AU06` mismatch, `duchenne`/`embrace` -> `AU12`/`AU06`, plus `gamusa_indigenous`, `saffron_civilizational`, `midnight_institutional`, and `olive_tactical`).
+3. **Bundle Regeneration & Queue Verification:** Re-certified all `10` Anti-Drift Quality Gates via `scripts/build_canonical_bundles.py`, verified `UPGRADE_PLANING` and `UPGRADE_PLANING.md` at `0` bytes, and certified all `777` tests cleanly prior to pushing to `origin/main`.

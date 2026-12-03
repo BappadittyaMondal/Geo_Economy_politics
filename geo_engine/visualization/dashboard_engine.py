@@ -190,7 +190,15 @@ class DashboardGenerator:
               </div>
             </div>
             <div id="panel-resilience" class="tab-panel" style="display:none;">
-              <div class="callout"><p>Strategic Resilience Matrix: Grain Buffer, Potash Dependency, Two-Front Deterrence Posture.</p></div>
+              <div class="callout"><p>Strategic Resilience Matrix ({len(raw_summit_report.strategic_resilience_matrix)} Channels): Grain Buffer, Potash Dependency, Two-Front Deterrence Posture, Phases 461-466 Sovereignty Telemetry.</p></div>
+              <div class="table-container">
+                <table>
+                  <thead><tr><th>SRM Channel</th><th>Calibrated Value</th></tr></thead>
+                  <tbody>
+                    {"".join([f'<tr><td><code>{html.escape(str(k))}</code></td><td>{html.escape(str(v))}</td></tr>' for k, v in (raw_summit_report.strategic_resilience_matrix or {}).items()])}
+                  </tbody>
+                </table>
+              </div>
             </div>
             <div id="panel-kinesics" class="tab-panel" style="display:none;">
               <div class="table-container">
