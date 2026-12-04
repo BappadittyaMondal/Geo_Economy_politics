@@ -10,7 +10,7 @@ subsea cable ownership, satellite constellations, and AI compute bottlenecks.
 """
 
 from typing import Any, Dict, List, Optional
-from ..core.models import EpistemicTier, LensEvaluation, SummitEvent
+from ..core.models import EpistemicTier, LensEvaluation, SummitEvent, detect_forum_context
 
 
 class DigitalSovereigntyLens:
@@ -29,9 +29,15 @@ class DigitalSovereigntyLens:
         Assesses tech architecture decoupling, hardware choke points, and sovereign telecom grids.
         Dynamically incorporates semiconductor, telecom, and compute infrastructure claims.
         """
+        forum = detect_forum_context(summit, claims)
+        f_chip = (
+            "Semiconductor Compute Chokepoint: No BRICS member currently possesses leading-edge sub-5nm lithography fabrication capacity (ASML monopoly). The entire bloc remains structurally reliant on Western/Taiwanese foundry architecture for advanced AI training compute."
+            if forum == "BRICS"
+            else f"Semiconductor Compute Bifurcation ({forum}): Advanced sub-5nm EUV lithography (ASML/TSMC/US/Japan/South Korea nodes) concentrates inside allied industrial democracies, driving export-control decoupling and indigenous foundry friend-shoring across G20 supply chains."
+        )
         findings = [
             "Telecom Stack Bifurcation: India enforces absolute exclusion of Chinese telecom vendors (Huawei, ZTE) from its 5G/6G core national infrastructure, directly contrasting with China's Digital Silk Road rollout across Africa and Central Asia.",
-            "Semiconductor Compute Chokepoint: No BRICS member currently possesses leading-edge sub-5nm lithography fabrication capacity (ASML monopoly). The entire bloc remains structurally reliant on Western/Taiwanese foundry architecture for advanced AI training compute.",
+            f_chip,
             "Sovereign Satellite Constellations: Member states maintain independent, competing sovereign positioning systems (India's NavIC, China's BeiDou, Russia's GLONASS), limiting deep military-grade satellite interoperability.",
             "Data Localization Mandates: Strict national data protection laws (India's DPDP Act, China's Data Security Law) preclude the creation of unified, open cross-border data or cloud sharing protocols."
         ]

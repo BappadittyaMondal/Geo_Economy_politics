@@ -5298,3 +5298,15 @@ Live end-to-end execution across `7` CLI user tasks (`query`, `library --section
    - Guarded `GeopoliticalLens` geological non-conflict disambiguation against interrogative weapon mentions (`"is it a missile attack?"`), prioritized disambiguator/epistemic findings in `geo_query['key_findings']`, coupled `geo_disambiguated` into `IncidentReasoningEngine`, `DharmikStatecraftDossier`, and confidence caps (`<= 0.35`), and added `[LOW-CONFIDENCE / UNCORROBORATED CLAIM AUDIT]` prefixes in `PersonaNarrator`.
 3. **Workspace Hygiene (`unnecessory/`, `.gitignore`, `UPGRADE_PLANING`):**
    - Quarantined `8` root one-off Sept-26 generated video outputs, duplicate root `THE_PREDICTIVE_LEDGER_CASE_STUDY.pdf`, legacy `scratch/` (`551` files), and `131` legacy staging/append/ingest scripts inside `unnecessory/` (excluded via `.gitignore` while keeping core `scripts/build_canonical_bundles.py`, `scripts/build_knowledge_library.py`, `scripts/check_live_counts.py` active); confirmed `UPGRADE_PLANING` and `UPGRADE_PLANING.md` remain at `0` bytes.
+
+
+---
+
+## Section 154: Final Adversarial Multi-Entrypoint Hardening (`7` Lenses Non-BRICS Context Purity, `19/19` Uniform Persona Guard & Macaulay Hoax Coverage, `2026-12-04`)
+
+1. **Uniform Low-Confidence Epistemic Warning Across All `19/19` Personas (`geo_engine/arbitration/persona_narrator.py`):**
+   - Consolidated `[LOW-CONFIDENCE / UNCORROBORATED CLAIM AUDIT (...%)]` prefix enforcement at the unified `apply_persona()` tail when `overall_confidence_score <= 40%` or `HYP_3_INFORMATION_NOISE` leads ACH, ensuring all `19/19` archetypes surface caution consistently while preserving `chanakya_neeti` formatting.
+2. **Forum-Aware Lens Context Purity Across `7` Core Lenses (`geo_engine/core/models.py`, `history.py`, `civilizational.py`, `geo_economist.py`, `geopolitical.py`, `propaganda.py`, `petro_logistics.py`, `digital_sovereignty.py`):**
+   - Added shared `detect_forum_context()` helper eliminating duplicated forum detection and parameterized `10` previously hardcoded BRICS-only findings across G20, G7, Quad, SCO, and Verification/Natural-Hazard reports (zero BRICS leakage inside G-20 lens findings).
+3. **CLI Display Parity & Apocryphal Hoax Expansion (`geo_engine/cli.py`, `geo_engine/verification/sanitizer.py`, `tests/test_engine.py`):**
+   - Updated `render_query_pipeline()` header to render `QueryParser.resolve_target_countries(query)` rather than hardcoded `'All 10 Core Member States'` and logged anniversary lookup failures cleanly; added `APOCRYPHAL_COLONIAL_QUOTE_HOAX` detection for fabricated Macaulay 1835 speech attributions; verified `785` passing tests across the complete suite.

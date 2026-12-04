@@ -10,7 +10,7 @@ and regional rivalries (LAC standoff, Gulf balance, Horn of Africa frictions).
 from typing import Any, Dict, List, Optional
 import math
 import re
-from ..core.models import EpistemicTier, LensEvaluation, SummitEvent
+from ..core.models import EpistemicTier, LensEvaluation, SummitEvent, detect_forum_context
 
 
 class ChokepointKineticSieve:
@@ -96,11 +96,22 @@ class GeopoliticalLens:
         Dynamically handles both primary evidence items and ingested claims.
         """
         evidence_list = evidence or claims or []
+        forum = detect_forum_context(summit, claims)
+        if forum == "BRICS":
+            f_hedging = "Internal Hegemony Counter-Balancing: India and Brazil function as critical internal anchors, actively preventing Beijing and Moscow from weaponizing BRICS into a formal anti-Western or anti-G7 military-political alliance."
+            f_multi = "Multi-Alignment Doctrine: India demonstrates multi-vector diplomacy—sitting in BRICS/SCO alongside China and Russia, while simultaneously anchoring the Quad (with the US, Japan, Australia) and expanding defense co-production with France."
+        elif forum == "G20":
+            f_hedging = "Cross-Bloc Bargaining Balance (G20): Competing industrial and emerging coalitions (G7 vs. Global South swing powers) prevent unilateral domination, forcing negotiated compromises on MDB capitalization, sovereign debt, and supply-chain resilience."
+            f_multi = "Multi-Alignment Bridge Posture (G20): Middle and civilizational powers (India, Brazil, Indonesia, Saudi Arabia) preserve strategic issue-by-issue alignment without entering rigid ideological blocs."
+        else:
+            f_hedging = f"Coalition Equilibrium ({forum}): Competing sovereign redlines limit bloc uniformity, prioritizing bilateral interest arbitrage and strategic hedging."
+            f_multi = f"Epistemic Redline Discipline ({forum}): Geopolitical alignment must be inferred strictly from primary treaties and physical posture rather than viral media framing."
+
         findings = [
-            "Internal Hegemony Counter-Balancing: India and Brazil function as critical internal anchors, actively preventing Beijing and Moscow from weaponizing BRICS into a formal anti-Western or anti-G7 military-political alliance.",
-            "Multi-Alignment Doctrine: India demonstrates multi-vector diplomacy—sitting in BRICS/SCO alongside China and Russia, while simultaneously anchoring the Quad (with the US, Japan, Australia) and expanding defense co-production with France.",
-            "Structural Friction Lines: The bloc absorbs acute bilateral tensions—India-China LAC militarization, Saudi-Iran regional hegemony friction, and Egypt-Ethiopia disputes over the Grand Ethiopian Renaissance Dam (GERD).",
-            "Expansion Dilution Effect: Rapid expansion broadens the bloc's demographic and energy footprint but dilutes institutional consensus, making binding political consensus virtually unachievable."
+            f_hedging,
+            f_multi,
+            "Structural Friction Lines: Bilateral frictions—India-China LAC posture, Middle East regional deterrence competition, and corridor bottlenecks—cap rapid multilateral integration.",
+            "Expansion & Consensus Reality: Broad membership expands economic footprint while ensuring binding political consensus remains rare beyond minimum common denominators."
         ]
 
         # Scan for sub-national chokepoint keywords

@@ -8,7 +8,7 @@ shadow tanker logistics, protection and indemnity (P&I) maritime reinsurance, an
 """
 
 from typing import Any, Dict, List, Optional
-from ..core.models import EpistemicTier, LensEvaluation, SummitEvent
+from ..core.models import EpistemicTier, LensEvaluation, SummitEvent, detect_forum_context
 
 
 class PetroLogisticsLens:
@@ -27,11 +27,19 @@ class PetroLogisticsLens:
         Assesses hydrocarbon trade mechanics, shadow fleet operations, and maritime routes.
         Dynamically ingests physical energy claims and maritime chokepoint telemetry.
         """
+        forum = detect_forum_context(summit, claims)
+        if forum == "BRICS":
+            f_choke = "Maritime Chokepoint Exposure: Critical sea lanes (Strait of Hormuz, Bab-el-Mandeb, Strait of Malacca) remain the ultimate physical bottleneck. Intra-BRICS trade heavily depends on freedom of navigation guaranteed by diverse navies."
+            f_pi = "Maritime Insurance & P&I Reality: Over 75% of global maritime tanker insurance remains tied to Western (UK/Norwegian) International Group of P&I Clubs. The lack of a sovereign BRICS maritime reinsurance mutual fund leaves shadow tankers vulnerable to sanctions interception."
+        else:
+            f_choke = f"Maritime Chokepoint Exposure ({forum}): Critical sea lanes (Strait of Hormuz, Bab-el-Mandeb, Strait of Malacca) govern physical hydrocarbon and containerized cargo continuity across allied and non-aligned navies alike."
+            f_pi = f"Maritime Insurance & P&I Reality ({forum}): Over 75% of global maritime hull and P&I reinsurance remains concentrated in UK/European International Group pools, shaping sanctions compliance and freight premia across G20 energy importers."
+
         findings = [
             "Physical Hydrocarbon Re-Routing: Russian Urals and ESPO crude physically re-routed away from Baltic/Black Sea European ports to Indian west-coast refiners (Jamnagar, Vadinar) and Chinese coastal hubs.",
             "Refining Margin Arbitrage: India converts discounted heavy sour Russian crude into ultra-low sulfur diesel (ULSD) and jet fuel, legally re-exporting compliant refined products into European and Atlantic markets.",
-            "Maritime Chokepoint Exposure: Critical sea lanes (Strait of Hormuz, Bab-el-Mandeb, Strait of Malacca) remain the ultimate physical bottleneck. Intra-BRICS trade heavily depends on freedom of navigation guaranteed by diverse navies.",
-            "Maritime Insurance & P&I Reality: Over 75% of global maritime tanker insurance remains tied to Western (UK/Norwegian) International Group of P&I Clubs. The lack of a sovereign BRICS maritime reinsurance mutual fund leaves shadow tankers vulnerable to sanctions interception.",
+            f_choke,
+            f_pi,
             "Strategic Petroleum Reserve (SPR): India's Visakhapatnam, Mangalore, and Padur caverns provide ~9.5 days of crude import cover. US SPR drawdown/refill directly impacts global crude pricing and tanker market liquidity.",
             "IMEC Overland Corridor vs. Maritime Chokepoint Dynamics: The India-Middle East-Europe Economic Corridor (IMEC)—linking Mundra/JNPT to UAE (Jebel Ali), Saudi rail (Haradh-Al Haditha), Jordan, and Israel (Haifa)—serves as a high-speed multimodal bypass for containerized goods, digital interconnectivity, and hydrogen pipelines. It does not replace the 20.5 million bpd bulk crude volume transiting the Strait of Hormuz, but establishes a critical non-maritime redundancy against Red Sea and Bab el-Mandeb chokepoint interdictions."
         ]

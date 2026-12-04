@@ -7,7 +7,7 @@ contrasted against Chinese Tianxia, Russian Eurasianism, and Western Hegemony.
 
 import math
 from typing import Any, Dict, List, Optional
-from ..core.models import EpistemicTier, LensEvaluation, SummitEvent
+from ..core.models import EpistemicTier, LensEvaluation, SummitEvent, detect_forum_context
 
 
 class CivilizationalLens:
@@ -26,11 +26,21 @@ class CivilizationalLens:
         Evaluates summit maneuvers through civilizational matrices and Dharmic statecraft.
         Dynamically ingests civilizational doctrine, Raja Mandala, and philosophical claims.
         """
+        forum = detect_forum_context(summit, claims)
+        pluralism_finding = (
+            "Civilizational Pluralism: BRICS is not a monolith of common values; it is an anti-hegemonic forum of ancient civilization-states (Bharat, China, Russia, Persia, Arab World) resisting Western universalism."
+            if forum == "BRICS"
+            else (
+                "Systemic Forum Pluralism (G20): Links G7 industrial rule-makers with major Global South civilization-states in competitive multilateral bargaining rather than shared ideological orthodoxy."
+                if forum == "G20"
+                else f"Civilizational Pragmatism ({forum}): Preserves independent sovereign trajectories without surrendering cultural or constitutional autonomy."
+            )
+        )
         findings = [
             "Kautilyan Mandala Dynamics: In Arthashastra terms, China occupies the structural role of 'Ari' (immediate neighbor rival); Russia serves as 'Mitra' (rebalancing friend); Middle Eastern entrants act as 'Madhyama' (intermediate swing powers).",
             "Rajdharma & Yogakshema: Indian foreign policy is governed not by abstract ideological alliances, but by Rajdharma—ensuring the physical security, affordable energy, and economic welfare (Yogakshema) of its 1.4 billion citizens.",
             "Vasudhaiva Kutumbakam vs. Tianxia: India champions 'Vasudhaiva Kutumbakam' (polycentric pluralism where sovereign civilizations coexist as equals), explicitly countering the Sinocentric 'Tianxia' model (hierarchical tributary empire).",
-            "Civilizational Pluralism: BRICS is not a monolith of common values; it is an anti-hegemonic forum of ancient civilization-states (Bharat, China, Russia, Persia, Arab World) resisting Western universalism.",
+            pluralism_finding,
             "Dandaniti & Sadguniya (Six-Fold Foreign Policy): Arthashastra Book VII prescribes Sandhi (alliance), Vigraha (hostility), Asana (neutrality), Yana (march/expedition), Samshraya (shelter-seeking), and Dvaidhibhava (dual policy) — India's current multi-alignment doctrine maps directly to Dvaidhibhava, maintaining simultaneous engagement with adversarial blocs.",
             "Symbolic Temporal Statecraft & Calendar Convergence: State maneuvers synchronize kinetic deterrence and diplomatic summits with civilizational calendar dates and historical anniversaries (e.g., Tagore Jayanti on May 7, Pushya Nakshatra, Kartik Purnima maritime trade memory), reinforcing national resolve through deep cultural memory.",
             "Kautilyan Saptanga Statecraft (The Seven Limbs of Sovereignty): Arthashastra Book VI defines organic state sovereignty through Swami (Leadership), Amatya (Bureaucracy), Janapada (Territory & Demographic Cohesion), Durga (Fortified Infrastructure), Kosha (Treasury & Fiscal Solvency), Danda (Military & Law Enforcement), and Mitra (Allies). Regime durability depends on composite limb integrity; acute failure in Kosha or Janapada alienation precipitates internal collapse irrespective of external Danda strength.",

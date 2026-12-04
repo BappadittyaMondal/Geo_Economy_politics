@@ -7,7 +7,7 @@ Distinguishes domestic audience consumption from international deterrence signal
 
 import math
 from typing import Any, Dict, List, Optional
-from ..core.models import EpistemicTier, LensEvaluation, SummitEvent
+from ..core.models import EpistemicTier, LensEvaluation, SummitEvent, detect_forum_context
 
 
 class PropagandaLens:
@@ -82,11 +82,17 @@ class PropagandaLens:
         Decomposes state narratives across four discrete target audiences.
         Dynamically ingests communique declarations, press statements, and narrative warfare claims.
         """
+        forum = detect_forum_context(summit, claims)
+        f_west = (
+            "Western Narrative (Atlantic Press): Systematically frames BRICS as a fractured, autocrat-dominated coalition paralyzed by internal contradictions."
+            if forum == "BRICS"
+            else f"Transatlantic / Multilateral Press Framing ({forum}): Emphasizes regulatory standards governance, market access conditionalities, and coalition cohesion asymmetries."
+        )
         findings = [
-            "Beijing Narrative (Xinhua): Sells the summit domestically as proof of China's uncontested leadership of the Global South and the historical decline of the West.",
-            "Moscow Narrative (RT/TASS): Frames the gathering as total collapse of Western sanctions and proof of a rising Eurasian civilizational fortress.",
-            "New Delhi Narrative (DD/MEA): Highlights India's role as the credible 'Vishwa-Bandhu' (universal friend) and voice of the Global South, emphasizing counter-terrorism and reformed multilateralism without anti-Western animus.",
-            "Western Narrative (Atlantic Press): Systematically frames BRICS as a fractured, autocrat-dominated coalition paralyzed by internal contradictions.",
+            "Beijing Narrative (Xinhua): Frames multilateral summits domestically to project Eurasian trade centrality and developing-world diplomatic reach.",
+            "Moscow Narrative (RT/TASS): Emphasizes resilience against unilateral financial sanctions and multi-polar commodity corridors.",
+            "New Delhi Narrative (DD/MEA): Highlights India's role as a credible 'Vishwa-Bandhu' (universal friend) and bridge power between Global South and industrial democracies.",
+            f_west,
             "Recycled & Fabricated Crisis Narratives: Digital disinformation pipelines routinely weaponize two recurring vectors: (1) Head-of-state mortality/health rumor balloons (e.g., unsubstantiated stroke/coma rumors preceding high-level summits to trigger capital flight or panic) and (2) Temporal headline recycling (re-broadcasting past multilateral developments, such as 2024 mBridge technical transitions, as contemporary diplomatic fractures) to feed algorithmic engagement and dollar-funded narrative bias."
         ]
 

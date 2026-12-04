@@ -1,6 +1,6 @@
 # CONSOLIDATED ALL-IN-ONE DEEP RESEARCH UNIVERSE SPECIFICATION
 
-- **Canonical Git Commit:** `d0285e1`
+- **Canonical Git Commit:** `e8a9ae0`
 - **Project Identity:** `Geo_Economy_politics`
 - **Version Lineage:** Project: `0.0.5` | Contract: `C2` | Architecture: `A3` | Registry: `R20`
 
@@ -16,7 +16,7 @@ This master document consolidates all 32 research universe specifications, 20 an
 
 <!-- BUNDLE_MANIFEST
 BUNDLE_NAME: Geo_Engine_Core_5 (Runtime Brain)
-CANONICAL_COMMIT: d0285e1
+CANONICAL_COMMIT: e8a9ae0
 PROJECT_VERSION: 0.0.5
 CONTRACT_VERSION: C2
 ARCHITECTURE_VERSION: A3
@@ -28,7 +28,7 @@ CERTIFICATION_STATUS: CERTIFIED_CANONICAL
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 00_CANONICAL_CONTRACT.md
-CANONICAL_COMMIT: d0285e1
+CANONICAL_COMMIT: e8a9ae0
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -137,7 +137,7 @@ Claims with `reliability_weight == 0.0` produce zero likelihood shift.
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 01_SYSTEM_ARCHITECTURE.md
-CANONICAL_COMMIT: d0285e1
+CANONICAL_COMMIT: e8a9ae0
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -242,7 +242,7 @@ Every analyzed event is classified into one of three temporal modes:
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 02_OBJECT_AND_DATA_CONTRACTS.md
-CANONICAL_COMMIT: d0285e1
+CANONICAL_COMMIT: e8a9ae0
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -387,7 +387,7 @@ Deterministic prospective calibrated forecast.
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 03_ENGINE_AND_LENS_REGISTRY.md
-CANONICAL_COMMIT: d0285e1
+CANONICAL_COMMIT: e8a9ae0
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -530,7 +530,7 @@ CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 04_RUNTIME_OPERATING_PROTOCOL.md
-CANONICAL_COMMIT: d0285e1
+CANONICAL_COMMIT: e8a9ae0
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -6011,6 +6011,18 @@ Live end-to-end execution across `7` CLI user tasks (`query`, `library --section
    - Quarantined `8` root one-off Sept-26 generated video outputs, duplicate root `THE_PREDICTIVE_LEDGER_CASE_STUDY.pdf`, legacy `scratch/` (`551` files), and `131` legacy staging/append/ingest scripts inside `unnecessory/` (excluded via `.gitignore` while keeping core `scripts/build_canonical_bundles.py`, `scripts/build_knowledge_library.py`, `scripts/check_live_counts.py` active); confirmed `UPGRADE_PLANING` and `UPGRADE_PLANING.md` remain at `0` bytes.
 
 
+---
+
+## Section 154: Final Adversarial Multi-Entrypoint Hardening (`7` Lenses Non-BRICS Context Purity, `19/19` Uniform Persona Guard & Macaulay Hoax Coverage, `2026-12-04`)
+
+1. **Uniform Low-Confidence Epistemic Warning Across All `19/19` Personas (`geo_engine/arbitration/persona_narrator.py`):**
+   - Consolidated `[LOW-CONFIDENCE / UNCORROBORATED CLAIM AUDIT (...%)]` prefix enforcement at the unified `apply_persona()` tail when `overall_confidence_score <= 40%` or `HYP_3_INFORMATION_NOISE` leads ACH, ensuring all `19/19` archetypes surface caution consistently while preserving `chanakya_neeti` formatting.
+2. **Forum-Aware Lens Context Purity Across `7` Core Lenses (`geo_engine/core/models.py`, `history.py`, `civilizational.py`, `geo_economist.py`, `geopolitical.py`, `propaganda.py`, `petro_logistics.py`, `digital_sovereignty.py`):**
+   - Added shared `detect_forum_context()` helper eliminating duplicated forum detection and parameterized `10` previously hardcoded BRICS-only findings across G20, G7, Quad, SCO, and Verification/Natural-Hazard reports (zero BRICS leakage inside G-20 lens findings).
+3. **CLI Display Parity & Apocryphal Hoax Expansion (`geo_engine/cli.py`, `geo_engine/verification/sanitizer.py`, `tests/test_engine.py`):**
+   - Updated `render_query_pipeline()` header to render `QueryParser.resolve_target_countries(query)` rather than hardcoded `'All 10 Core Member States'` and logged anniversary lookup failures cleanly; added `APOCRYPHAL_COLONIAL_QUOTE_HOAX` detection for fabricated Macaulay 1835 speech attributions; verified `785` passing tests across the complete suite.
+
+
 
 ================================================================================
 # SPECIFICATION: 07_LICENSE_APACHE2.md
@@ -9253,7 +9265,7 @@ contrasted against Chinese Tianxia, Russian Eurasianism, and Western Hegemony.
 
 import math
 from typing import Any, Dict, List, Optional
-from ..core.models import EpistemicTier, LensEvaluation, SummitEvent
+from ..core.models import EpistemicTier, LensEvaluation, SummitEvent, detect_forum_context
 
 
 class CivilizationalLens:
@@ -9272,11 +9284,21 @@ class CivilizationalLens:
         Evaluates summit maneuvers through civilizational matrices and Dharmic statecraft.
         Dynamically ingests civilizational doctrine, Raja Mandala, and philosophical claims.
         """
+        forum = detect_forum_context(summit, claims)
+        pluralism_finding = (
+            "Civilizational Pluralism: BRICS is not a monolith of common values; it is an anti-hegemonic forum of ancient civilization-states (Bharat, China, Russia, Persia, Arab World) resisting Western universalism."
+            if forum == "BRICS"
+            else (
+                "Systemic Forum Pluralism (G20): Links G7 industrial rule-makers with major Global South civilization-states in competitive multilateral bargaining rather than shared ideological orthodoxy."
+                if forum == "G20"
+                else f"Civilizational Pragmatism ({forum}): Preserves independent sovereign trajectories without surrendering cultural or constitutional autonomy."
+            )
+        )
         findings = [
             "Kautilyan Mandala Dynamics: In Arthashastra terms, China occupies the structural role of 'Ari' (immediate neighbor rival); Russia serves as 'Mitra' (rebalancing friend); Middle Eastern entrants act as 'Madhyama' (intermediate swing powers).",
             "Rajdharma & Yogakshema: Indian foreign policy is governed not by abstract ideological alliances, but by Rajdharma—ensuring the physical security, affordable energy, and economic welfare (Yogakshema) of its 1.4 billion citizens.",
             "Vasudhaiva Kutumbakam vs. Tianxia: India champions 'Vasudhaiva Kutumbakam' (polycentric pluralism where sovereign civilizations coexist as equals), explicitly countering the Sinocentric 'Tianxia' model (hierarchical tributary empire).",
-            "Civilizational Pluralism: BRICS is not a monolith of common values; it is an anti-hegemonic forum of ancient civilization-states (Bharat, China, Russia, Persia, Arab World) resisting Western universalism.",
+            pluralism_finding,
             "Dandaniti & Sadguniya (Six-Fold Foreign Policy): Arthashastra Book VII prescribes Sandhi (alliance), Vigraha (hostility), Asana (neutrality), Yana (march/expedition), Samshraya (shelter-seeking), and Dvaidhibhava (dual policy) — India's current multi-alignment doctrine maps directly to Dvaidhibhava, maintaining simultaneous engagement with adversarial blocs.",
             "Symbolic Temporal Statecraft & Calendar Convergence: State maneuvers synchronize kinetic deterrence and diplomatic summits with civilizational calendar dates and historical anniversaries (e.g., Tagore Jayanti on May 7, Pushya Nakshatra, Kartik Purnima maritime trade memory), reinforcing national resolve through deep cultural memory.",
             "Kautilyan Saptanga Statecraft (The Seven Limbs of Sovereignty): Arthashastra Book VI defines organic state sovereignty through Swami (Leadership), Amatya (Bureaucracy), Janapada (Territory & Demographic Cohesion), Durga (Fortified Infrastructure), Kosha (Treasury & Fiscal Solvency), Danda (Military & Law Enforcement), and Mitra (Allies). Regime durability depends on composite limb integrity; acute failure in Kosha or Janapada alienation precipitates internal collapse irrespective of external Danda strength.",
@@ -14420,7 +14442,7 @@ subsea cable ownership, satellite constellations, and AI compute bottlenecks.
 """
 
 from typing import Any, Dict, List, Optional
-from ..core.models import EpistemicTier, LensEvaluation, SummitEvent
+from ..core.models import EpistemicTier, LensEvaluation, SummitEvent, detect_forum_context
 
 
 class DigitalSovereigntyLens:
@@ -14439,9 +14461,15 @@ class DigitalSovereigntyLens:
         Assesses tech architecture decoupling, hardware choke points, and sovereign telecom grids.
         Dynamically incorporates semiconductor, telecom, and compute infrastructure claims.
         """
+        forum = detect_forum_context(summit, claims)
+        f_chip = (
+            "Semiconductor Compute Chokepoint: No BRICS member currently possesses leading-edge sub-5nm lithography fabrication capacity (ASML monopoly). The entire bloc remains structurally reliant on Western/Taiwanese foundry architecture for advanced AI training compute."
+            if forum == "BRICS"
+            else f"Semiconductor Compute Bifurcation ({forum}): Advanced sub-5nm EUV lithography (ASML/TSMC/US/Japan/South Korea nodes) concentrates inside allied industrial democracies, driving export-control decoupling and indigenous foundry friend-shoring across G20 supply chains."
+        )
         findings = [
             "Telecom Stack Bifurcation: India enforces absolute exclusion of Chinese telecom vendors (Huawei, ZTE) from its 5G/6G core national infrastructure, directly contrasting with China's Digital Silk Road rollout across Africa and Central Asia.",
-            "Semiconductor Compute Chokepoint: No BRICS member currently possesses leading-edge sub-5nm lithography fabrication capacity (ASML monopoly). The entire bloc remains structurally reliant on Western/Taiwanese foundry architecture for advanced AI training compute.",
+            f_chip,
             "Sovereign Satellite Constellations: Member states maintain independent, competing sovereign positioning systems (India's NavIC, China's BeiDou, Russia's GLONASS), limiting deep military-grade satellite interoperability.",
             "Data Localization Mandates: Strict national data protection laws (India's DPDP Act, China's Data Security Law) preclude the creation of unified, open cross-border data or cloud sharing protocols."
         ]
@@ -16359,7 +16387,7 @@ de-dollarization realities, local-currency clearing mechanics, and NDB liquidity
 """
 
 from typing import Any, Dict, List, Optional
-from ..core.models import EpistemicTier, LensEvaluation, SummitEvent
+from ..core.models import EpistemicTier, LensEvaluation, SummitEvent, detect_forum_context
 
 
 class GeoEconomistLens:
@@ -16378,9 +16406,17 @@ class GeoEconomistLens:
         Evaluates currency mechanics, de-dollarization feasibility, and capital flows.
         Dynamically ingests monetary clearing, FX settlement, and NDB liquidity claims.
         """
+        forum = detect_forum_context(summit, claims)
+        if forum == "BRICS":
+            f_trilemma = "Mundell-Fleming Trilemma Reality: A common 'BRICS Currency' is mathematically unviable. Sovereign states cannot simultaneously maintain sovereign monetary policy, fixed cross-currency pegs, and open capital accounts without a unified central bank and fiscal union."
+            f_dedollar = "De-Dollarization Stratification: Real progress is strictly confined to Level 1 (Bilateral local currency trade clearing - Yuan, Rubles, Rupees, Dirhams). Level 2 (BRICS Bridge / mBridge digital multi-clearing) faces severe FX settlement delays. Level 3 (Common reserve currency) is non-existent."
+        else:
+            f_trilemma = f"Mundell-Fleming Constraint ({forum}): Sovereign monetary independence requires flexible exchange buffers rather than artificial currency pegs; fiscal discipline and capital-account stability dictate sovereign spread risk."
+            f_dedollar = f"Cross-Border Settlement Stratification ({forum}): Reserve settlement remains USD/EUR anchored for G7 clearing while Asian and Global South participants selectively deploy bilateral local-currency lines and mBridge multi-CBDC pilots."
+
         findings = [
-            "Mundell-Fleming Trilemma Reality: A common 'BRICS Currency' is mathematically unviable. Sovereign states cannot simultaneously maintain sovereign monetary policy, fixed cross-currency pegs, and open capital accounts without a unified central bank and fiscal union.",
-            "De-Dollarization Stratification: Real progress is strictly confined to Level 1 (Bilateral local currency trade clearing - Yuan, Rubles, Rupees, Dirhams). Level 2 (BRICS Bridge / mBridge digital multi-clearing) faces severe FX settlement delays. Level 3 (Common reserve currency) is non-existent.",
+            f_trilemma,
+            f_dedollar,
             "Currency Accumulation Imbalances: Bilateral clearing creates trapped non-convertible balances (e.g., Russian exporters accumulating INR in Indian banks, requiring reinvestment into Indian infrastructure or sovereign debt).",
             "Special Rupee Vostro Account (SRVA) Capital Recycling: Non-convertible bilateral currency balances do not sit idle; through RBI-approved frameworks, ~65% of trapped balances are recycled into Indian sovereign debt (G-Secs), domestic equities, and joint ventures, establishing an effective capital recycling velocity of 0.38x.",
             "New Development Bank (NDB) Constraints: Despite political rhetoric, NDB remains partially reliant on Western debt markets and USD/EUR liquidity for high credit ratings, limiting aggressive non-dollar balance sheet expansion.",
@@ -18061,7 +18097,7 @@ and regional rivalries (LAC standoff, Gulf balance, Horn of Africa frictions).
 from typing import Any, Dict, List, Optional
 import math
 import re
-from ..core.models import EpistemicTier, LensEvaluation, SummitEvent
+from ..core.models import EpistemicTier, LensEvaluation, SummitEvent, detect_forum_context
 
 
 class ChokepointKineticSieve:
@@ -18147,11 +18183,22 @@ class GeopoliticalLens:
         Dynamically handles both primary evidence items and ingested claims.
         """
         evidence_list = evidence or claims or []
+        forum = detect_forum_context(summit, claims)
+        if forum == "BRICS":
+            f_hedging = "Internal Hegemony Counter-Balancing: India and Brazil function as critical internal anchors, actively preventing Beijing and Moscow from weaponizing BRICS into a formal anti-Western or anti-G7 military-political alliance."
+            f_multi = "Multi-Alignment Doctrine: India demonstrates multi-vector diplomacy—sitting in BRICS/SCO alongside China and Russia, while simultaneously anchoring the Quad (with the US, Japan, Australia) and expanding defense co-production with France."
+        elif forum == "G20":
+            f_hedging = "Cross-Bloc Bargaining Balance (G20): Competing industrial and emerging coalitions (G7 vs. Global South swing powers) prevent unilateral domination, forcing negotiated compromises on MDB capitalization, sovereign debt, and supply-chain resilience."
+            f_multi = "Multi-Alignment Bridge Posture (G20): Middle and civilizational powers (India, Brazil, Indonesia, Saudi Arabia) preserve strategic issue-by-issue alignment without entering rigid ideological blocs."
+        else:
+            f_hedging = f"Coalition Equilibrium ({forum}): Competing sovereign redlines limit bloc uniformity, prioritizing bilateral interest arbitrage and strategic hedging."
+            f_multi = f"Epistemic Redline Discipline ({forum}): Geopolitical alignment must be inferred strictly from primary treaties and physical posture rather than viral media framing."
+
         findings = [
-            "Internal Hegemony Counter-Balancing: India and Brazil function as critical internal anchors, actively preventing Beijing and Moscow from weaponizing BRICS into a formal anti-Western or anti-G7 military-political alliance.",
-            "Multi-Alignment Doctrine: India demonstrates multi-vector diplomacy—sitting in BRICS/SCO alongside China and Russia, while simultaneously anchoring the Quad (with the US, Japan, Australia) and expanding defense co-production with France.",
-            "Structural Friction Lines: The bloc absorbs acute bilateral tensions—India-China LAC militarization, Saudi-Iran regional hegemony friction, and Egypt-Ethiopia disputes over the Grand Ethiopian Renaissance Dam (GERD).",
-            "Expansion Dilution Effect: Rapid expansion broadens the bloc's demographic and energy footprint but dilutes institutional consensus, making binding political consensus virtually unachievable."
+            f_hedging,
+            f_multi,
+            "Structural Friction Lines: Bilateral frictions—India-China LAC posture, Middle East regional deterrence competition, and corridor bottlenecks—cap rapid multilateral integration.",
+            "Expansion & Consensus Reality: Broad membership expands economic footprint while ensuring binding political consensus remains rare beyond minimum common denominators."
         ]
 
         # Scan for sub-national chokepoint keywords
@@ -19440,7 +19487,7 @@ Bretton Woods structural divergence, and post-Soviet Eurasian transformations.
 
 import math
 from typing import Any, Dict, List, Optional
-from ..core.models import EpistemicTier, LensEvaluation, SummitEvent
+from ..core.models import EpistemicTier, LensEvaluation, SummitEvent, detect_forum_context
 
 
 class HistoryLens:
@@ -19460,16 +19507,30 @@ class HistoryLens:
         and India's civilizational refusal of bloc vassalage.
         Dynamically grounds assessment in historical treaties and precedent claims.
         """
+        forum = detect_forum_context(summit, claims)
+        if forum == "G20":
+            autonomy_finding = "Indian Bridge-Power Continuity: Within G20 diplomacy, New Delhi channels Global South (African Union) priorities alongside industrial and financial rulesetting without subordinating strategic autonomy."
+            precedent_str = "Bretton Woods 1944 -> G20 1999/2008 Leaders -> New Delhi 2023 -> G20 2026"
+        elif forum == "VERIFICATION":
+            autonomy_finding = "Primary Archival Continuity: Historical attribution claims require primary gazette, speech Hansard, or institutional records before strategic elevation."
+            precedent_str = "Primary Archival Provenance Audit (Pratyaksha / Shabda Pramana)"
+        elif forum != "BRICS":
+            autonomy_finding = f"Indian Strategic Autonomy ({forum}): New Delhi preserves its doctrine of principled multi-alignment across plural coalitions without bloc vassalage."
+            precedent_str = f"Bandung 1955 -> NAM 1961 -> {forum} Multipolar Alignment"
+        else:
+            autonomy_finding = "Indian Strategic Autonomy: New Delhi preserves its historical doctrine of multi-alignment (Panchsheel evolution), refusing to convert BRICS into a Sinocentric or anti-Western vassal bloc."
+            precedent_str = "Bandung 1955 -> NAM 1961 -> BRIC 2006 -> Expanded BRICS"
+
         findings = [
             "Bandung 1955 & NAM Lineage: Summit reflects the structural evolution of Afro-Asian solidarity against Western institutional monopolies.",
-            "Indian Strategic Autonomy: New Delhi preserves its historical doctrine of multi-alignment (Panchsheel evolution), refusing to convert BRICS into a Sinocentric or anti-Western vassal bloc.",
+            autonomy_finding,
             "Post-Bretton Woods Revisionism: Acceleration of alternative settlement systems is a direct historical reaction to the weaponization of SWIFT and sovereign reserve asset freezes in 2022.",
             "Historical Border Distrust: Lingering 1962 historical trauma and unresolved LAC disputes fundamentally cap strategic trust between India and China, preventing a formal collective security treaty.",
             "1000-Year Historical Reversal Cycle: Modern Indian sovereign posture inverts the millennial arc of subjugation (1026 Somnath, 1192 Tarain, 1193 Nalanda) through systemic reclamation (Nalanda 2024 rebirth, BNS decolonization, maritime SAGAR doctrine mirroring 1025 Chola expeditions)."
         ]
 
         metrics = {
-            "historical_precedent": "Bandung 1955 -> NAM 1961 -> BRIC 2006 -> Expanded BRICS",
+            "historical_precedent": precedent_str,
             "indian_doctrinal_anchor": "Strategic Autonomy & Panchsheel",
             "structural_historical_friction": "Sino-Indian Territorial Standoff & Rivalry for Global South Leadership",
             "civilizational_reversal_ratio": 1.45
@@ -27202,7 +27263,7 @@ shadow tanker logistics, protection and indemnity (P&I) maritime reinsurance, an
 """
 
 from typing import Any, Dict, List, Optional
-from ..core.models import EpistemicTier, LensEvaluation, SummitEvent
+from ..core.models import EpistemicTier, LensEvaluation, SummitEvent, detect_forum_context
 
 
 class PetroLogisticsLens:
@@ -27221,11 +27282,19 @@ class PetroLogisticsLens:
         Assesses hydrocarbon trade mechanics, shadow fleet operations, and maritime routes.
         Dynamically ingests physical energy claims and maritime chokepoint telemetry.
         """
+        forum = detect_forum_context(summit, claims)
+        if forum == "BRICS":
+            f_choke = "Maritime Chokepoint Exposure: Critical sea lanes (Strait of Hormuz, Bab-el-Mandeb, Strait of Malacca) remain the ultimate physical bottleneck. Intra-BRICS trade heavily depends on freedom of navigation guaranteed by diverse navies."
+            f_pi = "Maritime Insurance & P&I Reality: Over 75% of global maritime tanker insurance remains tied to Western (UK/Norwegian) International Group of P&I Clubs. The lack of a sovereign BRICS maritime reinsurance mutual fund leaves shadow tankers vulnerable to sanctions interception."
+        else:
+            f_choke = f"Maritime Chokepoint Exposure ({forum}): Critical sea lanes (Strait of Hormuz, Bab-el-Mandeb, Strait of Malacca) govern physical hydrocarbon and containerized cargo continuity across allied and non-aligned navies alike."
+            f_pi = f"Maritime Insurance & P&I Reality ({forum}): Over 75% of global maritime hull and P&I reinsurance remains concentrated in UK/European International Group pools, shaping sanctions compliance and freight premia across G20 energy importers."
+
         findings = [
             "Physical Hydrocarbon Re-Routing: Russian Urals and ESPO crude physically re-routed away from Baltic/Black Sea European ports to Indian west-coast refiners (Jamnagar, Vadinar) and Chinese coastal hubs.",
             "Refining Margin Arbitrage: India converts discounted heavy sour Russian crude into ultra-low sulfur diesel (ULSD) and jet fuel, legally re-exporting compliant refined products into European and Atlantic markets.",
-            "Maritime Chokepoint Exposure: Critical sea lanes (Strait of Hormuz, Bab-el-Mandeb, Strait of Malacca) remain the ultimate physical bottleneck. Intra-BRICS trade heavily depends on freedom of navigation guaranteed by diverse navies.",
-            "Maritime Insurance & P&I Reality: Over 75% of global maritime tanker insurance remains tied to Western (UK/Norwegian) International Group of P&I Clubs. The lack of a sovereign BRICS maritime reinsurance mutual fund leaves shadow tankers vulnerable to sanctions interception.",
+            f_choke,
+            f_pi,
             "Strategic Petroleum Reserve (SPR): India's Visakhapatnam, Mangalore, and Padur caverns provide ~9.5 days of crude import cover. US SPR drawdown/refill directly impacts global crude pricing and tanker market liquidity.",
             "IMEC Overland Corridor vs. Maritime Chokepoint Dynamics: The India-Middle East-Europe Economic Corridor (IMEC)—linking Mundra/JNPT to UAE (Jebel Ali), Saudi rail (Haradh-Al Haditha), Jordan, and Israel (Haifa)—serves as a high-speed multimodal bypass for containerized goods, digital interconnectivity, and hydrogen pipelines. It does not replace the 20.5 million bpd bulk crude volume transiting the Strait of Hormuz, but establishes a critical non-maritime redundancy against Red Sea and Bab el-Mandeb chokepoint interdictions."
         ]
@@ -27470,7 +27539,7 @@ Distinguishes domestic audience consumption from international deterrence signal
 
 import math
 from typing import Any, Dict, List, Optional
-from ..core.models import EpistemicTier, LensEvaluation, SummitEvent
+from ..core.models import EpistemicTier, LensEvaluation, SummitEvent, detect_forum_context
 
 
 class PropagandaLens:
@@ -27545,11 +27614,17 @@ class PropagandaLens:
         Decomposes state narratives across four discrete target audiences.
         Dynamically ingests communique declarations, press statements, and narrative warfare claims.
         """
+        forum = detect_forum_context(summit, claims)
+        f_west = (
+            "Western Narrative (Atlantic Press): Systematically frames BRICS as a fractured, autocrat-dominated coalition paralyzed by internal contradictions."
+            if forum == "BRICS"
+            else f"Transatlantic / Multilateral Press Framing ({forum}): Emphasizes regulatory standards governance, market access conditionalities, and coalition cohesion asymmetries."
+        )
         findings = [
-            "Beijing Narrative (Xinhua): Sells the summit domestically as proof of China's uncontested leadership of the Global South and the historical decline of the West.",
-            "Moscow Narrative (RT/TASS): Frames the gathering as total collapse of Western sanctions and proof of a rising Eurasian civilizational fortress.",
-            "New Delhi Narrative (DD/MEA): Highlights India's role as the credible 'Vishwa-Bandhu' (universal friend) and voice of the Global South, emphasizing counter-terrorism and reformed multilateralism without anti-Western animus.",
-            "Western Narrative (Atlantic Press): Systematically frames BRICS as a fractured, autocrat-dominated coalition paralyzed by internal contradictions.",
+            "Beijing Narrative (Xinhua): Frames multilateral summits domestically to project Eurasian trade centrality and developing-world diplomatic reach.",
+            "Moscow Narrative (RT/TASS): Emphasizes resilience against unilateral financial sanctions and multi-polar commodity corridors.",
+            "New Delhi Narrative (DD/MEA): Highlights India's role as a credible 'Vishwa-Bandhu' (universal friend) and bridge power between Global South and industrial democracies.",
+            f_west,
             "Recycled & Fabricated Crisis Narratives: Digital disinformation pipelines routinely weaponize two recurring vectors: (1) Head-of-state mortality/health rumor balloons (e.g., unsubstantiated stroke/coma rumors preceding high-level summits to trigger capital flight or panic) and (2) Temporal headline recycling (re-broadcasting past multilateral developments, such as 2024 mBridge technical transitions, as contemporary diplomatic fractures) to feed algorithmic engagement and dollar-funded narrative bias."
         ]
 
@@ -30685,6 +30760,49 @@ class SummitAnalysisReport(BaseModel):
     @property
     def tier5_civilizational_inner_meaning(self) -> Dict[str, str]:
         return self.civilizational_synthesis
+
+
+def detect_forum_context(summit: Optional[Any] = None, claims: Optional[List[Any]] = None) -> str:
+    """
+    Canonical forum/context classifier shared across lenses to prevent hardcoded BRICS copy
+    from leaking into G20, G7, Quad, SCO, or Verification/Natural-Hazard reports.
+    Returns: 'G20', 'G7', 'QUAD', 'SCO', 'VERIFICATION', or 'BRICS'.
+    """
+    parts: List[str] = []
+    if summit is not None:
+        meta = getattr(summit, "metadata", None) or {}
+        for fld in ("summit_name", "title", "communique_text", "description"):
+            val = getattr(summit, fld, None)
+            if val:
+                parts.append(str(val))
+        if isinstance(meta, dict) and meta.get("raw_prompt"):
+            parts.append(str(meta["raw_prompt"]))
+    for c in (claims or []):
+        txt = getattr(c, "asserted_fact", getattr(c, "assertion", getattr(c, "raw_text", "")))
+        if txt:
+            parts.append(str(txt))
+    text = " ".join(parts).lower()
+    if not text or "brics" in text:
+        return "BRICS"
+    if "g20" in text or "g-20" in text or "g 20" in text:
+        return "G20"
+    if "g7" in text or "g-7" in text:
+        return "G7"
+    if "quad" in text:
+        return "QUAD"
+    if "sco" in text or "shanghai cooperation" in text:
+        return "SCO"
+    if (
+        "verification & narrative audit" in text
+        or "is it true" in text
+        or "fact check" in text
+        or "is it a missile" in text
+        or "hematite" in text
+        or "red rain" in text
+        or "collected works" in text
+    ):
+        return "VERIFICATION"
+    return "BRICS"
 
 ```
 
@@ -36758,6 +36876,8 @@ class PersonaNarrator:
                 f"{takeaway} [Live Audit: '{event_name}' | Confidence: {conf_pct:.1f}% | "
                 f"Weighted Alignment: {weighted_alignment:+.3f} | Dominant SRM Indicator: {top_pair[0]}={top_pair[1]:.2f}]"
             )
+        if low_conf_prefix and "LOW-CONFIDENCE" not in takeaway:
+            takeaway = f"{low_conf_prefix}{takeaway}"
 
         _persona_output = {
             "archetype_key": key,
@@ -40502,8 +40622,9 @@ class EvidenceSanitizer:
     # Batch-210 Item 1: Fabricated quote / spurious archival citation heuristics
     QUOTE_FABRICATION_PATTERNS = [
         ("MODERN_SLUR_HISTORICAL_ANACHRONISM", re.compile(r"(?i)(?:collected|selected)\s+works.*?\bkathmulla\b|\bkathmulla\b.*?(?:ambedkar|gandhi|nehru|patel|bose|savarkar)")),
+        ("APOCRYPHAL_COLONIAL_QUOTE_HOAX", re.compile(r"(?i)macaulay.*?\blength\s+and\s+breadth\s+of\s+india\b|\blength\s+and\s+breadth\s+of\s+india\b.*?\bmacaulay\b")),
         ("UNVERIFIED_ARCHIVAL_QUOTE_BUNDLE", re.compile(r"(?i)(?:collected|selected)\s+works\s+(?:vol(?:ume)?\.?\s*\d+\s*)?(?:quote|letter|speech)\s+proves?\s+(?:without\s+page|viral)")),
-        ("SENSATIONAL_QUOTE_WITHOUT_CITATION", re.compile(r"(?i)(?:secret|leaked|banned)\s+(?:diary|letter|quote)\s+(?:of|by)\s+(?:ambedkar|bose|patel|nehru|gandhi)\s+(?:states|admits|calls)")),
+        ("SENSATIONAL_QUOTE_WITHOUT_CITATION", re.compile(r"(?i)(?:secret|leaked|banned)\s+(?:diary|letter|quote)\s+(?:of|by)\s+(?:ambedkar|bose|patel|nehru|gandhi|macaulay|churchill)\s+(?:states|admits|calls)")),
     ]
 
     @classmethod
@@ -49946,7 +50067,7 @@ class CheckpointedYouTubeChannelIngestor:
 # BUNDLE MANIFEST: DEEP 50 RESEARCH UNIVERSE
 
 - **Bundle Name:** Geo_Engine_Deep_50
-- **Canonical Git Commit:** `d0285e1`
+- **Canonical Git Commit:** `e8a9ae0`
 - **Project Version:** `0.0.5`
 - **Format:** 100% Pure Markdown (`.md`)
 - **Included Artifacts:** 38 files

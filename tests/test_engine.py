@@ -16395,6 +16395,65 @@ class TestPostPhase469EpistemicAndBlocHardening:
         assert hormuz_nat["overall_confidence"] <= 0.35
         assert any("[NATURAL HAZARD / GEOLOGICAL DISAMBIGUATOR]" in f for f in hormuz_nat["key_findings"])
 
+    def test_zero_brics_leaks_across_g20_all_19_personas_low_conf_and_cli_parity(self):
+        import io
+        from rich.console import Console
+        from geo_engine import cli
+        from geo_engine.core.query_parser import QueryParser
+        from geo_engine.core.models import SummitEvent
+        from geo_engine.arbitration.synthesizer import SummitSynthesizer
+        from geo_engine.arbitration.persona_narrator import PersonaNarrator
+        from geo_engine.verification.engine import FactVerificationEngine
+        from geo_engine.verification.models import VerificationVerdict
+
+        # 1. Zero hardcoded 'brics' string leakage across all 20 lens evaluations on G-20 report
+        q_g20 = QueryParser.parse("G-20 2026 summit report")
+        ev_g20 = SummitEvent(
+            summit_name=q_g20.target_summit,
+            year=2026,
+            event_type=q_g20.event_type,
+            member_countries=QueryParser.resolve_target_countries(q_g20),
+            communique_text="G-20 2026 summit report",
+        )
+        rep_g20 = SummitSynthesizer.synthesize_report(ev_g20, prioritized_lenses=q_g20.prioritized_lenses)
+        for le in rep_g20.lens_evaluations:
+            for finding in le.key_findings:
+                assert "brics" not in finding.lower(), f"G20 lens leak in {le.lens_name}: {finding}"
+
+        # 2. All 19 personas emit low-confidence warning prefix on uncorroborated viral rumor
+        q_r = QueryParser.parse("Iranian president touch a Hindu spiritual guru feet is it true?")
+        ev_r = SummitEvent(
+            summit_name=q_r.target_summit,
+            year=2026,
+            event_type=q_r.event_type,
+            member_countries=QueryParser.resolve_target_countries(q_r),
+            communique_text="Iranian president touch a Hindu spiritual guru feet is it true?",
+            metadata={"raw_prompt": "Iranian president touch a Hindu spiritual guru feet is it true?"},
+        )
+        rep_r = SummitSynthesizer.synthesize_report(ev_r, prioritized_lenses=q_r.prioritized_lenses)
+        for pkey in PersonaNarrator.ARCHETYPES:
+            p_out = PersonaNarrator.apply_persona(rep_r, pkey)
+            assert "LOW-CONFIDENCE" in p_out["executive_takeaway"], f"{pkey} missing low-confidence warning"
+
+        # 3. Macaulay apocryphal 1835 quote hoax flagged cleanly
+        fv = FactVerificationEngine()
+        mac_res = fv.verify_text("Macaulay 1835 Parliament speech said I have traveled across the length and breadth of India and never saw a beggar.")
+        assert mac_res.overall_verdict == VerificationVerdict.MISLEADING_OR_MISSING_CONTEXT
+        assert any("APOCRYPHAL_COLONIAL_QUOTE_HOAX" in b for r in mac_res.claim_results for b in r.identified_biases_or_fallacies)
+
+        # 4. CLI render_query_pipeline parity on G-20 without BRICS-10 header bug
+        buf = io.StringIO()
+        old_console = cli.console
+        cli.console = Console(file=buf, force_terminal=False, width=120)
+        try:
+            cli.render_query_pipeline("G-20 2026 summit report", persona="neutral", auto_learn=False)
+        finally:
+            cli.console = old_console
+        cli_txt = buf.getvalue()
+        assert "G20 2026 Summit" in cli_txt
+        assert "Germany" in cli_txt
+
+
 
 
 

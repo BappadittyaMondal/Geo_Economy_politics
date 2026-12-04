@@ -8,7 +8,7 @@ Bretton Woods structural divergence, and post-Soviet Eurasian transformations.
 
 import math
 from typing import Any, Dict, List, Optional
-from ..core.models import EpistemicTier, LensEvaluation, SummitEvent
+from ..core.models import EpistemicTier, LensEvaluation, SummitEvent, detect_forum_context
 
 
 class HistoryLens:
@@ -28,16 +28,30 @@ class HistoryLens:
         and India's civilizational refusal of bloc vassalage.
         Dynamically grounds assessment in historical treaties and precedent claims.
         """
+        forum = detect_forum_context(summit, claims)
+        if forum == "G20":
+            autonomy_finding = "Indian Bridge-Power Continuity: Within G20 diplomacy, New Delhi channels Global South (African Union) priorities alongside industrial and financial rulesetting without subordinating strategic autonomy."
+            precedent_str = "Bretton Woods 1944 -> G20 1999/2008 Leaders -> New Delhi 2023 -> G20 2026"
+        elif forum == "VERIFICATION":
+            autonomy_finding = "Primary Archival Continuity: Historical attribution claims require primary gazette, speech Hansard, or institutional records before strategic elevation."
+            precedent_str = "Primary Archival Provenance Audit (Pratyaksha / Shabda Pramana)"
+        elif forum != "BRICS":
+            autonomy_finding = f"Indian Strategic Autonomy ({forum}): New Delhi preserves its doctrine of principled multi-alignment across plural coalitions without bloc vassalage."
+            precedent_str = f"Bandung 1955 -> NAM 1961 -> {forum} Multipolar Alignment"
+        else:
+            autonomy_finding = "Indian Strategic Autonomy: New Delhi preserves its historical doctrine of multi-alignment (Panchsheel evolution), refusing to convert BRICS into a Sinocentric or anti-Western vassal bloc."
+            precedent_str = "Bandung 1955 -> NAM 1961 -> BRIC 2006 -> Expanded BRICS"
+
         findings = [
             "Bandung 1955 & NAM Lineage: Summit reflects the structural evolution of Afro-Asian solidarity against Western institutional monopolies.",
-            "Indian Strategic Autonomy: New Delhi preserves its historical doctrine of multi-alignment (Panchsheel evolution), refusing to convert BRICS into a Sinocentric or anti-Western vassal bloc.",
+            autonomy_finding,
             "Post-Bretton Woods Revisionism: Acceleration of alternative settlement systems is a direct historical reaction to the weaponization of SWIFT and sovereign reserve asset freezes in 2022.",
             "Historical Border Distrust: Lingering 1962 historical trauma and unresolved LAC disputes fundamentally cap strategic trust between India and China, preventing a formal collective security treaty.",
             "1000-Year Historical Reversal Cycle: Modern Indian sovereign posture inverts the millennial arc of subjugation (1026 Somnath, 1192 Tarain, 1193 Nalanda) through systemic reclamation (Nalanda 2024 rebirth, BNS decolonization, maritime SAGAR doctrine mirroring 1025 Chola expeditions)."
         ]
 
         metrics = {
-            "historical_precedent": "Bandung 1955 -> NAM 1961 -> BRIC 2006 -> Expanded BRICS",
+            "historical_precedent": precedent_str,
             "indian_doctrinal_anchor": "Strategic Autonomy & Panchsheel",
             "structural_historical_friction": "Sino-Indian Territorial Standoff & Rivalry for Global South Leadership",
             "civilizational_reversal_ratio": 1.45

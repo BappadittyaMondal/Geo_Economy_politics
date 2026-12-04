@@ -1021,6 +1021,49 @@ class SummitAnalysisReport(BaseModel):
     def tier5_civilizational_inner_meaning(self) -> Dict[str, str]:
         return self.civilizational_synthesis
 
+
+def detect_forum_context(summit: Optional[Any] = None, claims: Optional[List[Any]] = None) -> str:
+    """
+    Canonical forum/context classifier shared across lenses to prevent hardcoded BRICS copy
+    from leaking into G20, G7, Quad, SCO, or Verification/Natural-Hazard reports.
+    Returns: 'G20', 'G7', 'QUAD', 'SCO', 'VERIFICATION', or 'BRICS'.
+    """
+    parts: List[str] = []
+    if summit is not None:
+        meta = getattr(summit, "metadata", None) or {}
+        for fld in ("summit_name", "title", "communique_text", "description"):
+            val = getattr(summit, fld, None)
+            if val:
+                parts.append(str(val))
+        if isinstance(meta, dict) and meta.get("raw_prompt"):
+            parts.append(str(meta["raw_prompt"]))
+    for c in (claims or []):
+        txt = getattr(c, "asserted_fact", getattr(c, "assertion", getattr(c, "raw_text", "")))
+        if txt:
+            parts.append(str(txt))
+    text = " ".join(parts).lower()
+    if not text or "brics" in text:
+        return "BRICS"
+    if "g20" in text or "g-20" in text or "g 20" in text:
+        return "G20"
+    if "g7" in text or "g-7" in text:
+        return "G7"
+    if "quad" in text:
+        return "QUAD"
+    if "sco" in text or "shanghai cooperation" in text:
+        return "SCO"
+    if (
+        "verification & narrative audit" in text
+        or "is it true" in text
+        or "fact check" in text
+        or "is it a missile" in text
+        or "hematite" in text
+        or "red rain" in text
+        or "collected works" in text
+    ):
+        return "VERIFICATION"
+    return "BRICS"
+
 ```
 
 ## Module: `geo_engine/core/query_parser.py`

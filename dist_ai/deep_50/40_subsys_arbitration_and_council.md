@@ -3910,6 +3910,8 @@ class PersonaNarrator:
                 f"{takeaway} [Live Audit: '{event_name}' | Confidence: {conf_pct:.1f}% | "
                 f"Weighted Alignment: {weighted_alignment:+.3f} | Dominant SRM Indicator: {top_pair[0]}={top_pair[1]:.2f}]"
             )
+        if low_conf_prefix and "LOW-CONFIDENCE" not in takeaway:
+            takeaway = f"{low_conf_prefix}{takeaway}"
 
         _persona_output = {
             "archetype_key": key,

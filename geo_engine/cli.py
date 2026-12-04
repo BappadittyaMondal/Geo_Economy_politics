@@ -584,10 +584,11 @@ def render_query_pipeline(prompt: str, persona: str = "neutral", export: Optiona
     query = QueryParser.parse(prompt)
 
     
+    resolved_preview_countries = QueryParser.resolve_target_countries(query)
     console.print(Panel(
         f"[bold yellow]Prompt Analyzed:[/bold yellow] \"{query.raw_prompt}\"\n\n"
         f"[bold cyan]Target Event:[/bold cyan] {query.target_summit} (Horizon: {query.year}) | "
-        f"[bold cyan]Countries Detected:[/bold cyan] {', '.join(query.target_countries) if query.target_countries else 'All 10 Core Member States'}\n"
+        f"[bold cyan]Countries Detected:[/bold cyan] {', '.join(resolved_preview_countries)}\n"
         f"[bold cyan]Forensic Modules Required:[/bold cyan] Kinesics: {query.requires_kinesics} | Cash: {query.requires_cash_audit} | Negative Space: {query.requires_negative_space} | Civilizational: {query.requires_civilizational_depth} | India Timeline: {query.requires_india_timeline} | Demographic: {query.requires_demographic_audit} | Critical Minerals: {query.requires_minerals_audit} | Lawfare: {query.requires_lawfare_audit} | Epistemic Validation: {getattr(query, 'requires_epistemic_validation', False)} | Industrial Propulsion: {getattr(query, 'requires_industrial_propulsion', False)} | Corp R&D/IPR: {getattr(query, 'requires_corporate_rnd_ipr_contagion', False)} | Extraterritorial OEM: {getattr(query, 'requires_extraterritorial_oem_precursor_choke', False)} | Creator Audit: {getattr(query, 'requires_creator_channel_audit', False)}",
         title="[bold white on green] 1. DYNAMIC STRATEGIC QUERY DECONSTRUCTION [/bold white on green]",
         border_style="green"
@@ -619,8 +620,8 @@ def render_query_pipeline(prompt: str, persona: str = "neutral", export: Optiona
                         title=f"[bold white on magenta] HISTORICAL ANNIVERSARY MATCH: {a['month']}/{a['day']} [/bold white on magenta]",
                         border_style="magenta"
                     ))
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Historical anniversary lookup skipped: %s", exc)
 
     # 1C. Multi-Pillar Historical Chronology Arbitration (if detected)
     if getattr(query, "requires_chronology_arbitration", False):

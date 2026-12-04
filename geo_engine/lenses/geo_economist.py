@@ -8,7 +8,7 @@ de-dollarization realities, local-currency clearing mechanics, and NDB liquidity
 """
 
 from typing import Any, Dict, List, Optional
-from ..core.models import EpistemicTier, LensEvaluation, SummitEvent
+from ..core.models import EpistemicTier, LensEvaluation, SummitEvent, detect_forum_context
 
 
 class GeoEconomistLens:
@@ -27,9 +27,17 @@ class GeoEconomistLens:
         Evaluates currency mechanics, de-dollarization feasibility, and capital flows.
         Dynamically ingests monetary clearing, FX settlement, and NDB liquidity claims.
         """
+        forum = detect_forum_context(summit, claims)
+        if forum == "BRICS":
+            f_trilemma = "Mundell-Fleming Trilemma Reality: A common 'BRICS Currency' is mathematically unviable. Sovereign states cannot simultaneously maintain sovereign monetary policy, fixed cross-currency pegs, and open capital accounts without a unified central bank and fiscal union."
+            f_dedollar = "De-Dollarization Stratification: Real progress is strictly confined to Level 1 (Bilateral local currency trade clearing - Yuan, Rubles, Rupees, Dirhams). Level 2 (BRICS Bridge / mBridge digital multi-clearing) faces severe FX settlement delays. Level 3 (Common reserve currency) is non-existent."
+        else:
+            f_trilemma = f"Mundell-Fleming Constraint ({forum}): Sovereign monetary independence requires flexible exchange buffers rather than artificial currency pegs; fiscal discipline and capital-account stability dictate sovereign spread risk."
+            f_dedollar = f"Cross-Border Settlement Stratification ({forum}): Reserve settlement remains USD/EUR anchored for G7 clearing while Asian and Global South participants selectively deploy bilateral local-currency lines and mBridge multi-CBDC pilots."
+
         findings = [
-            "Mundell-Fleming Trilemma Reality: A common 'BRICS Currency' is mathematically unviable. Sovereign states cannot simultaneously maintain sovereign monetary policy, fixed cross-currency pegs, and open capital accounts without a unified central bank and fiscal union.",
-            "De-Dollarization Stratification: Real progress is strictly confined to Level 1 (Bilateral local currency trade clearing - Yuan, Rubles, Rupees, Dirhams). Level 2 (BRICS Bridge / mBridge digital multi-clearing) faces severe FX settlement delays. Level 3 (Common reserve currency) is non-existent.",
+            f_trilemma,
+            f_dedollar,
             "Currency Accumulation Imbalances: Bilateral clearing creates trapped non-convertible balances (e.g., Russian exporters accumulating INR in Indian banks, requiring reinvestment into Indian infrastructure or sovereign debt).",
             "Special Rupee Vostro Account (SRVA) Capital Recycling: Non-convertible bilateral currency balances do not sit idle; through RBI-approved frameworks, ~65% of trapped balances are recycled into Indian sovereign debt (G-Secs), domestic equities, and joint ventures, establishing an effective capital recycling velocity of 0.38x.",
             "New Development Bank (NDB) Constraints: Despite political rhetoric, NDB remains partially reliant on Western debt markets and USD/EUR liquidity for high credit ratings, limiting aggressive non-dollar balance sheet expansion.",
