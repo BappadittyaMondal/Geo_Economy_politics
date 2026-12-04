@@ -54,6 +54,7 @@ from .dharmik_statecraft import (
     DharmikStatecraftPipeline,
 )
 from .semiotics import PredictiveIconographyAndSemioticDeconstructionEngine
+from .chanakya_optics import ChanakyaOpticsEvaluator
 
 __all__ = [
     "NegativeSpaceDiffEngine",
@@ -91,6 +92,7 @@ __all__ = [
     "DharmikStatecraftEvaluation",
     "DharmikStatecraftPipeline",
     "PredictiveIconographyAndSemioticDeconstructionEngine",
+    "ChanakyaOpticsEvaluator",
 ]
 
 
@@ -1247,6 +1249,346 @@ class EpistemicKnowledgeGraph:
 
 ```
 
+## Module: `geo_engine/arbitration/chanakya_optics.py`
+
+```python
+"""
+Chanakya Nīti & Operational Optics Evaluator.
+
+Separates tactical, human-vetting, secrecy, and timing statecraft (Cāṇakya Nīti:
+Fourfold Upadhā-Parīkṣā, Mantra-Gupti, 7-Upāya Escalation Matrix, Āsana/Dhairya,
+and Śatru-in-Mitra-Rūpa filtering) from macro Arthaśāstra statecraft (Kauṭilya
+Maṇḍala & Saptāṅga). Enforces epistemic fail-closed gating so uncorroborated
+synthetic lens defaults never manufacture false-positive espionage panics.
+"""
+
+from __future__ import annotations
+
+from typing import Any, Dict, List, Optional
+
+
+class ChanakyaOpticsEvaluator:
+    """Deterministic Chanakya Nīti operational optics and betrayal/secrecy evaluator."""
+
+    SEVEN_UPAYAS = (
+        "SAMA",       # Measured conciliation from strength
+        "DANA",       # Targeted inducement / economic leverage
+        "BHEDA",      # Dividing adversary or compromised coalitions
+        "DANDA",      # Decisive coercive punishment once peace/mask fails
+        "UPEKSHA",    # Calculated non-engagement; letting adversary overextend
+        "MAYA",       # Narrative / perception asymmetry
+        "INDRAJALA",  # Strategic misdirection & decoy theater
+    )
+
+    _MAXIMS: Dict[str, str] = {
+        "MANTRA_GUPTI": "Nīti-Sūtra (Mantra-Gupti): Conceal sovereign intent in silence until execution becomes irreversible.",
+        "UPADHA_VETTING": "Nīti-Sūtra (Upadhā-Parīkṣā): Test allies and functionaries across Dharma, Artha, Kāma, and Bhaya before delegating trust.",
+        "MITRA_AMITRA": "Nīti-Sūtra (Mitra-Amitra Viveka): Distinguish genuine Āptavarga partners from opportunistic flatterers hiding predatory leverage.",
+        "UPEKSHA_OVERREACH": "Nīti-Sūtra (Upekṣā & Dhairya): Withhold premature reaction to theatrical provocations so adversary overreach exhausts itself.",
+        "BHEDA_FRACTURE": "Nīti-Sūtra (Bheda): Exploit internal contradictions inside hostile syndicates before committing open kinetic capital.",
+        "DANDA_DETERRENCE": "Nīti-Sūtra (Daṇḍa): When bad faith crosses coercion thresholds, delay is fatal; apply swift asymmetric deterrence.",
+        "MAYA_PERCEPTION": "Nīti-Sūtra (Māyā & Indrajāla): Deny adversaries readable signals while projecting calibrated strategic ambiguity.",
+        "FAIL_CLOSED_ASANA": "Nīti-Sūtra (Āsana & Pramāṇa): In the absence of verified evidence, hold sovereign patience (Āsana) and refuse uncorroborated suspicion.",
+    }
+
+    @staticmethod
+    def _clamp01(value: Any, default: float = 0.0) -> float:
+        try:
+            v = float(value)
+        except (TypeError, ValueError):
+            return default
+        return round(max(0.0, min(1.0, v)), 4)
+
+    @staticmethod
+    def _first_present(mapping: Dict[str, Any], *keys: str, default: Optional[float] = None) -> Optional[float]:
+        for k in keys:
+            if k in mapping and mapping[k] is not None:
+                try:
+                    return float(mapping[k])
+                except (TypeError, ValueError):
+                    continue
+        return default
+
+    @classmethod
+    def evaluate(
+        cls,
+        *,
+        narrative_context: str = "",
+        strategic_resilience_matrix: Optional[Dict[str, Any]] = None,
+        hard_metrics: Optional[Dict[str, Any]] = None,
+        explicit_metadata: Optional[Dict[str, Any]] = None,
+        claims_count: int = 0,
+        is_fixture_mode: bool = False,
+        negative_space_count: int = 0,
+        dharmopadha_risk: Optional[float] = None,
+        arthopadha_risk: Optional[float] = None,
+        kamopadha_risk: Optional[float] = None,
+        bhayopadha_risk: Optional[float] = None,
+        mantra_gupti_index: Optional[float] = None,
+        deception_asymmetry_risk: Optional[float] = None,
+        revealed_preference_divergence: Optional[float] = None,
+        overall_confidence: float = 0.75,
+    ) -> Dict[str, Any]:
+        """Compute deterministic Chanakya Neeti operational optics with epistemic baseline gating."""
+        srm = strategic_resilience_matrix or {}
+        hm = hard_metrics or {}
+        meta = explicit_metadata or {}
+        merged: Dict[str, Any] = {**srm, **hm}
+        txt = (narrative_context or "").lower()
+
+        # 1. Resolve explicit metadata overrides (deterministic caller inputs)
+        meta_dharma = cls._first_present(meta, "dharmopadha_risk", "dharmopadha_vulnerability")
+        meta_artha = cls._first_present(meta, "arthopadha_risk", "arthopadha_vulnerability")
+        meta_kama = cls._first_present(meta, "kamopadha_risk", "kamopadha_vulnerability")
+        meta_bhaya = cls._first_present(meta, "bhayopadha_risk", "bhayopadha_vulnerability")
+        meta_gupti = cls._first_present(meta, "mantra_gupti_index", "mantra_gupti_secrecy_index")
+        meta_decep = cls._first_present(meta, "deception_asymmetry_risk")
+        meta_rev = cls._first_present(meta, "revealed_preference_divergence")
+
+        eff_dharma_in = dharmopadha_risk if dharmopadha_risk is not None else meta_dharma
+        eff_artha_in = arthopadha_risk if arthopadha_risk is not None else meta_artha
+        eff_kama_in = kamopadha_risk if kamopadha_risk is not None else meta_kama
+        eff_bhaya_in = bhayopadha_risk if bhayopadha_risk is not None else meta_bhaya
+        eff_gupti_in = mantra_gupti_index if mantra_gupti_index is not None else meta_gupti
+        eff_decep_in = deception_asymmetry_risk if deception_asymmetry_risk is not None else meta_decep
+        eff_rev_in = revealed_preference_divergence if revealed_preference_divergence is not None else meta_rev
+
+        has_explicit_inputs = any(
+            x is not None
+            for x in (eff_dharma_in, eff_artha_in, eff_kama_in, eff_bhaya_in, eff_gupti_in, eff_decep_in, eff_rev_in)
+        )
+
+        # 2. Textual Chanakya-Neeti behavioral risk cues (strictly bounded boosts)
+        txt_dharma_boost = 0.28 if any(w in txt for w in ["temple", "sacral", "sectarian", "moralizing", "hypocrisy", "caste"]) else 0.0
+        txt_artha_boost = 0.28 if any(w in txt for w in ["bribe", "bribery", "hawala", "kickback", "offshore", "shell", "oligarch", "tariff"]) else 0.0
+        txt_kama_boost = 0.28 if any(w in txt for w in ["honeytrap", "kompromat", "flatter", "vanity", "ego", "extravagant"]) else 0.0
+        txt_bhaya_boost = 0.28 if any(w in txt for w in ["coercion", "sanctions", "blackmail", "extortion", "threat", "ultimatum", "intimidation"]) else 0.0
+        txt_leak_penalty = 0.22 if any(w in txt for w in ["premature leak", "loose talk", "whistleblow", "broadcast intent", "public brag", "insider leak"]) else 0.0
+        has_textual_trigger = (txt_dharma_boost + txt_artha_boost + txt_kama_boost + txt_bhaya_boost + txt_leak_penalty) > 0.0
+
+        # 3. Determine Epistemic Grounding Tier & Attenuate Synthetic Defaults if Uncorroborated
+        if has_explicit_inputs or claims_count > 0 or has_textual_trigger:
+            telemetry_grounding = "EMPIRICAL_CORROBORATED"
+            baseline_scale = 1.0
+        elif is_fixture_mode:
+            telemetry_grounding = "SCENARIO_FIXTURE_CALIBRATED"
+            baseline_scale = 1.0
+        else:
+            # Zero claims, no explicit risk telemetry, not fixture mode -> attenuate static fallback baselines
+            # so benign or unverified queries never manufacture false-positive espionage crises.
+            telemetry_grounding = "UNCORROBORATED_BASELINE_LOW_SIGNAL"
+            baseline_scale = 0.22
+
+        # 4. Fourfold Upadha-Pariksha breakdown
+        raw_dharma = max(
+            cls._first_present(merged, "cultural_grayzone_vulnerability_index", "cultural_grayzone_hijack_probability", default=0.20) or 0.20,
+            cls._first_present(merged, "cultural_heritage_and_sacrality_breach_score", default=0.18) or 0.18,
+        )
+        raw_artha = max(
+            cls._first_present(merged, "trade_based_money_laundering_score", "bis_hidden_fx_swap_contagion_score", default=0.22) or 0.22,
+            cls._first_present(merged, "oligarch_subordination_factor", "offshore_ubo_de_anonymizer_score", default=0.20) or 0.20,
+        )
+        raw_kama = max(
+            cls._first_present(merged, "counter_intelligence_honeytrap_score", "sub_tactical_honeytrap_espionage_score", default=0.15) or 0.15,
+            cls._first_present(merged, "transnational_semiconductor_kompromat_score", default=0.14) or 0.14,
+        )
+        raw_bhaya = max(
+            cls._first_present(merged, "coercion_premium_score", "retaliation_threat_and_opsec_score", default=0.25) or 0.25,
+            cls._first_present(merged, "institutional_lawfare_ofac_risk", "superpower_naval_coercion_brinkmanship_score", default=0.22) or 0.22,
+        )
+
+        # If calibrated only by text/explicit signal, ensure textual boost isn't overwhelmed or lost
+        srm_weight = 1.0 if (is_fixture_mode or claims_count > 0 or has_explicit_inputs) else baseline_scale
+        c_dharmopadha = cls._clamp01(eff_dharma_in if eff_dharma_in is not None else (raw_dharma * srm_weight + txt_dharma_boost))
+        c_arthopadha = cls._clamp01(eff_artha_in if eff_artha_in is not None else (raw_artha * srm_weight + txt_artha_boost))
+        c_kamopadha = cls._clamp01(eff_kama_in if eff_kama_in is not None else (raw_kama * srm_weight + txt_kama_boost))
+        c_bhayopadha = cls._clamp01(eff_bhaya_in if eff_bhaya_in is not None else (raw_bhaya * srm_weight + txt_bhaya_boost))
+
+        # 5. Mantra-Gupti & Deception Asymmetry
+        raw_omission = cls._first_present(merged, "speech_omission_and_negative_space_score", "investigative_forensics_negative_space_score", default=0.35) or 0.35
+        raw_leak = cls._first_present(merged, "media_intelligence_leak_timing_score", "adversary_timing_correlation_score", default=0.22) or 0.22
+        raw_decep = max(
+            cls._first_present(merged, "cognitive_deception_misdirection_score", "false_flag_narrative_deception_score", default=0.25) or 0.25,
+            cls._first_present(merged, "speech_to_balance_sheet_divergence_score", "revealed_preference_divergence_score", default=0.24) or 0.24,
+            (cls._first_present(merged, "predictive_semiotic_deconstruction_score", default=0.20) or 0.20) * 0.65,
+        )
+        raw_rev = max(
+            cls._first_present(merged, "revealed_preference_divergence_score", "speech_to_balance_sheet_divergence_score", default=0.25) or 0.25,
+            cls._first_present(merged, "speech_signal_divergence_score", default=0.22) or 0.22,
+        )
+
+        c_mantra_gupti = cls._clamp01(
+            eff_gupti_in
+            if eff_gupti_in is not None
+            else (0.82 - (raw_leak * srm_weight * 0.35) - (raw_omission * srm_weight * 0.10) - txt_leak_penalty)
+        )
+        c_deception = cls._clamp01(
+            eff_decep_in if eff_decep_in is not None else (raw_decep * srm_weight + min(0.35, negative_space_count * 0.08) + txt_leak_penalty)
+        )
+        c_rev_div = cls._clamp01(
+            eff_rev_in if eff_rev_in is not None else (raw_rev * srm_weight + txt_artha_boost * 0.50)
+        )
+
+        # 6. Evaluate ChanakyaNeetiUpadhaIntegritySieve (returns compromise risk under `chanakya_upadha_integrity_score`)
+        from ..lenses.civilizational import ChanakyaNeetiUpadhaIntegritySieve
+
+        sieve_res = ChanakyaNeetiUpadhaIntegritySieve.evaluate(
+            dharmopadha_vulnerability=c_dharmopadha,
+            arthopadha_vulnerability=c_arthopadha,
+            kamopadha_vulnerability=c_kamopadha,
+            bhayopadha_vulnerability=c_bhayopadha,
+            mantra_gupti_secrecy_index=c_mantra_gupti,
+        )
+        upadha_risk = cls._clamp01(sieve_res["chanakya_upadha_integrity_score"])
+        upadha_integrity = round(max(0.0, min(1.0, 1.0 - upadha_risk)), 4)
+
+        if telemetry_grounding == "UNCORROBORATED_BASELINE_LOW_SIGNAL":
+            mantra_status = "UNVERIFIED_MANTRA_GUPTI" if c_mantra_gupti >= 0.65 else "GUARDED_COUNSEL"
+        elif c_mantra_gupti >= 0.72:
+            mantra_status = "AIRTIGHT_GUPTI"
+        elif c_mantra_gupti >= 0.50:
+            mantra_status = "GUARDED_COUNSEL"
+        else:
+            mantra_status = "LEAK_EXPOSED"
+
+        upadha_breakdown = {
+            "DHARMOPADHA": c_dharmopadha,
+            "ARTHOPADHA": c_arthopadha,
+            "KAMOPADHA": c_kamopadha,
+            "BHAYOPADHA": c_bhayopadha,
+        }
+        dominant_upadha = max(upadha_breakdown, key=upadha_breakdown.get)
+
+        # 7. Select Primary & Secondary Upaya from the 7-Upaya Matrix + Asana/Dhairya stance
+        if telemetry_grounding == "UNCORROBORATED_BASELINE_LOW_SIGNAL":
+            primary_upaya, secondary_upaya = "UPEKSHA", "SAMA"
+            asana_stance = "SILENT_PREPARATION_ASANA"
+        elif c_deception >= 0.55 and upadha_risk >= 0.65:
+            primary_upaya, secondary_upaya = "BHEDA", "MAYA"
+            asana_stance = "COVERT_FRACTURE_BHEDA"
+        elif upadha_risk >= 0.75 and c_bhayopadha >= 0.55:
+            primary_upaya, secondary_upaya = "DANDA", "INDRAJALA"
+            asana_stance = "IRREVERSIBLE_STRIKE_DANDA"
+        elif c_deception >= 0.50 and c_mantra_gupti >= 0.60:
+            primary_upaya, secondary_upaya = "UPEKSHA", "MAYA"
+            asana_stance = "ALLOW_OVERREACH_UPEKSHA"
+        elif c_arthopadha >= 0.55:
+            primary_upaya, secondary_upaya = "DANA", "BHEDA"
+            asana_stance = "SILENT_PREPARATION_ASANA"
+        elif c_dharmopadha >= 0.50:
+            primary_upaya, secondary_upaya = "MAYA", "UPEKSHA"
+            asana_stance = "ALLOW_OVERREACH_UPEKSHA"
+        else:
+            primary_upaya, secondary_upaya = "SAMA", "UPEKSHA"
+            asana_stance = "SILENT_PREPARATION_ASANA"
+
+        # 8. Mitra-vs-Amitra Insincerity & Ally Screening
+        if telemetry_grounding == "UNCORROBORATED_BASELINE_LOW_SIGNAL":
+            mitra_filter = "UNVERIFIED_REQUIRES_PRIMARY_EVIDENCE"
+        elif (upadha_risk >= 0.65 and c_rev_div >= 0.40) or c_rev_div >= 0.62:
+            mitra_filter = "HIDDEN_AMITRA_INSIDE_MITRA"
+        elif upadha_risk >= 0.50 or c_rev_div >= 0.35 or c_arthopadha >= 0.45:
+            mitra_filter = "TRANSACTIONAL_SATRAPA"
+        else:
+            mitra_filter = "APTAVARGA_VERIFIED_ALIGNMENT"
+
+        # 9. Contextual Chanakya Neeti Sutras
+        if telemetry_grounding == "UNCORROBORATED_BASELINE_LOW_SIGNAL":
+            maxims = [cls._MAXIMS["FAIL_CLOSED_ASANA"], cls._MAXIMS["MANTRA_GUPTI"], cls._MAXIMS["UPADHA_VETTING"]]
+        else:
+            maxims = [cls._MAXIMS["MANTRA_GUPTI"], cls._MAXIMS["UPADHA_VETTING"]]
+            if mitra_filter == "HIDDEN_AMITRA_INSIDE_MITRA":
+                maxims.append(cls._MAXIMS["MITRA_AMITRA"])
+            if primary_upaya == "BHEDA" or secondary_upaya == "BHEDA":
+                maxims.append(cls._MAXIMS["BHEDA_FRACTURE"])
+            elif primary_upaya == "DANDA":
+                maxims.append(cls._MAXIMS["DANDA_DETERRENCE"])
+            elif primary_upaya in ("MAYA", "INDRAJALA"):
+                maxims.append(cls._MAXIMS["MAYA_PERCEPTION"])
+            else:
+                maxims.append(cls._MAXIMS["UPEKSHA_OVERREACH"])
+
+        conf_pct = round(cls._clamp01(overall_confidence, 0.75) * 100.0, 1)
+        if telemetry_grounding == "UNCORROBORATED_BASELINE_LOW_SIGNAL":
+            optics_summary = (
+                f"Chanakya Optics [{primary_upaya}/{secondary_upaya} | {asana_stance} | {telemetry_grounding}]: "
+                f"No verified claims, metadata triggers, or hostile Upadhā evidence attested; suppressing synthetic lens defaults. "
+                f"Baseline integrity {upadha_integrity:.2f} (risk {upadha_risk:.2f}), Mantra-Gupti {c_mantra_gupti:.2f} ({mantra_status}), "
+                f"Filter: {mitra_filter} (confidence {conf_pct}%). Hold sovereign Āsana and gather primary corroboration before escalating."
+            )
+        else:
+            optics_summary = (
+                f"Chanakya Optics [{primary_upaya}/{secondary_upaya} | {asana_stance} | {telemetry_grounding}]: "
+                f"Upadhā integrity {upadha_integrity:.2f} (compromise risk {upadha_risk:.2f}; dominant vector: {dominant_upadha}={upadha_breakdown[dominant_upadha]:.2f}), "
+                f"Mantra-Gupti secrecy {c_mantra_gupti:.2f} ({mantra_status}), Coalition Filter: {mitra_filter} "
+                f"(confidence {conf_pct}%). Look beneath polite surface theater for incentive capture, premature signal leakage, "
+                f"and asymmetric leverage before committing sovereign action."
+            )
+
+        return {
+            "telemetry_grounding": telemetry_grounding,
+            "upadha_integrity_score": round(upadha_integrity, 4),
+            "upadha_compromise_risk": round(upadha_risk, 4),
+            "upadha_vulnerability_tier": (
+                "UNVERIFIED_BASELINE_PENDING_EVIDENCE"
+                if telemetry_grounding == "UNCORROBORATED_BASELINE_LOW_SIGNAL"
+                else sieve_res["upadha_vulnerability_tier"]
+            ),
+            "dominant_upadha_vector": dominant_upadha,
+            "upadha_breakdown": upadha_breakdown,
+            "mantra_gupti_index": round(c_mantra_gupti, 4),
+            "mantra_gupti_status": mantra_status,
+            "deception_asymmetry_risk": round(c_deception, 4),
+            "revealed_preference_divergence": round(c_rev_div, 4),
+            "primary_upaya": primary_upaya,
+            "secondary_upaya": secondary_upaya,
+            "asana_dhairya_stance": asana_stance,
+            "mitra_amitra_filter": mitra_filter,
+            "is_upadha_compromise_detected": (
+                False
+                if telemetry_grounding == "UNCORROBORATED_BASELINE_LOW_SIGNAL"
+                else bool(sieve_res["is_upadha_compromise_detected"])
+            ),
+            "chanakya_maxims_triggered": maxims,
+            "optics_summary": optics_summary,
+        }
+
+    @classmethod
+    def evaluate_from_report(cls, report: Any) -> Dict[str, Any]:
+        """Extract canonical Chanakya Optics telemetry from a SummitAnalysisReport."""
+        existing = getattr(report, "chanakya_optics", None)
+        if isinstance(existing, dict) and existing.get("primary_upaya"):
+            return existing
+
+        event = getattr(report, "event", None)
+        ev_title = getattr(event, "summit_name", getattr(event, "title", "")) or ""
+        ev_desc = getattr(event, "communique_text", getattr(event, "description", "")) or ""
+        ev_meta = getattr(event, "metadata", None) or {}
+        srm = getattr(report, "strategic_resilience_matrix", None) or {}
+        merged_hm: Dict[str, Any] = {}
+        for le in getattr(report, "lens_evaluations", []) or []:
+            hm = getattr(le, "hard_metrics", None)
+            if isinstance(hm, dict):
+                merged_hm.update(hm)
+
+        is_fixture = bool(getattr(report, "country_ledgers", None) or getattr(report, "kinesic_forensics", None))
+        neg_cnt = len(getattr(report, "negative_space_synopsis", []) or [])
+
+        return cls.evaluate(
+            narrative_context=f"{ev_title} {ev_desc}".strip(),
+            strategic_resilience_matrix=srm,
+            hard_metrics=merged_hm,
+            explicit_metadata=ev_meta,
+            is_fixture_mode=is_fixture,
+            negative_space_count=neg_cnt,
+            overall_confidence=float(getattr(report, "overall_confidence_score", 0.75) or 0.75),
+        )
+
+
+__all__ = ["ChanakyaOpticsEvaluator"]
+
+```
+
 ## Module: `geo_engine/arbitration/competing_hypotheses.py`
 
 ```python
@@ -1264,11 +1606,15 @@ from pydantic import BaseModel, Field
 
 
 class CausalHypothesisType(str, Enum):
-    """The four fundamental causal hypotheses for anomalous security/maritime incidents."""
+    """Fundamental causal hypotheses for kinetic/maritime AND strategic/verification scenarios."""
     TECHNICAL_FAILURE = "TECHNICAL_FAILURE"       # Mechanical, steering, electrical, or hydrodynamic failure
     CREW_INCOMPETENCE = "CREW_INCOMPETENCE"       # Rookie watchstander error, bridge navigation miscalculation
     TACTICAL_MASKIROVKA = "TACTICAL_MASKIROVKA"   # Deliberate surface distraction masking covert subsea/flank action
     DELIBERATE_COERCION = "DELIBERATE_COERCION"   # State-directed sub-kinetic grey-zone threshold probing
+    MULTILATERAL_ALIGNMENT = "MULTILATERAL_ALIGNMENT"  # Verified institutional, treaty, or CapEx alignment
+    BARGAINING_DEADLOCK = "BARGAINING_DEADLOCK"        # Structural multipolar divergence or rhetorical consensus
+    INFORMATION_NOISE = "INFORMATION_NOISE"            # Uncorroborated viral rumor, synthetic media, or context strip
+    COERCIVE_SIGNALING = "COERCIVE_SIGNALING"          # Deliberate psychological operation or regulatory lawfare shaping
 
 
 class HypothesisCandidate(BaseModel):
@@ -1712,110 +2058,178 @@ class IncidentReasoningEngine:
         context: Optional[Dict[str, Any]] = None
     ) -> ACHEvaluationReport:
         """
-        Evaluates an incident across the four competing hypotheses using Bayesian inference.
+        Evaluates an incident across four domain-appropriate competing hypotheses using Bayesian inference.
+        Routes kinetic/maritime anomalies to maritime ACH hypotheses and diplomatic/verification events
+        to multilateral/information-forensics hypotheses.
         """
         audit_trail: List[str] = []
         audit_trail.append(f"[ACH_INIT] Initializing Analysis of Competing Hypotheses for incident: '{incident_title}'.")
 
-        # 1. Instantiate the 4 baseline competing hypotheses
-        h_tech = HypothesisCandidate(
-            hypothesis_id="HYP_1_TECHNICAL_FAILURE",
-            hypothesis_type=CausalHypothesisType.TECHNICAL_FAILURE,
-            label="Technical / Mechanical Steering Failure (Occam's Razor)",
-            description="Loss of rudder control, steering servo blackout, propulsion governor surge, or hydrodynamic Bernoulli hull suction.",
-            prior_probability=0.25,
-            likelihood_score=0.40,
-            falsification_indicators=[
-                "Broadcast of 5 short blasts (COLREGs Rule 34 danger/doubt signal)",
-                "VHF Ch 16 'Not Under Command' (NUC) navigational warning broadcast",
-                "Subsequent shipyard casualty log corroborating hydraulic/servo failure"
-            ]
-        )
-
-        h_crew = HypothesisCandidate(
-            hypothesis_id="HYP_2_CREW_INCOMPETENCE",
-            hypothesis_type=CausalHypothesisType.CREW_INCOMPETENCE,
-            label="Navigational Inexperience / Watchstander Error (Hanlon's Razor)",
-            description="Rookie Bridge team on newly-commissioned vessel miscalculating closing vectors, speed over ground, or hydrodynamic interaction.",
-            prior_probability=0.25,
-            likelihood_score=0.45,
-            falsification_indicators=[
-                "Vessel commissioned within past 12 months with green watchstanders",
-                "Sudden erratic rudder change immediately preceding contact",
-                "Severe disproportionate hull damage sustained by own OPV hull compared to adversary warship"
-            ]
-        )
-
-        h_mask = HypothesisCandidate(
-            hypothesis_id="HYP_3_TACTICAL_MASKIROVKA",
-            hypothesis_type=CausalHypothesisType.TACTICAL_MASKIROVKA,
-            label="Tactical Maskirovka / Clandestine Distraction Cover",
-            description="High-visibility surface provocation staged to fix maritime patrol radar and sensor coverage away from an undersea or flank covert asset.",
-            prior_probability=0.25,
-            likelihood_score=0.35,
-            falsification_indicators=[
-                "Unusual sonar/acoustic contacts detected in adjacent maritime sectors",
-                "Prolonged visual engagement without offensive weapons engagement",
-                "Simultaneous covert transit or seabed infrastructure interference"
-            ]
-        )
-
-        h_coercion = HypothesisCandidate(
-            hypothesis_id="HYP_4_DELIBERATE_COERCION",
-            hypothesis_type=CausalHypothesisType.DELIBERATE_COERCION,
-            label="Deliberate State-Directed Grey-Zone Coercion",
-            description="Premeditated sub-kinetic bow crossing or shouldering ordered to probe adversary Rules of Engagement (ROE) below Article 51 threshold.",
-            prior_probability=0.25,
-            likelihood_score=0.55,
-            falsification_indicators=[
-                "Aggressive high-speed closing course maintained despite repeated bridge-to-bridge warnings",
-                "Pattern of identical South China Sea shouldering tactics deployed by strategic partners",
-                "State media deployment of pre-planned nationalist victory narrative"
-            ]
-        )
-
-        # 2. Extract telemetry text from claims and title
         combined_text = incident_title.lower()
         if claims:
             for c in claims:
                 fact = getattr(c, "asserted_fact", getattr(c, "assertion", ""))
                 combined_text += " " + str(fact).lower()
 
-        if context:
-            for k, v in context.items():
-                combined_text += f" {k} {v}".lower()
+        ctx_dict = context or {}
+        for k, v in ctx_dict.items():
+            combined_text += f" {k} {v}".lower()
 
-        # 3. Dynamic Likelihood Calibration based on empirical telemetry
-        # A. Technical Failure Evidence
-        tech_keywords = ["steering", "rudder", "blackout", "engine", "gyro", "mechanical", "failure", "breakdown", "hydrodynamic", "suction", "bernoulli", "not under command"]
-        if any(kw in combined_text for kw in tech_keywords):
-            h_tech.likelihood_score = min(0.95, h_tech.likelihood_score + 0.35)
-            h_tech.evidence_supporting.append("Telemetry references mechanical, steering, electrical, or hydrodynamic anomaly.")
-            audit_trail.append(f"[ACH_EVIDENCE] Technical/mechanical keywords elevated Technical Failure likelihood to {h_tech.likelihood_score:.2f}.")
+        ctx_event_type = str(ctx_dict.get("event_type", "")).upper()
+        maritime_keywords = [
+            "sea", "maritime", "ship", "vessel", "rudder", "steering", "watchstander",
+            "ramming", "shouldering", "colreg", "naval", "navy", "submarine", "subsea",
+            "collision", "border encounter", "opv", "warship", "hunain", "tanker", "frigate"
+        ]
+        non_maritime_markers = ["summit", "g20", "g-20", "brics", "g7", "quad", "is it true", "viral", "fact check", "touch", "guru"]
+        is_maritime_context = any(kw in combined_text for kw in maritime_keywords) or (
+            ctx_event_type in ("", "NONE") and not any(m in combined_text for m in non_maritime_markers)
+        )
 
-        # B. Crew Inexperience Evidence (e.g. PNS Hunain commissioned July 2024)
-        crew_keywords = ["inexperience", "rookie", "commissioned", "recently commissioned", "new vessel", "watchstander", "poor seamanship", "navigation error", "misjudged", "colregs error", "young crew", "july 2024", "hunain"]
-        if any(kw in combined_text for kw in crew_keywords):
-            h_crew.likelihood_score = min(0.95, h_crew.likelihood_score + 0.30)
-            h_crew.evidence_supporting.append("Vessel commissioning chronology (July 2024) and tactical profile indicate green watchstander crew.")
-            audit_trail.append(f"[ACH_EVIDENCE] Vessel age and seamanship profile elevated Crew Incompetence likelihood to {h_crew.likelihood_score:.2f}.")
+        if is_maritime_context:
+            h_tech = HypothesisCandidate(
+                hypothesis_id="HYP_1_TECHNICAL_FAILURE",
+                hypothesis_type=CausalHypothesisType.TECHNICAL_FAILURE,
+                label="Technical / Mechanical Steering Failure (Occam's Razor)",
+                description="Loss of rudder control, steering servo blackout, propulsion governor surge, or hydrodynamic Bernoulli hull suction.",
+                prior_probability=0.25,
+                likelihood_score=0.40,
+                falsification_indicators=[
+                    "Broadcast of 5 short blasts (COLREGs Rule 34 danger/doubt signal)",
+                    "VHF Ch 16 'Not Under Command' (NUC) navigational warning broadcast",
+                    "Subsequent shipyard casualty log corroborating hydraulic/servo failure"
+                ]
+            )
+            h_crew = HypothesisCandidate(
+                hypothesis_id="HYP_2_CREW_INCOMPETENCE",
+                hypothesis_type=CausalHypothesisType.CREW_INCOMPETENCE,
+                label="Navigational Inexperience / Watchstander Error (Hanlon's Razor)",
+                description="Rookie Bridge team on newly-commissioned vessel miscalculating closing vectors, speed over ground, or hydrodynamic interaction.",
+                prior_probability=0.25,
+                likelihood_score=0.45,
+                falsification_indicators=[
+                    "Vessel commissioned within past 12 months with green watchstanders",
+                    "Sudden erratic rudder change immediately preceding contact",
+                    "Severe disproportionate hull damage sustained by own OPV hull compared to adversary warship"
+                ]
+            )
+            h_mask = HypothesisCandidate(
+                hypothesis_id="HYP_3_TACTICAL_MASKIROVKA",
+                hypothesis_type=CausalHypothesisType.TACTICAL_MASKIROVKA,
+                label="Tactical Maskirovka / Clandestine Distraction Cover",
+                description="High-visibility surface provocation staged to fix maritime patrol radar and sensor coverage away from an undersea or flank covert asset.",
+                prior_probability=0.25,
+                likelihood_score=0.35,
+                falsification_indicators=[
+                    "Unusual sonar/acoustic contacts detected in adjacent maritime sectors",
+                    "Prolonged visual engagement without offensive weapons engagement",
+                    "Simultaneous covert transit or seabed infrastructure interference"
+                ]
+            )
+            h_coercion = HypothesisCandidate(
+                hypothesis_id="HYP_4_DELIBERATE_COERCION",
+                hypothesis_type=CausalHypothesisType.DELIBERATE_COERCION,
+                label="Deliberate State-Directed Grey-Zone Coercion",
+                description="Premeditated sub-kinetic bow crossing or shouldering ordered to probe adversary Rules of Engagement (ROE) below Article 51 threshold.",
+                prior_probability=0.25,
+                likelihood_score=0.55,
+                falsification_indicators=[
+                    "Aggressive high-speed closing course maintained despite repeated bridge-to-bridge warnings",
+                    "Pattern of identical South China Sea shouldering tactics deployed by strategic partners",
+                    "State media deployment of pre-planned nationalist victory narrative"
+                ]
+            )
 
-        # C. Tactical Maskirovka Evidence
-        mask_keywords = ["distraction", "diversion", "maskirovka", "submarine", "subsea", "covert", "hide", "decoy", "acoustic", "shadowing other", "unwanted thing"]
-        if any(kw in combined_text for kw in mask_keywords):
-            h_mask.likelihood_score = min(0.95, h_mask.likelihood_score + 0.40)
-            h_mask.evidence_supporting.append("Telemetry indicates surface confrontation coincided with multi-domain distraction cues.")
-            audit_trail.append(f"[ACH_EVIDENCE] Deception/distraction cues elevated Tactical Maskirovka likelihood to {h_mask.likelihood_score:.2f}.")
+            tech_keywords = ["steering", "rudder", "blackout", "engine", "gyro", "mechanical", "failure", "breakdown", "hydrodynamic", "suction", "bernoulli", "not under command"]
+            if any(kw in combined_text for kw in tech_keywords):
+                h_tech.likelihood_score = min(0.95, h_tech.likelihood_score + 0.35)
+                h_tech.evidence_supporting.append("Telemetry references mechanical, steering, electrical, or hydrodynamic anomaly.")
+                audit_trail.append(f"[ACH_EVIDENCE] Technical/mechanical keywords elevated Technical Failure likelihood to {h_tech.likelihood_score:.2f}.")
 
-        # D. Deliberate Coercion Evidence
-        coercion_keywords = ["deliberate", "ramming", "shouldering", "provocation", "grey zone", "orders", "pakistan navy", "roe", "protest", "demarche", "1991 agreement", "sindoor"]
-        if any(kw in combined_text for kw in coercion_keywords):
-            h_coercion.likelihood_score = min(0.95, h_coercion.likelihood_score + 0.25)
-            h_coercion.evidence_supporting.append("Tactical maneuvering profile and diplomatic demarche align with premeditated sub-kinetic probing.")
-            audit_trail.append(f"[ACH_EVIDENCE] Grey-zone provocation indicators elevated Deliberate Coercion likelihood to {h_coercion.likelihood_score:.2f}.")
+            crew_keywords = ["inexperience", "rookie", "commissioned", "recently commissioned", "new vessel", "watchstander", "poor seamanship", "navigation error", "misjudged", "colregs error", "young crew", "july 2024", "hunain"]
+            if any(kw in combined_text for kw in crew_keywords):
+                h_crew.likelihood_score = min(0.95, h_crew.likelihood_score + 0.30)
+                h_crew.evidence_supporting.append("Vessel commissioning chronology (July 2024) and tactical profile indicate green watchstander crew.")
+                audit_trail.append(f"[ACH_EVIDENCE] Vessel age and seamanship profile elevated Crew Incompetence likelihood to {h_crew.likelihood_score:.2f}.")
 
-        # 4. Bayesian Posterior Normalization: P(H_i | E) = (P(E | H_i) * P(H_i)) / sum(P(E | H_j) * P(H_j))
-        hypotheses = [h_tech, h_crew, h_mask, h_coercion]
+            mask_keywords = ["distraction", "diversion", "maskirovka", "submarine", "subsea", "covert", "hide", "decoy", "acoustic", "shadowing other", "unwanted thing"]
+            if any(kw in combined_text for kw in mask_keywords):
+                h_mask.likelihood_score = min(0.95, h_mask.likelihood_score + 0.40)
+                h_mask.evidence_supporting.append("Telemetry indicates surface confrontation coincided with multi-domain distraction cues.")
+                audit_trail.append(f"[ACH_EVIDENCE] Deception/distraction cues elevated Tactical Maskirovka likelihood to {h_mask.likelihood_score:.2f}.")
+
+            coercion_keywords = ["deliberate", "ramming", "shouldering", "provocation", "grey zone", "orders", "pakistan navy", "roe", "protest", "demarche", "1991 agreement", "sindoor"]
+            if any(kw in combined_text for kw in coercion_keywords):
+                h_coercion.likelihood_score = min(0.95, h_coercion.likelihood_score + 0.25)
+                h_coercion.evidence_supporting.append("Tactical maneuvering profile and diplomatic demarche align with premeditated sub-kinetic probing.")
+                audit_trail.append(f"[ACH_EVIDENCE] Grey-zone provocation indicators elevated Deliberate Coercion likelihood to {h_coercion.likelihood_score:.2f}.")
+
+            hypotheses = [h_tech, h_crew, h_mask, h_coercion]
+        else:
+            h_align = HypothesisCandidate(
+                hypothesis_id="HYP_1_MULTILATERAL_ALIGNMENT",
+                hypothesis_type=CausalHypothesisType.MULTILATERAL_ALIGNMENT,
+                label="Verified Multilateral Consensus & Binding Sovereign Commitment",
+                description="Declaratory consensus backed by funded budgetary commitments, corridor execution, or primary diplomatic record.",
+                prior_probability=0.25,
+                likelihood_score=0.45,
+                falsification_indicators=[
+                    "Unfunded non-binding MOU commitments >80% of headline figure",
+                    "Absence of bilateral clearing or parliamentary ratification record"
+                ]
+            )
+            h_deadlock = HypothesisCandidate(
+                hypothesis_id="HYP_2_BARGAINING_DEADLOCK",
+                hypothesis_type=CausalHypothesisType.BARGAINING_DEADLOCK,
+                label="Structural Multipolar Bargaining Deadlock & Paper Consensus",
+                description="Members issue aspirational communiques while diverging on tariffs, reserve currencies, energy corridors, or veto lines.",
+                prior_probability=0.25,
+                likelihood_score=0.50,
+                falsification_indicators=[
+                    "Binding operational escrow disbursements or unanimous treaty schedules"
+                ]
+            )
+            h_noise = HypothesisCandidate(
+                hypothesis_id="HYP_3_INFORMATION_NOISE",
+                hypothesis_type=CausalHypothesisType.INFORMATION_NOISE,
+                label="Uncorroborated Claim / Synthetic Narrative or Context Manipulation",
+                description="Assertion relies on unverified social rumor, splice misattribution, temporal recycling, or lacks primary archival proof.",
+                prior_probability=0.25,
+                likelihood_score=0.35,
+                falsification_indicators=[
+                    "Authenticated Tier-1 official transcript, protocol video hash, or primary wire confirmation"
+                ]
+            )
+            h_sig = HypothesisCandidate(
+                hypothesis_id="HYP_4_COERCIVE_SIGNALING",
+                hypothesis_type=CausalHypothesisType.COERCIVE_SIGNALING,
+                label="Strategic Deterrence Signaling or Regulatory Lawfare Shaping",
+                description="Deliberate narrative or financial pressure exercised to condition adversary or domestic expectations.",
+                prior_probability=0.25,
+                likelihood_score=0.30,
+                falsification_indicators=[
+                    "Purely routine technical/protocol agenda with zero coercive instrument linkage"
+                ]
+            )
+
+            if ctx_dict.get("verification_false") or ctx_dict.get("verification_unverifiable") or ctx_dict.get("verification_misleading") or ctx_dict.get("geological_disambiguated") or any(
+                kw in combined_text for kw in ["is it true", "is it a missile", "is it an attack", "viral", "rumor", "rumour", "fake", "hoax", "deepfake", "alleged", "unverified", "touch", "guru", "hematite", "red rain"]
+            ):
+                h_noise.likelihood_score = min(0.95, h_noise.likelihood_score + 0.50)
+                h_noise.evidence_supporting.append("Pre-synthesis verification, geological disambiguator, or query structure indicates uncorroborated or non-hostile phenomenon.")
+                audit_trail.append(f"[ACH_EVIDENCE] Verification/disambiguation markers elevated Information Noise likelihood to {h_noise.likelihood_score:.2f}.")
+            if any(kw in combined_text for kw in ["g20", "g-20", "brics", "g7", "quad", "sco", "summit", "tariff", "currency", "sanction", "communiqu", "corridor"]):
+                h_deadlock.likelihood_score = min(0.90, h_deadlock.likelihood_score + 0.30)
+                h_deadlock.evidence_supporting.append("Multilateral forum dynamics indicate competing coalition bargaining agendas.")
+                audit_trail.append(f"[ACH_EVIDENCE] Multilateral forum context calibrated Bargaining Deadlock likelihood to {h_deadlock.likelihood_score:.2f}.")
+            if any(kw in combined_text for kw in ["binding", "ratified", "escrow", "disbursed", "treaty signed", "vostro settled"]):
+                h_align.likelihood_score = min(0.90, h_align.likelihood_score + 0.35)
+                h_align.evidence_supporting.append("Binding institutional/financial instruments support verified alignment.")
+            if any(kw in combined_text for kw in ["sanction", "ultimatum", "retaliat", "lawfare", "coercion", "tariff war", "blockade"]):
+                h_sig.likelihood_score = min(0.90, h_sig.likelihood_score + 0.35)
+                h_sig.evidence_supporting.append("Coercive policy instruments indicate strategic deterrence/lawfare signaling.")
+
+            hypotheses = [h_align, h_deadlock, h_noise, h_sig]
         numerators = [h.prior_probability * h.likelihood_score for h in hypotheses]
         denominator = sum(numerators)
 
@@ -1835,12 +2249,21 @@ class IncidentReasoningEngine:
         is_contested = (diff < 0.15)
 
         warning: Optional[str] = None
-        if dominant.hypothesis_type in [CausalHypothesisType.TECHNICAL_FAILURE, CausalHypothesisType.CREW_INCOMPETENCE]:
+        if dominant.hypothesis_type in [
+            CausalHypothesisType.TECHNICAL_FAILURE,
+            CausalHypothesisType.CREW_INCOMPETENCE,
+            CausalHypothesisType.INFORMATION_NOISE,
+        ]:
+            domain_note = (
+                "an uncorroborated/manipulated assertion lacking Tier-1 archival confirmation."
+                if dominant.hypothesis_type == CausalHypothesisType.INFORMATION_NOISE
+                else "an engineering casualty or bridge watchstander error."
+            )
             warning = (
                 f"[ACH EPISTEMIC TRUTH GUARD] Non-hostile causal hypothesis ('{dominant.label}') "
                 f"dominates with probability {dominant.posterior_probability:.1%}. "
                 f"Strategic analysts must strictly avoid over-attributing deliberate geopolitical malice "
-                f"to what empirical evidence indicates is an engineering casualty or bridge watchstander error."
+                f"to what empirical evidence indicates is {domain_note}"
             )
             audit_trail.append(f"[ACH_WARNING] Truth Guard triggered: Non-conspiratorial hypothesis dominant ({dominant.hypothesis_id}).")
         elif is_contested:
@@ -1946,6 +2369,7 @@ class DharmikStatecraftEvaluation:
     operational_directive: str
     competing_strategic_doctrines: Dict[str, float]
     council_perspectives: Dict[str, str]
+    chanakya_optics: Dict[str, Any] = field(default_factory=dict)
 
 
 class DharmikStatecraftPipeline:
@@ -1976,6 +2400,17 @@ class DharmikStatecraftPipeline:
             mantra_gupti_secrecy_index=d.mantra_gupti_secrecy_index,
         )
         s_upadha = c_res["chanakya_upadha_integrity_score"]
+        true_upadha_integrity = round(max(0.0, min(1.0, 1.0 - s_upadha)), 4)
+
+        from .chanakya_optics import ChanakyaOpticsEvaluator
+        optics_res = ChanakyaOpticsEvaluator.evaluate(
+            narrative_context=d.narrative_context,
+            dharmopadha_risk=d.dharmopadha_vulnerability,
+            arthopadha_risk=d.arthopadha_vulnerability,
+            kamopadha_risk=d.kamopadha_vulnerability,
+            bhayopadha_risk=d.bhayopadha_vulnerability,
+            mantra_gupti_index=d.mantra_gupti_secrecy_index,
+        )
 
         # 3. Evaluate Udyoga Peace Exhaustion & Svadharma Resolve (Sri Krishna)
         kr_res = KrishnaRajadharmaExhaustionSieve.evaluate(
@@ -1988,12 +2423,14 @@ class DharmikStatecraftPipeline:
         rajadharma_tier = kr_res["rajadharma_authorization_tier"]
 
         # 4. Composite Sovereignty Index
-        composite_idx = round(0.40 * s_saptanga + 0.30 * (1.0 - s_upadha) + 0.30 * s_krishna, 4)
+        composite_idx = round(0.40 * s_saptanga + 0.30 * true_upadha_integrity + 0.30 * s_krishna, 4)
 
         # 5. Competing Strategic Doctrines (ACH Softmax)
-        d_kautilya = round(max(0.01, s_saptanga * 0.50 + (1.0 - s_upadha) * 0.50), 4)
+        # Note: Chanakya Neeti covert-vetting urgency surges when Upadha compromise risk (s_upadha) rises
+        # or Mantra-Gupti secrecy degrades (1.0 - mantra_gupti_secrecy_index).
+        d_kautilya = round(max(0.01, s_saptanga * 0.50 + true_upadha_integrity * 0.50), 4)
         d_krishna = round(max(0.01, s_krishna * 0.60 + s_saptanga * 0.40), 4)
-        d_chanakya = round(max(0.01, (1.0 - s_upadha) * 0.60 + d.mantra_gupti_secrecy_index * 0.40), 4)
+        d_chanakya = round(max(0.01, s_upadha * 0.65 + (1.0 - d.mantra_gupti_secrecy_index) * 0.35), 4)
         d_defensive = round(max(0.01, d.sentimental_hesitation_moha * 0.70 + 0.10), 4)
 
         tot_d = d_kautilya + d_krishna + d_chanakya + d_defensive
@@ -2018,85 +2455,100 @@ class DharmikStatecraftPipeline:
         # 6. Complete 23-Member Sovereign Epistemic Council Projections
         council = {
             "Ajit_Doval": (
-                f"Intelligence Provenance: Mantra-Gupti index {d.mantra_gupti_secrecy_index:.2f}. "
+                f"Intelligence Provenance ({d.target_nation_or_entity}): Mantra-Gupti index {d.mantra_gupti_secrecy_index:.2f}. "
                 f"Plug ministerial information leaks; maintain covert deterrence and Ubhaya-vetana intelligence."
             ),
             "Dr_S_Jaishankar": (
-                f"Multilateral Lawfare: Prescribed Ṣaḍguṇya posture is {sadgunya_policy} (Relative Delta: {k_res['relative_power_delta']:+.2f}). "
+                f"Multilateral Lawfare ({d.target_nation_or_entity}): Prescribed Ṣaḍguṇya posture is {sadgunya_policy} (Relative Delta: {k_res['relative_power_delta']:+.2f}). "
                 f"Execute multi-alignment diplomacy without ideological dependency."
             ),
             "Dr_Ankit_Shah": (
-                f"Balance Sheet & Kosha Health: Kosha limb score {d.kosha_treasury_depth:.2f}. "
+                f"Balance Sheet & Kosha Health ({d.target_nation_or_entity}): Kosha limb score {d.kosha_treasury_depth:.2f}. "
                 f"Hedge foreign exchange reserves and de-dollarize critical trade settlements to prevent liquidity siege."
             ),
             "Sanjeev_Sanyal": (
-                f"Complex Adaptive Statecraft: Janapada & Durga resilience score {d.durga_fortification_dpi:.2f}. "
+                f"Complex Adaptive Statecraft ({d.target_nation_or_entity}): Janapada & Durga resilience score {d.durga_fortification_dpi:.2f}. "
                 f"Accelerate maritime port infrastructure and fast-track capital formation."
             ),
             "J_Sai_Deepak": (
-                f"Bharatiya Jurisprudence: Dharmic resolve {d.dharmic_svadharma_resolve:.2f}. "
+                f"Bharatiya Jurisprudence ({d.target_nation_or_entity}): Dharmic resolve {d.dharmic_svadharma_resolve:.2f}. "
                 f"Deconstruct colonial judicial precedents and assert epigraphic civilizational sovereignty."
             ),
             "Dr_Anand_Ranganathan": (
-                f"Scientific Empiricism: Upadha integrity score {s_upadha:.2f}. "
+                f"Scientific Empiricism ({d.target_nation_or_entity}): Upadha integrity score {true_upadha_integrity:.2f} (risk {s_upadha:.2f}). "
                 f"Demolish hypocrisy with reproducible physical proof and strict accountability."
             ),
             "PM_Narendra_Modi": (
-                f"Atmanirbharta & Scale: Composite sovereignty index {composite_idx:.2f}. "
+                f"Atmanirbharta & Scale ({d.target_nation_or_entity}): Composite sovereignty index {composite_idx:.2f}. "
                 f"Execute high-velocity infrastructure growth and defend 1.4 billion citizens' Yogakshema."
             ),
             "Dr_Sudhanshu_Trivedi": (
-                f"Scriptural Epistemology: Classical Shastric authority affirms Saptanga governance. "
-                f"Neutralize semantic subversion by restoring authentic Sanskrit terminological precision."
+                f"Scriptural Epistemology ({d.target_nation_or_entity}): Shastric authority aligns with Saptanga {s_saptanga:.2f} "
+                f"and {sadgunya_policy} posture. Neutralize semantic subversion via authentic Sanskrit terminological precision."
             ),
             "Pushpendra_Kulshrestha": (
-                f"Grassroots Vigilance: Beware of fifth-column media syndicates weaponizing internal Upadha vulnerabilities."
+                f"Grassroots Vigilance ({d.target_nation_or_entity}): Upadha risk {s_upadha:.2f}, integrity {true_upadha_integrity:.2f}. "
+                f"Beware of fifth-column media syndicates weaponizing internal fault lines."
             ),
             "Dr_Syed_Rizwan_Ahmed": (
-                f"Criminal Jurisprudence: Enforce statutory penal liability under BNS for any official failing Bhayopadha or Arthopadha."
+                f"Criminal Jurisprudence ({d.target_nation_or_entity}): Upadha exposure {s_upadha:.2f}, Mantra-Gupti {d.mantra_gupti_secrecy_index:.2f}. "
+                f"Enforce statutory penal liability under BNS for any official failing Bhayopadha or Arthopadha."
             ),
             "Neeraj_Atri": (
-                f"Archival Proof: Audit historical treaties against primary critical Sanskrit texts, rejecting colonial distortions."
+                f"Archival Proof ({d.target_nation_or_entity}): Sovereignty index {composite_idx:.2f}. "
+                f"Audit historical claims and treaties against primary critical archives, rejecting colonial or fabricated distortions."
             ),
             "Sadhguru_Jaggi_Vasudev": (
-                f"Conscious Governance: Janapada soil and water security must underpin long-term defense capabilities."
+                f"Conscious Governance ({d.target_nation_or_entity}): Janapada ecological/agrarian score {d.janapada_demographic_agriculture:.2f}. "
+                f"Soil, water, and ecological resilience must underpin {sadgunya_policy} capability."
             ),
             "Dr_Kumar_Vishwas": (
-                f"Rashtriya Consciousness: Unify the cultural spirit of the nation behind righteous statecraft."
+                f"Rashtriya Consciousness ({d.target_nation_or_entity}): Svadharma resolve {d.dharmic_svadharma_resolve:.2f} (peace exhaustion {s_krishna:.2f}). "
+                f"Unify the cultural spirit of the nation behind balanced, ethical statecraft."
             ),
             "Srijan_Pal_Singh": (
-                f"Kalam Deep Tech: Durga limb requires air-gapped sovereign microprocessors and indigenous aerospace assets."
+                f"Kalam Deep Tech ({d.target_nation_or_entity}): Durga fortification/DPI score {d.durga_fortification_dpi:.2f}. "
+                f"Build air-gapped sovereign microprocessors and indigenous defense systems."
             ),
             "Dr_B_R_Ambedkar": (
-                f"Constitutional Antifragility: Institutional checks and balances prevent state power from devolving into tyranny."
+                f"Constitutional Antifragility ({d.target_nation_or_entity}): Upadha integrity {true_upadha_integrity:.2f}, Saptanga {s_saptanga:.2f}. "
+                f"Institutional checks and statutory due process prevent coercion and administrative drift."
             ),
             "Acharya_Chanakya_Kautilya": (
-                f"Arthashastra Statecraft: Saptanga health {s_saptanga:.2f}. A ruler who balances Kosha and Danda conquers the Mandala."
+                f"Arthashastra Statecraft ({d.target_nation_or_entity}): Saptanga health {s_saptanga:.2f}. A ruler who balances Kosha and Danda conquers the Mandala."
             ),
             "Sri_Krishna_Rajadharma": (
-                f"Rajadharma: Peace exhaustion score {s_krishna:.2f}. Shed Moha and fight the righteous battle when duty demands."
+                f"Rajadharma ({d.target_nation_or_entity}): Peace exhaustion score {s_krishna:.2f}. Shed Moha and fight the righteous battle when duty demands."
             ),
             "Vedic_Rishi_Pramana": (
-                f"Pramana Epistemology: Triangulate Pratyaksha, Anumana, and Shabda to perceive reality through the lens of Rta."
+                f"Pramana Epistemology ({d.target_nation_or_entity}): Sovereign score {composite_idx:.2f} | Tier={kr_res['rajadharma_authorization_tier']}. "
+                f"Triangulate Pratyaksha, Anumana, and Shabda before declaring epistemic certainty."
             ),
             "Maryada_Purushottam_Sri_Ram": (
-                f"Ram Rajya Governance: Sovereign integrity is grounded in Praja-Anuraga and total adherence to ethical governance."
+                f"Ram Rajya Governance ({d.target_nation_or_entity}): Saptanga {s_saptanga:.2f}, Resolve {d.dharmic_svadharma_resolve:.2f}. "
+                f"Ground sovereign statecraft in Praja-Anuraga and restrained ethical order."
             ),
             "Dr_Meenakshi_Jain": (
-                f"Epigraphic & Sacred Geography: Inscriptional continuity and primary archaeological evidence "
-                f"unmask iconoclastic distortions; reclaim civilizational heritage through rigorous historical record."
+                f"Epigraphic & Sacred Geography ({d.target_nation_or_entity}): Archival sovereignty {composite_idx:.2f}. "
+                f"Inscriptional continuity and primary archaeological records dismantle fabricated historical claims."
             ),
             "Ami_Ganatra": (
-                f"Canonical Sanskrit Epic Textual Fidelity: Primary shlokas of Mahabharata and Ramayana dispel popular "
-                f"apocrypha; evaluate statecraft through authentic Dharmik precedent and un-mutilated manuscript rigor."
+                f"Canonical Sanskrit Epic Textual Fidelity ({d.target_nation_or_entity}): Exhaustion index {s_krishna:.2f} ({sadgunya_policy}). "
+                f"Primary shlokas of Mahabharata and Ramayana dispel apocrypha through un-mutilated textual rigor."
             ),
             "Major_Gaurav_Arya": (
-                f"Tactical Military Ground Realism: Kinetic deterrence score {s_saptanga:.2f}. "
+                f"Tactical Military Ground Realism ({d.target_nation_or_entity}): Kinetic deterrence score {s_saptanga:.2f}. "
                 f"Impose asymmetric retaliatory costs on hostile cross-border deep-state terror infrastructure."
             ),
             "HM_Amit_Shah": (
-                f"Internal Security & Constitutional Floorcraft: Upadha integrity {s_upadha:.2f}, Mantra-Gupti {d.mantra_gupti_secrecy_index:.2f}. "
+                f"Internal Security & Constitutional Floorcraft ({d.target_nation_or_entity}): Upadha integrity {true_upadha_integrity:.2f} (risk {s_upadha:.2f}), Mantra-Gupti {d.mantra_gupti_secrecy_index:.2f}. "
                 f"Neutralize border-demographic, narco-terror, and LWE fault lines while securing decisive statutory and constitutional consolidation."
+            ),
+            "Chanakya_Neeti_Strategist": (
+                f"Chanakya Neeti Operational Optics ({d.target_nation_or_entity}) [{optics_res['primary_upaya']}/{optics_res['secondary_upaya']} | {optics_res['mitra_amitra_filter']}]: "
+                f"Upadha-Pariksha integrity {true_upadha_integrity:.2f} (risk {s_upadha:.2f}), Mantra-Gupti {d.mantra_gupti_secrecy_index:.2f}. "
+                f"Audit flatterers for Śatru-in-Mitra-rūpa compromise, enforce pre-strike counsel secrecy, apply Upekṣā/Māyā against narrative bait, "
+                f"and sequence Bheda or Daṇḍa only when timing asymmetry matures."
             ),
         }
 
@@ -2112,6 +2564,7 @@ class DharmikStatecraftPipeline:
             operational_directive=directive,
             competing_strategic_doctrines=doctrines,
             council_perspectives=council,
+            chanakya_optics=optics_res,
         )
 
 ```
@@ -2414,10 +2867,13 @@ historical multilateral declarations.
 """
 
 from collections import Counter
+import logging
 import math
 import re
 from typing import Any, Dict, List, Optional, Tuple
 from ..core.models import CommuniqueClause
+
+logger = logging.getLogger(__name__)
 
 
 class NegativeSpaceDiffEngine:
@@ -2502,8 +2958,8 @@ class NegativeSpaceDiffEngine:
                     ))
                 loaded.append(cls.DEFAULT_BASELINE_CLAUSES[-1]) # Retained payment clause
                 return loaded
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("EventStore baseline clause lookup skipped; using defaults: %s", exc)
         return cls.DEFAULT_BASELINE_CLAUSES
 
     @classmethod
@@ -3070,6 +3526,27 @@ class PersonaNarrator:
                 "narco-terror funding, and illegal border infiltration, alongside cooperative institutional delivery."
             ),
         },
+        "chanakya_neeti": {
+            "name": "Chanakya Neeti Operational Strategist (Cāṇakya Nīti Tradition)",
+            "doctrinal_axis": "Fourfold Upadhā-Parīkṣā Vetting, Mantra-Gupti Counsel Secrecy, 7-Upāya Escalation Matrix (Sāma-Dāna-Bheda-Daṇḍa-Upekṣā-Māyā-Indrajāla) & Āsana/Dhairya Timing",
+            "lens_weights": {
+                "CivilizationalLens": 2.0,
+                "HybridCovertLens": 1.9,
+                "PropagandaLens": 1.8,
+                "KinesicsLens": 1.7,
+                "InstitutionalLawfareLens": 1.7,
+                "BureaucraticInertiaLens": 1.6,
+                "CashFlowLens": 1.5,
+            },
+            "conceptual_framing": (
+                "Behavioral, covert, and human-vetting statecraft distilled from the Cāṇakya Nīti tradition (distinct from "
+                "macro Arthaśāstra state engineering): every alliance and advisor must pass fourfold Upadhā-Parīkṣā "
+                "(Dharmopadhā moral bait, Arthopadhā wealth inducement, Kāmopadhā ego/vanity compromise, Bhayopadhā coercion leverage). "
+                "Counsel secrecy (Mantra-Gupti) forbids telegraphing intent prior to irreversible execution; Āsana and Dhairya "
+                "deploy calculated non-engagement (Upekṣā) to let overreaching adversaries self-expose, followed by perception asymmetry (Māyā), "
+                "misdirection (Indrajāla), coalition fracture (Bheda), or decisive punishment (Daṇḍa)."
+            ),
+        },
         "neutral": {
             "name": "Neutral Epistemic Baseline",
             "doctrinal_axis": "Deterministic Epistemic Truth Hierarchy (Physical > Cash > Redlines > Kinesics > PR)",
@@ -3093,6 +3570,21 @@ class PersonaNarrator:
             key = "neutral"
 
         profile = cls.ARCHETYPES[key]
+        event_obj = getattr(report, "event", None)
+        event_name = (
+            getattr(event_obj, "summit_name", "")
+            or getattr(event_obj, "title", "")
+            or "Strategic Scenario"
+        )
+        event_type_str = str(getattr(event_obj, "event_type", "SUMMIT"))
+        conf_pct = getattr(report, "overall_confidence_score", 0.0) * 100.0
+        ach_eval = getattr(report, "ach_evaluation", None) or {}
+        dom_hyp = ach_eval.get("dominant_hypothesis_label", "Baseline Multi-Causal Assessment")
+        low_conf_prefix = (
+            f"[LOW-CONFIDENCE / UNCORROBORATED CLAIM AUDIT ({conf_pct:.1f}%): Primary verification lacking; treat strategic attribution strictly as provisional] "
+            if (conf_pct <= 40.0 or ach_eval.get("dominant_hypothesis_id") == "HYP_3_INFORMATION_NOISE")
+            else ""
+        )
 
         # Generate archetype-specific executive assessment
         if key == "sanyal":
@@ -3100,11 +3592,17 @@ class PersonaNarrator:
             nominal_b = cash.get("total_nominal_announced_usd", 0.0) / 1e9
             effective_b = cash.get("total_effective_capex_usd", 0.0) / 1e9
             haircut = cash.get("aggregate_haircut_pct", 0.0)
+            bloc_note = (
+                "Ideological common currencies remain non-viable under Mundell-Fleming constraints; "
+                if "brics" in event_name.lower()
+                else f"In '{event_name}' [{event_type_str}], "
+            )
             takeaway = (
-                f"From a Complex Adaptive Systems perspective, headline rhetoric of ${nominal_b:.1f}B must be discounted "
-                f"by {haircut}% to ${effective_b:.1f}B in effective capital deployment. "
-                f"A common BRICS currency is a dead end under the Mundell-Fleming Trilemma; real progress is measured strictly "
-                f"by bilateral currency clearing volume and physical port/logistics connectivity across the Indian Ocean rim."
+                f"{low_conf_prefix}Complex Adaptive Systems Audit of '{event_name}' (Confidence: {conf_pct:.1f}%): headline announcements of "
+                f"${nominal_b:.1f}B discount by {haircut}% to ${effective_b:.1f}B in hard effective CapEx deployment. "
+                f"{bloc_note}verifiable sovereign leverage flows from bilateral local-currency clearing velocity, "
+                f"physical port/supply-chain logistics across the Indian Ocean rim, and non-fragile capital allocation "
+                f"(ACH Lead: {dom_hyp})."
             )
             recommendations = [
                 "Enforce strict 85% haircut auditing on all non-binding infrastructure MOUs.",
@@ -3114,10 +3612,10 @@ class PersonaNarrator:
 
         elif key == "doval":
             takeaway = (
-                "From a strategic security standpoint, diplomatic photocalls and polite communiqués are tactical "
-                "de-escalation performances. The ground reality is determined by troop deployment parity along the LAC, "
-                "uncompromised surveillance across the Siliguri Corridor, and proactive counter-measures against "
-                "asymmetric hybrid levers, regulatory lawfare, and cross-border security spillover."
+                f"{low_conf_prefix}Strategic Security Assessment of '{event_name}' [{event_type_str}] (Confidence: {conf_pct:.1f}% | ACH: {dom_hyp}): "
+                "Diplomatic photocalls and polite communiqués are tactical de-escalation performances. Hard security reality "
+                "is determined by troop deployment parity along contested borders, uncompromised surveillance across strategic "
+                "corridors, and proactive counter-measures against asymmetric hybrid levers, regulatory lawfare, and covert spillover."
             )
             recommendations = [
                 "Maintain Tier 1 physical dominance and infrastructure readiness on vulnerable border sectors.",
@@ -3126,11 +3624,12 @@ class PersonaNarrator:
             ]
 
         elif key == "jaishankar":
+            ledgers_cnt = len(getattr(report, "country_ledgers", None) or [])
             takeaway = (
-                "Through the lens of strategic autonomy and ethical realism (Mahabharata statecraft), India's multi-alignment "
-                "is its greatest strength. By actively participating in BRICS while deepening Quad defense partnerships, "
-                "Bharat prevents Chinese unilateral hegemony in Eurasia while ensuring that the non-Western world remains "
-                "polycentric. We do not choose between poles; we are our own pole."
+                f"{low_conf_prefix}Multi-Alignment Diplomatic Audit of '{event_name}' ({ledgers_cnt} stakeholder ledger(s), Confidence: {conf_pct:.1f}% | "
+                f"ACH: {dom_hyp}): Strategic autonomy is anchored in managing global contradictions without ideological subservience. "
+                "By engaging plural multilateral tracks (BRICS, G20, Quad, Global South) simultaneously, Bharat preserves sovereign room "
+                "to balance rival power centers and build a genuinely polycentric international equilibrium."
             )
             recommendations = [
                 "Leverage global great-power contradictions to maximize sovereign economic and technological space.",
@@ -3361,26 +3860,45 @@ class PersonaNarrator:
                 "Pair hard security policing with grassroots cooperative federalism (PACS, DBT, local institutional penetration) to deny insurgent ecosystems oxygen."
             ]
 
-        elif key == "neutral":
+        elif key == "chanakya_neeti":
+            from .chanakya_optics import ChanakyaOpticsEvaluator
+            ev_name = getattr(report.event, "summit_name", getattr(report.event, "title", "Strategic Event"))
+            conf_pct = round((getattr(report, "overall_confidence_score", 0.75) or 0.75) * 100.0, 1)
+            w_score = cls._compute_weighted_lens_score(report, profile.get("lens_weights", {}))
+            chanakya_optics = ChanakyaOpticsEvaluator.evaluate_from_report(report)
             takeaway = (
-                f"Neutral arbitration confirms overall epistemic confidence at {report.overall_confidence_score * 100:.1f}%. "
-                f"Physical and financial ground truth successfully supersedes ceremonial communiqué text."
+                f"Through the Cāṇakya Nīti operational optics lens on '{ev_name}' "
+                f"(confidence {conf_pct}%, lens-weighted posture {w_score:+.3f}; "
+                f"Upadhā integrity {chanakya_optics['upadha_integrity_score']:.2f} "
+                f"[{chanakya_optics['dominant_upadha_vector']} risk], "
+                f"Mantra-Gupti {chanakya_optics['mantra_gupti_index']:.2f} [{chanakya_optics['mantra_gupti_status']}], "
+                f"Active Upāya: {chanakya_optics['primary_upaya']}/{chanakya_optics['secondary_upaya']}, "
+                f"Stance: {chanakya_optics['asana_dhairya_stance']}, Coalition Filter: {chanakya_optics['mitra_amitra_filter']}), "
+                f"never mistake theatrical conciliation or moralizing communiqués for loyalty. Screen insiders and partners via "
+                f"fourfold Upadhā-Parīkṣā, preserve Mantra-Gupti by denying adversaries readable pre-action signals, and sequence "
+                f"Upekṣā, Māyā, Bheda, or Daṇḍa only when timing asymmetry maximizes leverage."
             )
             recommendations = [
-                "Prioritize Tier 1 physical data over Tier 5 public declarations.",
+                f"Audit key interlocutors and coalition nodes with Upadhā-Parīkṣā targeting {chanakya_optics['dominant_upadha_vector']} exposure before sharing sensitive capabilities.",
+                f"Enforce strict Mantra-Gupti OPSEC ({chanakya_optics['mantra_gupti_status']}): silence premature domestic bragging and decouple stated rhetoric from execution timelines.",
+                f"Deploy '{chanakya_optics['primary_upaya']}' backed by '{chanakya_optics['secondary_upaya']}' under '{chanakya_optics['asana_dhairya_stance']}' against adversaries flagged as {chanakya_optics['mitra_amitra_filter']}.",
+                "Distinguish fair-weather flatterers (Śatru in Mitra-rūpa) from vetted Āptavarga partners by auditing revealed balance-sheet and coercion divergence.",
+            ]
+        elif key == "neutral":
+            ledgers_cnt = len(getattr(report, "country_ledgers", None) or [])
+            takeaway = (
+                f"{low_conf_prefix}Neutral Epistemic Audit of '{event_name}' [{event_type_str}]: Overall confidence calibrated at "
+                f"{conf_pct:.1f}% across {ledgers_cnt} actor ledger(s) (ACH Lead: {dom_hyp}). "
+                f"Physical, financial, and primary archival telemetry supersedes Tier 5 rhetoric."
+            )
+            recommendations = [
+                "Prioritize Tier 1 physical data and primary archival verification over Tier 5 public declarations.",
                 "Track ongoing negative-space omissions across multilateral negotiation tracks."
             ]
 
 
         weighted_alignment = cls._compute_weighted_lens_score(report, profile.get("lens_weights", {}))
-        if key not in ("sanyal", "amit_shah", "neutral"):
-            event_obj = getattr(report, "event", None)
-            event_name = (
-                getattr(event_obj, "summit_name", "")
-                or getattr(event_obj, "title", "")
-                or "Strategic Scenario"
-            )
-            conf_pct = getattr(report, "overall_confidence_score", 0.0) * 100.0
+        if event_name not in takeaway:
             srm = getattr(report, "strategic_resilience_matrix", None) or {}
             tracked = [
                 (k_name, float(v_val))
@@ -3797,6 +4315,10 @@ and outputs a complete, de-sanitized multilateral summit intelligence report.
 
 import math
 import inspect
+import logging
+import re
+
+logger = logging.getLogger(__name__)
 from typing import Any, Dict, List, Optional, Tuple, Union
 from ..core.models import (
     EpistemicTier,
@@ -3996,6 +4518,168 @@ class SummitSynthesizer:
                 "NATO/US": "Vital military and financial lifeline.",
                 "Russia": "Active existential kinetic war."
             }
+        ),
+        "Saudi Arabia": MemberCountryAudit(
+            country_name="Saudi Arabia",
+            public_domestic_narrative="Vision 2030 sovereign diversification bridging traditional hydrocarbon leverage with non-Western liquidity corridors.",
+            geopolitical_yield="Strategic pricing autonomy inside OPEC+ and multi-vector G20/BRICS bargaining optionality.",
+            hard_cash_yield_usd=18_000_000_000.0,
+            concessions_or_vulnerabilities="US security umbrella dependence vs Gulf maritime chokepoint risk.",
+            strategic_autonomy_score=0.80,
+            key_bilateral_postures={"India": "Strategic refinery & IMEC corridor partner.", "USA": "Security & petrodollar rebalancing."}
+        ),
+        "UAE": MemberCountryAudit(
+            country_name="UAE",
+            public_domestic_narrative="Positions Abu Dhabi/Dubai as neutral sovereign logistics, AI CapEx, and CEPA trade hub linking Asia, Africa, and Europe.",
+            geopolitical_yield="Expanded AED-INR non-oil trade settlement and multilateral port infrastructure footprint.",
+            hard_cash_yield_usd=15_000_000_000.0,
+            concessions_or_vulnerabilities="Exposure to secondary sanctions compliance audits on re-export hubs.",
+            strategic_autonomy_score=0.83,
+            key_bilateral_postures={"India": "Tier-1 CEPA & fintech corridor.", "USA": "Defense procurement & AI export controls."}
+        ),
+        "Egypt": MemberCountryAudit(
+            country_name="Egypt",
+            public_domestic_narrative="Leverages Suez Canal transit centrality and BRICS/multilateral development credit to stabilize IMF macro-fiscal pressures.",
+            geopolitical_yield="Hard-currency liquidity lifelines from Gulf SWFs, EU guarantees, and multilateral lenders.",
+            hard_cash_yield_usd=8_500_000_000.0,
+            concessions_or_vulnerabilities="Red Sea/Suez toll revenue shock and external sovereign debt servicing burden.",
+            strategic_autonomy_score=0.62,
+            key_bilateral_postures={"Saudi/UAE": "Anchor Gulf sovereign depositors.", "India": "Suez industrial zone investment."}
+        ),
+        "Ethiopia": MemberCountryAudit(
+            country_name="Ethiopia",
+            public_domestic_narrative="Emphasizes Nile basin developmental sovereignty and BRICS+ African gateway status.",
+            geopolitical_yield="Diversified industrial infrastructure financing and Red Sea maritime access diplomacy.",
+            hard_cash_yield_usd=2_500_000_000.0,
+            concessions_or_vulnerabilities="Landlocked maritime vulnerability and domestic FX reserve scarcity.",
+            strategic_autonomy_score=0.66,
+            key_bilateral_postures={"China": "Legacy infrastructure creditor.", "AU": "Host & continental diplomatic anchor."}
+        ),
+        "Germany": MemberCountryAudit(
+            country_name="Germany",
+            public_domestic_narrative="Frames G20 engagement around industrial competitiveness, rules-based green transition, and de-risking critical supply chains.",
+            geopolitical_yield="Sustained export market access across Indo-Pacific and European fiscal governance leadership.",
+            hard_cash_yield_usd=12_000_000_000.0,
+            concessions_or_vulnerabilities="Post-Russian gas energy cost inflation and heavy manufacturing exposure to China tariffs/dumping.",
+            strategic_autonomy_score=0.72,
+            key_bilateral_postures={"USA": "NATO security anchor vs IRA industrial subsidy friction.", "China": "De-risking without full decoupling."}
+        ),
+        "Japan": MemberCountryAudit(
+            country_name="Japan",
+            public_domestic_narrative="Champions Free and Open Indo-Pacific resilience, trusted digital connectivity, and semiconductor friend-shoring.",
+            geopolitical_yield="Expanded ODA infrastructure diplomacy across ASEAN/India and allied mineral supply agreements.",
+            hard_cash_yield_usd=16_000_000_000.0,
+            concessions_or_vulnerabilities="Demographic shrinkage, sovereign JGB yield pressure, and Malacca maritime energy exposure.",
+            strategic_autonomy_score=0.76,
+            key_bilateral_postures={"USA": "Treaty alliance centerpiece.", "India": "Quad industrial & high-speed rail partnership."}
+        ),
+        "United Kingdom": MemberCountryAudit(
+            country_name="United Kingdom",
+            public_domestic_narrative="Projects Global Britain City-of-London green finance, fintech clearing, and Indo-Pacific security engagement.",
+            geopolitical_yield="Financial services standardization and bilateral FTA negotiations.",
+            hard_cash_yield_usd=9_500_000_000.0,
+            concessions_or_vulnerabilities="Post-Brexit fiscal tightrope and declining domestic industrial base.",
+            strategic_autonomy_score=0.71,
+            key_bilateral_postures={"USA": "AUKUS intelligence & security convergence.", "India": "Tech Security Initiative & trade pact."}
+        ),
+        "France": MemberCountryAudit(
+            country_name="France",
+            public_domestic_narrative="Advocates European strategic autonomy, sovereign defense-industrial export diplomacy, and debt-relief pacts for Global South.",
+            geopolitical_yield="Long-cycle defense/nuclear export contracts across India, Middle East, and Indo-Pacific territories.",
+            hard_cash_yield_usd=14_000_000_000.0,
+            concessions_or_vulnerabilities="Eroding Sahel sphere of influence and domestic pension/fiscal deficit friction.",
+            strategic_autonomy_score=0.78,
+            key_bilateral_postures={"India": "Co-development defense & space partner.", "EU": "Franco-German fiscal engine."}
+        ),
+        "Italy": MemberCountryAudit(
+            country_name="Italy",
+            public_domestic_narrative="Centers Mattei Plan Mediterranean energy-hub diplomacy and IMEC Trieste corridor connectivity.",
+            geopolitical_yield="North-South Mediterranean gas/cable gateway positioning after BRI exit.",
+            hard_cash_yield_usd=6_500_000_000.0,
+            concessions_or_vulnerabilities="High public debt-to-GDP ratio constraining unilateral fiscal stimulus.",
+            strategic_autonomy_score=0.69,
+            key_bilateral_postures={"USA": "Transatlantic alignment post-BRI withdrawal.", "India": "Mediterranean-Indo-Pacific maritime corridor."}
+        ),
+        "Canada": MemberCountryAudit(
+            country_name="Canada",
+            public_domestic_narrative="Positions critical minerals, LNG exports, and USMCA supply integration as G20 North American pillars.",
+            geopolitical_yield="Allied critical-mineral processing off-take commitments.",
+            hard_cash_yield_usd=7_500_000_000.0,
+            concessions_or_vulnerabilities="Over-reliance on US trade corridor (>75% exports) and domestic diaspora/political polarization.",
+            strategic_autonomy_score=0.68,
+            key_bilateral_postures={"USA": "Deep North American trade integration.", "India": "Strained political ties vs mineral complementarity."}
+        ),
+        "Australia": MemberCountryAudit(
+            country_name="Australia",
+            public_domestic_narrative="Balances resource-export cash flows with AUKUS/Quad deterrence and lithium/rare-earth refining autonomy.",
+            geopolitical_yield="Long-term LNG and critical mineral supply contracts to Northeast Asia and Quad allies.",
+            hard_cash_yield_usd=11_000_000_000.0,
+            concessions_or_vulnerabilities="Chinese commodity demand concentration vs naval deterrence buildup costs.",
+            strategic_autonomy_score=0.77,
+            key_bilateral_postures={"USA": "AUKUS nuclear submarine & defense shield.", "India": "ECTA resource & Quad maritime alignment."}
+        ),
+        "South Korea": MemberCountryAudit(
+            country_name="South Korea",
+            public_domestic_narrative="Leverages K-Defense hardware exports, memory semiconductor dominance, and shipbuilding parity across G20.",
+            geopolitical_yield="Tier-1 high-tech manufacturing CapEx wins and defense export orderbooks.",
+            hard_cash_yield_usd=13_500_000_000.0,
+            concessions_or_vulnerabilities="Caught between US semiconductor export controls and Chinese intermediate-goods dependence.",
+            strategic_autonomy_score=0.73,
+            key_bilateral_postures={"USA": "Extended nuclear deterrence umbrella.", "China": "Sensitive supply-chain exposure."}
+        ),
+        "Indonesia": MemberCountryAudit(
+            country_name="Indonesia",
+            public_domestic_narrative="Executes bebas-aktif (independent-active) nickel down-streaming industrial policy across G20 and ASEAN.",
+            geopolitical_yield="Direct domestic EV battery smelting CapEx captured via raw ore export bans.",
+            hard_cash_yield_usd=10_500_000_000.0,
+            concessions_or_vulnerabilities="Chinese smelter capital concentration vs Western IRA mineral traceability rules.",
+            strategic_autonomy_score=0.81,
+            key_bilateral_postures={"China": "Nickel processing CapEx inflows.", "USA": "Limited FTA critical-mineral push."}
+        ),
+        "Mexico": MemberCountryAudit(
+            country_name="Mexico",
+            public_domestic_narrative="Monetizes North American near-shoring manufacturing boom under USMCA while hedging sovereign energy rules.",
+            geopolitical_yield="Sustained FDI inflows into northern automotive/electronics corridors.",
+            hard_cash_yield_usd=14_500_000_000.0,
+            concessions_or_vulnerabilities="US tariff/rules-of-origin renegotiation leverage and cartels/grid capacity bottlenecks.",
+            strategic_autonomy_score=0.67,
+            key_bilateral_postures={"USA": "Paramount near-shoring trade dependence.", "China": "Transit tariff scrutiny."}
+        ),
+        "Argentina": MemberCountryAudit(
+            country_name="Argentina",
+            public_domestic_narrative="Promotes radical fiscal stabilization, RIGI lithium/shale deregulation, and Western-anchored capital re-entry.",
+            geopolitical_yield="Committed mining and Vaca Muerta energy export liberalization frameworks.",
+            hard_cash_yield_usd=5_000_000_000.0,
+            concessions_or_vulnerabilities="IMF debt overhang, FX reserve fragility, and PBOC currency swap rollover pressure.",
+            strategic_autonomy_score=0.61,
+            key_bilateral_postures={"USA": "Strategic Western pivot & IMF support.", "China": "Pragmatic swap line retention."}
+        ),
+        "Turkey": MemberCountryAudit(
+            country_name="Turkey",
+            public_domestic_narrative="Operates transactional Black Sea-Middle East corridor brokerage balancing NATO defense ties with Eurasian trade.",
+            geopolitical_yield="Defense drone exports, energy transit hub fees, and diplomatic mediation leverage.",
+            hard_cash_yield_usd=7_000_000_000.0,
+            concessions_or_vulnerabilities="Chronic inflation, lira fragility, and US F-35/sanction friction.",
+            strategic_autonomy_score=0.79,
+            key_bilateral_postures={"NATO/US": "Transactional alliance bargaining.", "Russia": "Energy/grain transit arbitrage."}
+        ),
+        "European Union": MemberCountryAudit(
+            country_name="European Union",
+            public_domestic_narrative="Advocates Carbon Border Adjustment (CBAM), regulatory AI/DMA standards, and de-risked green trade pacts.",
+            geopolitical_yield="Regulatory Brussels-effect leverage over market access and development banking pledges.",
+            hard_cash_yield_usd=19_000_000_000.0,
+            concessions_or_vulnerabilities="Energy cost competitiveness gap vs US/China and internal fiscal/defense fragmentation.",
+            strategic_autonomy_score=0.74,
+            key_bilateral_postures={"USA": "Trade subsidy friction vs Ukraine security unity.", "India": "Trade, CBAM & DPI standards negotiation."}
+        ),
+        "African Union": MemberCountryAudit(
+            country_name="African Union",
+            public_domestic_narrative="Uses permanent G20 seat to demand concessional MDB reform, critical-mineral value retention, and debt-service suspension.",
+            geopolitical_yield="Institutional agenda-setting parity at G20 sovereign debt and climate finance tables.",
+            hard_cash_yield_usd=8_000_000_000.0,
+            concessions_or_vulnerabilities="Acute Eurobond rollover stress and infrastructure dependency on Chinese/Gulf creditors.",
+            strategic_autonomy_score=0.73,
+            key_bilateral_postures={"India": "G20 inclusion champion & Voice of Global South.", "China": "FOCAC infrastructure creditor parity."}
         )
     }
 
@@ -4036,11 +4720,17 @@ class SummitSynthesizer:
             for country in target_countries:
                 c_norm = country.strip().lower()
                 matched = None
+                # Exact key match first so 'Saudi Arabia' / 'UAE' never collide with merged templates
                 for key, template in cls.COUNTRY_AUDIT_TEMPLATES.items():
-                    k_lower = key.lower()
-                    if k_lower == c_norm or k_lower.startswith(c_norm) or c_norm in k_lower:
+                    if key.lower() == c_norm:
                         matched = _dynamic_augment(template, country)
                         break
+                if matched is None:
+                    for key, template in cls.COUNTRY_AUDIT_TEMPLATES.items():
+                        k_lower = key.lower()
+                        if k_lower.startswith(c_norm) or c_norm in k_lower:
+                            matched = _dynamic_augment(template, country)
+                            break
                 if matched and all(l.country_name != matched.country_name for l in ledgers):
                     ledgers.append(matched)
                 elif not matched:
@@ -4055,6 +4745,17 @@ class SummitSynthesizer:
                     ))
             if ledgers:
                 return ledgers
+
+        if "g20" in (summit_name or "").lower() or "g-20" in (summit_name or "").lower():
+            return [
+                _dynamic_augment(cls.COUNTRY_AUDIT_TEMPLATES[k], k)
+                for k in (
+                    "India", "USA", "China", "Germany", "Japan", "United Kingdom",
+                    "France", "Italy", "Canada", "Russia", "Brazil", "Australia",
+                    "South Korea", "South Africa", "Saudi Arabia", "Indonesia",
+                    "Mexico", "Argentina", "Turkey", "European Union", "African Union"
+                )
+            ]
 
         # Default 8 core BRICS member country audits
         return [
@@ -4178,6 +4879,11 @@ class SummitSynthesizer:
         # Stage B: Pre-Synthesis Fact Verification Gate (non-blocking)
         verification_notes: List[str] = []
         verification_penalty: float = 0.0
+        fv_false = False
+        fv_misleading = False
+        fv_unverifiable = False
+        fv_verified = False
+        is_verification_claim_query = False
         if verify_claims:
             try:
                 from ..verification.engine import FactVerificationEngine
@@ -4186,31 +4892,60 @@ class SummitSynthesizer:
                 texts_to_verify: List[str] = []
                 meta_dict = getattr(summit, "metadata", None) or {}
                 for _cand in (
+                    meta_dict.get("raw_prompt") if isinstance(meta_dict, dict) else None,
                     getattr(summit, "communique_text", None),
                     meta_dict.get("communique_text") if isinstance(meta_dict, dict) else None,
+                    getattr(summit, "description", None),
                     getattr(summit, "title", None),
+                    getattr(summit, "summit_name", None),
                 ):
                     _s_txt = str(_cand or "").strip()
-                    if len(_s_txt) >= 20 and _s_txt not in texts_to_verify:
+                    if len(_s_txt) >= 12 and _s_txt not in texts_to_verify:
                         texts_to_verify.append(_s_txt)
                 for _c in (claims or []):
                     _c_txt = str(getattr(_c, "asserted_fact", getattr(_c, "assertion", "")) or "").strip()
-                    if len(_c_txt) >= 15 and _c_txt not in texts_to_verify:
+                    if len(_c_txt) >= 12 and _c_txt not in texts_to_verify:
                         texts_to_verify.append(_c_txt)
-                if texts_to_verify:
-                    fv_rep = _fv.verify_text(" ".join(texts_to_verify[:12]))
-                    flagged_cnt = int(getattr(fv_rep, "false_claims_count", 0)) + int(
-                        getattr(fv_rep, "misleading_claims_count", 0)
+                joined_v_text = " ".join(texts_to_verify[:12])
+                q_v_low = joined_v_text.lower()
+                is_verification_claim_query = any(
+                    re.search(pat, q_v_low)
+                    for pat in (
+                        r"\bis it true\b", r"\bis it (?:a|an)\s+[a-z\s]{2,25}(?:attack|strike|war|hoax|fake|real|true)\b",
+                        r"\bfact[\s-]?check\b", r"\bverify\s+(?:if|whether)\b",
+                        r"\bviral\b", r"\bhoax\b", r"\brumou?r\b", r"\bdeepfake\b",
+                        r"\bfake news\b", r"\balleged(?:ly)?\b", r"\btouch(?:ed)?\b.*\bfeet\b",
+                        r"\bdid\b.*\breally\b", r"\bwithout\s+(?:volume|page)?\s*citation\b",
+                        r"\bcollected works\b.*\bquote\b"
                     )
+                )
+                if texts_to_verify:
+                    fv_rep = _fv.verify_text(joined_v_text)
+                    false_cnt = int(getattr(fv_rep, "false_claims_count", 0))
+                    misleading_cnt = int(getattr(fv_rep, "misleading_claims_count", 0))
+                    unverifiable_cnt = int(getattr(fv_rep, "unverifiable_claims_count", 0))
+                    verified_cnt = int(getattr(fv_rep, "verified_claims_count", 0))
+                    flagged_cnt = false_cnt + misleading_cnt
                     total_analyzed = int(getattr(fv_rep, "total_claims_analyzed", len(getattr(fv_rep, "claim_results", []))))
+                    verdict_str = getattr(getattr(fv_rep, "overall_verdict", None), "value", "UNKNOWN")
                     verification_notes.append(
                         f"[VERIFICATION_GATE] Audited {total_analyzed} atomic claim(s); "
-                        f"flagged {flagged_cnt} anomaly/contradiction(s)."
+                        f"verdict={verdict_str}; flagged {flagged_cnt} anomaly/contradiction(s); "
+                        f"unverifiable={unverifiable_cnt}."
                     )
-                    if flagged_cnt > 0:
-                        verification_penalty = min(0.10, flagged_cnt * 0.05)
-            except Exception:
-                pass
+                    if false_cnt > 0:
+                        fv_false = True
+                        verification_penalty = min(0.75, 0.45 + 0.15 * false_cnt)
+                    elif misleading_cnt > 0:
+                        fv_misleading = True
+                        verification_penalty = min(0.55, 0.30 + 0.10 * misleading_cnt)
+                    elif unverifiable_cnt > 0 and verified_cnt == 0 and is_verification_claim_query:
+                        fv_unverifiable = True
+                        verification_penalty = 0.45
+                    elif flagged_cnt == 0 and (verified_cnt > 0 or verdict_str in ("VERIFIED", "MOSTLY_ACCURATE")):
+                        fv_verified = True
+            except Exception as exc:
+                logger.warning("Pre-synthesis verification gate error (non-blocking): %s", exc)
 
         # Run all registered lenses with evidence claims if supported
         import inspect
@@ -4336,6 +5071,15 @@ class SummitSynthesizer:
 
         # Tier 5: Civilizational & Geopolitical Synthesis
         event_type_val = str(getattr(summit, "event_type", "SUMMIT")).upper()
+        geo_disambiguated = any(
+            bool((getattr(l, "hard_metrics", None) or {}).get("geological_non_conflict_disambiguated"))
+            for l in lens_evals
+        )
+        if geo_disambiguated:
+            verification_notes.append(
+                "[NATURAL_HAZARD_DISAMBIGUATION] GeopoliticalLens suppressed conflict attribution after detecting "
+                "non-kinetic geological/biological phenomena (hematite/iron-oxide runoff or algal bloom)."
+            )
 
         # Execute Analysis of Competing Hypotheses (ACH) before declaring strategic inner meaning
         from .competing_hypotheses import IncidentReasoningEngine
@@ -4343,7 +5087,14 @@ class SummitSynthesizer:
         ach_report = IncidentReasoningEngine.evaluate_incident(
             incident_title=incident_title,
             claims=claims,
-            context={"event_type": event_type_val}
+            context={
+                "event_type": event_type_val,
+                "verification_false": fv_false,
+                "verification_misleading": fv_misleading,
+                "verification_unverifiable": fv_unverifiable,
+                "is_verification_claim_query": is_verification_claim_query,
+                "geological_disambiguated": geo_disambiguated,
+            }
         )
         if "BORDER_MILITARY" in event_type_val:
             civilizational_inner_meaning = {
@@ -4434,25 +5185,75 @@ class SummitSynthesizer:
                 )
             }
         else:
-            civilizational_inner_meaning = {
-                "civilizational_core": (
-                    "BRICS is not an integrated alliance like NATO or a trade union like the EU; it is an "
-                    "Anti-Cartel Sovereign Alignment. Its member civilization-states (Bharat, China, Russia, "
-                    "Persia, Arab world) share no common domestic political ideology. They are united solely "
-                    "by an existential determination to dismantle unilateral Western extraterritorial coercion."
-                ),
-                "sanatan_dharmic_statecraft": (
-                    "For Bharat (India), participation is the master operationalization of Kautilya's Raja Mandala "
-                    "and Rajdharma. By anchoring BRICS from within, India prevents China from establishing a "
-                    "hegemonic 'Tianxia' tributary sphere across Eurasia, while simultaneously ensuring affordable energy "
-                    "and food security (Yogakshema) for 1.4 billion citizens without entering into hostile confrontation with the West."
-                ),
-                "strategic_endgame": (
-                    "The 21st century will not be American, nor will it be Chinese. It will be polycentric. "
-                    "BRICS provides the diplomatic and transaction scaffolding for that polycentric transition, "
-                    "even as its members fiercely compete within the architecture itself."
-                )
-            }
+            _title_low = str(incident_title or "").lower()
+            if fv_false or fv_unverifiable or fv_misleading:
+                civilizational_inner_meaning = {
+                    "civilizational_core": (
+                        f"[EPISTEMIC VERIFICATION AUDIT — {incident_title}] Primary evidentiary triangulation classified "
+                        "the queried assertion as uncorroborated or contradicted by Tier-1 records. Epistemic discipline "
+                        "prohibits projecting grand geopolitical or civilizational doctrine onto unverified viral claims."
+                    ),
+                    "sanatan_dharmic_statecraft": (
+                        "Pramana-Vijnana (Nyaya / Kautilya Sabda-Pramana) mandates verified Pratyaksha (direct empirical "
+                        "record) and Apta-Vakya (authentic primary provenance) before statecraft action or attribution."
+                    ),
+                    "strategic_endgame": (
+                        "Quarantine uncorroborated viral narratives pending authenticated primary-source video hashes, "
+                        "official diplomatic protocol logs, and independent archival corroboration."
+                    ),
+                }
+            elif "g20" in _title_low or "g-20" in _title_low:
+                civilizational_inner_meaning = {
+                    "civilizational_core": (
+                        "The G20 is the premier systemic clearinghouse linking G7 capital-standard setters with BRICS+/Global "
+                        "South demographic and industrial growth engines. Consensus reflects structured bargaining over MDB "
+                        "reform, DPI rails, critical-mineral corridors (IMEC), and sovereign debt workouts."
+                    ),
+                    "sanatan_dharmic_statecraft": (
+                        "For Bharat, G20 presidency continuity institutionalizes 'Vishwa-Bandhu' (bridge-power) statecraft: "
+                        "anchoring the Global South (African Union inclusion, DPI public goods) while maintaining strategic "
+                        "industrial and security interoperability with G7/Quad economies."
+                    ),
+                    "strategic_endgame": (
+                        "G20 durability hinges not on lofty communique adjectives, but on bankable debt restructuring, "
+                        "resilient cross-border payment rails, and diversified critical-mineral supply chains."
+                    ),
+                }
+            elif any(b in _title_low for b in ("quad", "g7", "g-7", "sco", "asean", "bimstec")):
+                civilizational_inner_meaning = {
+                    "civilizational_core": (
+                        f"[{incident_title}] Represents targeted minilateral coordination where convergent members trade "
+                        "specialized security, maritime, or technology guarantees without ceding full sovereign policy autonomy."
+                    ),
+                    "sanatan_dharmic_statecraft": (
+                        "Operationalizes Kautilya's Mitra-Mandala equilibrium: selective issue-based coalitions aligned to "
+                        "preserve strategic room-for-maneuver (Swatantrata) across competing Eurasian and Indo-Pacific poles."
+                    ),
+                    "strategic_endgame": (
+                        "Issue-specific minilaterals outlast broad ideological blocs wherever binding technological co-development "
+                        "and maritime deterrence standards align member incentives."
+                    ),
+                }
+            else:
+                civilizational_inner_meaning = {
+                    "civilizational_core": (
+                        "BRICS is not an integrated alliance like NATO or a trade union like the EU; it is an "
+                        "Anti-Cartel Sovereign Alignment. Its member civilization-states (Bharat, China, Russia, "
+                        "Persia, Arab world) share no common domestic political ideology. They are united solely "
+                        "by an existential determination to dismantle unilateral Western extraterritorial coercion."
+                    ),
+                    "sanatan_dharmic_statecraft": (
+                        "For Bharat (India), participation is the master operationalization of Kautilya's Raja Mandala "
+                        "and Rajdharma. By anchoring BRICS from within, India prevents China from establishing a "
+                        "hegemonic 'Tianxia' tributary sphere across Eurasia, while simultaneously ensuring affordable energy "
+                        "and food security (Yogakshema) for 1.4 billion citizens without entering into hostile confrontation with the West."
+                    ),
+                    "strategic_endgame": (
+                        "The 21st century will not be American, nor will it be Chinese. It will be polycentric. "
+                        "BRICS provides the diplomatic and transaction scaffolding for that polycentric transition, "
+                        "even as its members fiercely compete within the architecture itself."
+                    ),
+                }
 
         # Epistemic Truth Guard: Condition Tier 5 Civilizational Synthesis on ACH Outcome
         if ach_report and ach_report.epistemic_warning:
@@ -4466,23 +5267,42 @@ class SummitSynthesizer:
             _d_pipe = DharmikStatecraftPipeline()
             _target_ent = target_countries[0] if (target_countries and len(target_countries) > 0) else "Multilateral Adversary / Dollar Hegemon"
             _d_meta = getattr(summit, "metadata", {}) or {}
+            _nar_ctx = getattr(summit, "communique_text", getattr(summit, "description", ""))
+            _nar_low = f"{incident_title} {_nar_ctx}".lower()
+            _is_kinetic_context = (
+                not geo_disambiguated
+                and not is_verification_claim_query
+                and (
+                    "BORDER_MILITARY" in event_type_val
+                    or "CRISIS" in event_type_val
+                    or "WAR" in event_type_val
+                    or any(k in _nar_low for k in ("war", "invasion", "missile", "strike", "kinetic", "hostile siege", "armed clash", "retaliat"))
+                )
+            )
+            _suppressed_escalation = fv_unverifiable or fv_false or fv_misleading or (geo_disambiguated and not _is_kinetic_context)
+            _default_exhausted = 0.05 if _suppressed_escalation else (0.85 if _is_kinetic_context else 0.15)
+            _default_hostility = 0.05 if _suppressed_escalation else (0.80 if _is_kinetic_context else 0.15)
+            _default_resolve = 0.20 if _suppressed_escalation else (0.85 if _is_kinetic_context else 0.45)
+            _default_moha = 0.45 if _suppressed_escalation else (0.15 if _is_kinetic_context else 0.40)
             _d_dossier = DharmikStatecraftDossier(
                 dossier_id=f"dh_{getattr(summit, 'summit_id', getattr(summit, 'event_id', 'event_001'))}",
                 title=getattr(summit, "title", getattr(summit, "name", "Multilateral Summit")),
                 target_nation_or_entity=_target_ent,
-                narrative_context=getattr(summit, "communique_text", getattr(summit, "description", "")),
+                narrative_context=_nar_ctx or "",
                 swami_leadership_clarity=_d_meta.get("swami_leadership_clarity", 0.88),
                 kosha_treasury_depth=_d_meta.get("kosha_treasury_depth", 0.85),
                 danda_military_deterrence=_d_meta.get("danda_military_deterrence", 0.85),
-                peace_initiatives_exhausted_ratio=_d_meta.get("peace_initiatives_exhausted_ratio", 0.85),
-                sentimental_hesitation_moha=_d_meta.get("sentimental_hesitation_moha", 0.15),
+                peace_initiatives_exhausted_ratio=_d_meta.get("peace_initiatives_exhausted_ratio", _default_exhausted),
+                adversary_existential_hostility=_d_meta.get("adversary_existential_hostility", _default_hostility),
+                dharmic_svadharma_resolve=_d_meta.get("dharmic_svadharma_resolve", _default_resolve),
+                sentimental_hesitation_moha=_d_meta.get("sentimental_hesitation_moha", _default_moha),
             )
             _d_eval = _d_pipe.evaluate_scenario(_d_dossier)
             civilizational_inner_meaning["dharmik_operational_directive"] = _d_eval.operational_directive
             civilizational_inner_meaning["rajadharma_authorization_tier"] = _d_eval.rajadharma_authorization_tier
             civilizational_inner_meaning["optimal_sadgunya_policy"] = _d_eval.optimal_sadgunya_policy
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning("Dharmik Statecraft tri-pillar integration skipped: %s", exc)
 
         # Epistemic Arbitration Log
         arbitration_log = [
@@ -4497,8 +5317,8 @@ class SummitSynthesizer:
                 arbitration_log.append(
                     f"[AUTONOMOUS_LEARNER] Quarantined {_learn_res.get('quarantined_count', 0)} candidate claim(s) safely."
                 )
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("Autonomous learner quarantine hook skipped: %s", exc)
         if ach_report:
             arbitration_log.append(
                 f"[ACH_ARBITRATION] Causal hypothesis '{ach_report.dominant_hypothesis_label}' selected with {ach_report.dominant_probability:.1%} probability."
@@ -4882,7 +5702,7 @@ class SummitSynthesizer:
             arbitration_log=arbitration_log
         )
         if verification_penalty > 0:
-            contradiction_penalty = min(0.20, contradiction_penalty + verification_penalty)
+            contradiction_penalty = min(0.80, contradiction_penalty + verification_penalty)
 
         # Epistemic Tier-Weighted Confidence Calculation with Dynamic Bayesian Calibration
         tier_weights = {
@@ -4896,7 +5716,8 @@ class SummitSynthesizer:
         try:
             from ..storage.event_store import EventStore
             rel_map = EventStore().get_lens_reliability_multipliers()
-        except Exception:
+        except Exception as exc:
+            logger.debug("EventStore reliability multiplier lookup unavailable: %s", exc)
             rel_map = {}
 
         weighted_conf_sum = sum(
@@ -4909,6 +5730,18 @@ class SummitSynthesizer:
         )
         raw_conf = weighted_conf_sum / max(total_tier_weight, 1e-6)
         overall_confidence = max(0.10, round(raw_conf - contradiction_penalty, 2))
+        if fv_false:
+            overall_confidence = min(overall_confidence, 0.25)
+            arbitration_log.append("[EPISTEMIC_DOWNGRADE] Primary verification detected FALSE claim(s); overall confidence capped <= 0.25.")
+        elif fv_unverifiable:
+            overall_confidence = min(overall_confidence, 0.35)
+            arbitration_log.append("[EPISTEMIC_DOWNGRADE] Assertion lacks Tier-1 primary corroboration (UNVERIFIABLE); overall confidence capped <= 0.35.")
+        elif fv_misleading:
+            overall_confidence = min(overall_confidence, 0.45)
+            arbitration_log.append("[EPISTEMIC_DOWNGRADE] Primary verification flagged MISLEADING/MISSING CONTEXT; overall confidence capped <= 0.45.")
+        elif geo_disambiguated and is_verification_claim_query:
+            overall_confidence = min(overall_confidence, 0.35)
+            arbitration_log.append("[EPISTEMIC_DOWNGRADE] Natural-hazard/geological disambiguator blocked uncorroborated kinetic attribution; overall confidence capped <= 0.35.")
 
         # Record longitudinal diagnostic encounter in EventStore if available
         enc_id = None
@@ -4933,8 +5766,8 @@ class SummitSynthesizer:
                 session_id=getattr(summit, "event_id", "summit_synthesis")
             )
             arbitration_log.append(f"[LONGITUDINAL_ENCOUNTER] Registered diagnostic encounter {enc_id} in EventStore.")
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Longitudinal encounter registration skipped: %s", exc)
 
         # Phase 111: Dynamic Causal Graph Shock Propagation Hook
         causal_shocks: Dict[str, Any] = {}
@@ -4981,6 +5814,42 @@ class SummitSynthesizer:
         except Exception:
             causal_shocks = {}
 
+        # Chanakya Nīti Operational Optics Matrix (Upadhā-Parīkṣā, Mantra-Gupti, 7-Upāya & Āsana/Dhairya)
+        chanakya_optics_res: Dict[str, Any] = {}
+        try:
+            from .chanakya_optics import ChanakyaOpticsEvaluator
+            _co_hm: Dict[str, Any] = {}
+            for _ev_obj in (civ_eval, hybrid_eval, propaganda_eval, lawfare_eval, cash_eval, kinesic_eval):
+                if _ev_obj and isinstance(getattr(_ev_obj, "hard_metrics", None), dict):
+                    _co_hm.update(_ev_obj.hard_metrics)
+            _co_text = (
+                f"{getattr(summit, 'title', '')} "
+                f"{getattr(summit, 'summit_name', '')} "
+                f"{getattr(summit, 'communique_text', getattr(summit, 'description', ''))}"
+            ).strip()
+            if claims:
+                _co_text += " " + " ".join(
+                    str(getattr(c, "asserted_fact", getattr(c, "assertion", ""))) for c in claims
+                )
+            chanakya_optics_res = ChanakyaOpticsEvaluator.evaluate(
+                narrative_context=_co_text,
+                strategic_resilience_matrix=strategic_resilience_matrix,
+                hard_metrics=_co_hm,
+                explicit_metadata=getattr(summit, "metadata", None) or {},
+                claims_count=len(claims) if claims else 0,
+                is_fixture_mode=bool(fixture_mode),
+                negative_space_count=len(negative_space_synopsis) if negative_space_synopsis else 0,
+                overall_confidence=overall_confidence,
+            )
+            civilizational_inner_meaning["chanakya_optics"] = chanakya_optics_res["optics_summary"]
+            arbitration_log.append(
+                f"[CHANAKYA_OPTICS] Primary Upaya={chanakya_optics_res['primary_upaya']}/{chanakya_optics_res['secondary_upaya']} "
+                f"({chanakya_optics_res['asana_dhairya_stance']}) | Upadha Integrity={chanakya_optics_res['upadha_integrity_score']:.2f} "
+                f"| Mantra-Gupti={chanakya_optics_res['mantra_gupti_index']:.2f} | Filter={chanakya_optics_res['mitra_amitra_filter']}"
+            )
+        except Exception:
+            chanakya_optics_res = {}
+
         # Phase 111: Layman Intuitive Synthesis Layer
         layman_summary = LaymanSynthesizer.generate_intuitive_summary(
             event_name=getattr(summit, "summit_name", getattr(summit, "title", "Strategic Event")),
@@ -4998,6 +5867,7 @@ class SummitSynthesizer:
             kinesic_forensics=kinesic_observations,
             hard_money_audit=hard_money_audit,
             civilizational_synthesis=civilizational_inner_meaning,
+            chanakya_optics=chanakya_optics_res,
             strategic_resilience_matrix=strategic_resilience_matrix,
             ach_evaluation=ach_report.to_dict() if ach_report else None,
             overall_confidence_score=overall_confidence,
@@ -5588,96 +6458,102 @@ class SatyamevaSuchakaPipeline:
         # 5. Multi-Domain Council Perspectives
         council = {
             "Ajit_Doval": (
-                f"Provenance Audit ({hypotheses['FOREIGN_INTELLIGENCE_HYBRID_SABOTAGE']*100:.1f}% Sabotage Prob): Exfiltration score {s_efs:.2f}. "
+                f"Provenance Audit ({d.target_entity}, {hypotheses['FOREIGN_INTELLIGENCE_HYBRID_SABOTAGE']*100:.1f}% Sabotage Prob): Exfiltration score {s_efs:.2f}. "
                 f"Ensure whistleblower physical security if genuine; neutralize foreign embassy conduits if cultivated."
             ),
             "Dr_S_Jaishankar": (
-                f"Multilateral Lawfare Filter ({hypotheses['COORDINATED_OFFSHORE_BEAR_RAID']*100:.1f}% Bear-Raid): Timing correlation {s_atc:.2f}. "
+                f"Multilateral Lawfare Filter ({d.target_entity}, {hypotheses['COORDINATED_OFFSHORE_BEAR_RAID']*100:.1f}% Bear-Raid): Timing correlation {s_atc:.2f}. "
                 f"Decouple sovereign reputation from Western rating attacks and media amplification."
             ),
             "Dr_Ankit_Shah": (
-                f"Balance Sheet Forensics: Bear-raid put spike {s_brd:.2f}, Debt covenant contagion {s_odc:.2f}, TBML mismatch {s_tbl:.2f}. "
+                f"Balance Sheet Forensics ({d.target_entity}): Bear-raid put spike {s_brd:.2f}, Debt covenant contagion {s_odc:.2f}, TBML mismatch {s_tbl:.2f}. "
                 f"Monitor Eurodollar repo margins and bank LC lines to prevent forced asset fire-sales."
             ),
             "Sanjeev_Sanyal": (
-                f"Complex Adaptive CapEx Impact: Systemic CapEx multiplier score {s_sci:.2f}. "
+                f"Complex Adaptive CapEx Impact ({d.target_entity}): Systemic CapEx multiplier score {s_sci:.2f}. "
                 f"Prevent factory shutdowns; pursue curative receivership over enterprise destruction."
             ),
             "J_Sai_Deepak": (
-                f"Bharatiya Jurisprudence: BSA 2023 Sec 61-63 score {s_dpa:.2f}, Perjury liability risk {s_prr:.2f}. "
+                f"Bharatiya Jurisprudence ({d.target_entity}): BSA 2023 Sec 61-63 score {s_dpa:.2f}, Perjury liability risk {s_prr:.2f}. "
                 f"Enforce retributive liability against bad-faith slander while upholding constitutional duty."
             ),
             "Dr_Anand_Ranganathan": (
-                f"Scientific Empiricism: Public interest score {s_spi:.2f}, SCADA tamper {s_dst:.2f}. "
+                f"Scientific Empiricism ({d.target_entity}): Public interest score {s_spi:.2f}, SCADA tamper {s_dst:.2f}. "
                 f"Zero tolerance for physical adulteration or cover-ups; demand raw mass-spectrometry and microcode hashes."
             ),
             "PM_Narendra_Modi": (
-                f"Atmanirbharta & Yogakshema: Composite sovereign authenticity {composite_idx:.2f}. "
+                f"Atmanirbharta & Yogakshema ({d.target_entity}): Composite sovereign authenticity {composite_idx:.2f}. "
                 f"Protect public welfare ruthlessly without permitting foreign hybrid sabotage to derail national growth."
             ),
             # Expanded Sovereign Epistemic Profiles
             "Dr_Sudhanshu_Trivedi": (
-                f"Historical & Scriptural Epistemology: Neutralize semantic distortion. "
-                f"Verify primary textual/historical evidence and prevent foreign ideological colonization of domestic discourse."
+                f"Historical & Scriptural Epistemology ({d.target_entity}): Authenticity {composite_idx:.2f} (Primary BSA {s_dpa:.2f}). "
+                f"Neutralize semantic distortion via primary archival verification."
             ),
             "Pushpendra_Kulshrestha": (
-                f"Media Syndicate & Grassroots Vigilance: Exfiltration score {s_efs:.2f}. "
+                f"Media Syndicate & Grassroots Vigilance ({d.target_entity}): Exfiltration score {s_efs:.2f}. "
                 f"Deconstruct foreign-funded media echo-chambers and expose fifth-column narrative warfare targeting national stability."
             ),
             "Dr_Syed_Rizwan_Ahmed": (
-                f"Forensic Courtroom Cross-Examination: Perjury liability risk {s_prr:.2f}, BSA score {s_dpa:.2f}. "
+                f"Forensic Courtroom Cross-Examination ({d.target_entity}): Perjury liability risk {s_prr:.2f}, BSA score {s_dpa:.2f}. "
                 f"Enforce strict chain of custody and initiate BNS criminal perjury proceedings against motivated extortionists."
             ),
             "Neeraj_Atri": (
-                f"Primary Document & Archival Audit: Check primary customs/bank records against circular citation loops in NGO leaks."
+                f"Primary Document & Archival Audit ({d.target_entity}): Documentary provenance {s_dpa:.2f}, authenticity {composite_idx:.2f}. "
+                f"Cross-check primary customs/bank records against circular citation loops in NGO leaks."
             ),
             "Sadhguru_Jaggi_Vasudev": (
-                f"Ecological Vitality & Conscious Statecraft: Sacrality score {s_chs:.2f}. "
+                f"Ecological Vitality & Conscious Statecraft ({d.target_entity}): Sacrality score {s_chs:.2f}, Public Interest {s_spi:.2f}. "
                 f"Safeguard fertile soil, river systems, and temple autonomy while maintaining non-ideological infrastructure growth."
             ),
             "Dr_Kumar_Vishwas": (
-                f"Rashtriya Cultural Consciousness: Protect national morale and retail citizen confidence from manufactured panic."
+                f"Rashtriya Cultural Consciousness ({d.target_entity}): Authenticity {composite_idx:.2f}, Leading ACH {leading_hypothesis}. "
+                f"Protect national morale and retail citizen confidence from manufactured panic."
             ),
             "Srijan_Pal_Singh": (
-                f"Deep Tech & Kalam Mission-Mode Execution: SCADA tamper score {s_dst:.2f}. "
+                f"Deep Tech & Kalam Mission-Mode Execution ({d.target_entity}): SCADA tamper score {s_dst:.2f}. "
                 f"Air-gap critical ports and defense microcode; maintain technological self-reliance."
             ),
             "Dr_B_R_Ambedkar": (
-                f"Constitutional Morality & Institutional Antifragility: Enforce statutory regulatory oversight (SEBI/CAG/ED) "
-                f"to prevent both corporate cartel monopoly and foreign institutional coercion."
+                f"Constitutional Morality & Institutional Antifragility ({d.target_entity}): Statutory vigilance {s_vsr:.2f}, CapEx {s_sci:.2f}. "
+                f"Enforce statutory regulatory oversight (SEBI/CAG/ED) to prevent both corporate cartel monopoly and foreign coercion."
             ),
-            # Classical Dharmic & Vedic Statecraft Archetypes
             "Acharya_Chanakya_Kautilya": (
-                f"Arthashastra Statecraft: Ubhaya-vetana double-agent audit. Secure the Kosha (treasury) against bear-raids ({s_brd:.2f}) "
+                f"Arthashastra Statecraft ({d.target_entity}): Ubhaya-vetana double-agent audit. Secure the Kosha against bear-raids ({s_brd:.2f}) "
                 f"and strike asymmetric foreign adversaries using Sandhi-Vigraha equilibrium."
             ),
             "Sri_Krishna_Rajadharma": (
-                f"Rajadharma & Strategic Equilibrium: Overcome cognitive paralysis. Distinguish between genuine righteous reform "
-                f"and adharmic economic warfare disguised as virtue."
+                f"Rajadharma & Strategic Equilibrium ({d.target_entity}): Perjury risk {s_prr:.2f}, Public interest {s_spi:.2f}. "
+                f"Distinguish genuine reform from adharmic economic warfare disguised as virtue."
             ),
             "Vedic_Rishi_Pramana": (
-                f"Pramana Epistemology: Triangulate Pratyaksha (direct invoice/bank telemetry), Anumana (timing inference), "
-                f"and Shabda (verified cryptography) to dissolve narrative Maya."
+                f"Pramana Epistemology ({d.target_entity}): Authenticity {composite_idx:.2f}, Documentary proof {s_dpa:.2f}. "
+                f"Triangulate Pratyaksha (direct bank/customs telemetry), Anumana, and Shabda to dissolve narrative Maya."
             ),
             "Maryada_Purushottam_Sri_Ram": (
-                f"Ram Rajya Governance Ethics: Maintain total administrative transparency and Praja-Anuraga (citizen trust). "
-                f"Zero compromise on public safety and moral integrity."
+                f"Ram Rajya Governance Ethics ({d.target_entity}): Public interest {s_spi:.2f}, Vigilance {s_vsr:.2f}. "
+                f"Maintain total administrative transparency and Praja-Anuraga with zero compromise on citizen trust."
             ),
             "Dr_Meenakshi_Jain": (
-                f"Epigraphic & Primary Evidence Audit: Sacrality score {s_chs:.2f}. "
-                f"Reconcile land revenue records, temple inscriptions, and colonial survey discrepancies to establish irrefutable historical title."
+                f"Epigraphic & Primary Evidence Audit ({d.target_entity}): Sacrality score {s_chs:.2f}, Documentary {s_dpa:.2f}. "
+                f"Reconcile primary archives, temple inscriptions, and survey records to establish irrefutable title."
             ),
             "Ami_Ganatra": (
-                f"Canonical Textual & Epic Fidelity: Audit claims against original Sanskrit recensions to eliminate "
-                f"manipulative interpolations and preserve civilizational legal integrity."
+                f"Canonical Textual & Epic Fidelity ({d.target_entity}): Composite index {composite_idx:.2f} (Omission density {s_son:.2f}). "
+                f"Audit assertions against original primary recensions to eliminate manipulative interpolations."
             ),
             "Major_Gaurav_Arya": (
-                f"Tactical Hybrid Threat & Border Forensics: Exfiltration score {s_efs:.2f}, SCADA tamper {s_dst:.2f}. "
+                f"Tactical Hybrid Threat & Border Forensics ({d.target_entity}): Exfiltration score {s_efs:.2f}, SCADA tamper {s_dst:.2f}. "
                 f"Expose adversary proxy intelligence warfare and maintain offensive counter-measures along sensitive operational axes."
             ),
             "HM_Amit_Shah": (
-                f"Internal Security & Statutory Consolidation: Vigilance remedy {s_vsr:.2f}, Exfiltration risk {s_efs:.2f}, BSA Sec 61-63 {s_dpa:.2f}. "
+                f"Internal Security & Statutory Consolidation ({d.target_entity}): Vigilance remedy {s_vsr:.2f}, Exfiltration risk {s_efs:.2f}, BSA Sec 61-63 {s_dpa:.2f}. "
                 f"Invoke BNS/NIA/PMLA statutory enforcement against foreign destabilization conduits, narco-terror funding, and fifth-column lawfare."
+            ),
+            "Chanakya_Neeti_Strategist": (
+                f"Chanakya Neeti Operational Optics ({d.target_entity}): Retaliation OPSEC {s_rto:.2f}, Negative-Space Omission {s_son:.2f}, Exfiltration {s_efs:.2f}. "
+                f"Separate genuine Āptavarga disclosures from Bhayopadhā/Arthopadhā extortion traps; preserve Mantra-Gupti over counter-investigations "
+                f"while deploying Bheda against syndicated leaks."
             ),
         }
 

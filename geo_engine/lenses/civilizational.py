@@ -435,6 +435,23 @@ class CivilizationalLens:
             hard_metrics=metrics
         )
 
+    @staticmethod
+    def evaluate_chanakya_optics(
+        narrative_context: str = "",
+        strategic_resilience_matrix: Optional[Dict[str, Any]] = None,
+        hard_metrics: Optional[Dict[str, Any]] = None,
+        **kwargs: Any,
+    ) -> Dict[str, Any]:
+        """Project Chanakya Nīti operational optics (Upadhā, Mantra-Gupti, 7-Upāya) on civilizational/statecraft context."""
+        from ..arbitration.chanakya_optics import ChanakyaOpticsEvaluator
+
+        return ChanakyaOpticsEvaluator.evaluate(
+            narrative_context=narrative_context,
+            strategic_resilience_matrix=strategic_resilience_matrix,
+            hard_metrics=hard_metrics,
+            **kwargs,
+        )
+
 
 class CulturalGrayzoneSieve:
     """

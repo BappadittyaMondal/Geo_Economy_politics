@@ -1,12 +1,12 @@
 # BSKM: MASTER EPISTEMIC INDEX & ROUTING MATRIX
 > Central Navigational Compass for the 157+ Multi-Domain Video Intelligence Dossiers.
-> Total Indexed Dossiers: 210 | Domain Files: 6
+> Total Indexed Dossiers: 211 | Domain Files: 6
 
 ## 1. Domain Dossier Inventory
 
 | File | Domain Name | Sections Covered |
 | :--- | :--- | :--- |
-| [`01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md`](01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md) | Vedic & Sanatan Civilizational Epistemology, Shastras & Historiography | 37 sections |
+| [`01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md`](01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md) | Vedic & Sanatan Civilizational Epistemology, Shastras & Historiography | 38 sections |
 | [`02_INVISIBLE_CASH_FLOW_AND_GEO_ECONOMICS.md`](02_INVISIBLE_CASH_FLOW_AND_GEO_ECONOMICS.md) | Invisible Cash Flow, Shadow Banking, Bullion & Geo-Economic Realism | 55 sections |
 | [`03_GEOPOLITICAL_REALPOLITIK_AND_DEFENSE.md`](03_GEOPOLITICAL_REALPOLITIK_AND_DEFENSE.md) | Geopolitical Realpolitik, Border Defense, Multipolar Balance & ORBAT | 51 sections |
 | [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) | Hybrid Warfare, Deep State Subversion, Honeytraps & Mobocracy | 32 sections |
@@ -227,3 +227,4 @@
 | Section 207: Multi-Domain DNA/RNA Forensic Audit — Delimitation Parliamentary Realignment, Defense Procurement & `@coffeewithsumeetjain` Full-Channel (`5,999`-Item) Audit (`2026-12-02`) | `N/A` | [`06_COGNITIVE_WARFARE_AND_LAWFARE.md`](06_COGNITIVE_WARFARE_AND_LAWFARE.md) |
 | Section 208: Deep DNA/RNA Audit (`7gJtoo9zbfg`, `Q2pYZ10wkBY`, `me4GoH_XnA0`) + Mandatory `Section 207 Fl0kQMmeh0M` Transcript-Unlock Revision (`2026-12-03`) | `7gJtoo9zbfg` | [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) |
 | Section 209: Deep DNA/RNA Audit — Temple Decolonization, Rajya Sabha Scriptural Rhetoric, Pakistan PoJK/Sindh Fission, Rockefeller Monopolies & Abu Dhabi–Suez Corridors (`2026-12-03`) | `N/A` | [`01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md`](01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md) |
+| Section 210: Deep DNA/RNA Audit — Rajya Sabha 132nd Amendment & Delimitation Passage (177–65), PoK Clause 3(4), Tirupati–Madurai Temple Optics & Micro-Signal Audit (`2026-12-03 / 04`) | `N/A` | [`01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md`](01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md) |

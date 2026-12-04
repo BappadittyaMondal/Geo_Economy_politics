@@ -277,96 +277,102 @@ class SatyamevaSuchakaPipeline:
         # 5. Multi-Domain Council Perspectives
         council = {
             "Ajit_Doval": (
-                f"Provenance Audit ({hypotheses['FOREIGN_INTELLIGENCE_HYBRID_SABOTAGE']*100:.1f}% Sabotage Prob): Exfiltration score {s_efs:.2f}. "
+                f"Provenance Audit ({d.target_entity}, {hypotheses['FOREIGN_INTELLIGENCE_HYBRID_SABOTAGE']*100:.1f}% Sabotage Prob): Exfiltration score {s_efs:.2f}. "
                 f"Ensure whistleblower physical security if genuine; neutralize foreign embassy conduits if cultivated."
             ),
             "Dr_S_Jaishankar": (
-                f"Multilateral Lawfare Filter ({hypotheses['COORDINATED_OFFSHORE_BEAR_RAID']*100:.1f}% Bear-Raid): Timing correlation {s_atc:.2f}. "
+                f"Multilateral Lawfare Filter ({d.target_entity}, {hypotheses['COORDINATED_OFFSHORE_BEAR_RAID']*100:.1f}% Bear-Raid): Timing correlation {s_atc:.2f}. "
                 f"Decouple sovereign reputation from Western rating attacks and media amplification."
             ),
             "Dr_Ankit_Shah": (
-                f"Balance Sheet Forensics: Bear-raid put spike {s_brd:.2f}, Debt covenant contagion {s_odc:.2f}, TBML mismatch {s_tbl:.2f}. "
+                f"Balance Sheet Forensics ({d.target_entity}): Bear-raid put spike {s_brd:.2f}, Debt covenant contagion {s_odc:.2f}, TBML mismatch {s_tbl:.2f}. "
                 f"Monitor Eurodollar repo margins and bank LC lines to prevent forced asset fire-sales."
             ),
             "Sanjeev_Sanyal": (
-                f"Complex Adaptive CapEx Impact: Systemic CapEx multiplier score {s_sci:.2f}. "
+                f"Complex Adaptive CapEx Impact ({d.target_entity}): Systemic CapEx multiplier score {s_sci:.2f}. "
                 f"Prevent factory shutdowns; pursue curative receivership over enterprise destruction."
             ),
             "J_Sai_Deepak": (
-                f"Bharatiya Jurisprudence: BSA 2023 Sec 61-63 score {s_dpa:.2f}, Perjury liability risk {s_prr:.2f}. "
+                f"Bharatiya Jurisprudence ({d.target_entity}): BSA 2023 Sec 61-63 score {s_dpa:.2f}, Perjury liability risk {s_prr:.2f}. "
                 f"Enforce retributive liability against bad-faith slander while upholding constitutional duty."
             ),
             "Dr_Anand_Ranganathan": (
-                f"Scientific Empiricism: Public interest score {s_spi:.2f}, SCADA tamper {s_dst:.2f}. "
+                f"Scientific Empiricism ({d.target_entity}): Public interest score {s_spi:.2f}, SCADA tamper {s_dst:.2f}. "
                 f"Zero tolerance for physical adulteration or cover-ups; demand raw mass-spectrometry and microcode hashes."
             ),
             "PM_Narendra_Modi": (
-                f"Atmanirbharta & Yogakshema: Composite sovereign authenticity {composite_idx:.2f}. "
+                f"Atmanirbharta & Yogakshema ({d.target_entity}): Composite sovereign authenticity {composite_idx:.2f}. "
                 f"Protect public welfare ruthlessly without permitting foreign hybrid sabotage to derail national growth."
             ),
             # Expanded Sovereign Epistemic Profiles
             "Dr_Sudhanshu_Trivedi": (
-                f"Historical & Scriptural Epistemology: Neutralize semantic distortion. "
-                f"Verify primary textual/historical evidence and prevent foreign ideological colonization of domestic discourse."
+                f"Historical & Scriptural Epistemology ({d.target_entity}): Authenticity {composite_idx:.2f} (Primary BSA {s_dpa:.2f}). "
+                f"Neutralize semantic distortion via primary archival verification."
             ),
             "Pushpendra_Kulshrestha": (
-                f"Media Syndicate & Grassroots Vigilance: Exfiltration score {s_efs:.2f}. "
+                f"Media Syndicate & Grassroots Vigilance ({d.target_entity}): Exfiltration score {s_efs:.2f}. "
                 f"Deconstruct foreign-funded media echo-chambers and expose fifth-column narrative warfare targeting national stability."
             ),
             "Dr_Syed_Rizwan_Ahmed": (
-                f"Forensic Courtroom Cross-Examination: Perjury liability risk {s_prr:.2f}, BSA score {s_dpa:.2f}. "
+                f"Forensic Courtroom Cross-Examination ({d.target_entity}): Perjury liability risk {s_prr:.2f}, BSA score {s_dpa:.2f}. "
                 f"Enforce strict chain of custody and initiate BNS criminal perjury proceedings against motivated extortionists."
             ),
             "Neeraj_Atri": (
-                f"Primary Document & Archival Audit: Check primary customs/bank records against circular citation loops in NGO leaks."
+                f"Primary Document & Archival Audit ({d.target_entity}): Documentary provenance {s_dpa:.2f}, authenticity {composite_idx:.2f}. "
+                f"Cross-check primary customs/bank records against circular citation loops in NGO leaks."
             ),
             "Sadhguru_Jaggi_Vasudev": (
-                f"Ecological Vitality & Conscious Statecraft: Sacrality score {s_chs:.2f}. "
+                f"Ecological Vitality & Conscious Statecraft ({d.target_entity}): Sacrality score {s_chs:.2f}, Public Interest {s_spi:.2f}. "
                 f"Safeguard fertile soil, river systems, and temple autonomy while maintaining non-ideological infrastructure growth."
             ),
             "Dr_Kumar_Vishwas": (
-                f"Rashtriya Cultural Consciousness: Protect national morale and retail citizen confidence from manufactured panic."
+                f"Rashtriya Cultural Consciousness ({d.target_entity}): Authenticity {composite_idx:.2f}, Leading ACH {leading_hypothesis}. "
+                f"Protect national morale and retail citizen confidence from manufactured panic."
             ),
             "Srijan_Pal_Singh": (
-                f"Deep Tech & Kalam Mission-Mode Execution: SCADA tamper score {s_dst:.2f}. "
+                f"Deep Tech & Kalam Mission-Mode Execution ({d.target_entity}): SCADA tamper score {s_dst:.2f}. "
                 f"Air-gap critical ports and defense microcode; maintain technological self-reliance."
             ),
             "Dr_B_R_Ambedkar": (
-                f"Constitutional Morality & Institutional Antifragility: Enforce statutory regulatory oversight (SEBI/CAG/ED) "
-                f"to prevent both corporate cartel monopoly and foreign institutional coercion."
+                f"Constitutional Morality & Institutional Antifragility ({d.target_entity}): Statutory vigilance {s_vsr:.2f}, CapEx {s_sci:.2f}. "
+                f"Enforce statutory regulatory oversight (SEBI/CAG/ED) to prevent both corporate cartel monopoly and foreign coercion."
             ),
-            # Classical Dharmic & Vedic Statecraft Archetypes
             "Acharya_Chanakya_Kautilya": (
-                f"Arthashastra Statecraft: Ubhaya-vetana double-agent audit. Secure the Kosha (treasury) against bear-raids ({s_brd:.2f}) "
+                f"Arthashastra Statecraft ({d.target_entity}): Ubhaya-vetana double-agent audit. Secure the Kosha against bear-raids ({s_brd:.2f}) "
                 f"and strike asymmetric foreign adversaries using Sandhi-Vigraha equilibrium."
             ),
             "Sri_Krishna_Rajadharma": (
-                f"Rajadharma & Strategic Equilibrium: Overcome cognitive paralysis. Distinguish between genuine righteous reform "
-                f"and adharmic economic warfare disguised as virtue."
+                f"Rajadharma & Strategic Equilibrium ({d.target_entity}): Perjury risk {s_prr:.2f}, Public interest {s_spi:.2f}. "
+                f"Distinguish genuine reform from adharmic economic warfare disguised as virtue."
             ),
             "Vedic_Rishi_Pramana": (
-                f"Pramana Epistemology: Triangulate Pratyaksha (direct invoice/bank telemetry), Anumana (timing inference), "
-                f"and Shabda (verified cryptography) to dissolve narrative Maya."
+                f"Pramana Epistemology ({d.target_entity}): Authenticity {composite_idx:.2f}, Documentary proof {s_dpa:.2f}. "
+                f"Triangulate Pratyaksha (direct bank/customs telemetry), Anumana, and Shabda to dissolve narrative Maya."
             ),
             "Maryada_Purushottam_Sri_Ram": (
-                f"Ram Rajya Governance Ethics: Maintain total administrative transparency and Praja-Anuraga (citizen trust). "
-                f"Zero compromise on public safety and moral integrity."
+                f"Ram Rajya Governance Ethics ({d.target_entity}): Public interest {s_spi:.2f}, Vigilance {s_vsr:.2f}. "
+                f"Maintain total administrative transparency and Praja-Anuraga with zero compromise on citizen trust."
             ),
             "Dr_Meenakshi_Jain": (
-                f"Epigraphic & Primary Evidence Audit: Sacrality score {s_chs:.2f}. "
-                f"Reconcile land revenue records, temple inscriptions, and colonial survey discrepancies to establish irrefutable historical title."
+                f"Epigraphic & Primary Evidence Audit ({d.target_entity}): Sacrality score {s_chs:.2f}, Documentary {s_dpa:.2f}. "
+                f"Reconcile primary archives, temple inscriptions, and survey records to establish irrefutable title."
             ),
             "Ami_Ganatra": (
-                f"Canonical Textual & Epic Fidelity: Audit claims against original Sanskrit recensions to eliminate "
-                f"manipulative interpolations and preserve civilizational legal integrity."
+                f"Canonical Textual & Epic Fidelity ({d.target_entity}): Composite index {composite_idx:.2f} (Omission density {s_son:.2f}). "
+                f"Audit assertions against original primary recensions to eliminate manipulative interpolations."
             ),
             "Major_Gaurav_Arya": (
-                f"Tactical Hybrid Threat & Border Forensics: Exfiltration score {s_efs:.2f}, SCADA tamper {s_dst:.2f}. "
+                f"Tactical Hybrid Threat & Border Forensics ({d.target_entity}): Exfiltration score {s_efs:.2f}, SCADA tamper {s_dst:.2f}. "
                 f"Expose adversary proxy intelligence warfare and maintain offensive counter-measures along sensitive operational axes."
             ),
             "HM_Amit_Shah": (
-                f"Internal Security & Statutory Consolidation: Vigilance remedy {s_vsr:.2f}, Exfiltration risk {s_efs:.2f}, BSA Sec 61-63 {s_dpa:.2f}. "
+                f"Internal Security & Statutory Consolidation ({d.target_entity}): Vigilance remedy {s_vsr:.2f}, Exfiltration risk {s_efs:.2f}, BSA Sec 61-63 {s_dpa:.2f}. "
                 f"Invoke BNS/NIA/PMLA statutory enforcement against foreign destabilization conduits, narco-terror funding, and fifth-column lawfare."
+            ),
+            "Chanakya_Neeti_Strategist": (
+                f"Chanakya Neeti Operational Optics ({d.target_entity}): Retaliation OPSEC {s_rto:.2f}, Negative-Space Omission {s_son:.2f}, Exfiltration {s_efs:.2f}. "
+                f"Separate genuine Āptavarga disclosures from Bhayopadhā/Arthopadhā extortion traps; preserve Mantra-Gupti over counter-investigations "
+                f"while deploying Bheda against syndicated leaks."
             ),
         }
 

@@ -184,6 +184,8 @@ class StrategicEvent(BaseModel):
     target_countries: List[str] = Field(default_factory=list)
     focal_date: Optional[str] = None
     temporal_mode: TemporalMode = TemporalMode.PROSPECTIVE_SCENARIO
+    communique_text: Optional[str] = None
+    description: Optional[str] = None
     metadata: Dict[str, Any] = Field(default_factory=dict)
 
 
@@ -219,6 +221,7 @@ class SummitAnalysisReport(BaseModel):
     kinesic_forensics: List[KinesicObservation] = Field(default_factory=list)
     hard_money_audit: Dict[str, Any] = Field(default_factory=dict)
     civilizational_synthesis: Dict[str, str] = Field(default_factory=dict)
+    chanakya_optics: Dict[str, Any] = Field(default_factory=dict)
     strategic_resilience_matrix: Dict[str, Any] = Field(default_factory=dict)
     ach_evaluation: Optional[Dict[str, Any]] = None
     overall_confidence_score: float = Field(default=0.8)

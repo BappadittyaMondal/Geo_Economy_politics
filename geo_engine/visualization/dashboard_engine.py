@@ -214,7 +214,16 @@ class DashboardGenerator:
               <div class="callout"><p>Communique Negative Space: Omitted and diluted clauses deconstructed.</p></div>
             </div>
             <div id="panel-civilizational" class="tab-panel" style="display:none;">
-              <div class="callout"><p>Civilizational Statecraft & Sanatan Dharmic Rajdharma inner meaning synthesis.</p></div>
+              <div class="callout"><p>Civilizational Statecraft, Sanatan Dharmic Rajdharma & Chanakya Optics synthesis.</p></div>
+              <div class="table-container">
+                <table>
+                  <thead><tr><th>Dimension / Chanakya Optics</th><th>Analytical Synthesis</th></tr></thead>
+                  <tbody>
+                    {"".join([f'<tr><td><strong>{html.escape(str(ck).replace("_", " ").title())}</strong></td><td>{html.escape(str(cv))}</td></tr>' for ck, cv in (raw_summit_report.civilizational_synthesis or {}).items()])}
+                    {"".join([f'<tr><td><code>chanakya_optics.{html.escape(str(ok))}</code></td><td>{html.escape(str(ov))}</td></tr>' for ok, ov in (getattr(raw_summit_report, "chanakya_optics", None) or {}).items()])}
+                  </tbody>
+                </table>
+              </div>
             </div>
             <div id="panel-arbitration" class="tab-panel" style="display:none;">
               <div class="table-container">

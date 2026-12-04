@@ -65,6 +65,7 @@ class GameTheoreticSimulationResult(BaseModel):
     turn_3_backlash: SystemicBacklash
     equilibrium_stability_index: float = Field(..., ge=0.0, le=1.0)
     net_strategic_payoff: Dict[str, float] = Field(default_factory=dict)
+    chanakya_upaya_mapping: Dict[str, str] = Field(default_factory=dict)
     summary: str = ""
     timestamp: str = ""
 
@@ -268,6 +269,17 @@ class GameTheoreticEngine:
         init_payoff = round(clamped_severity * 0.5 - reaction_severity * 0.6 - domestic_friction * 0.4, 4)
         target_payoff = round(reaction_severity * 0.5 - clamped_severity * 0.6 - (1.0 - target.strategic_autonomy_score) * 0.3, 4)
 
+        turn2_upaya = "BHEDA" if response_type == "ASYMMETRIC_LEVERAGE" else (
+            "DANDA" if response_type == "DETERRENCE_POSTURING" else (
+                "DANA" if domain in ("petro_logistics", "cash_flow") else "UPEKSHA"
+            )
+        )
+        chanakya_mapping = {
+            "turn_1_initiator_move": "DANDA" if clamped_severity >= 0.70 else ("DANA" if domain in ("cash_flow", "critical_minerals") else "MAYA"),
+            "turn_2_target_counter": turn2_upaya,
+            "turn_3_equilibrium_posture": "UPEKSHA" if stability >= 0.60 else ("SAMA" if spiral_risk < 0.60 else "BHEDA"),
+        }
+
         summary_text = (
             f"Simulation demonstrates that {initiator.name}'s initial move in '{domain}' triggers an asymmetric counter "
             f"in '{counter_domain}' by {target.name}. Systemic equilibrium stability is scored at {stability:.2f}. "
@@ -335,6 +347,7 @@ class GameTheoreticEngine:
             turn_3_backlash=turn_3,
             equilibrium_stability_index=stability,
             net_strategic_payoff={initiator.name: init_payoff, target.name: target_payoff},
+            chanakya_upaya_mapping=chanakya_mapping,
             summary=summary_text,
             timestamp=ref_time
         )

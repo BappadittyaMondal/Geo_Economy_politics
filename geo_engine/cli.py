@@ -6,7 +6,10 @@ and epistemic audit logs for strategic decision-makers.
 
 import sys
 import re
+import logging
 import argparse
+
+logger = logging.getLogger(__name__)
 from typing import Any, List, Optional, Union
 from rich.console import Console
 from rich.table import Table
@@ -464,10 +467,11 @@ def render_full_report(
     # TIER 5: Strategic Inner Meaning (Civilizational & Geopolitical Synthesis)
     console.print("\n[bold yellow]=== TIER 5: STRATEGIC 'INNER MEANING' (CIVILIZATIONAL SYNTHESIS) ===[/bold yellow]")
     s = report.civilizational_synthesis
+    co_line = f"\n\n[bold yellow]Chanakya Optics (Nīti Operational Vetting):[/bold yellow]\n{s['chanakya_optics']}" if s.get("chanakya_optics") else ""
     syn_text = (
         f"[bold yellow]The Civilizational Core:[/bold yellow]\n{s['civilizational_core']}\n\n"
         f"[bold yellow]Sanatan Dharmic Statecraft & Rajdharma (Bharat):[/bold yellow]\n{s['sanatan_dharmic_statecraft']}\n\n"
-        f"[bold yellow]The Polycentric Strategic Endgame:[/bold yellow]\n{s['strategic_endgame']}"
+        f"[bold yellow]The Polycentric Strategic Endgame:[/bold yellow]\n{s['strategic_endgame']}{co_line}"
     )
     console.print(Panel(syn_text, title="The Civilizational & Kautilyan Matrix", border_style="yellow"))
 
@@ -708,11 +712,8 @@ def render_query_pipeline(prompt: str, persona: str = "neutral", export: Optiona
 
     # 4. Render 5-Tier Report
     console.print("\n[bold yellow]=== 4. EXECUTING 5-TIER MULTI-LENS TRUTH ARBITRATION ===[/bold yellow]")
-    target_countries = query.target_countries if query.target_countries else [
-        "India", "China", "Russia", "Brazil", "South Africa",
-        "Iran", "Saudi Arabia", "UAE", "Egypt", "Ethiopia"
-    ]
-    host_c = query.target_countries[0] if query.target_countries else "India"
+    target_countries = QueryParser.resolve_target_countries(query)
+    host_c = target_countries[0] if target_countries else "India"
     event_obj = SummitEvent(
         summit_name=query.target_summit,
         year=query.year,
@@ -720,7 +721,9 @@ def render_query_pipeline(prompt: str, persona: str = "neutral", export: Optiona
         host_country=host_c,
         location=host_c,
         member_countries=target_countries,
-        focal_date=query.focal_date
+        focal_date=query.focal_date,
+        communique_text=prompt,
+        metadata={"raw_prompt": prompt},
     )
     render_full_report(
         query.target_summit,
@@ -747,8 +750,8 @@ def render_query_pipeline(prompt: str, persona: str = "neutral", export: Optiona
                 f"Extracted: {learner_res['total_claims_extracted']} | Quarantined safely (auto_promote=False): "
                 f"{learner_res['retained_in_quarantine_count']}[/dim]"
             )
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning("CLI auto-quarantine memory hook skipped: %s", exc)
 
 
 def render_forecast_ledger(status: Optional[str] = None, resolve_id: Optional[str] = None, outcome: Optional[int] = None):
@@ -1758,6 +1761,11 @@ def main():
     dharmik_parser.add_argument("--danda", type=float, default=0.85, help="Danda military deterrence score (0.0 to 1.0)")
     dharmik_parser.add_argument("--peace-exhausted", type=float, default=0.85, help="Peace initiatives exhausted ratio (0.0 to 1.0)")
     dharmik_parser.add_argument("--moha", type=float, default=0.20, help="Sentimental hesitation Moha index (0.0 to 1.0)")
+    dharmik_parser.add_argument("--dharmopadha", type=float, default=0.20, help="Chanakya Dharmopadha moral/ideological risk (0.0 to 1.0)")
+    dharmik_parser.add_argument("--arthopadha", type=float, default=0.25, help="Chanakya Arthopadha wealth inducement risk (0.0 to 1.0)")
+    dharmik_parser.add_argument("--kamopadha", type=float, default=0.15, help="Chanakya Kamopadha vanity/honeytrap risk (0.0 to 1.0)")
+    dharmik_parser.add_argument("--bhayopadha", type=float, default=0.30, help="Chanakya Bhayopadha coercion risk (0.0 to 1.0)")
+    dharmik_parser.add_argument("--mantra-gupti", type=float, default=0.80, help="Chanakya Mantra-Gupti counsel secrecy index (0.0 to 1.0)")
 
     # Command: library (BSKM Knowledge Matrix)
     library_parser = subparsers.add_parser("library", help="Query and retrieve multi-domain video intelligence discourses from the BSKM Knowledge Library")
@@ -1898,15 +1906,26 @@ def main():
                 danda_military_deterrence=getattr(args, "danda", 0.85),
                 peace_initiatives_exhausted_ratio=getattr(args, "peace_exhausted", 0.85),
                 sentimental_hesitation_moha=getattr(args, "moha", 0.20),
+                dharmopadha_vulnerability=getattr(args, "dharmopadha", 0.20),
+                arthopadha_vulnerability=getattr(args, "arthopadha", 0.25),
+                kamopadha_vulnerability=getattr(args, "kamopadha", 0.15),
+                bhayopadha_vulnerability=getattr(args, "bhayopadha", 0.30),
+                mantra_gupti_secrecy_index=getattr(args, "mantra_gupti", 0.80),
             )
             eval_res = DharmikStatecraftPipeline.evaluate_scenario(dossier)
+            co_dh = getattr(eval_res, "chanakya_optics", None) or {}
+            co_dh_line = (
+                f"\nChanakya Optics: [bold cyan]{co_dh.get('primary_upaya')}/{co_dh.get('secondary_upaya')}[/bold cyan] "
+                f"({co_dh.get('asana_dhairya_stance')} | {co_dh.get('mitra_amitra_filter')})"
+                if co_dh else ""
+            )
             console.print(Panel(
                 f"[bold cyan]DHARMIK STATECRAFT ENGINE: TRI-PILLAR BHARATIYA EVALUATION[/bold cyan]\n"
                 f"Target: [bold yellow]{eval_res.target_nation_or_entity}[/bold yellow] | Policy: [bold green]{eval_res.optimal_sadgunya_policy}[/bold green]\n"
                 f"Saptāṅga Health Score: [bold]{eval_res.kautilya_saptanga_score:.4f}[/bold]\n"
                 f"Composite Sovereignty Index: [bold magenta]{eval_res.composite_dharmik_sovereignty_index:.4f}[/bold magenta]\n"
                 f"Rājadharma Authorization: [bold red]{eval_res.rajadharma_authorization_tier}[/bold red]\n"
-                f"Operational Directive: {eval_res.operational_directive}",
+                f"Operational Directive: {eval_res.operational_directive}{co_dh_line}",
                 title="Tri-Pillar Dharmik Statecraft Evaluation",
                 border_style="yellow"
             ))

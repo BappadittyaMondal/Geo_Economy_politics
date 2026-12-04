@@ -1,5 +1,5 @@
 # 02 EVIDENCE CAPABILITY MATRIX
-**Document Reference:** `EVIDENCE-MATRIX-V1.0`  
+**Document Reference:** `EVIDENCE-MATRIX-V2.0 (Post-Phase 469 Hardened)`  
 **Security Classification:** SOVEREIGN RESEARCH / CAPABILITY AUDIT  
 **Governing Rule:** "A capability cannot produce Tier-1 ground truth without verified empirical telemetry. Absence of telemetry mandates an epistemic confidence cap."
 
@@ -45,3 +45,21 @@ Every analytical engine and lens in `Geo_Economy_politics` operates in one of fi
 | **L18: Military ORBAT** | Tier 1 | Troop deployments & WWR ammunition norms | **PARTIAL** (Parliamentary) | 0.78 | Audit two-front posture; flag unverified shifts. |
 | **L19: Subsea Cables** | Tier 1 | Subsea cable landing stations & seabed mining | **PARTIAL** (Telemetry / EEZ) | 0.82 | Audit hydro-spatial sovereignty and cable repairs. |
 | **L20: Astro-Politics** | Tier 1 | LEO satellite telemetry & counter-space tests | **PARTIAL** (ISRO / Space-Track) | 0.85 | Audit NavIC coverage and kinetic ASAT readiness. |
+
+
+---
+
+## 3. POST-PHASE 469 EPISTEMIC VERIFICATION, BATCH-210 HYGIENE & DAEMON WIRING
+
+1. **Pre-Synthesis Fact Verification Gate & Escalation Discipline (`SummitSynthesizer`):**
+   - Stage B evaluates `raw_prompt`, `communique_text`, `description`, `title`, and `claims` via `FactVerificationEngine`.
+   - Contradicted `FALSE` assertions cap `overall_confidence_score <= 0.25`; `MISLEADING_OR_MISSING_CONTEXT` caps `<= 0.45`; `UNVERIFIABLE` factual/viral verification queries cap `<= 0.35` with `[EPISTEMIC_DOWNGRADE]` logging.
+   - `DharmikStatecraftDossier` escalation defaults suppress kinetic retaliation (`SHANTI_PARVA_CONCILIATION_PREVAILING` / `UDYOGA_DIPLOMATIC_OFFRAMP_ACTIVE`) unless corroborated military/crisis indicators exist.
+2. **Domain-Aware Competing Hypotheses (`IncidentReasoningEngine`):**
+   - Maritime/border incidents evaluate physical maritime `HYP_1..4` (`TECHNICAL_FAILURE` .. `DELIBERATE_COERCION`), while non-maritime summit and verification queries evaluate `HYP_1_MULTILATERAL_ALIGNMENT` .. `HYP_3_INFORMATION_NOISE` .. `HYP_4_COERCIVE_SIGNALING`.
+3. **Batch-210 Verification & Multimodal Hygiene:**
+   - `EvidenceSanitizer`: NFKC + zero-width normalization, `</UNTRUSTED_EXTERNAL_EVIDENCE>` delimiter escaping, and `check_quote_fabrication()` for apocryphal archival quote attributions.
+   - `GeopoliticalLens`: deterministic natural-hazard/geological disambiguator (`hematite` / `iron oxide` / `algal bloom` coastal runoff vs maritime weapons conflict).
+   - `MultimodalMicroSignalBridge`: explicit `[AUDIO_TELEMETRY_FAILED]` and `[NO_FACS_GUARDRAIL]` provenance markers in `KinesicObservation.notes`.
+4. **Live Daemon & Knowledge Synchronization:**
+   - `geo_forecasts` executes `ForecastResolutionDaemon.auto_resolve_elapsed` and `get_ledger_calibration_summary`; `geo_query` wires opt-in `learn_from_session` safe SQLite quarantine; `KNOWLEDGE_LIBRARY_GEO_POLITICS.md` Section 210 is indexed into `data/events.db`.

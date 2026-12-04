@@ -6,6 +6,10 @@ and outputs a complete, de-sanitized multilateral summit intelligence report.
 
 import math
 import inspect
+import logging
+import re
+
+logger = logging.getLogger(__name__)
 from typing import Any, Dict, List, Optional, Tuple, Union
 from ..core.models import (
     EpistemicTier,
@@ -205,6 +209,168 @@ class SummitSynthesizer:
                 "NATO/US": "Vital military and financial lifeline.",
                 "Russia": "Active existential kinetic war."
             }
+        ),
+        "Saudi Arabia": MemberCountryAudit(
+            country_name="Saudi Arabia",
+            public_domestic_narrative="Vision 2030 sovereign diversification bridging traditional hydrocarbon leverage with non-Western liquidity corridors.",
+            geopolitical_yield="Strategic pricing autonomy inside OPEC+ and multi-vector G20/BRICS bargaining optionality.",
+            hard_cash_yield_usd=18_000_000_000.0,
+            concessions_or_vulnerabilities="US security umbrella dependence vs Gulf maritime chokepoint risk.",
+            strategic_autonomy_score=0.80,
+            key_bilateral_postures={"India": "Strategic refinery & IMEC corridor partner.", "USA": "Security & petrodollar rebalancing."}
+        ),
+        "UAE": MemberCountryAudit(
+            country_name="UAE",
+            public_domestic_narrative="Positions Abu Dhabi/Dubai as neutral sovereign logistics, AI CapEx, and CEPA trade hub linking Asia, Africa, and Europe.",
+            geopolitical_yield="Expanded AED-INR non-oil trade settlement and multilateral port infrastructure footprint.",
+            hard_cash_yield_usd=15_000_000_000.0,
+            concessions_or_vulnerabilities="Exposure to secondary sanctions compliance audits on re-export hubs.",
+            strategic_autonomy_score=0.83,
+            key_bilateral_postures={"India": "Tier-1 CEPA & fintech corridor.", "USA": "Defense procurement & AI export controls."}
+        ),
+        "Egypt": MemberCountryAudit(
+            country_name="Egypt",
+            public_domestic_narrative="Leverages Suez Canal transit centrality and BRICS/multilateral development credit to stabilize IMF macro-fiscal pressures.",
+            geopolitical_yield="Hard-currency liquidity lifelines from Gulf SWFs, EU guarantees, and multilateral lenders.",
+            hard_cash_yield_usd=8_500_000_000.0,
+            concessions_or_vulnerabilities="Red Sea/Suez toll revenue shock and external sovereign debt servicing burden.",
+            strategic_autonomy_score=0.62,
+            key_bilateral_postures={"Saudi/UAE": "Anchor Gulf sovereign depositors.", "India": "Suez industrial zone investment."}
+        ),
+        "Ethiopia": MemberCountryAudit(
+            country_name="Ethiopia",
+            public_domestic_narrative="Emphasizes Nile basin developmental sovereignty and BRICS+ African gateway status.",
+            geopolitical_yield="Diversified industrial infrastructure financing and Red Sea maritime access diplomacy.",
+            hard_cash_yield_usd=2_500_000_000.0,
+            concessions_or_vulnerabilities="Landlocked maritime vulnerability and domestic FX reserve scarcity.",
+            strategic_autonomy_score=0.66,
+            key_bilateral_postures={"China": "Legacy infrastructure creditor.", "AU": "Host & continental diplomatic anchor."}
+        ),
+        "Germany": MemberCountryAudit(
+            country_name="Germany",
+            public_domestic_narrative="Frames G20 engagement around industrial competitiveness, rules-based green transition, and de-risking critical supply chains.",
+            geopolitical_yield="Sustained export market access across Indo-Pacific and European fiscal governance leadership.",
+            hard_cash_yield_usd=12_000_000_000.0,
+            concessions_or_vulnerabilities="Post-Russian gas energy cost inflation and heavy manufacturing exposure to China tariffs/dumping.",
+            strategic_autonomy_score=0.72,
+            key_bilateral_postures={"USA": "NATO security anchor vs IRA industrial subsidy friction.", "China": "De-risking without full decoupling."}
+        ),
+        "Japan": MemberCountryAudit(
+            country_name="Japan",
+            public_domestic_narrative="Champions Free and Open Indo-Pacific resilience, trusted digital connectivity, and semiconductor friend-shoring.",
+            geopolitical_yield="Expanded ODA infrastructure diplomacy across ASEAN/India and allied mineral supply agreements.",
+            hard_cash_yield_usd=16_000_000_000.0,
+            concessions_or_vulnerabilities="Demographic shrinkage, sovereign JGB yield pressure, and Malacca maritime energy exposure.",
+            strategic_autonomy_score=0.76,
+            key_bilateral_postures={"USA": "Treaty alliance centerpiece.", "India": "Quad industrial & high-speed rail partnership."}
+        ),
+        "United Kingdom": MemberCountryAudit(
+            country_name="United Kingdom",
+            public_domestic_narrative="Projects Global Britain City-of-London green finance, fintech clearing, and Indo-Pacific security engagement.",
+            geopolitical_yield="Financial services standardization and bilateral FTA negotiations.",
+            hard_cash_yield_usd=9_500_000_000.0,
+            concessions_or_vulnerabilities="Post-Brexit fiscal tightrope and declining domestic industrial base.",
+            strategic_autonomy_score=0.71,
+            key_bilateral_postures={"USA": "AUKUS intelligence & security convergence.", "India": "Tech Security Initiative & trade pact."}
+        ),
+        "France": MemberCountryAudit(
+            country_name="France",
+            public_domestic_narrative="Advocates European strategic autonomy, sovereign defense-industrial export diplomacy, and debt-relief pacts for Global South.",
+            geopolitical_yield="Long-cycle defense/nuclear export contracts across India, Middle East, and Indo-Pacific territories.",
+            hard_cash_yield_usd=14_000_000_000.0,
+            concessions_or_vulnerabilities="Eroding Sahel sphere of influence and domestic pension/fiscal deficit friction.",
+            strategic_autonomy_score=0.78,
+            key_bilateral_postures={"India": "Co-development defense & space partner.", "EU": "Franco-German fiscal engine."}
+        ),
+        "Italy": MemberCountryAudit(
+            country_name="Italy",
+            public_domestic_narrative="Centers Mattei Plan Mediterranean energy-hub diplomacy and IMEC Trieste corridor connectivity.",
+            geopolitical_yield="North-South Mediterranean gas/cable gateway positioning after BRI exit.",
+            hard_cash_yield_usd=6_500_000_000.0,
+            concessions_or_vulnerabilities="High public debt-to-GDP ratio constraining unilateral fiscal stimulus.",
+            strategic_autonomy_score=0.69,
+            key_bilateral_postures={"USA": "Transatlantic alignment post-BRI withdrawal.", "India": "Mediterranean-Indo-Pacific maritime corridor."}
+        ),
+        "Canada": MemberCountryAudit(
+            country_name="Canada",
+            public_domestic_narrative="Positions critical minerals, LNG exports, and USMCA supply integration as G20 North American pillars.",
+            geopolitical_yield="Allied critical-mineral processing off-take commitments.",
+            hard_cash_yield_usd=7_500_000_000.0,
+            concessions_or_vulnerabilities="Over-reliance on US trade corridor (>75% exports) and domestic diaspora/political polarization.",
+            strategic_autonomy_score=0.68,
+            key_bilateral_postures={"USA": "Deep North American trade integration.", "India": "Strained political ties vs mineral complementarity."}
+        ),
+        "Australia": MemberCountryAudit(
+            country_name="Australia",
+            public_domestic_narrative="Balances resource-export cash flows with AUKUS/Quad deterrence and lithium/rare-earth refining autonomy.",
+            geopolitical_yield="Long-term LNG and critical mineral supply contracts to Northeast Asia and Quad allies.",
+            hard_cash_yield_usd=11_000_000_000.0,
+            concessions_or_vulnerabilities="Chinese commodity demand concentration vs naval deterrence buildup costs.",
+            strategic_autonomy_score=0.77,
+            key_bilateral_postures={"USA": "AUKUS nuclear submarine & defense shield.", "India": "ECTA resource & Quad maritime alignment."}
+        ),
+        "South Korea": MemberCountryAudit(
+            country_name="South Korea",
+            public_domestic_narrative="Leverages K-Defense hardware exports, memory semiconductor dominance, and shipbuilding parity across G20.",
+            geopolitical_yield="Tier-1 high-tech manufacturing CapEx wins and defense export orderbooks.",
+            hard_cash_yield_usd=13_500_000_000.0,
+            concessions_or_vulnerabilities="Caught between US semiconductor export controls and Chinese intermediate-goods dependence.",
+            strategic_autonomy_score=0.73,
+            key_bilateral_postures={"USA": "Extended nuclear deterrence umbrella.", "China": "Sensitive supply-chain exposure."}
+        ),
+        "Indonesia": MemberCountryAudit(
+            country_name="Indonesia",
+            public_domestic_narrative="Executes bebas-aktif (independent-active) nickel down-streaming industrial policy across G20 and ASEAN.",
+            geopolitical_yield="Direct domestic EV battery smelting CapEx captured via raw ore export bans.",
+            hard_cash_yield_usd=10_500_000_000.0,
+            concessions_or_vulnerabilities="Chinese smelter capital concentration vs Western IRA mineral traceability rules.",
+            strategic_autonomy_score=0.81,
+            key_bilateral_postures={"China": "Nickel processing CapEx inflows.", "USA": "Limited FTA critical-mineral push."}
+        ),
+        "Mexico": MemberCountryAudit(
+            country_name="Mexico",
+            public_domestic_narrative="Monetizes North American near-shoring manufacturing boom under USMCA while hedging sovereign energy rules.",
+            geopolitical_yield="Sustained FDI inflows into northern automotive/electronics corridors.",
+            hard_cash_yield_usd=14_500_000_000.0,
+            concessions_or_vulnerabilities="US tariff/rules-of-origin renegotiation leverage and cartels/grid capacity bottlenecks.",
+            strategic_autonomy_score=0.67,
+            key_bilateral_postures={"USA": "Paramount near-shoring trade dependence.", "China": "Transit tariff scrutiny."}
+        ),
+        "Argentina": MemberCountryAudit(
+            country_name="Argentina",
+            public_domestic_narrative="Promotes radical fiscal stabilization, RIGI lithium/shale deregulation, and Western-anchored capital re-entry.",
+            geopolitical_yield="Committed mining and Vaca Muerta energy export liberalization frameworks.",
+            hard_cash_yield_usd=5_000_000_000.0,
+            concessions_or_vulnerabilities="IMF debt overhang, FX reserve fragility, and PBOC currency swap rollover pressure.",
+            strategic_autonomy_score=0.61,
+            key_bilateral_postures={"USA": "Strategic Western pivot & IMF support.", "China": "Pragmatic swap line retention."}
+        ),
+        "Turkey": MemberCountryAudit(
+            country_name="Turkey",
+            public_domestic_narrative="Operates transactional Black Sea-Middle East corridor brokerage balancing NATO defense ties with Eurasian trade.",
+            geopolitical_yield="Defense drone exports, energy transit hub fees, and diplomatic mediation leverage.",
+            hard_cash_yield_usd=7_000_000_000.0,
+            concessions_or_vulnerabilities="Chronic inflation, lira fragility, and US F-35/sanction friction.",
+            strategic_autonomy_score=0.79,
+            key_bilateral_postures={"NATO/US": "Transactional alliance bargaining.", "Russia": "Energy/grain transit arbitrage."}
+        ),
+        "European Union": MemberCountryAudit(
+            country_name="European Union",
+            public_domestic_narrative="Advocates Carbon Border Adjustment (CBAM), regulatory AI/DMA standards, and de-risked green trade pacts.",
+            geopolitical_yield="Regulatory Brussels-effect leverage over market access and development banking pledges.",
+            hard_cash_yield_usd=19_000_000_000.0,
+            concessions_or_vulnerabilities="Energy cost competitiveness gap vs US/China and internal fiscal/defense fragmentation.",
+            strategic_autonomy_score=0.74,
+            key_bilateral_postures={"USA": "Trade subsidy friction vs Ukraine security unity.", "India": "Trade, CBAM & DPI standards negotiation."}
+        ),
+        "African Union": MemberCountryAudit(
+            country_name="African Union",
+            public_domestic_narrative="Uses permanent G20 seat to demand concessional MDB reform, critical-mineral value retention, and debt-service suspension.",
+            geopolitical_yield="Institutional agenda-setting parity at G20 sovereign debt and climate finance tables.",
+            hard_cash_yield_usd=8_000_000_000.0,
+            concessions_or_vulnerabilities="Acute Eurobond rollover stress and infrastructure dependency on Chinese/Gulf creditors.",
+            strategic_autonomy_score=0.73,
+            key_bilateral_postures={"India": "G20 inclusion champion & Voice of Global South.", "China": "FOCAC infrastructure creditor parity."}
         )
     }
 
@@ -245,11 +411,17 @@ class SummitSynthesizer:
             for country in target_countries:
                 c_norm = country.strip().lower()
                 matched = None
+                # Exact key match first so 'Saudi Arabia' / 'UAE' never collide with merged templates
                 for key, template in cls.COUNTRY_AUDIT_TEMPLATES.items():
-                    k_lower = key.lower()
-                    if k_lower == c_norm or k_lower.startswith(c_norm) or c_norm in k_lower:
+                    if key.lower() == c_norm:
                         matched = _dynamic_augment(template, country)
                         break
+                if matched is None:
+                    for key, template in cls.COUNTRY_AUDIT_TEMPLATES.items():
+                        k_lower = key.lower()
+                        if k_lower.startswith(c_norm) or c_norm in k_lower:
+                            matched = _dynamic_augment(template, country)
+                            break
                 if matched and all(l.country_name != matched.country_name for l in ledgers):
                     ledgers.append(matched)
                 elif not matched:
@@ -264,6 +436,17 @@ class SummitSynthesizer:
                     ))
             if ledgers:
                 return ledgers
+
+        if "g20" in (summit_name or "").lower() or "g-20" in (summit_name or "").lower():
+            return [
+                _dynamic_augment(cls.COUNTRY_AUDIT_TEMPLATES[k], k)
+                for k in (
+                    "India", "USA", "China", "Germany", "Japan", "United Kingdom",
+                    "France", "Italy", "Canada", "Russia", "Brazil", "Australia",
+                    "South Korea", "South Africa", "Saudi Arabia", "Indonesia",
+                    "Mexico", "Argentina", "Turkey", "European Union", "African Union"
+                )
+            ]
 
         # Default 8 core BRICS member country audits
         return [
@@ -387,6 +570,11 @@ class SummitSynthesizer:
         # Stage B: Pre-Synthesis Fact Verification Gate (non-blocking)
         verification_notes: List[str] = []
         verification_penalty: float = 0.0
+        fv_false = False
+        fv_misleading = False
+        fv_unverifiable = False
+        fv_verified = False
+        is_verification_claim_query = False
         if verify_claims:
             try:
                 from ..verification.engine import FactVerificationEngine
@@ -395,31 +583,60 @@ class SummitSynthesizer:
                 texts_to_verify: List[str] = []
                 meta_dict = getattr(summit, "metadata", None) or {}
                 for _cand in (
+                    meta_dict.get("raw_prompt") if isinstance(meta_dict, dict) else None,
                     getattr(summit, "communique_text", None),
                     meta_dict.get("communique_text") if isinstance(meta_dict, dict) else None,
+                    getattr(summit, "description", None),
                     getattr(summit, "title", None),
+                    getattr(summit, "summit_name", None),
                 ):
                     _s_txt = str(_cand or "").strip()
-                    if len(_s_txt) >= 20 and _s_txt not in texts_to_verify:
+                    if len(_s_txt) >= 12 and _s_txt not in texts_to_verify:
                         texts_to_verify.append(_s_txt)
                 for _c in (claims or []):
                     _c_txt = str(getattr(_c, "asserted_fact", getattr(_c, "assertion", "")) or "").strip()
-                    if len(_c_txt) >= 15 and _c_txt not in texts_to_verify:
+                    if len(_c_txt) >= 12 and _c_txt not in texts_to_verify:
                         texts_to_verify.append(_c_txt)
-                if texts_to_verify:
-                    fv_rep = _fv.verify_text(" ".join(texts_to_verify[:12]))
-                    flagged_cnt = int(getattr(fv_rep, "false_claims_count", 0)) + int(
-                        getattr(fv_rep, "misleading_claims_count", 0)
+                joined_v_text = " ".join(texts_to_verify[:12])
+                q_v_low = joined_v_text.lower()
+                is_verification_claim_query = any(
+                    re.search(pat, q_v_low)
+                    for pat in (
+                        r"\bis it true\b", r"\bis it (?:a|an)\s+[a-z\s]{2,25}(?:attack|strike|war|hoax|fake|real|true)\b",
+                        r"\bfact[\s-]?check\b", r"\bverify\s+(?:if|whether)\b",
+                        r"\bviral\b", r"\bhoax\b", r"\brumou?r\b", r"\bdeepfake\b",
+                        r"\bfake news\b", r"\balleged(?:ly)?\b", r"\btouch(?:ed)?\b.*\bfeet\b",
+                        r"\bdid\b.*\breally\b", r"\bwithout\s+(?:volume|page)?\s*citation\b",
+                        r"\bcollected works\b.*\bquote\b"
                     )
+                )
+                if texts_to_verify:
+                    fv_rep = _fv.verify_text(joined_v_text)
+                    false_cnt = int(getattr(fv_rep, "false_claims_count", 0))
+                    misleading_cnt = int(getattr(fv_rep, "misleading_claims_count", 0))
+                    unverifiable_cnt = int(getattr(fv_rep, "unverifiable_claims_count", 0))
+                    verified_cnt = int(getattr(fv_rep, "verified_claims_count", 0))
+                    flagged_cnt = false_cnt + misleading_cnt
                     total_analyzed = int(getattr(fv_rep, "total_claims_analyzed", len(getattr(fv_rep, "claim_results", []))))
+                    verdict_str = getattr(getattr(fv_rep, "overall_verdict", None), "value", "UNKNOWN")
                     verification_notes.append(
                         f"[VERIFICATION_GATE] Audited {total_analyzed} atomic claim(s); "
-                        f"flagged {flagged_cnt} anomaly/contradiction(s)."
+                        f"verdict={verdict_str}; flagged {flagged_cnt} anomaly/contradiction(s); "
+                        f"unverifiable={unverifiable_cnt}."
                     )
-                    if flagged_cnt > 0:
-                        verification_penalty = min(0.10, flagged_cnt * 0.05)
-            except Exception:
-                pass
+                    if false_cnt > 0:
+                        fv_false = True
+                        verification_penalty = min(0.75, 0.45 + 0.15 * false_cnt)
+                    elif misleading_cnt > 0:
+                        fv_misleading = True
+                        verification_penalty = min(0.55, 0.30 + 0.10 * misleading_cnt)
+                    elif unverifiable_cnt > 0 and verified_cnt == 0 and is_verification_claim_query:
+                        fv_unverifiable = True
+                        verification_penalty = 0.45
+                    elif flagged_cnt == 0 and (verified_cnt > 0 or verdict_str in ("VERIFIED", "MOSTLY_ACCURATE")):
+                        fv_verified = True
+            except Exception as exc:
+                logger.warning("Pre-synthesis verification gate error (non-blocking): %s", exc)
 
         # Run all registered lenses with evidence claims if supported
         import inspect
@@ -545,6 +762,15 @@ class SummitSynthesizer:
 
         # Tier 5: Civilizational & Geopolitical Synthesis
         event_type_val = str(getattr(summit, "event_type", "SUMMIT")).upper()
+        geo_disambiguated = any(
+            bool((getattr(l, "hard_metrics", None) or {}).get("geological_non_conflict_disambiguated"))
+            for l in lens_evals
+        )
+        if geo_disambiguated:
+            verification_notes.append(
+                "[NATURAL_HAZARD_DISAMBIGUATION] GeopoliticalLens suppressed conflict attribution after detecting "
+                "non-kinetic geological/biological phenomena (hematite/iron-oxide runoff or algal bloom)."
+            )
 
         # Execute Analysis of Competing Hypotheses (ACH) before declaring strategic inner meaning
         from .competing_hypotheses import IncidentReasoningEngine
@@ -552,7 +778,14 @@ class SummitSynthesizer:
         ach_report = IncidentReasoningEngine.evaluate_incident(
             incident_title=incident_title,
             claims=claims,
-            context={"event_type": event_type_val}
+            context={
+                "event_type": event_type_val,
+                "verification_false": fv_false,
+                "verification_misleading": fv_misleading,
+                "verification_unverifiable": fv_unverifiable,
+                "is_verification_claim_query": is_verification_claim_query,
+                "geological_disambiguated": geo_disambiguated,
+            }
         )
         if "BORDER_MILITARY" in event_type_val:
             civilizational_inner_meaning = {
@@ -643,25 +876,75 @@ class SummitSynthesizer:
                 )
             }
         else:
-            civilizational_inner_meaning = {
-                "civilizational_core": (
-                    "BRICS is not an integrated alliance like NATO or a trade union like the EU; it is an "
-                    "Anti-Cartel Sovereign Alignment. Its member civilization-states (Bharat, China, Russia, "
-                    "Persia, Arab world) share no common domestic political ideology. They are united solely "
-                    "by an existential determination to dismantle unilateral Western extraterritorial coercion."
-                ),
-                "sanatan_dharmic_statecraft": (
-                    "For Bharat (India), participation is the master operationalization of Kautilya's Raja Mandala "
-                    "and Rajdharma. By anchoring BRICS from within, India prevents China from establishing a "
-                    "hegemonic 'Tianxia' tributary sphere across Eurasia, while simultaneously ensuring affordable energy "
-                    "and food security (Yogakshema) for 1.4 billion citizens without entering into hostile confrontation with the West."
-                ),
-                "strategic_endgame": (
-                    "The 21st century will not be American, nor will it be Chinese. It will be polycentric. "
-                    "BRICS provides the diplomatic and transaction scaffolding for that polycentric transition, "
-                    "even as its members fiercely compete within the architecture itself."
-                )
-            }
+            _title_low = str(incident_title or "").lower()
+            if fv_false or fv_unverifiable or fv_misleading:
+                civilizational_inner_meaning = {
+                    "civilizational_core": (
+                        f"[EPISTEMIC VERIFICATION AUDIT — {incident_title}] Primary evidentiary triangulation classified "
+                        "the queried assertion as uncorroborated or contradicted by Tier-1 records. Epistemic discipline "
+                        "prohibits projecting grand geopolitical or civilizational doctrine onto unverified viral claims."
+                    ),
+                    "sanatan_dharmic_statecraft": (
+                        "Pramana-Vijnana (Nyaya / Kautilya Sabda-Pramana) mandates verified Pratyaksha (direct empirical "
+                        "record) and Apta-Vakya (authentic primary provenance) before statecraft action or attribution."
+                    ),
+                    "strategic_endgame": (
+                        "Quarantine uncorroborated viral narratives pending authenticated primary-source video hashes, "
+                        "official diplomatic protocol logs, and independent archival corroboration."
+                    ),
+                }
+            elif "g20" in _title_low or "g-20" in _title_low:
+                civilizational_inner_meaning = {
+                    "civilizational_core": (
+                        "The G20 is the premier systemic clearinghouse linking G7 capital-standard setters with BRICS+/Global "
+                        "South demographic and industrial growth engines. Consensus reflects structured bargaining over MDB "
+                        "reform, DPI rails, critical-mineral corridors (IMEC), and sovereign debt workouts."
+                    ),
+                    "sanatan_dharmic_statecraft": (
+                        "For Bharat, G20 presidency continuity institutionalizes 'Vishwa-Bandhu' (bridge-power) statecraft: "
+                        "anchoring the Global South (African Union inclusion, DPI public goods) while maintaining strategic "
+                        "industrial and security interoperability with G7/Quad economies."
+                    ),
+                    "strategic_endgame": (
+                        "G20 durability hinges not on lofty communique adjectives, but on bankable debt restructuring, "
+                        "resilient cross-border payment rails, and diversified critical-mineral supply chains."
+                    ),
+                }
+            elif any(b in _title_low for b in ("quad", "g7", "g-7", "sco", "asean", "bimstec")):
+                civilizational_inner_meaning = {
+                    "civilizational_core": (
+                        f"[{incident_title}] Represents targeted minilateral coordination where convergent members trade "
+                        "specialized security, maritime, or technology guarantees without ceding full sovereign policy autonomy."
+                    ),
+                    "sanatan_dharmic_statecraft": (
+                        "Operationalizes Kautilya's Mitra-Mandala equilibrium: selective issue-based coalitions aligned to "
+                        "preserve strategic room-for-maneuver (Swatantrata) across competing Eurasian and Indo-Pacific poles."
+                    ),
+                    "strategic_endgame": (
+                        "Issue-specific minilaterals outlast broad ideological blocs wherever binding technological co-development "
+                        "and maritime deterrence standards align member incentives."
+                    ),
+                }
+            else:
+                civilizational_inner_meaning = {
+                    "civilizational_core": (
+                        "BRICS is not an integrated alliance like NATO or a trade union like the EU; it is an "
+                        "Anti-Cartel Sovereign Alignment. Its member civilization-states (Bharat, China, Russia, "
+                        "Persia, Arab world) share no common domestic political ideology. They are united solely "
+                        "by an existential determination to dismantle unilateral Western extraterritorial coercion."
+                    ),
+                    "sanatan_dharmic_statecraft": (
+                        "For Bharat (India), participation is the master operationalization of Kautilya's Raja Mandala "
+                        "and Rajdharma. By anchoring BRICS from within, India prevents China from establishing a "
+                        "hegemonic 'Tianxia' tributary sphere across Eurasia, while simultaneously ensuring affordable energy "
+                        "and food security (Yogakshema) for 1.4 billion citizens without entering into hostile confrontation with the West."
+                    ),
+                    "strategic_endgame": (
+                        "The 21st century will not be American, nor will it be Chinese. It will be polycentric. "
+                        "BRICS provides the diplomatic and transaction scaffolding for that polycentric transition, "
+                        "even as its members fiercely compete within the architecture itself."
+                    ),
+                }
 
         # Epistemic Truth Guard: Condition Tier 5 Civilizational Synthesis on ACH Outcome
         if ach_report and ach_report.epistemic_warning:
@@ -675,23 +958,42 @@ class SummitSynthesizer:
             _d_pipe = DharmikStatecraftPipeline()
             _target_ent = target_countries[0] if (target_countries and len(target_countries) > 0) else "Multilateral Adversary / Dollar Hegemon"
             _d_meta = getattr(summit, "metadata", {}) or {}
+            _nar_ctx = getattr(summit, "communique_text", getattr(summit, "description", ""))
+            _nar_low = f"{incident_title} {_nar_ctx}".lower()
+            _is_kinetic_context = (
+                not geo_disambiguated
+                and not is_verification_claim_query
+                and (
+                    "BORDER_MILITARY" in event_type_val
+                    or "CRISIS" in event_type_val
+                    or "WAR" in event_type_val
+                    or any(k in _nar_low for k in ("war", "invasion", "missile", "strike", "kinetic", "hostile siege", "armed clash", "retaliat"))
+                )
+            )
+            _suppressed_escalation = fv_unverifiable or fv_false or fv_misleading or (geo_disambiguated and not _is_kinetic_context)
+            _default_exhausted = 0.05 if _suppressed_escalation else (0.85 if _is_kinetic_context else 0.15)
+            _default_hostility = 0.05 if _suppressed_escalation else (0.80 if _is_kinetic_context else 0.15)
+            _default_resolve = 0.20 if _suppressed_escalation else (0.85 if _is_kinetic_context else 0.45)
+            _default_moha = 0.45 if _suppressed_escalation else (0.15 if _is_kinetic_context else 0.40)
             _d_dossier = DharmikStatecraftDossier(
                 dossier_id=f"dh_{getattr(summit, 'summit_id', getattr(summit, 'event_id', 'event_001'))}",
                 title=getattr(summit, "title", getattr(summit, "name", "Multilateral Summit")),
                 target_nation_or_entity=_target_ent,
-                narrative_context=getattr(summit, "communique_text", getattr(summit, "description", "")),
+                narrative_context=_nar_ctx or "",
                 swami_leadership_clarity=_d_meta.get("swami_leadership_clarity", 0.88),
                 kosha_treasury_depth=_d_meta.get("kosha_treasury_depth", 0.85),
                 danda_military_deterrence=_d_meta.get("danda_military_deterrence", 0.85),
-                peace_initiatives_exhausted_ratio=_d_meta.get("peace_initiatives_exhausted_ratio", 0.85),
-                sentimental_hesitation_moha=_d_meta.get("sentimental_hesitation_moha", 0.15),
+                peace_initiatives_exhausted_ratio=_d_meta.get("peace_initiatives_exhausted_ratio", _default_exhausted),
+                adversary_existential_hostility=_d_meta.get("adversary_existential_hostility", _default_hostility),
+                dharmic_svadharma_resolve=_d_meta.get("dharmic_svadharma_resolve", _default_resolve),
+                sentimental_hesitation_moha=_d_meta.get("sentimental_hesitation_moha", _default_moha),
             )
             _d_eval = _d_pipe.evaluate_scenario(_d_dossier)
             civilizational_inner_meaning["dharmik_operational_directive"] = _d_eval.operational_directive
             civilizational_inner_meaning["rajadharma_authorization_tier"] = _d_eval.rajadharma_authorization_tier
             civilizational_inner_meaning["optimal_sadgunya_policy"] = _d_eval.optimal_sadgunya_policy
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning("Dharmik Statecraft tri-pillar integration skipped: %s", exc)
 
         # Epistemic Arbitration Log
         arbitration_log = [
@@ -706,8 +1008,8 @@ class SummitSynthesizer:
                 arbitration_log.append(
                     f"[AUTONOMOUS_LEARNER] Quarantined {_learn_res.get('quarantined_count', 0)} candidate claim(s) safely."
                 )
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("Autonomous learner quarantine hook skipped: %s", exc)
         if ach_report:
             arbitration_log.append(
                 f"[ACH_ARBITRATION] Causal hypothesis '{ach_report.dominant_hypothesis_label}' selected with {ach_report.dominant_probability:.1%} probability."
@@ -1091,7 +1393,7 @@ class SummitSynthesizer:
             arbitration_log=arbitration_log
         )
         if verification_penalty > 0:
-            contradiction_penalty = min(0.20, contradiction_penalty + verification_penalty)
+            contradiction_penalty = min(0.80, contradiction_penalty + verification_penalty)
 
         # Epistemic Tier-Weighted Confidence Calculation with Dynamic Bayesian Calibration
         tier_weights = {
@@ -1105,7 +1407,8 @@ class SummitSynthesizer:
         try:
             from ..storage.event_store import EventStore
             rel_map = EventStore().get_lens_reliability_multipliers()
-        except Exception:
+        except Exception as exc:
+            logger.debug("EventStore reliability multiplier lookup unavailable: %s", exc)
             rel_map = {}
 
         weighted_conf_sum = sum(
@@ -1118,6 +1421,18 @@ class SummitSynthesizer:
         )
         raw_conf = weighted_conf_sum / max(total_tier_weight, 1e-6)
         overall_confidence = max(0.10, round(raw_conf - contradiction_penalty, 2))
+        if fv_false:
+            overall_confidence = min(overall_confidence, 0.25)
+            arbitration_log.append("[EPISTEMIC_DOWNGRADE] Primary verification detected FALSE claim(s); overall confidence capped <= 0.25.")
+        elif fv_unverifiable:
+            overall_confidence = min(overall_confidence, 0.35)
+            arbitration_log.append("[EPISTEMIC_DOWNGRADE] Assertion lacks Tier-1 primary corroboration (UNVERIFIABLE); overall confidence capped <= 0.35.")
+        elif fv_misleading:
+            overall_confidence = min(overall_confidence, 0.45)
+            arbitration_log.append("[EPISTEMIC_DOWNGRADE] Primary verification flagged MISLEADING/MISSING CONTEXT; overall confidence capped <= 0.45.")
+        elif geo_disambiguated and is_verification_claim_query:
+            overall_confidence = min(overall_confidence, 0.35)
+            arbitration_log.append("[EPISTEMIC_DOWNGRADE] Natural-hazard/geological disambiguator blocked uncorroborated kinetic attribution; overall confidence capped <= 0.35.")
 
         # Record longitudinal diagnostic encounter in EventStore if available
         enc_id = None
@@ -1142,8 +1457,8 @@ class SummitSynthesizer:
                 session_id=getattr(summit, "event_id", "summit_synthesis")
             )
             arbitration_log.append(f"[LONGITUDINAL_ENCOUNTER] Registered diagnostic encounter {enc_id} in EventStore.")
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Longitudinal encounter registration skipped: %s", exc)
 
         # Phase 111: Dynamic Causal Graph Shock Propagation Hook
         causal_shocks: Dict[str, Any] = {}
@@ -1190,6 +1505,42 @@ class SummitSynthesizer:
         except Exception:
             causal_shocks = {}
 
+        # Chanakya Nīti Operational Optics Matrix (Upadhā-Parīkṣā, Mantra-Gupti, 7-Upāya & Āsana/Dhairya)
+        chanakya_optics_res: Dict[str, Any] = {}
+        try:
+            from .chanakya_optics import ChanakyaOpticsEvaluator
+            _co_hm: Dict[str, Any] = {}
+            for _ev_obj in (civ_eval, hybrid_eval, propaganda_eval, lawfare_eval, cash_eval, kinesic_eval):
+                if _ev_obj and isinstance(getattr(_ev_obj, "hard_metrics", None), dict):
+                    _co_hm.update(_ev_obj.hard_metrics)
+            _co_text = (
+                f"{getattr(summit, 'title', '')} "
+                f"{getattr(summit, 'summit_name', '')} "
+                f"{getattr(summit, 'communique_text', getattr(summit, 'description', ''))}"
+            ).strip()
+            if claims:
+                _co_text += " " + " ".join(
+                    str(getattr(c, "asserted_fact", getattr(c, "assertion", ""))) for c in claims
+                )
+            chanakya_optics_res = ChanakyaOpticsEvaluator.evaluate(
+                narrative_context=_co_text,
+                strategic_resilience_matrix=strategic_resilience_matrix,
+                hard_metrics=_co_hm,
+                explicit_metadata=getattr(summit, "metadata", None) or {},
+                claims_count=len(claims) if claims else 0,
+                is_fixture_mode=bool(fixture_mode),
+                negative_space_count=len(negative_space_synopsis) if negative_space_synopsis else 0,
+                overall_confidence=overall_confidence,
+            )
+            civilizational_inner_meaning["chanakya_optics"] = chanakya_optics_res["optics_summary"]
+            arbitration_log.append(
+                f"[CHANAKYA_OPTICS] Primary Upaya={chanakya_optics_res['primary_upaya']}/{chanakya_optics_res['secondary_upaya']} "
+                f"({chanakya_optics_res['asana_dhairya_stance']}) | Upadha Integrity={chanakya_optics_res['upadha_integrity_score']:.2f} "
+                f"| Mantra-Gupti={chanakya_optics_res['mantra_gupti_index']:.2f} | Filter={chanakya_optics_res['mitra_amitra_filter']}"
+            )
+        except Exception:
+            chanakya_optics_res = {}
+
         # Phase 111: Layman Intuitive Synthesis Layer
         layman_summary = LaymanSynthesizer.generate_intuitive_summary(
             event_name=getattr(summit, "summit_name", getattr(summit, "title", "Strategic Event")),
@@ -1207,6 +1558,7 @@ class SummitSynthesizer:
             kinesic_forensics=kinesic_observations,
             hard_money_audit=hard_money_audit,
             civilizational_synthesis=civilizational_inner_meaning,
+            chanakya_optics=chanakya_optics_res,
             strategic_resilience_matrix=strategic_resilience_matrix,
             ach_evaluation=ach_report.to_dict() if ach_report else None,
             overall_confidence_score=overall_confidence,

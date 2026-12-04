@@ -33,3 +33,6 @@ Thumbs.db
 scratch/
 studio_output/
 data/test_tmp_binary_render/
+
+unnecessory/
+data/test_tmp_studio/

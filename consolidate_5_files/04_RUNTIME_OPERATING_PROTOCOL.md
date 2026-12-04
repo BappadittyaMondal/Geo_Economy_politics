@@ -1,7 +1,7 @@
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 04_RUNTIME_OPERATING_PROTOCOL.md
-CANONICAL_COMMIT: b414fa5
+CANONICAL_COMMIT: d0285e1
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -27,7 +27,7 @@ When a raw natural language prompt is received, the AI must deconstruct it deter
 
 ---
 
-## 2. THE 18 DOCTRINAL PERSONA PROJECTIONS (`17` ACTIVE + `neutral`) & BOUNDARY ISOLATION
+## 2. THE 19 DOCTRINAL PERSONA PROJECTIONS (`18` ACTIVE + `neutral`) & BOUNDARY ISOLATION
 
 When a persona flag is supplied (`--persona <name>`), the AI must lock its analysis strictly to that intellectual tradition and append the non-attributable disclaimer:
 `[Analytical modeling of doctrinal tradition — not a statement by or attributable to the named individual]`
@@ -52,7 +52,8 @@ When a persona flag is supplied (`--persona <name>`), the AI must lock its analy
 15. **`ram_rajya` — Maryādā Puruṣottama Sovereignty Tradition:** Sarva Loka Sukhāya legitimacy, hubris collapse probability & Setu Bandhan logistics (`CivilizationalLens` 1.9x, `HistoryLens` 1.7x, `InstitutionalLawfareLens` 1.6x).
 16. **`meenakshi_jain` — Dr. Meenakshi Jain Tradition:** Epigraphic archaeology, inscriptional provenance & primary historiography (`HistoryLens` 2.0x, `CivilizationalLens` 1.8x, `InstitutionalLawfareLens` 1.6x).
 17. **`ami_ganatra` — Ami Ganatra Tradition:** Canonical Sanskrit epic textual precision & anti-interpolation reconciliation (`CivilizationalLens` 2.0x, `HistoryLens` 1.8x, `PropagandaLens` 1.7x).
-18. **`neutral` — Neutral Epistemic Baseline:** Pure deterministic Tier 1–5 arbitration (`Physical > Cash > Redlines > Kinesics > PR`) without lens weighting distortion.
+18. **`chanakya_neeti` — Cāṇakya Nīti Operational Strategist:** Behavioral & covert vetting (*Upadhā-Parīkṣā*, *Mantra-Gupti*, *7-Upāya* matrix, *Āsana/Dhairya*, and *Śatru-in-Mitra-Rūpa* screening via `ChanakyaOpticsEvaluator`; `CivilizationalLens` 2.0x, `HybridCovertLens` 1.9x, `PropagandaLens` 1.8x, `KinesicsLens` 1.7x).
+19. **`neutral` — Neutral Epistemic Baseline:** Pure deterministic Tier 1–5 arbitration (`Physical > Cash > Redlines > Kinesics > PR`) without lens weighting distortion.
 
 ---
 

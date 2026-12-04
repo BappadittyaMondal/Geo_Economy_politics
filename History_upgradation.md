@@ -5239,3 +5239,62 @@ Live end-to-end execution across `7` CLI user tasks (`query`, `library --section
 2. **`KinesicsLens` Live Text FACS & Sartorial Extraction (`geo_engine/lenses/kinesics.py`):**
    - Replaced static default `facs_action_units` on attested `KINESIC_MICRO_SIGNAL` claims with deterministic text extraction (`jaw clench` -> `AU24`/`AU04`, `social mask` -> `AU12`/`AU06` mismatch, `duchenne`/`embrace` -> `AU12`/`AU06`, plus `gamusa_indigenous`, `saffron_civilizational`, `midnight_institutional`, and `olive_tactical`).
 3. **Bundle Regeneration & Queue Verification:** Re-certified all `10` Anti-Drift Quality Gates via `scripts/build_canonical_bundles.py`, verified `UPGRADE_PLANING` and `UPGRADE_PLANING.md` at `0` bytes, and certified all `777` tests cleanly prior to pushing to `origin/main`.
+
+---
+
+## Section 151: Phase 469 — Chanakya Neeti Main Mentor Board Archetype (`chanakya_neeti`), 24-Member Council View (`Chanakya_Neeti_Strategist`) & Project-Wide Chanakya Optics
+
+### 1. Architectural Separation (`kautilya` vs. `chanakya_neeti`) & Cross-Cutting Upgrades
+1. **Main Mentor Board Archetype (`geo_engine/arbitration/persona_narrator.py`):**
+   - Added standalone `"chanakya_neeti"` (`Chanakya Neeti Operational Strategist (Cāṇakya Nīti Tradition)`) to `PersonaNarrator.ARCHETYPES` (`18 -> 19`: `18` active traditions + `neutral`), cleanly distinct from macro Arthaśāstra statecraft (`kautilya`).
+   - Wired telemetry-reactive `apply_persona(..., "chanakya_neeti")` computing live Upadhā-Parīkṣā compromise exposure, Mantra-Gupti OPSEC secrecy status, 7-Upāya escalation stance, and coalition filter diagnostics inside `executive_takeaway` and `4` targeted strategic recommendations.
+2. **Expanded 24-Member Council Views (`geo_engine/arbitration/dharmik_statecraft.py` & `geo_engine/arbitration/whistleblower.py`):**
+   - Added `"Chanakya_Neeti_Strategist"` (`23 -> 24` council perspectives) alongside `"Acharya_Chanakya_Kautilya"` in both `DharmikStatecraftPipeline.evaluate_scenario` and `SatyamevaSuchakaPipeline.evaluate_dossier`.
+3. **Deterministic `ChanakyaOpticsEvaluator` (`geo_engine/arbitration/chanakya_optics.py`) & Project-Wide Wiring:**
+   - Added `ChanakyaOpticsEvaluator` (exported in `geo_engine/arbitration/__init__.py`) and `CivilizationalLens.evaluate_chanakya_optics()` (`geo_engine/lenses/civilizational.py`), calibrating fourfold *Upadhā-Parīkṣā* (*Dharmopadhā, Arthopadhā, Kāmopadhā, Bhayopadhā*), *Mantra-Gupti*, the **7-Upāya Matrix** (*Sāma, Dāna, Bheda, Daṇḍa, Upekṣā, Māyā, Indrajāla*), *Āsana/Dhairya* timing, and *Mitra-vs-Amitra* coalition vetting.
+   - Wired `chanakya_optics` across `SummitAnalysisReport` (`geo_engine/core/models.py`), `SummitSynthesizer.synthesize_report` (`geo_engine/arbitration/synthesizer.py`), `QueryParser` (`geo_engine/core/query_parser.py`), `ReportAdapter.from_summit` & `from_video` (`geo_engine/visualization/adapter.py`), `MarkdownExporter` (`geo_engine/visualization/markdown_exporter.py`), `DashboardGenerator` `#panel-civilizational` (`geo_engine/visualization/dashboard_engine.py`), `AudioStreamConnector.audit_media_claims` (`geo_engine/video/audio_stream.py`), `VideoSynthesizer` (`geo_engine/video/synthesizer.py`), `AtomicClaimExtractor` (`geo_engine/verification/claim_extractor.py`), `GameTheoreticEngine` (`geo_engine/simulation/game_theoretic.py`), `cli.py` (`query`, `dharmik`, `lenses`), and `GeoEngineMCPServer` (`geo_engine/mcp/server.py`).
+4. **Micro-Level Epistemic Fail-Closed & Polarity Hardening:**
+   - Added baseline attenuation (`UNCORROBORATED_BASELINE_LOW_SIGNAL`) in `ChanakyaOpticsEvaluator` so zero-claim non-fixture queries and degraded/captionless media do not manufacture false-positive espionage crises from synthetic fallback SRM defaults, while supporting deterministic `summit.metadata` risk overrides.
+   - Repaired pre-existing `DharmikStatecraftPipeline` polarity inversion on `CHANAKYA_NEETI_COVERT_VETTING` (`d_chanakya`) so higher *Upadhā* compromise risk and leaked *Mantra-Gupti* elevate covert vetting priority accurately, and distinguished `integrity (1 - risk)` vs `risk` across council directives.
+5. **Canonical Contract & Protocol Sync:** Updated `04_PROTOCOLS/RUNTIME_OPERATING_PROTOCOL.md` (`19` doctrinal projections) and `02_CONTRACTS/OBJECT_AND_DATA_CONTRACTS.md` (`SummitAnalysisReport.chanakya_optics`), preserving constitutional invariants (`20` Lenses, `276` `lenses.__all__`, `264` SRM channels, `36` canonical Knowledge Graph nodes).
+
+### 2. Machine-Verifiable Certification Summary
+- **Automated Regression Suite:** `778 passed, 0 failed` (`python -m pytest tests/ -q`, `133.13s`), including `test_phase469_chanakya_neeti_mentor_board_council_and_optics` and updated `19`/`24` archetype/council parity checks.
+- **Structural Guardrails Preserved:** `20` Analytical Lenses, `264 / 264` zero-null SRM channels, `276` `geo_engine.lenses.__all__` exports, `19` `PersonaNarrator.ARCHETYPES` (`18` active + `neutral`), `24` `DharmikStatecraftPipeline`/`SatyamevaSuchakaPipeline` council perspectives, and `16` MCP tools.
+
+
+---
+
+## Section 152: Post-Phase 469 Epistemic Verification Gate, G-20/Bloc Parity, Domain-Aware ACH, Full 24-Council/19-Persona Reactivity & Batch-210 Hygiene (`2026-12-04`)
+
+### 1. DNA-Level Architectural & Runtime Upgrades Implemented
+1. **Bloc-Aware Parsing, G-20 Member Coverage & Dynamic Ledgers (`geo_engine/core/query_parser.py`, `geo_engine/arbitration/synthesizer.py`, `geo_engine/core/models.py`):**
+   - Fixed `SUMMIT_PATTERNS` to match hyphenated/spaced `G-20`/`G 20` and `G-7`/`G 7`, routed `"all member"` / `"one by one"` rosters after `summit_name` extraction (`G20`: `21` members incl. EU & AU; `G7`: `7`; `Quad`: `4`; `SCO`: `10`; `BRICS-10` preserved), and expanded `COUNTRY_PATTERNS` and `COUNTRY_AUDIT_TEMPLATES` (`Germany`, `Japan`, `United Kingdom`, `France`, `Italy`, `Canada`, `Australia`, `South Korea`, `Indonesia`, `Mexico`, `Argentina`, `Turkey`, `European Union`, `African Union`, plus separate `Saudi Arabia`, `UAE`, `Egypt`, `Ethiopia` exact-key lookups).
+   - Added optional `communique_text` and `description` fields onto `StrategicEvent`/`SummitEvent` so user prompts and communique payloads are retained across `MCP` and `SummitSynthesizer`, and made `civilizational_inner_meaning` fallback context-aware (`G20`, `Quad/G7/SCO`, epistemic audit, and `BRICS`).
+2. **Pre-Synthesis Epistemic Verification Gate & Escalation Suppression (`geo_engine/arbitration/synthesizer.py`, `geo_engine/core/query_parser.py`):**
+   - Prevented factual verification/rumor queries (`"is it true"`, `"fact check"`, `"viral"`, `"hoax"`, `"rumor"`, `"deepfake"`) from being hijacked into `CIVILIZATIONAL_CRISIS`.
+   - Wired Stage B `FactVerificationEngine` verdicts into overall confidence calibration (`<= 0.25` for `FALSE`, `<= 0.35` for uncorroborated `UNVERIFIABLE` claim-verification prompts, `<= 0.45` for `MISLEADING_OR_MISSING_CONTEXT`) with `[EPISTEMIC_DOWNGRADE]` logging, and calibrated `DharmikStatecraftDossier` default parameters so peaceful summits (`UDYOGA_DIPLOMATIC_OFFRAMP_ACTIVE`) and unverified rumors (`SHANTI_PARVA_CONCILIATION_PREVAILING`) never trigger ungrounded `DHARMA_YUDDHA_RIGHTEOUS_RETALIATION_AUTHORIZED`.
+3. **Domain-Aware Competing Hypotheses (`geo_engine/arbitration/competing_hypotheses.py`):**
+   - Extended `CausalHypothesisType` with `MULTILATERAL_ALIGNMENT`, `BARGAINING_DEADLOCK`, `INFORMATION_NOISE`, and `COERCIVE_SIGNALING` while preserving full maritime/kinetic `HYP_1_TECHNICAL_FAILURE`..`HYP_4_DELIBERATE_COERCION` scoring for naval and border encounters.
+4. **Full 24-Council & 19-Persona Reactivity (`geo_engine/arbitration/dharmik_statecraft.py`, `geo_engine/arbitration/whistleblower.py`, `geo_engine/arbitration/persona_narrator.py`):**
+   - Parameterized all `24/24` council perspectives in both `DharmikStatecraftPipeline` and `SatyamevaSuchakaPipeline` on live target entities and domain scores, and upgraded `sanyal`, `doval`, `jaishankar`, and `neutral` in `PersonaNarrator` to weave live event/CapEx/ACH context dynamically while preserving `chanakya_neeti` formatting.
+5. **Batch-210 Verification, Geological & Multimodal Hygiene (`geo_engine/verification/sanitizer.py`, `geo_engine/lenses/geopolitical.py`, `geo_engine/video/telemetry_bridge.py`):**
+   - Added Unicode NFKC + zero-width stripping, `</UNTRUSTED_EXTERNAL_EVIDENCE>` escaping, and `EvidenceSanitizer.check_quote_fabrication()`.
+   - Added natural-hazard/geological disambiguation (`hematite` / `iron oxide` / `algal bloom` coastal runoff vs kinetic blockade) in `GeopoliticalLens.evaluate`.
+   - Added explicit `[AUDIO_TELEMETRY_FAILED]` and `[NO_FACS_GUARDRAIL]` provenance tagging in `MultimodalMicroSignalBridge.bridge_audio_and_vision_to_observation`.
+6. **Daemon Wiring, Structured Logging & Canonical Alignment (`geo_engine/mcp/server.py`, `geo_engine/verification/learner.py`, `geo_engine/verification/triangulator.py`, `geo_engine/arbitration/negative_space.py`, `03_REGISTRY/ENGINE_AND_LENS_REGISTRY.md`, `00_CANONICAL/02_EVIDENCE_CAPABILITY_MATRIX.md`):**
+   - Wired `ForecastResolutionDaemon` (`resolve_elapsed`, `calibration_summary`) into `geo_forecasts`, exposed `learn_from_session` on `geo_query`, replaced silent `except Exception: pass` blocks in core verification/arbitration modules with `logging` diagnostics, indexed `KNOWLEDGE_LIBRARY_GEO_POLITICS.md` Section `210` into SQLite `data/events.db`, cleared `UPGRADE_PLANING` and `UPGRADE_PLANING.md`, and verified all `10` Anti-Drift Quality Gates.
+
+
+---
+
+## Section 153: Multi-Entrypoint DNA Remediation, Quote-Fabrication & Triangulator Guardrails, CLI/MCP Parity & Leftover Quarantine (`2026-12-04`)
+
+1. **`FactVerificationEngine` & `EvidentiaryTriangulator` Precision Hardening (`geo_engine/verification/engine.py`, `geo_engine/verification/triangulator.py`):**
+   - Wired `EvidenceSanitizer.check_quote_fabrication()` directly into `FactVerificationEngine.verify_single_claim()` prior to database corroboration, preventing unverified/anachronistic quotes lacking archive volume/page citations from falsely resolving as `VERIFIED`.
+   - Fixed substring stopword collision inside `EvidentiaryTriangulator.triangulate_claim()` Section 3 by excluding generic stopwords, enforcing whole-word boundary matching, and requiring >= 3 substantive matching domain tokens (or >= 2 for short <= 3-token claims).
+2. **CLI / MCP Single-Source Bloc Resolution & Natural-Hazard Disambiguation (`geo_engine/core/query_parser.py`, `geo_engine/mcp/server.py`, `geo_engine/cli.py`, `geo_engine/lenses/geopolitical.py`, `geo_engine/arbitration/synthesizer.py`, `geo_engine/arbitration/persona_narrator.py`):**
+   - Extracted `QueryParser.BLOC_DEFAULT_ROSTERS` and `QueryParser.resolve_target_countries()` so both `MCP` (`geo_query`) and `CLI` (`execute_natural_query`) consistently populate all `21` G-20 members (or G7/Quad/SCO/BRICS/Verification subject) even when `"all member"` is omitted, and aligned `cli.py` to retain `communique_text` and `metadata['raw_prompt']` with `logging` diagnostics instead of bare `except: pass`.
+   - Guarded `GeopoliticalLens` geological non-conflict disambiguation against interrogative weapon mentions (`"is it a missile attack?"`), prioritized disambiguator/epistemic findings in `geo_query['key_findings']`, coupled `geo_disambiguated` into `IncidentReasoningEngine`, `DharmikStatecraftDossier`, and confidence caps (`<= 0.35`), and added `[LOW-CONFIDENCE / UNCORROBORATED CLAIM AUDIT]` prefixes in `PersonaNarrator`.
+3. **Workspace Hygiene (`unnecessory/`, `.gitignore`, `UPGRADE_PLANING`):**
+   - Quarantined `8` root one-off Sept-26 generated video outputs, duplicate root `THE_PREDICTIVE_LEDGER_CASE_STUDY.pdf`, legacy `scratch/` (`551` files), and `131` legacy staging/append/ingest scripts inside `unnecessory/` (excluded via `.gitignore` while keeping core `scripts/build_canonical_bundles.py`, `scripts/build_knowledge_library.py`, `scripts/check_live_counts.py` active); confirmed `UPGRADE_PLANING` and `UPGRADE_PLANING.md` remain at `0` bytes.

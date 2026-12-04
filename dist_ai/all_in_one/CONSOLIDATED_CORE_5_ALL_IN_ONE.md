@@ -1,6 +1,6 @@
 # CONSOLIDATED ALL-IN-ONE CANONICAL CORE SPECIFICATION
 
-- **Canonical Git Commit:** `b414fa5`
+- **Canonical Git Commit:** `d0285e1`
 - **Project Identity:** `Geo_Economy_politics`
 - **Version Lineage:** Project: `0.0.5` | Contract: `C2` | Architecture: `A3` | Registry: `R20`
 - **Architecture:** Pure Markdown Knowledge Distribution
@@ -17,7 +17,7 @@ This master document consolidates the complete 5-file Core Cognitive Runtime Bra
 
 <!-- BUNDLE_MANIFEST
 BUNDLE_NAME: Geo_Engine_Core_5 (Runtime Brain)
-CANONICAL_COMMIT: b414fa5
+CANONICAL_COMMIT: d0285e1
 PROJECT_VERSION: 0.0.5
 CONTRACT_VERSION: C2
 ARCHITECTURE_VERSION: A3
@@ -29,7 +29,7 @@ CERTIFICATION_STATUS: CERTIFIED_CANONICAL
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 00_CANONICAL_CONTRACT.md
-CANONICAL_COMMIT: b414fa5
+CANONICAL_COMMIT: d0285e1
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -138,7 +138,7 @@ Claims with `reliability_weight == 0.0` produce zero likelihood shift.
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 01_SYSTEM_ARCHITECTURE.md
-CANONICAL_COMMIT: b414fa5
+CANONICAL_COMMIT: d0285e1
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -243,7 +243,7 @@ Every analyzed event is classified into one of three temporal modes:
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 02_OBJECT_AND_DATA_CONTRACTS.md
-CANONICAL_COMMIT: b414fa5
+CANONICAL_COMMIT: d0285e1
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -363,6 +363,7 @@ The master synthesized intelligence report.
 - `kinesic_forensics`: List[KinesicObservation]
 - `hard_money_audit`: Dict[str, Any]
 - `civilizational_synthesis`: Dict[str, str]
+- `chanakya_optics`: Dict[str, Any] (Upadhā-Parīkṣā breakdown, Mantra-Gupti index, Primary/Secondary Upāya across the 7-Upāya matrix, Āsana/Dhairya stance, Mitra-vs-Amitra filter)
 - `strategic_resilience_matrix`: Dict[str, Any] (Food buffer, WWR ammunition, IADS coverage, HREE monopoly, OFAC risk)
 - `overall_confidence_score`: float [0.0, 1.0] (Calculated via Epistemic Tier-Weighted Mean)
 - `epistemic_arbitration_log`: List[str]
@@ -387,7 +388,7 @@ Deterministic prospective calibrated forecast.
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 03_ENGINE_AND_LENS_REGISTRY.md
-CANONICAL_COMMIT: b414fa5
+CANONICAL_COMMIT: d0285e1
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -511,6 +512,16 @@ CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 - **Purpose:** Audits Low Earth Orbit (LEO) mega-constellations, sovereign PNT autonomy (NavIC vs. GPS denial), space domain awareness (NETRA), and kinetic/non-kinetic ASAT deterrence.
 - **Metrics:** `satcom_sovereignty_coverage_pct`, `orbital_sovereignty_index`, `counter_space_deterrence_posture`.
 
+---
+
+## EXTENDED ARCHITECTURE & POST-PHASE 469 HARDENING
+
+- **Analytical Lenses & Sieve Exports:** `20` registered top-level lenses (`LENS_REGISTRY`) backed by `276` specialized forensic sieve/tensor exports (`geo_engine.lenses.__all__`) and `264` zero-null `strategic_resilience_matrix` telemetry channels.
+- **Sovereign Projection Layers:** `19` doctrinal persona archetypes in `PersonaNarrator.ARCHETYPES` (`18` active traditions including `chanakya_neeti` + `neutral`) and `24` dynamic entity/telemetry-reactive members in `Sovereign Epistemic Council` across `DharmikStatecraftPipeline` and `SatyamevaSuchakaPipeline`.
+- **Bloc & Epistemic Hardening (`Phase 469 + Batch-210`):** Dynamic bloc normalization in `QueryParser` (`G20 21-member`, `G7`, `Quad`, `SCO`, `BRICS-10`), `COUNTRY_AUDIT_TEMPLATES` exact-key matching, domain-aware ACH (`HYP_1..4` maritime vs `MULTILATERAL_ALIGNMENT` / `BARGAINING_DEADLOCK` / `INFORMATION_NOISE` / `COERCIVE_SIGNALING`), Stage-B `FactVerificationEngine` confidence ceilings (`<= 0.25` false, `<= 0.35` unverifiable verification query), `ChanakyaOpticsEvaluator` fail-closed low-signal attenuation, `EvidenceSanitizer.check_quote_fabrication()`, geological non-conflict disambiguator, and `MultimodalMicroSignalBridge` failure/no-FACS guardrails.
+- **MCP & Forecasting Daemon:** `16` JSON-RPC 2.0 tools including `geo_forecasts` (`ForecastResolutionDaemon` elapsed Brier resolution + calibration summary) and `geo_query` (`learn_from_session` quarantine gate).
+
+
 
 
 ================================================================================
@@ -520,7 +531,7 @@ CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 04_RUNTIME_OPERATING_PROTOCOL.md
-CANONICAL_COMMIT: b414fa5
+CANONICAL_COMMIT: d0285e1
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -546,7 +557,7 @@ When a raw natural language prompt is received, the AI must deconstruct it deter
 
 ---
 
-## 2. THE 18 DOCTRINAL PERSONA PROJECTIONS (`17` ACTIVE + `neutral`) & BOUNDARY ISOLATION
+## 2. THE 19 DOCTRINAL PERSONA PROJECTIONS (`18` ACTIVE + `neutral`) & BOUNDARY ISOLATION
 
 When a persona flag is supplied (`--persona <name>`), the AI must lock its analysis strictly to that intellectual tradition and append the non-attributable disclaimer:
 `[Analytical modeling of doctrinal tradition — not a statement by or attributable to the named individual]`
@@ -571,7 +582,8 @@ When a persona flag is supplied (`--persona <name>`), the AI must lock its analy
 15. **`ram_rajya` — Maryādā Puruṣottama Sovereignty Tradition:** Sarva Loka Sukhāya legitimacy, hubris collapse probability & Setu Bandhan logistics (`CivilizationalLens` 1.9x, `HistoryLens` 1.7x, `InstitutionalLawfareLens` 1.6x).
 16. **`meenakshi_jain` — Dr. Meenakshi Jain Tradition:** Epigraphic archaeology, inscriptional provenance & primary historiography (`HistoryLens` 2.0x, `CivilizationalLens` 1.8x, `InstitutionalLawfareLens` 1.6x).
 17. **`ami_ganatra` — Ami Ganatra Tradition:** Canonical Sanskrit epic textual precision & anti-interpolation reconciliation (`CivilizationalLens` 2.0x, `HistoryLens` 1.8x, `PropagandaLens` 1.7x).
-18. **`neutral` — Neutral Epistemic Baseline:** Pure deterministic Tier 1–5 arbitration (`Physical > Cash > Redlines > Kinesics > PR`) without lens weighting distortion.
+18. **`chanakya_neeti` — Cāṇakya Nīti Operational Strategist:** Behavioral & covert vetting (*Upadhā-Parīkṣā*, *Mantra-Gupti*, *7-Upāya* matrix, *Āsana/Dhairya*, and *Śatru-in-Mitra-Rūpa* screening via `ChanakyaOpticsEvaluator`; `CivilizationalLens` 2.0x, `HybridCovertLens` 1.9x, `PropagandaLens` 1.8x, `KinesicsLens` 1.7x).
+19. **`neutral` — Neutral Epistemic Baseline:** Pure deterministic Tier 1–5 arbitration (`Physical > Cash > Redlines > Kinesics > PR`) without lens weighting distortion.
 
 ---
 

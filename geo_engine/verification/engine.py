@@ -27,6 +27,7 @@ from geo_engine.verification.claim_extractor import AtomicClaimExtractor
 from geo_engine.verification.triangulator import EvidentiaryTriangulator
 from geo_engine.storage.event_store import EventStore
 from geo_engine.core.temporal_guardrail import TemporalGuardrail
+from geo_engine.verification.sanitizer import EvidenceSanitizer
 
 
 class FactVerificationEngine:
@@ -160,6 +161,25 @@ class FactVerificationEngine:
                 source_independence_index=0.80,
                 epistemic_tier_used="TIER_2_FINANCIAL",
                 identified_biases_or_fallacies=biases
+            )
+
+        # 3b. Check for fabricated/unverified historical quote attribution (Batch-210)
+        q_fab = EvidenceSanitizer.check_quote_fabrication(claim.raw_statement)
+        if q_fab.get("fabricated_quote_suspected"):
+            biases.append("POTENTIAL_QUOTE_FABRICATION_UNVERIFIED")
+            biases.extend(q_fab.get("flagged_patterns", []))
+            return ClaimVerificationResult(
+                claim=claim,
+                verdict=VerificationVerdict.MISLEADING_OR_MISSING_CONTEXT,
+                confidence_score=0.88,
+                verdict_rationale=(
+                    "Attributed quote triggers anachronism or missing archival volume/page verification checks "
+                    f"({', '.join(q_fab.get('flagged_patterns', []))})."
+                ),
+                corroboration_score=0.05,
+                source_independence_index=0.85,
+                epistemic_tier_used="TIER_1_PRIMARY_ARCHIVE",
+                identified_biases_or_fallacies=biases,
             )
 
         # 4. Triangulate with ground truth

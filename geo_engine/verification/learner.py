@@ -8,7 +8,10 @@ and safely promotes verified knowledge without codebase mutation.
 """
 
 from typing import Any, Dict, List, Optional
+import logging
 import uuid
+
+logger = logging.getLogger(__name__)
 
 from geo_engine.verification.models import (
     AtomicClaim,
@@ -79,8 +82,8 @@ class AutonomousLearner:
                     review_required=True,
                 )
                 quarantined_count += 1
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("Claim quarantine storage skipped for %s: %s", claim.claim_id, exc)
 
             # 4. Epistemic verification
             result: ClaimVerificationResult = self.engine.verify_single_claim(claim)

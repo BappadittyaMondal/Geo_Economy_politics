@@ -6,10 +6,13 @@ historical multilateral declarations.
 """
 
 from collections import Counter
+import logging
 import math
 import re
 from typing import Any, Dict, List, Optional, Tuple
 from ..core.models import CommuniqueClause
+
+logger = logging.getLogger(__name__)
 
 
 class NegativeSpaceDiffEngine:
@@ -94,8 +97,8 @@ class NegativeSpaceDiffEngine:
                     ))
                 loaded.append(cls.DEFAULT_BASELINE_CLAUSES[-1]) # Retained payment clause
                 return loaded
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("EventStore baseline clause lookup skipped; using defaults: %s", exc)
         return cls.DEFAULT_BASELINE_CLAUSES
 
     @classmethod

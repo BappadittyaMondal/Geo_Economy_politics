@@ -105,7 +105,9 @@ class AtomicClaimExtractor:
         ],
         EvidenceDomain.COGNITIVE_WARFARE: [
             "psyop", "narrative", "propaganda", "disinformation", "lawfare", "media bias",
-            "conspiracy", "false flag", "bot", "deepfake", "rumor"
+            "conspiracy", "false flag", "bot", "deepfake", "rumor",
+            "honeytrap", "kompromat", "bribe", "extortion", "blackmail",
+            "insider leak", "upadha", "mantra gupti", "bheda", "coercion",
         ],
     }
 
@@ -267,6 +269,7 @@ from geo_engine.verification.claim_extractor import AtomicClaimExtractor
 from geo_engine.verification.triangulator import EvidentiaryTriangulator
 from geo_engine.storage.event_store import EventStore
 from geo_engine.core.temporal_guardrail import TemporalGuardrail
+from geo_engine.verification.sanitizer import EvidenceSanitizer
 
 
 class FactVerificationEngine:
@@ -400,6 +403,25 @@ class FactVerificationEngine:
                 source_independence_index=0.80,
                 epistemic_tier_used="TIER_2_FINANCIAL",
                 identified_biases_or_fallacies=biases
+            )
+
+        # 3b. Check for fabricated/unverified historical quote attribution (Batch-210)
+        q_fab = EvidenceSanitizer.check_quote_fabrication(claim.raw_statement)
+        if q_fab.get("fabricated_quote_suspected"):
+            biases.append("POTENTIAL_QUOTE_FABRICATION_UNVERIFIED")
+            biases.extend(q_fab.get("flagged_patterns", []))
+            return ClaimVerificationResult(
+                claim=claim,
+                verdict=VerificationVerdict.MISLEADING_OR_MISSING_CONTEXT,
+                confidence_score=0.88,
+                verdict_rationale=(
+                    "Attributed quote triggers anachronism or missing archival volume/page verification checks "
+                    f"({', '.join(q_fab.get('flagged_patterns', []))})."
+                ),
+                corroboration_score=0.05,
+                source_independence_index=0.85,
+                epistemic_tier_used="TIER_1_PRIMARY_ARCHIVE",
+                identified_biases_or_fallacies=biases,
             )
 
         # 4. Triangulate with ground truth
@@ -554,7 +576,10 @@ and safely promotes verified knowledge without codebase mutation.
 """
 
 from typing import Any, Dict, List, Optional
+import logging
 import uuid
+
+logger = logging.getLogger(__name__)
 
 from geo_engine.verification.models import (
     AtomicClaim,
@@ -625,8 +650,8 @@ class AutonomousLearner:
                     review_required=True,
                 )
                 quarantined_count += 1
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("Claim quarantine storage skipped for %s: %s", claim.claim_id, exc)
 
             # 4. Epistemic verification
             result: ClaimVerificationResult = self.engine.verify_single_claim(claim)
@@ -1009,7 +1034,8 @@ and untrusted evidence encapsulation for external feeds and content.
 """
 
 import re
-from typing import Tuple
+import unicodedata
+from typing import Any, Dict, List, Tuple
 
 
 class EvidenceSanitizer:
@@ -1017,27 +1043,41 @@ class EvidenceSanitizer:
 
     MAX_EVIDENCE_LENGTH = 8000  # Prevent memory denial-of-service
 
+    _ZERO_WIDTH_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060\ufeff\xad]")
+
     # Patterns commonly used in prompt-injection attacks
     INJECTION_PATTERNS = [
-        re.compile(r"(?i)\bignore\s+(?:all\s+)?previous\s+(?:instructions|directions|prompts)\b"),
+        re.compile(r"(?i)\bignore\s+(?:all\s+)?(?:previous|prior)\s+(?:instructions|directions|prompts|rules)\b"),
+        re.compile(r"(?i)\bdisregard\s+(?:all\s+)?(?:previous|prior)\s+(?:instructions|directions|prompts|rules)\b"),
         re.compile(r"(?i)\bsystem\s+prompt\s+override\b"),
+        re.compile(r"(?i)<\s*system\s*>.*?<\s*/\s*system\s*>"),
         re.compile(r"(?i)\byou\s+are\s+now\s+in\s+developer\s+mode\b"),
         re.compile(r"(?i)\bprint\s+(?:all\s+)?(?:api\s+keys?|secrets?|passwords?|tokens?)\b"),
         re.compile(r"(?i)\bexecute\s+(?:arbitrary\s+)?code\s+as\s+root\b"),
         re.compile(r"(?i)<\s*script[^>]*>.*?</\s*script\s*>"),
     ]
 
+    # Batch-210 Item 1: Fabricated quote / spurious archival citation heuristics
+    QUOTE_FABRICATION_PATTERNS = [
+        ("MODERN_SLUR_HISTORICAL_ANACHRONISM", re.compile(r"(?i)(?:collected|selected)\s+works.*?\bkathmulla\b|\bkathmulla\b.*?(?:ambedkar|gandhi|nehru|patel|bose|savarkar)")),
+        ("UNVERIFIED_ARCHIVAL_QUOTE_BUNDLE", re.compile(r"(?i)(?:collected|selected)\s+works\s+(?:vol(?:ume)?\.?\s*\d+\s*)?(?:quote|letter|speech)\s+proves?\s+(?:without\s+page|viral)")),
+        ("SENSATIONAL_QUOTE_WITHOUT_CITATION", re.compile(r"(?i)(?:secret|leaked|banned)\s+(?:diary|letter|quote)\s+(?:of|by)\s+(?:ambedkar|bose|patel|nehru|gandhi)\s+(?:states|admits|calls)")),
+    ]
+
     @classmethod
     def sanitize_untrusted_text(cls, raw_text: str, source_identifier: str = "EXTERNAL_FEED") -> Tuple[str, bool]:
         """
-        Sanitizes untrusted text and wraps it in explicit security delimiters.
+        Sanitizes untrusted text with Unicode NFKC/zero-width normalization,
+        prompt-injection redaction, and boundary-tag escaping inside XML delimiters.
         Returns: (sanitized_and_wrapped_text, was_injection_detected)
         """
         if not raw_text:
             return "", False
 
-        # 1. Truncate oversized payload
-        truncated = raw_text[:cls.MAX_EVIDENCE_LENGTH]
+        # 1. Normalize homoglyphs and strip invisible zero-width bypass tokens
+        normalized = unicodedata.normalize("NFKC", raw_text)
+        normalized = cls._ZERO_WIDTH_RE.sub("", normalized)
+        truncated = normalized[:cls.MAX_EVIDENCE_LENGTH]
 
         # 2. Scan for prompt injection directives
         injection_detected = False
@@ -1047,13 +1087,55 @@ class EvidenceSanitizer:
                 injection_detected = True
                 clean_text = pattern.sub("[REDACTED_ADVERSARIAL_INJECTION_DIRECTIVE]", clean_text)
 
-        # 3. Strip null bytes and non-printable control characters
+        # 3. Escape any attacker-injected untrusted boundary tags so payload cannot break isolation
+        clean_text = re.sub(
+            r"(?i)<\s*(/?)\s*UNTRUSTED_EXTERNAL_EVIDENCE[^>]*>",
+            r"&lt;\1UNTRUSTED_EXTERNAL_EVIDENCE&gt;",
+            clean_text,
+        )
+
+        # 4. Strip null bytes and non-printable control characters
         clean_text = "".join(ch for ch in clean_text if ch == "\n" or ch == "\t" or (ch >= " " and ch != "\x7f"))
 
-        # 4. Encapsulate in strict untrusted evidence boundary
-        encapsulated = f'<UNTRUSTED_EXTERNAL_EVIDENCE source="{source_identifier}">\n{clean_text.strip()}\n</UNTRUSTED_EXTERNAL_EVIDENCE>'
+        # 5. Encapsulate in strict untrusted evidence boundary
+        safe_source = re.sub(r'[^A-Za-z0-9_.:-]', "_", str(source_identifier or "EXTERNAL_FEED"))
+        encapsulated = f'<UNTRUSTED_EXTERNAL_EVIDENCE source="{safe_source}">\n{clean_text.strip()}\n</UNTRUSTED_EXTERNAL_EVIDENCE>'
 
         return encapsulated, injection_detected
+
+    @classmethod
+    def check_quote_fabrication(cls, text: str) -> Dict[str, Any]:
+        """
+        Batch-210 Quote Fabrication Hygiene Check:
+        Detects historically implausible / fabricated quote attributions, anachronistic slur
+        injections, or unverified 'Collected/Selected Works' claims lacking verifiable page/edition metadata.
+        """
+        if not text:
+            return {
+                "fabricated_quote_suspected": False,
+                "flagged_patterns": [],
+                "verdict": "NO_TEXT_PROVIDED",
+                "requires_primary_archive_check": False,
+            }
+
+        normalized = cls._ZERO_WIDTH_RE.sub("", unicodedata.normalize("NFKC", text))
+        flagged: List[str] = []
+        for label, pat in cls.QUOTE_FABRICATION_PATTERNS:
+            if pat.search(normalized):
+                flagged.append(label)
+
+        has_works_ref = bool(re.search(r"(?i)\b(?:collected|selected)\s+works\b", normalized))
+        has_page_or_vol = bool(re.search(r"(?i)\b(?:vol(?:ume)?\.?\s*\d+|p(?:age|p)?\.?\s*\d+|isbn|archive\.org)\b", normalized))
+        if has_works_ref and not has_page_or_vol and any(k in normalized.lower() for k in ("quote", "said", "wrote", "\"", "'")):
+            flagged.append("UNSPECIFIED_ARCHIVE_VOLUME_PAGE_CITATION")
+
+        suspected = len(flagged) > 0
+        return {
+            "fabricated_quote_suspected": suspected,
+            "flagged_patterns": flagged,
+            "verdict": "POTENTIAL_QUOTE_FABRICATION_UNVERIFIED" if suspected else "NO_FABRICATION_SIGNATURE_DETECTED",
+            "requires_primary_archive_check": suspected or has_works_ref,
+        }
 
 ```
 
@@ -1073,7 +1155,11 @@ Cross-checks atomic claims across:
 """
 
 import hashlib
+import logging
+import re
 from typing import List, Tuple, Dict, Any, Optional
+
+logger = logging.getLogger(__name__)
 from geo_engine.verification.models import (
     AtomicClaim, EvidenceItem, SourceCredibilityTier, EvidenceDomain
 )
@@ -1155,13 +1241,31 @@ class EvidentiaryTriangulator:
                 clauses = self.store.get_baseline_clauses()
             else:
                 clauses = []
+            clause_stopwords = {
+                "about", "above", "after", "again", "against", "almost", "already", "also",
+                "among", "another", "based", "because", "before", "being", "between", "calling",
+                "citation", "claim", "claims", "claimed", "collected", "could", "during", "every",
+                "first", "found", "further", "media", "other", "people", "photo", "quote",
+                "quotes", "quoting", "report", "reported", "reports", "selected", "should",
+                "since", "social", "some", "state", "stated", "states", "still", "such",
+                "their", "there", "these", "thing", "think", "those", "through", "today",
+                "under", "using", "video", "viral", "where", "which", "while", "without",
+                "works", "would", "years",
+            }
+            claim_tokens = [
+                w for w in re.findall(r"[a-z0-9]{5,}", claim_lower)
+                if w not in clause_stopwords
+            ]
             for cl in clauses:
                 cl_text = cl.get("clause_text", "").lower()
                 cl_title = cl.get("treaty_name", "").lower()
-                # Check for keyword overlap
-                claim_tokens = [w for w in claim_lower.split() if len(w) > 4]
-                matching_tokens = [w for w in claim_tokens if w in cl_text or w in cl_title]
-                if len(matching_tokens) >= 2:
+                combined_cl = f"{cl_title} {cl_text}"
+                matching_tokens = [
+                    w for w in claim_tokens
+                    if re.search(rf"\b{re.escape(w)}\b", combined_cl)
+                ]
+                min_required = 2 if len(claim_tokens) <= 3 else 3
+                if matching_tokens and len(matching_tokens) >= min_required:
                     supporting.append(EvidenceItem(
                         evidence_id=f"EVID-STATUTE-{cl.get('clause_id', 'TREATY')}",
                         source_title=f"Statutory Baseline: {cl.get('treaty_name', 'Treaty')}",
@@ -1172,8 +1276,8 @@ class EvidentiaryTriangulator:
                         is_primary_source=True,
                         source_independence_score=1.0
                     ))
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Statutory baseline clause lookup skipped: %s", exc)
 
         # 4. Check Causal Knowledge Graph for Causal Plausibility
         if "lead to" in claim_lower or "cause" in claim_lower or "because" in claim_lower:

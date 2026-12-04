@@ -12,11 +12,15 @@ from pydantic import BaseModel, Field
 
 
 class CausalHypothesisType(str, Enum):
-    """The four fundamental causal hypotheses for anomalous security/maritime incidents."""
+    """Fundamental causal hypotheses for kinetic/maritime AND strategic/verification scenarios."""
     TECHNICAL_FAILURE = "TECHNICAL_FAILURE"       # Mechanical, steering, electrical, or hydrodynamic failure
     CREW_INCOMPETENCE = "CREW_INCOMPETENCE"       # Rookie watchstander error, bridge navigation miscalculation
     TACTICAL_MASKIROVKA = "TACTICAL_MASKIROVKA"   # Deliberate surface distraction masking covert subsea/flank action
     DELIBERATE_COERCION = "DELIBERATE_COERCION"   # State-directed sub-kinetic grey-zone threshold probing
+    MULTILATERAL_ALIGNMENT = "MULTILATERAL_ALIGNMENT"  # Verified institutional, treaty, or CapEx alignment
+    BARGAINING_DEADLOCK = "BARGAINING_DEADLOCK"        # Structural multipolar divergence or rhetorical consensus
+    INFORMATION_NOISE = "INFORMATION_NOISE"            # Uncorroborated viral rumor, synthetic media, or context strip
+    COERCIVE_SIGNALING = "COERCIVE_SIGNALING"          # Deliberate psychological operation or regulatory lawfare shaping
 
 
 class HypothesisCandidate(BaseModel):
@@ -460,110 +464,178 @@ class IncidentReasoningEngine:
         context: Optional[Dict[str, Any]] = None
     ) -> ACHEvaluationReport:
         """
-        Evaluates an incident across the four competing hypotheses using Bayesian inference.
+        Evaluates an incident across four domain-appropriate competing hypotheses using Bayesian inference.
+        Routes kinetic/maritime anomalies to maritime ACH hypotheses and diplomatic/verification events
+        to multilateral/information-forensics hypotheses.
         """
         audit_trail: List[str] = []
         audit_trail.append(f"[ACH_INIT] Initializing Analysis of Competing Hypotheses for incident: '{incident_title}'.")
 
-        # 1. Instantiate the 4 baseline competing hypotheses
-        h_tech = HypothesisCandidate(
-            hypothesis_id="HYP_1_TECHNICAL_FAILURE",
-            hypothesis_type=CausalHypothesisType.TECHNICAL_FAILURE,
-            label="Technical / Mechanical Steering Failure (Occam's Razor)",
-            description="Loss of rudder control, steering servo blackout, propulsion governor surge, or hydrodynamic Bernoulli hull suction.",
-            prior_probability=0.25,
-            likelihood_score=0.40,
-            falsification_indicators=[
-                "Broadcast of 5 short blasts (COLREGs Rule 34 danger/doubt signal)",
-                "VHF Ch 16 'Not Under Command' (NUC) navigational warning broadcast",
-                "Subsequent shipyard casualty log corroborating hydraulic/servo failure"
-            ]
-        )
-
-        h_crew = HypothesisCandidate(
-            hypothesis_id="HYP_2_CREW_INCOMPETENCE",
-            hypothesis_type=CausalHypothesisType.CREW_INCOMPETENCE,
-            label="Navigational Inexperience / Watchstander Error (Hanlon's Razor)",
-            description="Rookie Bridge team on newly-commissioned vessel miscalculating closing vectors, speed over ground, or hydrodynamic interaction.",
-            prior_probability=0.25,
-            likelihood_score=0.45,
-            falsification_indicators=[
-                "Vessel commissioned within past 12 months with green watchstanders",
-                "Sudden erratic rudder change immediately preceding contact",
-                "Severe disproportionate hull damage sustained by own OPV hull compared to adversary warship"
-            ]
-        )
-
-        h_mask = HypothesisCandidate(
-            hypothesis_id="HYP_3_TACTICAL_MASKIROVKA",
-            hypothesis_type=CausalHypothesisType.TACTICAL_MASKIROVKA,
-            label="Tactical Maskirovka / Clandestine Distraction Cover",
-            description="High-visibility surface provocation staged to fix maritime patrol radar and sensor coverage away from an undersea or flank covert asset.",
-            prior_probability=0.25,
-            likelihood_score=0.35,
-            falsification_indicators=[
-                "Unusual sonar/acoustic contacts detected in adjacent maritime sectors",
-                "Prolonged visual engagement without offensive weapons engagement",
-                "Simultaneous covert transit or seabed infrastructure interference"
-            ]
-        )
-
-        h_coercion = HypothesisCandidate(
-            hypothesis_id="HYP_4_DELIBERATE_COERCION",
-            hypothesis_type=CausalHypothesisType.DELIBERATE_COERCION,
-            label="Deliberate State-Directed Grey-Zone Coercion",
-            description="Premeditated sub-kinetic bow crossing or shouldering ordered to probe adversary Rules of Engagement (ROE) below Article 51 threshold.",
-            prior_probability=0.25,
-            likelihood_score=0.55,
-            falsification_indicators=[
-                "Aggressive high-speed closing course maintained despite repeated bridge-to-bridge warnings",
-                "Pattern of identical South China Sea shouldering tactics deployed by strategic partners",
-                "State media deployment of pre-planned nationalist victory narrative"
-            ]
-        )
-
-        # 2. Extract telemetry text from claims and title
         combined_text = incident_title.lower()
         if claims:
             for c in claims:
                 fact = getattr(c, "asserted_fact", getattr(c, "assertion", ""))
                 combined_text += " " + str(fact).lower()
 
-        if context:
-            for k, v in context.items():
-                combined_text += f" {k} {v}".lower()
+        ctx_dict = context or {}
+        for k, v in ctx_dict.items():
+            combined_text += f" {k} {v}".lower()
 
-        # 3. Dynamic Likelihood Calibration based on empirical telemetry
-        # A. Technical Failure Evidence
-        tech_keywords = ["steering", "rudder", "blackout", "engine", "gyro", "mechanical", "failure", "breakdown", "hydrodynamic", "suction", "bernoulli", "not under command"]
-        if any(kw in combined_text for kw in tech_keywords):
-            h_tech.likelihood_score = min(0.95, h_tech.likelihood_score + 0.35)
-            h_tech.evidence_supporting.append("Telemetry references mechanical, steering, electrical, or hydrodynamic anomaly.")
-            audit_trail.append(f"[ACH_EVIDENCE] Technical/mechanical keywords elevated Technical Failure likelihood to {h_tech.likelihood_score:.2f}.")
+        ctx_event_type = str(ctx_dict.get("event_type", "")).upper()
+        maritime_keywords = [
+            "sea", "maritime", "ship", "vessel", "rudder", "steering", "watchstander",
+            "ramming", "shouldering", "colreg", "naval", "navy", "submarine", "subsea",
+            "collision", "border encounter", "opv", "warship", "hunain", "tanker", "frigate"
+        ]
+        non_maritime_markers = ["summit", "g20", "g-20", "brics", "g7", "quad", "is it true", "viral", "fact check", "touch", "guru"]
+        is_maritime_context = any(kw in combined_text for kw in maritime_keywords) or (
+            ctx_event_type in ("", "NONE") and not any(m in combined_text for m in non_maritime_markers)
+        )
 
-        # B. Crew Inexperience Evidence (e.g. PNS Hunain commissioned July 2024)
-        crew_keywords = ["inexperience", "rookie", "commissioned", "recently commissioned", "new vessel", "watchstander", "poor seamanship", "navigation error", "misjudged", "colregs error", "young crew", "july 2024", "hunain"]
-        if any(kw in combined_text for kw in crew_keywords):
-            h_crew.likelihood_score = min(0.95, h_crew.likelihood_score + 0.30)
-            h_crew.evidence_supporting.append("Vessel commissioning chronology (July 2024) and tactical profile indicate green watchstander crew.")
-            audit_trail.append(f"[ACH_EVIDENCE] Vessel age and seamanship profile elevated Crew Incompetence likelihood to {h_crew.likelihood_score:.2f}.")
+        if is_maritime_context:
+            h_tech = HypothesisCandidate(
+                hypothesis_id="HYP_1_TECHNICAL_FAILURE",
+                hypothesis_type=CausalHypothesisType.TECHNICAL_FAILURE,
+                label="Technical / Mechanical Steering Failure (Occam's Razor)",
+                description="Loss of rudder control, steering servo blackout, propulsion governor surge, or hydrodynamic Bernoulli hull suction.",
+                prior_probability=0.25,
+                likelihood_score=0.40,
+                falsification_indicators=[
+                    "Broadcast of 5 short blasts (COLREGs Rule 34 danger/doubt signal)",
+                    "VHF Ch 16 'Not Under Command' (NUC) navigational warning broadcast",
+                    "Subsequent shipyard casualty log corroborating hydraulic/servo failure"
+                ]
+            )
+            h_crew = HypothesisCandidate(
+                hypothesis_id="HYP_2_CREW_INCOMPETENCE",
+                hypothesis_type=CausalHypothesisType.CREW_INCOMPETENCE,
+                label="Navigational Inexperience / Watchstander Error (Hanlon's Razor)",
+                description="Rookie Bridge team on newly-commissioned vessel miscalculating closing vectors, speed over ground, or hydrodynamic interaction.",
+                prior_probability=0.25,
+                likelihood_score=0.45,
+                falsification_indicators=[
+                    "Vessel commissioned within past 12 months with green watchstanders",
+                    "Sudden erratic rudder change immediately preceding contact",
+                    "Severe disproportionate hull damage sustained by own OPV hull compared to adversary warship"
+                ]
+            )
+            h_mask = HypothesisCandidate(
+                hypothesis_id="HYP_3_TACTICAL_MASKIROVKA",
+                hypothesis_type=CausalHypothesisType.TACTICAL_MASKIROVKA,
+                label="Tactical Maskirovka / Clandestine Distraction Cover",
+                description="High-visibility surface provocation staged to fix maritime patrol radar and sensor coverage away from an undersea or flank covert asset.",
+                prior_probability=0.25,
+                likelihood_score=0.35,
+                falsification_indicators=[
+                    "Unusual sonar/acoustic contacts detected in adjacent maritime sectors",
+                    "Prolonged visual engagement without offensive weapons engagement",
+                    "Simultaneous covert transit or seabed infrastructure interference"
+                ]
+            )
+            h_coercion = HypothesisCandidate(
+                hypothesis_id="HYP_4_DELIBERATE_COERCION",
+                hypothesis_type=CausalHypothesisType.DELIBERATE_COERCION,
+                label="Deliberate State-Directed Grey-Zone Coercion",
+                description="Premeditated sub-kinetic bow crossing or shouldering ordered to probe adversary Rules of Engagement (ROE) below Article 51 threshold.",
+                prior_probability=0.25,
+                likelihood_score=0.55,
+                falsification_indicators=[
+                    "Aggressive high-speed closing course maintained despite repeated bridge-to-bridge warnings",
+                    "Pattern of identical South China Sea shouldering tactics deployed by strategic partners",
+                    "State media deployment of pre-planned nationalist victory narrative"
+                ]
+            )
 
-        # C. Tactical Maskirovka Evidence
-        mask_keywords = ["distraction", "diversion", "maskirovka", "submarine", "subsea", "covert", "hide", "decoy", "acoustic", "shadowing other", "unwanted thing"]
-        if any(kw in combined_text for kw in mask_keywords):
-            h_mask.likelihood_score = min(0.95, h_mask.likelihood_score + 0.40)
-            h_mask.evidence_supporting.append("Telemetry indicates surface confrontation coincided with multi-domain distraction cues.")
-            audit_trail.append(f"[ACH_EVIDENCE] Deception/distraction cues elevated Tactical Maskirovka likelihood to {h_mask.likelihood_score:.2f}.")
+            tech_keywords = ["steering", "rudder", "blackout", "engine", "gyro", "mechanical", "failure", "breakdown", "hydrodynamic", "suction", "bernoulli", "not under command"]
+            if any(kw in combined_text for kw in tech_keywords):
+                h_tech.likelihood_score = min(0.95, h_tech.likelihood_score + 0.35)
+                h_tech.evidence_supporting.append("Telemetry references mechanical, steering, electrical, or hydrodynamic anomaly.")
+                audit_trail.append(f"[ACH_EVIDENCE] Technical/mechanical keywords elevated Technical Failure likelihood to {h_tech.likelihood_score:.2f}.")
 
-        # D. Deliberate Coercion Evidence
-        coercion_keywords = ["deliberate", "ramming", "shouldering", "provocation", "grey zone", "orders", "pakistan navy", "roe", "protest", "demarche", "1991 agreement", "sindoor"]
-        if any(kw in combined_text for kw in coercion_keywords):
-            h_coercion.likelihood_score = min(0.95, h_coercion.likelihood_score + 0.25)
-            h_coercion.evidence_supporting.append("Tactical maneuvering profile and diplomatic demarche align with premeditated sub-kinetic probing.")
-            audit_trail.append(f"[ACH_EVIDENCE] Grey-zone provocation indicators elevated Deliberate Coercion likelihood to {h_coercion.likelihood_score:.2f}.")
+            crew_keywords = ["inexperience", "rookie", "commissioned", "recently commissioned", "new vessel", "watchstander", "poor seamanship", "navigation error", "misjudged", "colregs error", "young crew", "july 2024", "hunain"]
+            if any(kw in combined_text for kw in crew_keywords):
+                h_crew.likelihood_score = min(0.95, h_crew.likelihood_score + 0.30)
+                h_crew.evidence_supporting.append("Vessel commissioning chronology (July 2024) and tactical profile indicate green watchstander crew.")
+                audit_trail.append(f"[ACH_EVIDENCE] Vessel age and seamanship profile elevated Crew Incompetence likelihood to {h_crew.likelihood_score:.2f}.")
 
-        # 4. Bayesian Posterior Normalization: P(H_i | E) = (P(E | H_i) * P(H_i)) / sum(P(E | H_j) * P(H_j))
-        hypotheses = [h_tech, h_crew, h_mask, h_coercion]
+            mask_keywords = ["distraction", "diversion", "maskirovka", "submarine", "subsea", "covert", "hide", "decoy", "acoustic", "shadowing other", "unwanted thing"]
+            if any(kw in combined_text for kw in mask_keywords):
+                h_mask.likelihood_score = min(0.95, h_mask.likelihood_score + 0.40)
+                h_mask.evidence_supporting.append("Telemetry indicates surface confrontation coincided with multi-domain distraction cues.")
+                audit_trail.append(f"[ACH_EVIDENCE] Deception/distraction cues elevated Tactical Maskirovka likelihood to {h_mask.likelihood_score:.2f}.")
+
+            coercion_keywords = ["deliberate", "ramming", "shouldering", "provocation", "grey zone", "orders", "pakistan navy", "roe", "protest", "demarche", "1991 agreement", "sindoor"]
+            if any(kw in combined_text for kw in coercion_keywords):
+                h_coercion.likelihood_score = min(0.95, h_coercion.likelihood_score + 0.25)
+                h_coercion.evidence_supporting.append("Tactical maneuvering profile and diplomatic demarche align with premeditated sub-kinetic probing.")
+                audit_trail.append(f"[ACH_EVIDENCE] Grey-zone provocation indicators elevated Deliberate Coercion likelihood to {h_coercion.likelihood_score:.2f}.")
+
+            hypotheses = [h_tech, h_crew, h_mask, h_coercion]
+        else:
+            h_align = HypothesisCandidate(
+                hypothesis_id="HYP_1_MULTILATERAL_ALIGNMENT",
+                hypothesis_type=CausalHypothesisType.MULTILATERAL_ALIGNMENT,
+                label="Verified Multilateral Consensus & Binding Sovereign Commitment",
+                description="Declaratory consensus backed by funded budgetary commitments, corridor execution, or primary diplomatic record.",
+                prior_probability=0.25,
+                likelihood_score=0.45,
+                falsification_indicators=[
+                    "Unfunded non-binding MOU commitments >80% of headline figure",
+                    "Absence of bilateral clearing or parliamentary ratification record"
+                ]
+            )
+            h_deadlock = HypothesisCandidate(
+                hypothesis_id="HYP_2_BARGAINING_DEADLOCK",
+                hypothesis_type=CausalHypothesisType.BARGAINING_DEADLOCK,
+                label="Structural Multipolar Bargaining Deadlock & Paper Consensus",
+                description="Members issue aspirational communiques while diverging on tariffs, reserve currencies, energy corridors, or veto lines.",
+                prior_probability=0.25,
+                likelihood_score=0.50,
+                falsification_indicators=[
+                    "Binding operational escrow disbursements or unanimous treaty schedules"
+                ]
+            )
+            h_noise = HypothesisCandidate(
+                hypothesis_id="HYP_3_INFORMATION_NOISE",
+                hypothesis_type=CausalHypothesisType.INFORMATION_NOISE,
+                label="Uncorroborated Claim / Synthetic Narrative or Context Manipulation",
+                description="Assertion relies on unverified social rumor, splice misattribution, temporal recycling, or lacks primary archival proof.",
+                prior_probability=0.25,
+                likelihood_score=0.35,
+                falsification_indicators=[
+                    "Authenticated Tier-1 official transcript, protocol video hash, or primary wire confirmation"
+                ]
+            )
+            h_sig = HypothesisCandidate(
+                hypothesis_id="HYP_4_COERCIVE_SIGNALING",
+                hypothesis_type=CausalHypothesisType.COERCIVE_SIGNALING,
+                label="Strategic Deterrence Signaling or Regulatory Lawfare Shaping",
+                description="Deliberate narrative or financial pressure exercised to condition adversary or domestic expectations.",
+                prior_probability=0.25,
+                likelihood_score=0.30,
+                falsification_indicators=[
+                    "Purely routine technical/protocol agenda with zero coercive instrument linkage"
+                ]
+            )
+
+            if ctx_dict.get("verification_false") or ctx_dict.get("verification_unverifiable") or ctx_dict.get("verification_misleading") or ctx_dict.get("geological_disambiguated") or any(
+                kw in combined_text for kw in ["is it true", "is it a missile", "is it an attack", "viral", "rumor", "rumour", "fake", "hoax", "deepfake", "alleged", "unverified", "touch", "guru", "hematite", "red rain"]
+            ):
+                h_noise.likelihood_score = min(0.95, h_noise.likelihood_score + 0.50)
+                h_noise.evidence_supporting.append("Pre-synthesis verification, geological disambiguator, or query structure indicates uncorroborated or non-hostile phenomenon.")
+                audit_trail.append(f"[ACH_EVIDENCE] Verification/disambiguation markers elevated Information Noise likelihood to {h_noise.likelihood_score:.2f}.")
+            if any(kw in combined_text for kw in ["g20", "g-20", "brics", "g7", "quad", "sco", "summit", "tariff", "currency", "sanction", "communiqu", "corridor"]):
+                h_deadlock.likelihood_score = min(0.90, h_deadlock.likelihood_score + 0.30)
+                h_deadlock.evidence_supporting.append("Multilateral forum dynamics indicate competing coalition bargaining agendas.")
+                audit_trail.append(f"[ACH_EVIDENCE] Multilateral forum context calibrated Bargaining Deadlock likelihood to {h_deadlock.likelihood_score:.2f}.")
+            if any(kw in combined_text for kw in ["binding", "ratified", "escrow", "disbursed", "treaty signed", "vostro settled"]):
+                h_align.likelihood_score = min(0.90, h_align.likelihood_score + 0.35)
+                h_align.evidence_supporting.append("Binding institutional/financial instruments support verified alignment.")
+            if any(kw in combined_text for kw in ["sanction", "ultimatum", "retaliat", "lawfare", "coercion", "tariff war", "blockade"]):
+                h_sig.likelihood_score = min(0.90, h_sig.likelihood_score + 0.35)
+                h_sig.evidence_supporting.append("Coercive policy instruments indicate strategic deterrence/lawfare signaling.")
+
+            hypotheses = [h_align, h_deadlock, h_noise, h_sig]
         numerators = [h.prior_probability * h.likelihood_score for h in hypotheses]
         denominator = sum(numerators)
 
@@ -583,12 +655,21 @@ class IncidentReasoningEngine:
         is_contested = (diff < 0.15)
 
         warning: Optional[str] = None
-        if dominant.hypothesis_type in [CausalHypothesisType.TECHNICAL_FAILURE, CausalHypothesisType.CREW_INCOMPETENCE]:
+        if dominant.hypothesis_type in [
+            CausalHypothesisType.TECHNICAL_FAILURE,
+            CausalHypothesisType.CREW_INCOMPETENCE,
+            CausalHypothesisType.INFORMATION_NOISE,
+        ]:
+            domain_note = (
+                "an uncorroborated/manipulated assertion lacking Tier-1 archival confirmation."
+                if dominant.hypothesis_type == CausalHypothesisType.INFORMATION_NOISE
+                else "an engineering casualty or bridge watchstander error."
+            )
             warning = (
                 f"[ACH EPISTEMIC TRUTH GUARD] Non-hostile causal hypothesis ('{dominant.label}') "
                 f"dominates with probability {dominant.posterior_probability:.1%}. "
                 f"Strategic analysts must strictly avoid over-attributing deliberate geopolitical malice "
-                f"to what empirical evidence indicates is an engineering casualty or bridge watchstander error."
+                f"to what empirical evidence indicates is {domain_note}"
             )
             audit_trail.append(f"[ACH_WARNING] Truth Guard triggered: Non-conspiratorial hypothesis dominant ({dominant.hypothesis_id}).")
         elif is_contested:

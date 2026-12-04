@@ -241,6 +241,33 @@ class ReportAdapter:
                 items=srm_items,
             ))
 
+        co = getattr(report, "chanakya_optics", None) or {}
+        if co:
+            co_items = [
+                ReportItem(
+                    title=f"Primary / Secondary Upāya: {co.get('primary_upaya', 'N/A')} / {co.get('secondary_upaya', 'N/A')}",
+                    subtitle=f"Stance: {co.get('asana_dhairya_stance', 'N/A')} | Filter: {co.get('mitra_amitra_filter', 'N/A')}",
+                    text=co.get("optics_summary", ""),
+                    evidence_status="verified",
+                    badge_text="CHANAKYA OPTICS",
+                    badge_color="orange",
+                ),
+                ReportItem(
+                    title=f"Upadhā-Parīkṣā Integrity: {co.get('upadha_integrity_score', 0.0):.2f}",
+                    subtitle=f"Dominant Vulnerability: {co.get('dominant_upadha_vector', 'N/A')} | Mantra-Gupti: {co.get('mantra_gupti_index', 0.0):.2f} ({co.get('mantra_gupti_status', 'N/A')})",
+                    text=" | ".join(co.get("chanakya_maxims_triggered", [])),
+                    evidence_status="verified",
+                    badge_text=co.get("upadha_vulnerability_tier", "VETTING"),
+                    badge_color="red" if co.get("is_upadha_compromise_detected") else "green",
+                ),
+            ]
+            sections.append(ReportSectionData(
+                id="chanakya_optics",
+                title="Chanakya Nīti Operational Optics (Upadhā, Mantra-Gupti & 7-Upāya)",
+                subtitle="Behavioral statecraft, covert incentive screening, and timing asymmetry matrix",
+                items=co_items,
+            ))
+
         # Visual Block: Segmented Distribution
         visual_blocks = [
             VisualBlockData(
@@ -430,6 +457,17 @@ class ReportAdapter:
                 badge_text="STATECRAFT"
             )
         ]
+        media_co = (report.get("chanakya_optics") if isinstance(report, dict) else getattr(report, "chanakya_optics", None)) or {}
+        if isinstance(media_co, dict) and media_co.get("primary_upaya"):
+            council_quotes.append(
+                CouncilQuoteData(
+                    author="Acharya Chanakya (Nīti Optics)",
+                    role_or_tradition=f"Cāṇakya Nīti • {media_co.get('mitra_amitra_filter', 'UPADHA AUDIT')}",
+                    quote_text=media_co.get("optics_summary", ""),
+                    border_color="#f59e0b",
+                    badge_text=f"{media_co.get('primary_upaya')}/{media_co.get('secondary_upaya')}",
+                )
+            )
 
         return UniversalReportPayload(
             metadata=metadata,

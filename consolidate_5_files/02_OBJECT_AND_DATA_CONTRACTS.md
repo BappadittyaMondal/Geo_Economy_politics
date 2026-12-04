@@ -1,7 +1,7 @@
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 02_OBJECT_AND_DATA_CONTRACTS.md
-CANONICAL_COMMIT: b414fa5
+CANONICAL_COMMIT: d0285e1
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -121,6 +121,7 @@ The master synthesized intelligence report.
 - `kinesic_forensics`: List[KinesicObservation]
 - `hard_money_audit`: Dict[str, Any]
 - `civilizational_synthesis`: Dict[str, str]
+- `chanakya_optics`: Dict[str, Any] (Upadhā-Parīkṣā breakdown, Mantra-Gupti index, Primary/Secondary Upāya across the 7-Upāya matrix, Āsana/Dhairya stance, Mitra-vs-Amitra filter)
 - `strategic_resilience_matrix`: Dict[str, Any] (Food buffer, WWR ammunition, IADS coverage, HREE monopoly, OFAC risk)
 - `overall_confidence_score`: float [0.0, 1.0] (Calculated via Epistemic Tier-Weighted Mean)
 - `epistemic_arbitration_log`: List[str]

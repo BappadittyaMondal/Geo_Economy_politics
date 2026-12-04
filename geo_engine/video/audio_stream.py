@@ -697,6 +697,33 @@ class AudioStreamConnector:
         # 6. Deconstruct Discourse Vectors (Fact vs Ideology vs Agenda vs Omission)
         discourse_audit = DiscourseDecompositionEngine.decompose_discourse(full_text)
 
+        # 7. Chanakya Nīti Operational Optics (fail-closed if degraded/unverified captions)
+        from ..arbitration.chanakya_optics import ChanakyaOpticsEvaluator
+        if transcript.is_degraded:
+            chanakya_optics = ChanakyaOpticsEvaluator.evaluate(
+                narrative_context="",
+                claims_count=0,
+                is_fixture_mode=False,
+                overall_confidence=0.20,
+            )
+        else:
+            prop_ratio = float(tensor.get("propaganda_percentage", 50.0)) / 100.0
+            omiss_ratio = float(getattr(discourse_audit, "omission_ratio", 0.25) or 0.25)
+            dip_sev = 0.72 if diplomatic_audit else (0.52 if has_antithetical_claim else 0.15)
+            chanakya_optics = ChanakyaOpticsEvaluator.evaluate(
+                narrative_context=full_text,
+                claims_count=max(1, len(claims) + len(matched_physical)),
+                is_fixture_mode=False,
+                dharmopadha_risk=min(1.0, float(phi_theological) * 0.8 + (0.25 if has_endowment_claim else 0.0)),
+                arthopadha_risk=0.62 if has_chokepoint_claim else 0.18,
+                kamopadha_risk=dip_sev if diplomatic_audit else 0.14,
+                bhayopadha_risk=0.68 if has_defense_claim else (0.55 if has_sovereign_asym_claim else 0.20),
+                mantra_gupti_index=max(0.15, min(0.92, 0.82 - omiss_ratio * 0.45 - (0.25 if diplomatic_audit else 0.0))),
+                deception_asymmetry_risk=min(1.0, prop_ratio * 0.75 + omiss_ratio * 0.25),
+                revealed_preference_divergence=min(1.0, prop_ratio * 0.70 + (0.20 if has_antithetical_claim else 0.05)),
+                overall_confidence=max(0.20, min(0.95, float(tensor.get("reality_percentage", 50.0)) / 100.0)),
+            )
+
         return {
             "media_id": transcript.media_id,
             "language": transcript.language,
@@ -744,6 +771,7 @@ class AudioStreamConnector:
             "epistemic_classification_ascii": tensor["epistemic_classification_ascii"],
             "visual_gauge": bar,
             "council_evaluation": council_data,
+            "chanakya_optics": chanakya_optics,
             "formatted_report": formatted_report
         }
 

@@ -18,6 +18,7 @@ from ..storage.event_store import EventStore
 from ..lenses import LENS_REGISTRY
 from ..lenses.geo_economist import GeoEconomistLens
 from ..ingestion.telemetry_adapter import MacroTelemetryAdapter
+from ..forecasting.resolution_daemon import ForecastResolutionDaemon
 
 
 class GeoEngineMCPServer:
@@ -43,6 +44,11 @@ class GeoEngineMCPServer:
                         "enum": list(PersonaNarrator.ARCHETYPES.keys()),
                         "default": "neutral",
                         "description": "Strategic persona projection tradition to apply."
+                    },
+                    "learn_from_session": {
+                        "type": "boolean",
+                        "default": False,
+                        "description": "Quarantine extracted candidate claims into EventStore safely without auto-promotion."
                     }
                 },
                 "required": ["prompt"]
@@ -91,7 +97,7 @@ class GeoEngineMCPServer:
         },
         {
             "name": "geo_forecasts",
-            "description": "Query calibrated forecasts and Brier score validation records from the SQLite ledger.",
+            "description": "Query calibrated forecasts, run elapsed ForecastResolutionDaemon checks, and compute Brier score validation.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -100,6 +106,19 @@ class GeoEngineMCPServer:
                         "enum": ["ALL", "ACTIVE", "RESOLVED"],
                         "default": "ALL",
                         "description": "Filter forecasts by status."
+                    },
+                    "resolve_elapsed": {
+                        "type": "boolean",
+                        "default": False,
+                        "description": "Check elapsed forecasts and optionally resolve against ground_truth_map via ForecastResolutionDaemon."
+                    },
+                    "ground_truth_map": {
+                        "type": "object",
+                        "description": "Optional mapping of forecast_id -> binary outcome (0 or 1) for elapsed Brier resolution."
+                    },
+                    "current_date": {
+                        "type": "string",
+                        "description": "Optional YYYY-MM-DD reference cutoff date for elapsed forecast evaluation."
                     }
                 }
             }
@@ -391,10 +410,11 @@ class GeoEngineMCPServer:
             prompt = arguments.get("prompt", "")
             persona = arguments.get("persona", "neutral")
             parsed_query = QueryParser.parse(prompt)
-            target_countries = parsed_query.target_countries if parsed_query.target_countries else [
-                "India", "China", "Russia"
-            ]
-            host_c = parsed_query.target_countries[0] if parsed_query.target_countries else "India"
+            target_countries = QueryParser.resolve_target_countries(
+                parsed_query,
+                default_countries=["India", "China", "Russia"],
+            )
+            host_c = target_countries[0] if target_countries else "India"
             target_event = SummitEvent(
                 summit_name=parsed_query.target_summit,
                 year=parsed_query.year,
@@ -402,14 +422,34 @@ class GeoEngineMCPServer:
                 host_country=host_c,
                 location=host_c,
                 member_countries=target_countries,
-                focal_date=parsed_query.focal_date
+                focal_date=parsed_query.focal_date,
+                communique_text=prompt,
+                metadata={"raw_prompt": prompt},
             )
             report = SummitSynthesizer.synthesize_report(
                 summit=target_event,
                 prioritized_lenses=parsed_query.prioritized_lenses,
                 fixture_mode=bool(arguments.get("fixture_mode", True)),
+                learn_from_session=bool(arguments.get("learn_from_session", False)),
             )
             persona_view = PersonaNarrator.apply_persona(report, persona_key=persona)
+            arb_alerts = [
+                a for a in (getattr(report, "epistemic_arbitration_log", None) or [])
+                if "[EPISTEMIC_DOWNGRADE]" in a or "[VERIFICATION_GATE]" in a
+            ] if report.overall_confidence_score <= 0.45 else []
+            disambig_findings = [
+                f for l in report.lens_evaluations for f in l.key_findings
+                if "[NATURAL HAZARD" in f or "[VERIFICATION" in f or "[SUB-NATIONAL CHOKEPOINT" in f
+            ]
+            non_t0_findings = [
+                f for l in report.lens_evaluations
+                if l.primary_epistemic_tier.name != "TIER_0_INSUFFICIENT_EVIDENCE"
+                for f in l.key_findings[:2]
+                if "Calibration baseline under protocol constraints" not in f
+            ]
+            ordered_findings = list(dict.fromkeys(
+                disambig_findings + arb_alerts + non_t0_findings + [f for l in report.lens_evaluations[:2] for f in l.key_findings[:2]]
+            ))[:4]
             return {
                 "query": prompt,
                 "event_type": str(target_event.event_type),
@@ -420,8 +460,9 @@ class GeoEngineMCPServer:
                 "strategic_resilience_channels": len(report.strategic_resilience_matrix),
                 "negative_space_omissions": report.negative_space_synopsis,
                 "civilizational_synthesis": persona_view.get("executive_takeaway") or report.civilizational_synthesis,
+                "chanakya_optics": getattr(report, "chanakya_optics", {}),
                 "persona_recommendations": persona_view.get("strategic_recommendations", []),
-                "key_findings": [f for l in report.lens_evaluations[:2] for f in l.key_findings[:2]]
+                "key_findings": ordered_findings,
             }
 
         elif tool_name == "geo_simulate":
@@ -467,12 +508,27 @@ class GeoEngineMCPServer:
         elif tool_name == "geo_forecasts":
             status_filter = arguments.get("status", "ALL")
             status = None if status_filter == "ALL" else status_filter
+            resolve_elapsed = bool(arguments.get("resolve_elapsed", False))
+            current_date = arguments.get("current_date")
+            ground_truth_map = arguments.get("ground_truth_map")
+            resolution_result = None
+            if resolve_elapsed or ground_truth_map:
+                resolution_result = ForecastResolutionDaemon.auto_resolve_elapsed(
+                    self.store,
+                    ground_truth_map=ground_truth_map,
+                    current_date=current_date,
+                )
             records = self.store.get_forecast_ledger(status=status)
-            return {
+            calibration_summary = ForecastResolutionDaemon.get_ledger_calibration_summary(self.store)
+            payload = {
                 "status_filter": status_filter,
                 "count": len(records),
-                "forecasts": records
+                "forecasts": records,
+                "calibration_summary": calibration_summary,
             }
+            if resolution_result is not None:
+                payload["resolution_result"] = resolution_result
+            return payload
 
         elif tool_name == "geo_lenses":
             persona = arguments.get("persona", "neutral")

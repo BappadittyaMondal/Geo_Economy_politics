@@ -11,7 +11,11 @@ Cross-checks atomic claims across:
 """
 
 import hashlib
+import logging
+import re
 from typing import List, Tuple, Dict, Any, Optional
+
+logger = logging.getLogger(__name__)
 from geo_engine.verification.models import (
     AtomicClaim, EvidenceItem, SourceCredibilityTier, EvidenceDomain
 )
@@ -93,13 +97,31 @@ class EvidentiaryTriangulator:
                 clauses = self.store.get_baseline_clauses()
             else:
                 clauses = []
+            clause_stopwords = {
+                "about", "above", "after", "again", "against", "almost", "already", "also",
+                "among", "another", "based", "because", "before", "being", "between", "calling",
+                "citation", "claim", "claims", "claimed", "collected", "could", "during", "every",
+                "first", "found", "further", "media", "other", "people", "photo", "quote",
+                "quotes", "quoting", "report", "reported", "reports", "selected", "should",
+                "since", "social", "some", "state", "stated", "states", "still", "such",
+                "their", "there", "these", "thing", "think", "those", "through", "today",
+                "under", "using", "video", "viral", "where", "which", "while", "without",
+                "works", "would", "years",
+            }
+            claim_tokens = [
+                w for w in re.findall(r"[a-z0-9]{5,}", claim_lower)
+                if w not in clause_stopwords
+            ]
             for cl in clauses:
                 cl_text = cl.get("clause_text", "").lower()
                 cl_title = cl.get("treaty_name", "").lower()
-                # Check for keyword overlap
-                claim_tokens = [w for w in claim_lower.split() if len(w) > 4]
-                matching_tokens = [w for w in claim_tokens if w in cl_text or w in cl_title]
-                if len(matching_tokens) >= 2:
+                combined_cl = f"{cl_title} {cl_text}"
+                matching_tokens = [
+                    w for w in claim_tokens
+                    if re.search(rf"\b{re.escape(w)}\b", combined_cl)
+                ]
+                min_required = 2 if len(claim_tokens) <= 3 else 3
+                if matching_tokens and len(matching_tokens) >= min_required:
                     supporting.append(EvidenceItem(
                         evidence_id=f"EVID-STATUTE-{cl.get('clause_id', 'TREATY')}",
                         source_title=f"Statutory Baseline: {cl.get('treaty_name', 'Treaty')}",
@@ -110,8 +132,8 @@ class EvidentiaryTriangulator:
                         is_primary_source=True,
                         source_independence_score=1.0
                     ))
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Statutory baseline clause lookup skipped: %s", exc)
 
         # 4. Check Causal Knowledge Graph for Causal Plausibility
         if "lead to" in claim_lower or "cause" in claim_lower or "because" in claim_lower:

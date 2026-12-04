@@ -114,6 +114,7 @@ The master synthesized intelligence report.
 - `kinesic_forensics`: List[KinesicObservation]
 - `hard_money_audit`: Dict[str, Any]
 - `civilizational_synthesis`: Dict[str, str]
+- `chanakya_optics`: Dict[str, Any] (Upadhā-Parīkṣā breakdown, Mantra-Gupti index, Primary/Secondary Upāya across the 7-Upāya matrix, Āsana/Dhairya stance, Mitra-vs-Amitra filter)
 - `strategic_resilience_matrix`: Dict[str, Any] (Food buffer, WWR ammunition, IADS coverage, HREE monopoly, OFAC risk)
 - `overall_confidence_score`: float [0.0, 1.0] (Calculated via Epistemic Tier-Weighted Mean)
 - `epistemic_arbitration_log`: List[str]

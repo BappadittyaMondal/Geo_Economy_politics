@@ -24,6 +24,7 @@ class VideoIntelligenceReport(BaseModel):
     prompt_envelope: str
     synthesis_markdown: str
     rhetoric_vs_reality_check: str
+    chanakya_optics: Dict[str, Any] = Field(default_factory=dict)
 
 
 class VideoSynthesizer:
@@ -158,6 +159,22 @@ class VideoSynthesizer:
                 f"20-lens epistemic hierarchy (Physical Tier 1 > CapEx Tier 2 > Treaty Tier 3 > Rhetoric Tier 5).{splice_note}"
             )
 
+        from geo_engine.arbitration.chanakya_optics import ChanakyaOpticsEvaluator
+        if transcript_result.transcripts_disabled or transcript_result.is_simulated:
+            vid_chanakya_optics = ChanakyaOpticsEvaluator.evaluate(
+                narrative_context="",
+                claims_count=0,
+                is_fixture_mode=False,
+                overall_confidence=0.20,
+            )
+        else:
+            vid_chanakya_optics = ChanakyaOpticsEvaluator.evaluate(
+                narrative_context=f"{query} {transcript_result.full_text}",
+                claims_count=len(selected_chunks) or 1,
+                is_fixture_mode=False,
+                overall_confidence=0.80,
+            )
+
         return VideoIntelligenceReport(
             video_id=video_id,
             canonical_url=canonical_url,
@@ -168,5 +185,6 @@ class VideoSynthesizer:
             cited_timestamps=cited_timestamps,
             prompt_envelope=envelope_text,
             synthesis_markdown=synthesis_md,
-            rhetoric_vs_reality_check=reality_check
+            rhetoric_vs_reality_check=reality_check,
+            chanakya_optics=vid_chanakya_optics,
         )

@@ -117,3 +117,13 @@
 ### L20: Astro-Politics & Counter-Space Deterrence Lens
 - **Purpose:** Audits Low Earth Orbit (LEO) mega-constellations, sovereign PNT autonomy (NavIC vs. GPS denial), space domain awareness (NETRA), and kinetic/non-kinetic ASAT deterrence.
 - **Metrics:** `satcom_sovereignty_coverage_pct`, `orbital_sovereignty_index`, `counter_space_deterrence_posture`.
+
+---
+
+## EXTENDED ARCHITECTURE & POST-PHASE 469 HARDENING
+
+- **Analytical Lenses & Sieve Exports:** `20` registered top-level lenses (`LENS_REGISTRY`) backed by `276` specialized forensic sieve/tensor exports (`geo_engine.lenses.__all__`) and `264` zero-null `strategic_resilience_matrix` telemetry channels.
+- **Sovereign Projection Layers:** `19` doctrinal persona archetypes in `PersonaNarrator.ARCHETYPES` (`18` active traditions including `chanakya_neeti` + `neutral`) and `24` dynamic entity/telemetry-reactive members in `Sovereign Epistemic Council` across `DharmikStatecraftPipeline` and `SatyamevaSuchakaPipeline`.
+- **Bloc & Epistemic Hardening (`Phase 469 + Batch-210`):** Dynamic bloc normalization in `QueryParser` (`G20 21-member`, `G7`, `Quad`, `SCO`, `BRICS-10`), `COUNTRY_AUDIT_TEMPLATES` exact-key matching, domain-aware ACH (`HYP_1..4` maritime vs `MULTILATERAL_ALIGNMENT` / `BARGAINING_DEADLOCK` / `INFORMATION_NOISE` / `COERCIVE_SIGNALING`), Stage-B `FactVerificationEngine` confidence ceilings (`<= 0.25` false, `<= 0.35` unverifiable verification query), `ChanakyaOpticsEvaluator` fail-closed low-signal attenuation, `EvidenceSanitizer.check_quote_fabrication()`, geological non-conflict disambiguator, and `MultimodalMicroSignalBridge` failure/no-FACS guardrails.
+- **MCP & Forecasting Daemon:** `16` JSON-RPC 2.0 tools including `geo_forecasts` (`ForecastResolutionDaemon` elapsed Brier resolution + calibration summary) and `geo_query` (`learn_from_session` quarantine gate).
+

@@ -343,6 +343,27 @@ class PersonaNarrator:
                 "narco-terror funding, and illegal border infiltration, alongside cooperative institutional delivery."
             ),
         },
+        "chanakya_neeti": {
+            "name": "Chanakya Neeti Operational Strategist (Cāṇakya Nīti Tradition)",
+            "doctrinal_axis": "Fourfold Upadhā-Parīkṣā Vetting, Mantra-Gupti Counsel Secrecy, 7-Upāya Escalation Matrix (Sāma-Dāna-Bheda-Daṇḍa-Upekṣā-Māyā-Indrajāla) & Āsana/Dhairya Timing",
+            "lens_weights": {
+                "CivilizationalLens": 2.0,
+                "HybridCovertLens": 1.9,
+                "PropagandaLens": 1.8,
+                "KinesicsLens": 1.7,
+                "InstitutionalLawfareLens": 1.7,
+                "BureaucraticInertiaLens": 1.6,
+                "CashFlowLens": 1.5,
+            },
+            "conceptual_framing": (
+                "Behavioral, covert, and human-vetting statecraft distilled from the Cāṇakya Nīti tradition (distinct from "
+                "macro Arthaśāstra state engineering): every alliance and advisor must pass fourfold Upadhā-Parīkṣā "
+                "(Dharmopadhā moral bait, Arthopadhā wealth inducement, Kāmopadhā ego/vanity compromise, Bhayopadhā coercion leverage). "
+                "Counsel secrecy (Mantra-Gupti) forbids telegraphing intent prior to irreversible execution; Āsana and Dhairya "
+                "deploy calculated non-engagement (Upekṣā) to let overreaching adversaries self-expose, followed by perception asymmetry (Māyā), "
+                "misdirection (Indrajāla), coalition fracture (Bheda), or decisive punishment (Daṇḍa)."
+            ),
+        },
         "neutral": {
             "name": "Neutral Epistemic Baseline",
             "doctrinal_axis": "Deterministic Epistemic Truth Hierarchy (Physical > Cash > Redlines > Kinesics > PR)",
@@ -366,6 +387,21 @@ class PersonaNarrator:
             key = "neutral"
 
         profile = cls.ARCHETYPES[key]
+        event_obj = getattr(report, "event", None)
+        event_name = (
+            getattr(event_obj, "summit_name", "")
+            or getattr(event_obj, "title", "")
+            or "Strategic Scenario"
+        )
+        event_type_str = str(getattr(event_obj, "event_type", "SUMMIT"))
+        conf_pct = getattr(report, "overall_confidence_score", 0.0) * 100.0
+        ach_eval = getattr(report, "ach_evaluation", None) or {}
+        dom_hyp = ach_eval.get("dominant_hypothesis_label", "Baseline Multi-Causal Assessment")
+        low_conf_prefix = (
+            f"[LOW-CONFIDENCE / UNCORROBORATED CLAIM AUDIT ({conf_pct:.1f}%): Primary verification lacking; treat strategic attribution strictly as provisional] "
+            if (conf_pct <= 40.0 or ach_eval.get("dominant_hypothesis_id") == "HYP_3_INFORMATION_NOISE")
+            else ""
+        )
 
         # Generate archetype-specific executive assessment
         if key == "sanyal":
@@ -373,11 +409,17 @@ class PersonaNarrator:
             nominal_b = cash.get("total_nominal_announced_usd", 0.0) / 1e9
             effective_b = cash.get("total_effective_capex_usd", 0.0) / 1e9
             haircut = cash.get("aggregate_haircut_pct", 0.0)
+            bloc_note = (
+                "Ideological common currencies remain non-viable under Mundell-Fleming constraints; "
+                if "brics" in event_name.lower()
+                else f"In '{event_name}' [{event_type_str}], "
+            )
             takeaway = (
-                f"From a Complex Adaptive Systems perspective, headline rhetoric of ${nominal_b:.1f}B must be discounted "
-                f"by {haircut}% to ${effective_b:.1f}B in effective capital deployment. "
-                f"A common BRICS currency is a dead end under the Mundell-Fleming Trilemma; real progress is measured strictly "
-                f"by bilateral currency clearing volume and physical port/logistics connectivity across the Indian Ocean rim."
+                f"{low_conf_prefix}Complex Adaptive Systems Audit of '{event_name}' (Confidence: {conf_pct:.1f}%): headline announcements of "
+                f"${nominal_b:.1f}B discount by {haircut}% to ${effective_b:.1f}B in hard effective CapEx deployment. "
+                f"{bloc_note}verifiable sovereign leverage flows from bilateral local-currency clearing velocity, "
+                f"physical port/supply-chain logistics across the Indian Ocean rim, and non-fragile capital allocation "
+                f"(ACH Lead: {dom_hyp})."
             )
             recommendations = [
                 "Enforce strict 85% haircut auditing on all non-binding infrastructure MOUs.",
@@ -387,10 +429,10 @@ class PersonaNarrator:
 
         elif key == "doval":
             takeaway = (
-                "From a strategic security standpoint, diplomatic photocalls and polite communiqués are tactical "
-                "de-escalation performances. The ground reality is determined by troop deployment parity along the LAC, "
-                "uncompromised surveillance across the Siliguri Corridor, and proactive counter-measures against "
-                "asymmetric hybrid levers, regulatory lawfare, and cross-border security spillover."
+                f"{low_conf_prefix}Strategic Security Assessment of '{event_name}' [{event_type_str}] (Confidence: {conf_pct:.1f}% | ACH: {dom_hyp}): "
+                "Diplomatic photocalls and polite communiqués are tactical de-escalation performances. Hard security reality "
+                "is determined by troop deployment parity along contested borders, uncompromised surveillance across strategic "
+                "corridors, and proactive counter-measures against asymmetric hybrid levers, regulatory lawfare, and covert spillover."
             )
             recommendations = [
                 "Maintain Tier 1 physical dominance and infrastructure readiness on vulnerable border sectors.",
@@ -399,11 +441,12 @@ class PersonaNarrator:
             ]
 
         elif key == "jaishankar":
+            ledgers_cnt = len(getattr(report, "country_ledgers", None) or [])
             takeaway = (
-                "Through the lens of strategic autonomy and ethical realism (Mahabharata statecraft), India's multi-alignment "
-                "is its greatest strength. By actively participating in BRICS while deepening Quad defense partnerships, "
-                "Bharat prevents Chinese unilateral hegemony in Eurasia while ensuring that the non-Western world remains "
-                "polycentric. We do not choose between poles; we are our own pole."
+                f"{low_conf_prefix}Multi-Alignment Diplomatic Audit of '{event_name}' ({ledgers_cnt} stakeholder ledger(s), Confidence: {conf_pct:.1f}% | "
+                f"ACH: {dom_hyp}): Strategic autonomy is anchored in managing global contradictions without ideological subservience. "
+                "By engaging plural multilateral tracks (BRICS, G20, Quad, Global South) simultaneously, Bharat preserves sovereign room "
+                "to balance rival power centers and build a genuinely polycentric international equilibrium."
             )
             recommendations = [
                 "Leverage global great-power contradictions to maximize sovereign economic and technological space.",
@@ -634,26 +677,45 @@ class PersonaNarrator:
                 "Pair hard security policing with grassroots cooperative federalism (PACS, DBT, local institutional penetration) to deny insurgent ecosystems oxygen."
             ]
 
-        elif key == "neutral":
+        elif key == "chanakya_neeti":
+            from .chanakya_optics import ChanakyaOpticsEvaluator
+            ev_name = getattr(report.event, "summit_name", getattr(report.event, "title", "Strategic Event"))
+            conf_pct = round((getattr(report, "overall_confidence_score", 0.75) or 0.75) * 100.0, 1)
+            w_score = cls._compute_weighted_lens_score(report, profile.get("lens_weights", {}))
+            chanakya_optics = ChanakyaOpticsEvaluator.evaluate_from_report(report)
             takeaway = (
-                f"Neutral arbitration confirms overall epistemic confidence at {report.overall_confidence_score * 100:.1f}%. "
-                f"Physical and financial ground truth successfully supersedes ceremonial communiqué text."
+                f"Through the Cāṇakya Nīti operational optics lens on '{ev_name}' "
+                f"(confidence {conf_pct}%, lens-weighted posture {w_score:+.3f}; "
+                f"Upadhā integrity {chanakya_optics['upadha_integrity_score']:.2f} "
+                f"[{chanakya_optics['dominant_upadha_vector']} risk], "
+                f"Mantra-Gupti {chanakya_optics['mantra_gupti_index']:.2f} [{chanakya_optics['mantra_gupti_status']}], "
+                f"Active Upāya: {chanakya_optics['primary_upaya']}/{chanakya_optics['secondary_upaya']}, "
+                f"Stance: {chanakya_optics['asana_dhairya_stance']}, Coalition Filter: {chanakya_optics['mitra_amitra_filter']}), "
+                f"never mistake theatrical conciliation or moralizing communiqués for loyalty. Screen insiders and partners via "
+                f"fourfold Upadhā-Parīkṣā, preserve Mantra-Gupti by denying adversaries readable pre-action signals, and sequence "
+                f"Upekṣā, Māyā, Bheda, or Daṇḍa only when timing asymmetry maximizes leverage."
             )
             recommendations = [
-                "Prioritize Tier 1 physical data over Tier 5 public declarations.",
+                f"Audit key interlocutors and coalition nodes with Upadhā-Parīkṣā targeting {chanakya_optics['dominant_upadha_vector']} exposure before sharing sensitive capabilities.",
+                f"Enforce strict Mantra-Gupti OPSEC ({chanakya_optics['mantra_gupti_status']}): silence premature domestic bragging and decouple stated rhetoric from execution timelines.",
+                f"Deploy '{chanakya_optics['primary_upaya']}' backed by '{chanakya_optics['secondary_upaya']}' under '{chanakya_optics['asana_dhairya_stance']}' against adversaries flagged as {chanakya_optics['mitra_amitra_filter']}.",
+                "Distinguish fair-weather flatterers (Śatru in Mitra-rūpa) from vetted Āptavarga partners by auditing revealed balance-sheet and coercion divergence.",
+            ]
+        elif key == "neutral":
+            ledgers_cnt = len(getattr(report, "country_ledgers", None) or [])
+            takeaway = (
+                f"{low_conf_prefix}Neutral Epistemic Audit of '{event_name}' [{event_type_str}]: Overall confidence calibrated at "
+                f"{conf_pct:.1f}% across {ledgers_cnt} actor ledger(s) (ACH Lead: {dom_hyp}). "
+                f"Physical, financial, and primary archival telemetry supersedes Tier 5 rhetoric."
+            )
+            recommendations = [
+                "Prioritize Tier 1 physical data and primary archival verification over Tier 5 public declarations.",
                 "Track ongoing negative-space omissions across multilateral negotiation tracks."
             ]
 
 
         weighted_alignment = cls._compute_weighted_lens_score(report, profile.get("lens_weights", {}))
-        if key not in ("sanyal", "amit_shah", "neutral"):
-            event_obj = getattr(report, "event", None)
-            event_name = (
-                getattr(event_obj, "summit_name", "")
-                or getattr(event_obj, "title", "")
-                or "Strategic Scenario"
-            )
-            conf_pct = getattr(report, "overall_confidence_score", 0.0) * 100.0
+        if event_name not in takeaway:
             srm = getattr(report, "strategic_resilience_matrix", None) or {}
             tracked = [
                 (k_name, float(v_val))

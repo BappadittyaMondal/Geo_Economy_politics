@@ -5,7 +5,10 @@ into verified KinesicObservation instances and executes KinesicsLens evaluations
 """
 
 from typing import Any, Dict, List, Optional, Union
+import logging
 import math
+
+logger = logging.getLogger(__name__)
 
 from geo_engine.core.models import EpistemicTier, KinesicObservation, LensEvaluation, SummitEvent
 from geo_engine.video.acoustic_dsp import AcousticDSPWorker
@@ -38,11 +41,18 @@ class MultimodalMicroSignalBridge:
         Synthesizes a KinesicObservation from raw multimodal physical telemetry.
         """
         acoustic_metrics: Dict[str, Any] = {}
+        audio_failed = False
+        audio_error_msg = ""
         if audio_data_or_path is not None:
             try:
                 acoustic_metrics = AcousticDSPWorker.analyze_audio(audio_data_or_path)
-            except Exception:
+            except Exception as exc:
+                logger.warning("Audio DSP analysis failed in MultimodalMicroSignalBridge: %s", exc)
                 acoustic_metrics = {}
+                audio_failed = True
+                audio_error_msg = str(exc)
+
+        no_facs_present = not bool(facs_action_units)
 
         # Extract unified micro-signal features
         features = MicroSignalExtractor.derive_micro_signal_features(
@@ -68,7 +78,14 @@ class MultimodalMicroSignalBridge:
         sart_meaning = features.get("sartorial_semiotic_meaning", "standard_diplomatic_neutrality")
         leakage = features.get("micro_leakage_type", "baseline_neutral")
 
-        observation_notes = notes or f"Multimodal telemetry: sartorial={sart_meaning}, leakage={leakage}"
+        guard_tags: List[str] = []
+        if audio_failed:
+            guard_tags.append(f"[AUDIO_TELEMETRY_FAILED: {audio_error_msg or 'decode_error'}]")
+        if no_facs_present:
+            guard_tags.append("[NO_FACS_GUARDRAIL: Visual Action Units absent; facial deception cannot be asserted]")
+
+        base_note = notes or f"Multimodal telemetry: sartorial={sart_meaning}, leakage={leakage}"
+        observation_notes = f"{base_note} {' '.join(guard_tags)}".strip() if guard_tags else base_note
 
         return KinesicObservation(
             actor_primary=actor_primary,

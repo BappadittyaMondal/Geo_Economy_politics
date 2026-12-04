@@ -49,6 +49,7 @@ from .dharmik_statecraft import (
     DharmikStatecraftPipeline,
 )
 from .semiotics import PredictiveIconographyAndSemioticDeconstructionEngine
+from .chanakya_optics import ChanakyaOpticsEvaluator
 
 __all__ = [
     "NegativeSpaceDiffEngine",
@@ -86,5 +87,6 @@ __all__ = [
     "DharmikStatecraftEvaluation",
     "DharmikStatecraftPipeline",
     "PredictiveIconographyAndSemioticDeconstructionEngine",
+    "ChanakyaOpticsEvaluator",
 ]
 

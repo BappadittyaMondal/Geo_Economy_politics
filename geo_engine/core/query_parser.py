@@ -277,8 +277,8 @@ class QueryParser:
     SUMMIT_PATTERNS: Dict[str, str] = {
         r"\bbrics\b": "BRICS Summit",
         r"\bsco\b|shanghai cooperation": "SCO Summit",
-        r"\bg20\b": "G20 Summit",
-        r"\bg7\b": "G7 Summit",
+        r"\bg[-\s]?20\b": "G20 Summit",
+        r"\bg[-\s]?7\b": "G7 Summit",
         r"\bquad\b": "Quad Leaders Summit",
         r"\basean\b": "ASEAN Summit",
         r"\bbimstec\b": "BIMSTEC Summit",
@@ -286,6 +286,51 @@ class QueryParser:
         r"\bimec\b": "IMEC Corridor Forum",
         r"\bunga\b|united nations": "UN General Assembly",
     }
+
+    BLOC_DEFAULT_ROSTERS: Dict[str, List[str]] = {
+        "G20 Summit": [
+            "India", "USA", "China", "Germany", "Japan", "United Kingdom",
+            "France", "Italy", "Canada", "Russia", "Brazil", "Australia",
+            "South Korea", "South Africa", "Saudi Arabia", "Indonesia",
+            "Mexico", "Argentina", "Turkey", "European Union", "African Union"
+        ],
+        "G7 Summit": ["USA", "United Kingdom", "France", "Germany", "Italy", "Japan", "Canada"],
+        "Quad Leaders Summit": ["India", "USA", "Japan", "Australia"],
+        "SCO Summit": [
+            "India", "China", "Russia", "Pakistan", "Kazakhstan",
+            "Kyrgyzstan", "Tajikistan", "Uzbekistan", "Iran", "Belarus"
+        ],
+        "BRICS Summit": [
+            "India", "China", "Russia", "Brazil", "South Africa",
+            "Iran", "Saudi Arabia", "UAE", "Egypt", "Ethiopia"
+        ],
+    }
+
+    @classmethod
+    def resolve_target_countries(
+        cls,
+        parsed_query: "StrategicQuery",
+        default_countries: Optional[List[str]] = None,
+    ) -> List[str]:
+        """Single source of truth for bloc/event stakeholder resolution across CLI and MCP."""
+        if getattr(parsed_query, "target_countries", None):
+            return list(parsed_query.target_countries)
+        summit_low = str(getattr(parsed_query, "target_summit", "") or "").lower()
+        if "g20" in summit_low or "g-20" in summit_low:
+            return list(cls.BLOC_DEFAULT_ROSTERS["G20 Summit"])
+        if "g7" in summit_low or "g-7" in summit_low:
+            return list(cls.BLOC_DEFAULT_ROSTERS["G7 Summit"])
+        if "quad" in summit_low:
+            return list(cls.BLOC_DEFAULT_ROSTERS["Quad Leaders Summit"])
+        if "sco" in summit_low:
+            return list(cls.BLOC_DEFAULT_ROSTERS["SCO Summit"])
+        if "brics" in summit_low:
+            return list(cls.BLOC_DEFAULT_ROSTERS["BRICS Summit"])
+        if "verification" in summit_low:
+            return ["Unverified Claim Subject"]
+        if default_countries is not None:
+            return list(default_countries)
+        return list(cls.BLOC_DEFAULT_ROSTERS["BRICS Summit"])
 
     COUNTRY_PATTERNS: Dict[str, str] = {
         r"\bindia\b|\bindian\b|\bbharat\b|\bbharatiya\b": "India",
@@ -310,6 +355,20 @@ class QueryParser:
         r"\btaiwan\b|\btaiwanese\b|\btaipei\b": "Taiwan",
         r"\bukraine\b|\bukrainian\b|\bkyiv\b": "Ukraine",
         r"\busa\b|\bunited states\b|\bamerica\b|\bamerican\b|\bwashington\b": "USA",
+        r"\bgermany\b|\bgerman\b|\bberlin\b": "Germany",
+        r"\bjapan\b|\bjapanese\b|\btokyo\b": "Japan",
+        r"\bunited kingdom\b|\bbritain\b|\bbritish\b|\blondon\b|\buk\b": "United Kingdom",
+        r"\bfrance\b|\bfrench\b|\bparis\b": "France",
+        r"\bitaly\b|\bitalian\b|\brome\b": "Italy",
+        r"\bcanada\b|\bcanadian\b|\bottawa\b": "Canada",
+        r"\baustralia\b|\baustralian\b|\bcanberra\b": "Australia",
+        r"\bsouth korea\b|\bkorean\b|\bseoul\b": "South Korea",
+        r"\bindonesia\b|\bindonesian\b|\bjakarta\b": "Indonesia",
+        r"\bmexico\b|\bmexican\b|\bmexico city\b": "Mexico",
+        r"\bargentina\b|\bargentine\b|\bbuenos aires\b": "Argentina",
+        r"\bturkey\b|\bturkiye\b|\bturkish\b|\bankara\b": "Turkey",
+        r"\beuropean union\b|\bbrussels\b": "European Union",
+        r"\bafrican union\b": "African Union",
     }
 
     LEADER_PATTERNS: Dict[str, str] = {
@@ -368,7 +427,7 @@ class QueryParser:
     LENS_KEYWORDS: Dict[str, List[str]] = {
         "deep_tech": ["ai", "deep tech", "quantum", "compute", "algorithm", "frontier tech", "supercomputer", "synthetic", "biotech", "avionics", "digital leash", "odin", "alis", "mission data file", "electronic sovereignty", "stem dilution", "grievance curricula", "engineering capex", "technological dividend", "demographic dividend liability", "hard engineering", "lab capex"],
         "history": ["treaty", "precedent", "historical", "panchsheel", "1962", "1971", "1993", "cold war", "bretton woods", "bandung", "partition", "kargil", "balakot", "galwan", "pokhran", "sindoor", "sykes-picot", "1947", "1998", "1999", "somnath", "nalanda", "tarain", "chola", "srivijaya", "shivaji", "swarajya", "reversal", "millennial", "1000 year", "watson", "bernays", "mkultra", "mockingbird", "who code", "1920", "1928", "1953", "1981", "nilesh oak", "arundhati vasistha", "5561 bce", "3067 bce", "3102 bce", "bori critical edition", "sanauli chariot", "saraswati desiccation", "chronology arbitration", "historical timeline", "kahuta", "kanishka", "air india 182", "sriperumbudur", "ic 814", "kandahar hijack", "1993 mumbai blasts", "sinauli", "sanauli", "rakhigarhi", "copper hoard", "ocp", "pgw", "antennae sword", "chariot vs cart", "paleogenomics", "adna", "bsip"],
-        "civilizational": ["meaning", "inner meaning", "civilization", "sanatan", "history", "kautilya", "mandala", "rajdharma", "dharmashastra", "smriti", "sadachara", "deshadharma", "kuladharma", "shankaracharya", "peetham", "matha", "parampara", "sampradaya", "dharma", "reversal", "symbolic date", "calendar", "temporal", "panchanga", "swarajya", "nalanda", "saptanga", "swami", "amatya", "janapada", "durga", "kosha", "danda", "seven limbs", "state sovereignty", "itihasa", "itihaasa", "mahabharata timeline", "ramayana timeline", "nilesh oak", "bori", "kali yuga epoch", "paradiplomacy", "sub-national paradiplomacy", "mizo-chin", "chin refugee", "yma", "soli", "sons of liberty", "faith-based contractor", "evangelical corridor", "sinauli", "sanauli", "rakhigarhi", "copper hoard", "ocp", "rigveda 10.18", "inhumation", "shmashana", "paleogenomics", "adna", "sattra", "srimanta sankardev", "batadrava", "gamusa"],
+        "civilizational": ["meaning", "inner meaning", "civilization", "sanatan", "history", "kautilya", "chanakya neeti", "chanakya optics", "mandala", "rajdharma", "dharmashastra", "smriti", "sadachara", "deshadharma", "kuladharma", "shankaracharya", "peetham", "matha", "parampara", "sampradaya", "dharma", "reversal", "symbolic date", "calendar", "temporal", "panchanga", "swarajya", "nalanda", "saptanga", "swami", "amatya", "janapada", "durga", "kosha", "danda", "upeksha", "indrajala", "mitrabheda", "seven limbs", "state sovereignty", "itihasa", "itihaasa", "mahabharata timeline", "ramayana timeline", "nilesh oak", "bori", "kali yuga epoch", "paradiplomacy", "sub-national paradiplomacy", "mizo-chin", "chin refugee", "yma", "soli", "sons of liberty", "faith-based contractor", "evangelical corridor", "sinauli", "sanauli", "rakhigarhi", "copper hoard", "ocp", "rigveda 10.18", "inhumation", "shmashana", "paleogenomics", "adna", "sattra", "srimanta sankardev", "batadrava", "gamusa"],
         "geo_economist": ["geo-economic", "geoeconomic", "trilemma", "mundell-fleming", "cips", "mbridge", "swift", "de-dollarization", "dedollarization", "dedollar", "vostro", "current account", "gold reserve", "central bank gold", "sovereign debt", "srva", "trapped rupee", "capital recycling", "vostro recycling", "g-sec reinvestment", "trade gap", "under-invoicing", "china deficit", "gdp discrepancy", "double deflation", "single deflation", "iebr", "fuel tax"],
         "geopolitical": ["geopolitics", "geopolitical", "diplomacy", "diplomatic", "power", "alliance", "rivalry", "border", "lac", "loc", "military", "troops", "standoff", "hedging", "security", "aukus", "imec", "i2u2", "quad", "bri", "belt and road", "game theory", "red team", "counter-move", "escalation spiral", "wargame campaign", "persistent campaign", "wargame session", "siliguri", "chicken's neck", "chickens neck", "chumbi", "doklam", "suwalki", "wakhan", "teesta", "rangpur", "pincer", "chokepoint kinetic"],
         "kinesics": ["bodylanguage", "body language", "photoshoot", "photo", "handshake", "posture", "gaze", "facial", "gamusa", "gamosa", "sartorial", "semiotic", "sartorial dissonance", "theatrical optics", "touch feet", "touching feet", "bowing", "is it true", "deepfake", "morphed", "cropped"],
@@ -406,13 +465,6 @@ class QueryParser:
                 if country not in matched_countries:
                     matched_countries.append(country)
 
-        # If user asks for "all member countries", populate full BRICS+ default roster
-        if "all member" in text_lower or "all country" in text_lower or "one by one" in text_lower:
-            matched_countries = [
-                "India", "China", "Russia", "Brazil", "South Africa",
-                "Iran", "Saudi Arabia", "UAE", "Egypt", "Ethiopia"
-            ]
-
         # 2. Extract Year and Focal Date
         year_match = re.search(r"\b(20[2-3][0-9])\b", text_lower)
         year = int(year_match.group(1)) if year_match else 2026
@@ -429,6 +481,10 @@ class QueryParser:
                 summit_name = name
                 break
 
+        # If user asks for "all member countries", populate full bloc-specific default roster
+        if "all member" in text_lower or "all country" in text_lower or "one by one" in text_lower:
+            matched_countries = list(cls.BLOC_DEFAULT_ROSTERS.get(summit_name or "", cls.BLOC_DEFAULT_ROSTERS["BRICS Summit"]))
+
         if summit_name:
             event_type = "SUMMIT"
             summit_full_name = f"{summit_name.split()[0]} {year} Summit"
@@ -444,11 +500,21 @@ class QueryParser:
             event_type = "GEO_ECONOMIC"
             summit_full_name = f"Geo-Economic Liquidity & Currency Crisis ({year})"
         elif any(cls.matches_keyword(text_lower, kw) for kw in ["feet", "touch feet", "spiritual", "shirk", "blasphemy", "civilizational crisis", "existential crisis", "famine", "food embargo"]):
-            event_type = "CIVILIZATIONAL_CRISIS"
-            summit_full_name = f"Civilizational Protocol & Existential Crisis ({year})"
+            if any(re.search(pat, text_lower) for pat in (r"\bis it true\b", r"\bfact[\s-]?check\b", r"\bviral\b", r"\bhoax\b", r"\brumou?r\b", r"\bdeepfake\b")):
+                event_type = "STRATEGIC_EVENT"
+                summit_full_name = f"Verification & Narrative Audit ({year})"
+            else:
+                event_type = "CIVILIZATIONAL_CRISIS"
+                summit_full_name = f"Civilizational Protocol & Existential Crisis ({year})"
         elif any(cls.matches_keyword(text_lower, kw) for kw in ["fatf", "lawfare", "icc", "icj", "asset freeze"]):
             event_type = "HYBRID_WARFARE"
             summit_full_name = f"Institutional Lawfare & Sanctions Escalation ({year})"
+        elif any(re.search(pat, text_lower) for pat in (
+            r"\bis it true\b", r"\bis it (?:a|an)\s+[a-z\s]{2,25}(?:attack|strike|war|hoax|fake|real|true)\b",
+            r"\bcollected works\b.*\bquote\b", r"\bwithout\s+(?:volume|page)?\s*citation\b", r"\bkathmulla\b"
+        )):
+            event_type = "STRATEGIC_EVENT"
+            summit_full_name = f"Verification & Narrative Audit ({year})"
         else:
             event_type = "STRATEGIC_EVENT"
             summit_full_name = f"Strategic Event Analysis ({year})"
@@ -467,6 +533,11 @@ class QueryParser:
             all_kw = keywords + colloquial
             if any(cls.matches_keyword(text_lower, kw) for kw in all_kw):
                 active_lenses.append(lens_name)
+        if "geopolitical" not in active_lenses and any(
+            cls.matches_keyword(text_lower, kw)
+            for kw in ("hematite", "iron oxide", "red rain", "algal bloom", "turbidity plume", "sediment plume")
+        ):
+            active_lenses.insert(0, "geopolitical")
 
         # Boolean flags
         req_kinesics = "kinesics" in active_lenses or any(cls.matches_keyword(text_lower, kw) for kw in ["photo", "photoshoot", "bodylanguage", "body language", "touch feet", "touching feet", "is it true", "deepfake", "morphed", "cropped"])
@@ -590,7 +661,7 @@ class QueryParser:
         req_ubo_shell = any(cls.matches_keyword(text_lower, kw) for kw in ["offshore ubo", "beneficial ownership shell", "pnote concentration", "category i fpi", "tax haven layering", "short syndicate de-anonymizer"])
         req_speech_balsheet = any(cls.matches_keyword(text_lower, kw) for kw in ["speech to balance sheet divergence", "rhetoric vs balance sheet", "cbam tariff barrier", "verbal harmony divergence", "hypocrisy divergence"])
         req_kinesic_baseline = any(cls.matches_keyword(text_lower, kw) for kw in ["kinesic contextual baseline", "baseline drift", "summit pressure elevation", "cultural expressiveness norm", "micro expression drift"])
-        req_chanakya_upadha = any(cls.matches_keyword(text_lower, kw) for kw in ["chanakya neeti upadha", "upadha pariksha", "mantra gupti", "dharmopadha", "arthopadha", "bhayopadha", "kamopadha integrity"])
+        req_chanakya_upadha = any(cls.matches_keyword(text_lower, kw) for kw in ["chanakya neeti", "chanakya optics", "chanakya neeti upadha", "upadha pariksha", "mantra gupti", "dharmopadha", "arthopadha", "bhayopadha", "kamopadha", "kamopadha integrity", "upeksha", "indrajala", "mitrabheda"])
         req_kautilya_saptanga = any(cls.matches_keyword(text_lower, kw) for kw in ["kautilya mandala shadgunya", "saptanga 7-limb", "saptanga health", "shadgunya foreign policy", "sandhi vigraha", "raja mandala action"])
         req_krishna_rajadharma = any(cls.matches_keyword(text_lower, kw) for kw in ["krishna rajadharma exhaustion", "udyoga parva peace exhaustion", "peace initiatives exhausted", "dharma yuddha retaliation", "svadharma resolve", "moha hesitation"])
         req_cloud_monopoly = any(cls.matches_keyword(text_lower, kw) for kw in ["cloud monopoly fragility", "hyperscaler concentration", "sovereign compute exit", "cloud outage contagion", "hyperscaler exit barrier", "cloud dependency risk"])

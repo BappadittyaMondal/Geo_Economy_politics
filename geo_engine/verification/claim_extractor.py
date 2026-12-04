@@ -55,7 +55,9 @@ class AtomicClaimExtractor:
         ],
         EvidenceDomain.COGNITIVE_WARFARE: [
             "psyop", "narrative", "propaganda", "disinformation", "lawfare", "media bias",
-            "conspiracy", "false flag", "bot", "deepfake", "rumor"
+            "conspiracy", "false flag", "bot", "deepfake", "rumor",
+            "honeytrap", "kompromat", "bribe", "extortion", "blackmail",
+            "insider leak", "upadha", "mantra gupti", "bheda", "coercion",
         ],
     }
 

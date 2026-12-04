@@ -251,6 +251,24 @@ class MarkdownExporter:
                 lines.append(cv)
                 lines.append("")
 
+        co = getattr(report, "chanakya_optics", None) or {}
+        if co:
+            lines.extend([
+                "### Chanakya Optics Matrix (Upadhā-Parīkṣā, Mantra-Gupti & 7-Upāya)",
+                "",
+                "| Metric | Calibrated Signal |",
+                "| :--- | :--- |",
+                f"| **Primary / Secondary Upāya** | `{co.get('primary_upaya', 'N/A')} / {co.get('secondary_upaya', 'N/A')}` |",
+                f"| **Āsana / Dhairya Stance** | `{co.get('asana_dhairya_stance', 'N/A')}` |",
+                f"| **Upadhā Integrity / Risk** | `{co.get('upadha_integrity_score', 0.0):.2f}` integrity / `{co.get('upadha_compromise_risk', 0.0):.2f}` risk (`{co.get('dominant_upadha_vector', 'N/A')}`) |",
+                f"| **Mantra-Gupti Secrecy** | `{co.get('mantra_gupti_index', 0.0):.2f}` (`{co.get('mantra_gupti_status', 'N/A')}`) |",
+                f"| **Mitra vs. Amitra Filter** | `{co.get('mitra_amitra_filter', 'N/A')}` |",
+                "",
+            ])
+            for maxim in co.get("chanakya_maxims_triggered", []):
+                lines.append(f"- {maxim}")
+            lines.append("")
+
         if report.epistemic_arbitration_log:
             lines.extend([
                 "---",

@@ -9,6 +9,7 @@ and regional rivalries (LAC standoff, Gulf balance, Horn of Africa frictions).
 
 from typing import Any, Dict, List, Optional
 import math
+import re
 from ..core.models import EpistemicTier, LensEvaluation, SummitEvent
 
 
@@ -108,7 +109,8 @@ class GeopoliticalLens:
             "suwalki", "wakhan", "teesta", "rangpur", "pincer"
         ]
         corpus = (
-            f"{getattr(summit, 'summit_name', '')} {getattr(summit, 'title', '')} " +
+            f"{getattr(summit, 'summit_name', '')} {getattr(summit, 'title', '')} "
+            f"{getattr(summit, 'communique_text', '') or ''} {getattr(summit, 'description', '') or ''} " +
             " ".join(getattr(ev, 'raw_text', getattr(ev, 'asserted_fact', getattr(ev, 'assertion', ''))) for ev in evidence_list)
         ).lower()
 
@@ -358,6 +360,38 @@ class GeopoliticalLens:
                 f"Optical Gate: {_hyp_res['optical_truth_gate']} | Subterranean Moat: {_hyp_res['subterranean_tooling_moat']} | "
                 f"Kinetic Shield: {_hyp_res['kinetic_saturation_shield']}."
             )
+
+        # Batch-210 Item 2: Natural-Hazard & Geological Non-Conflict Disambiguator
+        geo_hazard_markers = (
+            "hematite", "iron oxide", "red rain", "algal bloom", "phytoplankton",
+            "turbidity plume", "monsoon runoff", "volcanic ash", "mineral runoff",
+            "sediment plume", "seismic tremor"
+        )
+        kinetic_conflict_markers = (
+            "missile", "torpedo", "minefield", "artillery", "warship",
+            "naval blockade", "airstrike", "drone swarm", "chemical weapon"
+        )
+        # Strip interrogative/negated question clauses ('is it a missile attack?', 'no missile')
+        sanitized_corpus = re.sub(
+            r"(?:is\s+it\s+(?:a|an)\s+[a-z\s]{0,20}|whether\s+[a-z\s]{0,20}|no\s+|not\s+a\s+)[a-z]+",
+            " ",
+            corpus,
+        )
+        has_geo_hazard = any(m in corpus for m in geo_hazard_markers)
+        has_kinetic_weapons = any(m in sanitized_corpus for m in kinetic_conflict_markers)
+        if has_geo_hazard and not has_kinetic_weapons:
+            metrics["geological_non_conflict_disambiguated"] = True
+            metrics["conflict_attribution_blocked_natural_hazard"] = True
+            findings.insert(
+                0,
+                "[NATURAL HAZARD / GEOLOGICAL DISAMBIGUATOR] Chromatic or coastal hydrological anomaly matches "
+                "natural geological/biological processes (e.g., hematite/iron-oxide sediment runoff, algal bloom, or seismic turbidity) "
+                "with zero corroborated kinetic munitions signatures; hostile conflict attribution suppressed."
+            )
+            alignment = round(max(0.0, alignment), 2)
+        else:
+            metrics["geological_non_conflict_disambiguated"] = False
+            metrics["conflict_attribution_blocked_natural_hazard"] = False
 
         return LensEvaluation(
             lens_name=cls.LENS_NAME,
