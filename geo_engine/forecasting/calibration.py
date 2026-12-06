@@ -65,6 +65,40 @@ class CalibratedForecast(BaseModel):
     epistemic_basis: str = ""
 
 
+class CalibratedForecastCard(BaseModel):
+    """
+    Queue Item 14 schema enforcing reference-class base rates, bounded probability intervals,
+    explicit resolution dates, and falsification triggers before registering in EventStore.forecast_ledger.
+    """
+    forecast_id: str
+    reference_class: str
+    base_rate: float = Field(..., ge=0.0, le=1.0)
+    point_p: float = Field(..., ge=0.0, le=1.0)
+    interval_low: float = Field(..., ge=0.0, le=1.0)
+    interval_high: float = Field(..., ge=0.0, le=1.0)
+    resolution_date: str
+    falsification_trigger: str
+    hypothesis: str = ""
+
+    def to_ledger_payload(self, event_name: str = "") -> Dict[str, Any]:
+        low = min(self.interval_low, self.point_p)
+        high = max(self.interval_high, self.point_p)
+        return {
+            "forecast_id": self.forecast_id,
+            "target_date": self.resolution_date,
+            "event_name": event_name or self.reference_class,
+            "hypothesis": (
+                f"{self.hypothesis} [RefClass={self.reference_class}; BaseRate={self.base_rate:.2f}; "
+                f"Falsify if: {self.falsification_trigger}]"
+            ).strip(),
+            "predicted_probability": round(self.point_p, 4),
+            "confidence_interval_low": round(low, 4),
+            "confidence_interval_high": round(high, 4),
+            "epistemic_basis": f"Reference class '{self.reference_class}' (base_rate={self.base_rate:.2f}) | Trigger: {self.falsification_trigger}",
+            "status": "ACTIVE",
+        }
+
+
 class EpistemicStrata(BaseModel):
     """Complete 4-layer partitioned output preventing confusion between observed facts and forecasts."""
     observed_facts: List[str] = Field(default_factory=list, description="Empirical ground truth (Tier 1/2)")
@@ -820,6 +854,51 @@ class ForecastingEngine:
                 for r in records[:10]
             ]
         }
+
+    @staticmethod
+    def build_calibrated_forecast_card(
+        forecast_id: str,
+        hypothesis: str,
+        reference_class: str,
+        base_rate: float,
+        point_p: float,
+        interval_low: float,
+        interval_high: float,
+        resolution_date: str,
+        falsification_trigger: str,
+    ) -> CalibratedForecastCard:
+        """Constructs and validates a CalibratedForecastCard obeying [low <= point_p <= high] invariants."""
+        p = max(0.01, min(0.99, float(point_p)))
+        br = max(0.01, min(0.99, float(base_rate)))
+        low = max(0.0, min(p, float(interval_low)))
+        high = min(1.0, max(p, float(interval_high)))
+        if not str(reference_class).strip() or not str(falsification_trigger).strip() or not str(resolution_date).strip():
+            raise ValueError("CalibratedForecastCard requires non-empty reference_class, resolution_date, and falsification_trigger.")
+        return CalibratedForecastCard(
+            forecast_id=str(forecast_id).strip(),
+            reference_class=str(reference_class).strip(),
+            base_rate=round(br, 4),
+            point_p=round(p, 4),
+            interval_low=round(low, 4),
+            interval_high=round(high, 4),
+            resolution_date=str(resolution_date).strip(),
+            falsification_trigger=str(falsification_trigger).strip(),
+            hypothesis=str(hypothesis).strip(),
+        )
+
+    @classmethod
+    def register_forecast_card(
+        cls,
+        store: Any,
+        card: CalibratedForecastCard,
+        event_name: str = "",
+    ) -> str:
+        """Persists a CalibratedForecastCard directly into EventStore.forecast_ledger for Brier tracking."""
+        from datetime import datetime, timezone
+        payload = card.to_ledger_payload(event_name=event_name)
+        payload.setdefault("created_at", datetime.now(timezone.utc).isoformat())
+        store.record_forecast(payload)
+        return card.forecast_id
 
 
 

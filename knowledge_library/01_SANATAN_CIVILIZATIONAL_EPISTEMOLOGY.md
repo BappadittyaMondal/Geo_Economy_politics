@@ -1771,4 +1771,7 @@ graph LR
   3. **`HonestArchiveVsHijackClassifier` inside Queued `Phase 468`:** Exempts transparent dated retrospectives (`b0QimejZpZg`, `2026-01-24`) while flagging deceitful clickbait wraps (`QiKRh_pOvYc`, `2026-12-02` over `2021` audio).
   4. **Opt-In Video Frame Keyframe Sampler for `Phase 148 MultimodalMicroSignalBridge` + Strict No-Hallucination Vision Guardrail:** Exposes openly that transcript pipelines lack webcam/pixel vision today, forbidding hallucinated facial-expression calls unless sparse video frames are actually decoded.
 
+
+---
+
 ---

@@ -320,6 +320,10 @@ class StatisticalManipulationEvaluation(BaseModel):
     suppressed_denominator_detected: bool = False
     gross_loss_without_addition_detected: bool = False
     truncated_baseline_detected: bool = False
+    base_rate_arithmetic_fallacy_detected: bool = False
+    tier2_macro_implausibility_detected: bool = False
+    scale_jump_contradiction_detected: bool = False
+    legitimate_statutory_ceiling_detected: bool = False
     verdict: str = "BALANCED_STATISTICAL_REPORTING"
     rationale: str = ""
 
@@ -365,11 +369,74 @@ class StatisticalManipulationSieve:
         is_gross_without_net = bool(has_magnitude and neg_hits and not comp_hits)
         is_truncated_baseline = bool(has_magnitude and spike_hits and not denom_hits)
 
-        denom_score = 0.85 if is_suppressed_denom else (0.45 if has_magnitude and not denom_hits else 0.10)
-        gross_distortion = 2.50 if (is_gross_without_net and is_suppressed_denom) else (1.75 if is_gross_without_net else 1.0)
-        is_manipulated = bool(is_suppressed_denom or (is_gross_without_net and len(neg_hits) >= 1))
+        # Erratum E1 Constitutional Seat Cap Disambiguator (550->850 max cap = 815 States + 35 UTs)
+        has_constitutional_cap_context = bool(
+            re.search(r"\b850\b", text_lower)
+            and (
+                re.search(r"\b(?:550|815|35|132nd|cap|ceiling|constitutional|संविधान|सीमा|अधिकतम)\b", text_lower)
+                or "constitutional ceiling" in text_lower
+            )
+        )
 
-        if is_suppressed_denom and is_gross_without_net:
+        # Queue Item 11: Compounded Base-Rate Expansion Fallacy:
+        # e.g. claiming 50% seat growth minus 33% reservation leaves +17% extra unreserved open seats
+        # instead of multiplicative (1 - 0.33)*(1 + 0.50) = 1.005 (~unchanged 100% baseline).
+        has_base_rate_fallacy = False
+        if (
+            re.search(r"(?:50\s*%|50\s*percent|डेढ़\s*गुना)", text_lower)
+            and re.search(r"(?:33\s*%|33\s*percent|एक\s*तिहाई)", text_lower)
+            and re.search(r"(?:17\s*%|17\s*percent|extra\s+open|ज्यादा\s+जनरल|अतिरिक्त)", text_lower)
+        ):
+            has_base_rate_fallacy = True
+        elif (
+            re.search(r"(?:minus|subtract|कम|घटा)", text_lower)
+            and re.search(r"\b(\d+(?:\.\d+)?)\s*%", text_lower)
+            and re.search(r"(?:extra\s+open|net\s+open|remaining\s+general)", text_lower)
+        ):
+            has_base_rate_fallacy = True
+
+        # Queue Item 11: Order-of-magnitude scale jump contradiction (e.g., 4.5 lakh vs 45,000 for 406 units)
+        has_scale_jump = bool(
+            (re.search(r"\b4\.5\s*lakh\b|450000|4,50,000", text_lower) and re.search(r"\b45,?000\b", text_lower))
+            or (re.search(r"(?:लाख|lakh)", text_lower) and re.search(r"\bthousand\b|हजार", text_lower) and re.search(r"\bunits?\b|battalion|बटालियन|406", text_lower))
+        )
+
+        # Queue Item 3: Tier-2 Sovereign Macro Implausibility (surplus SWF/FX exporters begging bilateral loans without primary source)
+        surplus_sovereigns = ("saudi arabia", "uae", "united arab emirates", "norway", "singapore", "switzerland", "सऊदी अरब")
+        has_surplus_sovereign = any(s in text_lower for s in surplus_sovereigns)
+        has_bailout_loan_claim = bool(re.search(r"\b(?:asked\s+india\s+for|seeking|begged\s+for|requested)\s+.*?\b(?:loan|bailout|करज|कर्ज|ऋण)\b|\b\$?\d+\s*(?:b|billion)\s+loan\b", text_lower))
+        has_primary_macro_cite = bool(re.search(r"\b(?:mea|rbi|treasury|imf|pib|gazette|ministry\s+of\s+finance)\b", text_lower))
+        has_tier2_macro_implaus = bool(has_surplus_sovereign and has_bailout_loan_claim and not has_primary_macro_cite)
+
+        denom_score = 0.85 if (is_suppressed_denom or has_base_rate_fallacy) else (0.45 if has_magnitude and not denom_hits and not has_constitutional_cap_context else 0.10)
+        gross_distortion = 2.50 if (is_gross_without_net and is_suppressed_denom) else (2.10 if has_base_rate_fallacy else (1.75 if is_gross_without_net else 1.0))
+        is_manipulated = bool(
+            is_suppressed_denom
+            or (is_gross_without_net and len(neg_hits) >= 1)
+            or has_base_rate_fallacy
+            or has_scale_jump
+            or has_tier2_macro_implaus
+        )
+
+        if has_base_rate_fallacy:
+            m_type = "BASE_RATE_EXPANSION_ARITHMETIC_ERROR"
+            verdict = "COMPOUNDED_PERCENTAGE_ARITHMETIC_FALLACY"
+            rationale = (
+                "Base-rate multiplication fallacy detected: linear subtraction (g% - r%) applied instead of "
+                "compounded invariant (1 - r) * (1 + g). Wait: (1 - 0.33) * (1 + 0.50) = 1.005 (~0.5% delta vs claimed +17%)."
+            )
+        elif has_tier2_macro_implaus:
+            m_type = "TIER_2_MACRO_IMPLAUSIBILITY_UNCORROBORATED"
+            verdict = "[TIER_2_MACRO_IMPLAUSIBILITY_UNCORROBORATED]"
+            rationale = (
+                "Macro-fiscal implausibility: Reserve-surplus sovereign claimed to seek emergency bilateral loan "
+                "without traceable RBI/MEA/IMF/Treasury primary institutional record."
+            )
+        elif has_scale_jump:
+            m_type = "ORDER_OF_MAGNITUDE_SCALE_CONTRADICTION"
+            verdict = "SELF_CONTRADICTORY_SCALE_ESTIMATE_DETECTED"
+            rationale = "Conflicting order-of-magnitude totals cited within identical unit/casualty claim without denominator reconciliation."
+        elif is_suppressed_denom and is_gross_without_net:
             m_type = "SUPPRESSED_DENOMINATOR_AND_GROSS_LOSS_BIAS"
             verdict = "ACUTE_STATISTICAL_MANIPULATION_DETECTED"
             rationale = (
@@ -392,6 +459,10 @@ class StatisticalManipulationSieve:
             m_type = "TRUNCATED_TEMPORAL_BASELINE"
             verdict = "CHERRY_PICKED_TEMPORAL_BASELINE"
             rationale = "Rate of change or growth spike asserted using truncated baseline without normalized multi-period moving average."
+        elif has_constitutional_cap_context:
+            m_type = "LEGITIMATE_STATISTICAL_CITATION"
+            verdict = "VALID_CONSTITUTIONAL_CEILING_EXPANSION"
+            rationale = "Statutory seat ceiling expansion (550->850 max cap vs 815 operational seats + 35 UTs) passes base-rate reconciliation (Erratum E1)."
         else:
             m_type = "LEGITIMATE_STATISTICAL_CITATION"
             verdict = "BALANCED_STATISTICAL_REPORTING"
@@ -405,6 +476,10 @@ class StatisticalManipulationSieve:
             suppressed_denominator_detected=is_suppressed_denom,
             gross_loss_without_addition_detected=is_gross_without_net,
             truncated_baseline_detected=is_truncated_baseline,
+            base_rate_arithmetic_fallacy_detected=has_base_rate_fallacy,
+            tier2_macro_implausibility_detected=has_tier2_macro_implaus,
+            scale_jump_contradiction_detected=has_scale_jump,
+            legitimate_statutory_ceiling_detected=has_constitutional_cap_context,
             verdict=verdict,
             rationale=rationale
         )

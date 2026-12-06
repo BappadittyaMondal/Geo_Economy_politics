@@ -21,9 +21,13 @@ bundle_definitions:
     format: "markdown"
   deep_50:
     name: "Geo_Engine_Deep_50"
-    description: "Deep Research Universe with Task-Driven Profiles"
+    description: "Deep Research Universe with Task-Driven Profiles (<=50 files ceiling)"
     target_platforms: ["Claude Projects", "Google NotebookLM", "Gemini 2.0 Pro"]
-    file_count: 52
+    file_count: 43
+    active_archetype_count: 19
+    total_persona_keys: 20
+    main_board_seats: 12
+    secondary_board_seats: 12
     format: "markdown"
     profiles:
       - "general"

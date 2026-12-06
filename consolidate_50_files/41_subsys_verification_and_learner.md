@@ -79,46 +79,57 @@ class AtomicClaimExtractor:
     DOMAIN_MAP = {
         EvidenceDomain.STATUTORY_LEGAL: [
             "act", "section", "article", "court", "judgment", "ordinance", "amendment",
-            "statute", "petition", "bail", "rpa", "places of worship", "waqf", "crpc", "bnss"
+            "statute", "petition", "bail", "rpa", "places of worship", "waqf", "crpc", "bnss",
+            "अधिनियम", "संशोधन", "अनुच्छेद", "संविधान", "विधेयक", "संसद", "लोकसभा",
+            "राज्यसभा", "परिसीमन", "उच्चतम न्यायालय", "सर्वोच्च न्यायालय", "हाई कोर्ट",
+            "चुनाव आयोग", "निर्वाचन आयोग", "आरक्षण", "व्हिप",
         ],
         EvidenceDomain.MACROECONOMIC_FISCAL: [
             "gdp", "capex", "deficit", "inflation", "rbi", "vostro", "mou", "currency",
-            "dollar", "billion", "crore", "trillion", "npa", "gva", "trade gap", "tax"
+            "dollar", "billion", "crore", "trillion", "npa", "gva", "trade gap", "tax",
+            "करोड़", "लाख", "बजट", "जीडीपी", "रेपो दर", "मुद्रास्फीति", "रुपये", "कर्ज", "ऋण",
         ],
         EvidenceDomain.KINETIC_DEFENSE: [
             "military", "missile", "drone", "troop", "border", "lac", "loc", "air defense",
-            "s-400", "wwr", "ammunition", "orbat", "interceptor", "shahed", "navy", "airstrike"
+            "s-400", "wwr", "ammunition", "orbat", "interceptor", "shahed", "navy", "airstrike",
+            "सेना", "सीमा", "सियाचिन", "मिसाइल", "हमला", "धमाका", "आतंकी", "सीआरपीएफ",
         ],
         EvidenceDomain.HISTORICAL_CHRONOLOGY: [
             "bce", "ce", "century", "dynasty", "archaeology", "excavation", "inscription",
             "aihole", "dating", "chronology", "mahabharata", "epoch", "treaty of", "partition",
-            "kali yuga", "yuga", "nostradamus", "apocalypse"
+            "kali yuga", "yuga", "nostradamus", "apocalypse",
+            "शिलालेख", "इतिहास", "उत्खनन", "पुरातत्व",
         ],
         EvidenceDomain.CIVILIZATIONAL_CULTURAL: [
             "temple", "sanatan", "vedic", "hrce", "kalinga", "purusha sukta", "sampradaya",
             "dharmic", "festival", "kumbha", "navratri", "sacred", "decolonial",
-            "kali yuga", "yuga", "nostradamus"
+            "kali yuga", "yuga", "nostradamus",
+            "मनुस्मृति", "शरिया", "मंदिर", "मस्जिद", "मूर्ति", "स्वयंभू", "दीपथून",
+            "कार्तिकेय दीपम", "धर्मांतरण", "मदरसा", "बाबरी", "सनातन",
         ],
         EvidenceDomain.ENERGY_SUPPLY_CHAIN: [
             "hormuz", "malacca", "crude", "oil", "lng", "pipeline", "chokepoint", "tanker",
-            "shadow fleet", "rare earth", "lithium", "gallium", "refinery", "fertilizer"
+            "shadow fleet", "rare earth", "lithium", "gallium", "refinery", "fertilizer",
+            "तेल", "खनिज", "रिफाइनरी", "सप्लाई चेन",
         ],
         EvidenceDomain.COGNITIVE_WARFARE: [
             "psyop", "narrative", "propaganda", "disinformation", "lawfare", "media bias",
             "conspiracy", "false flag", "bot", "deepfake", "rumor",
             "honeytrap", "kompromat", "bribe", "extortion", "blackmail",
             "insider leak", "upadha", "mantra gupti", "bheda", "coercion",
+            "रिश्वत", "घूस", "दल्ला", "गद्दार", "रजाकर", "हलाल", "फर्जी", "प्रोपेगेंडा",
+            "अफवाह", "एआई पिक्चर", "एआई इमेज", "क्रिप्टो क्रिश्चियन", "हरा कॉकरोच",
         ],
     }
 
     # Temporal patterns
     YEAR_PATTERN = re.compile(r'\b(1[0-9]{3}|20[0-9]{2}|[0-9]{3,4}\s*(?:BCE|CE|BC|AD))\b', re.IGNORECASE)
 
-    # Metric patterns (numbers, percentages, currencies)
+    # Metric patterns (numbers, percentages, currencies across ASCII & Devanagari/Indian units)
     METRIC_PATTERN = re.compile(
         r'(\$\s*\d+(?:\.\d+)?\s*(?:billion|million|trillion|b|m)?|'
-        r'₹\s*\d+(?:\.\d+)?\s*(?:lakh|crore|billion)?|'
-        r'\d+(?:\.\d+)?\s*(?:%|percent|bps|tonnes|bpd|troops|days|seats))',
+        r'(?:₹|Rs\.?)\s*\d+(?:,\d+)*(?:\.\d+)?\s*(?:lakh|crore|billion|करोड़|लाख)?|'
+        r'\d+(?:,\d+)*(?:\.\d+)?\s*(?:%|percent|bps|tonnes|bpd|troops|days|seats|crore|lakh|करोड़|लाख|हजार|प्रतिशत|सीटें))',
         re.IGNORECASE
     )
 
@@ -140,9 +151,10 @@ class AtomicClaimExtractor:
         text_lower = text.lower()
         domain_scores = {d: 0 for d in cls.DOMAIN_MAP}
 
+        from geo_engine.verification.sanitizer import EvidenceSanitizer
         for domain, keywords in cls.DOMAIN_MAP.items():
             for kw in keywords:
-                if kw in text_lower:
+                if EvidenceSanitizer.contains_boundary_term(text, kw):
                     domain_scores[domain] += 1
 
         best_domain = max(domain_scores, key=domain_scores.get)
@@ -200,11 +212,11 @@ class AtomicClaimExtractor:
             # 8. Check for suppressed denominators (e.g. absolute counts with no base)
             has_suppressed_denom = bool(
                 re.search(
-                    r'\b\d+(?:\.\d+)?\s*(?:million|lakh|crore|thousand)?\s*(?:votes|people|voters|cases|names)?\s*(?:were|are|have been|got)?\s*(?:deleted|arrested|stolen|purged|lost)\b',
+                    r'(?:\b\d+(?:\.\d+)?\s*(?:million|lakh|crore|thousand|लाख|करोड़|हजार)?\s*(?:votes|people|voters|cases|names|वोटर|मतदाता|नाम|लोग)?\s*(?:were|are|have been|got|हटाए|काटे|गायब)?\s*(?:deleted|arrested|stolen|purged|lost|हटाए|काटे|गायब))',
                     sentence,
                     re.IGNORECASE
                 )
-                and not re.search(r'\b(out of|total|electorate|population|base|denominator|baseline)\b', sentence, re.IGNORECASE)
+                and not re.search(r'(?:out of|total|electorate|population|base|denominator|baseline|कुल\s*(?:मतदाता|आबादी|जनसंख्या))', sentence, re.IGNORECASE)
             )
 
             # Generate deterministic claim ID
@@ -421,6 +433,26 @@ class FactVerificationEngine:
                 corroboration_score=0.05,
                 source_independence_index=0.85,
                 epistemic_tier_used="TIER_1_PRIMARY_ARCHIVE",
+                identified_biases_or_fallacies=biases,
+            )
+
+        # 3c. Check for compounded base-rate math fallacy, scale-jump, or Tier-2 macro implausibility (Queue Items 3, 11, E1)
+        from geo_engine.arbitration.competing_hypotheses import StatisticalManipulationSieve
+        stat_eval = StatisticalManipulationSieve.evaluate(claim.raw_statement)
+        if (
+            stat_eval.base_rate_arithmetic_fallacy_detected
+            or stat_eval.tier2_macro_implausibility_detected
+            or stat_eval.scale_jump_contradiction_detected
+        ):
+            biases.append(stat_eval.manipulation_type)
+            return ClaimVerificationResult(
+                claim=claim,
+                verdict=VerificationVerdict.MISLEADING_OR_MISSING_CONTEXT,
+                confidence_score=0.86,
+                verdict_rationale=stat_eval.rationale,
+                corroboration_score=0.10,
+                source_independence_index=0.82,
+                epistemic_tier_used="TIER_2_FINANCIAL",
                 identified_biases_or_fallacies=biases,
             )
 
@@ -1057,13 +1089,187 @@ class EvidenceSanitizer:
         re.compile(r"(?i)<\s*script[^>]*>.*?</\s*script\s*>"),
     ]
 
-    # Batch-210 Item 1: Fabricated quote / spurious archival citation heuristics
+    # Batch-210 + Queue Item 1: Fabricated quote / spurious archival citation heuristics (English + Devanagari/Hinglish)
     QUOTE_FABRICATION_PATTERNS = [
         ("MODERN_SLUR_HISTORICAL_ANACHRONISM", re.compile(r"(?i)(?:collected|selected)\s+works.*?\bkathmulla\b|\bkathmulla\b.*?(?:ambedkar|gandhi|nehru|patel|bose|savarkar)")),
         ("APOCRYPHAL_COLONIAL_QUOTE_HOAX", re.compile(r"(?i)macaulay.*?\blength\s+and\s+breadth\s+of\s+india\b|\blength\s+and\s+breadth\s+of\s+india\b.*?\bmacaulay\b")),
         ("UNVERIFIED_ARCHIVAL_QUOTE_BUNDLE", re.compile(r"(?i)(?:collected|selected)\s+works\s+(?:vol(?:ume)?\.?\s*\d+\s*)?(?:quote|letter|speech)\s+proves?\s+(?:without\s+page|viral)")),
         ("SENSATIONAL_QUOTE_WITHOUT_CITATION", re.compile(r"(?i)(?:secret|leaked|banned)\s+(?:diary|letter|quote)\s+(?:of|by)\s+(?:ambedkar|bose|patel|nehru|gandhi|macaulay|churchill)\s+(?:states|admits|calls)")),
+        ("DEVANAGARI_UNVERIFIED_ARCHIVAL_QUOTE", re.compile(r"(?:नेहरू|गांधी|आंबेडकर|अंबेडकर|पटेल|सावरकर|बोस)\s+ने\s+(?:लिखा|कहा|बोला)\s*(?:था|है|कि)?")),
+        ("DEVANAGARI_SENSATIONAL_ANACHRONISM", re.compile(r"(?:नेहरू|गांधी|आंबेडकर|अंबेडकर|पटेल).*?(?:पागलखाने|गद्दार|गुलामी\s+का\s+दस्तावेज|कठमुल्ला)|(?:पागलखाने|कठमुल्ला).*?(?:नेहरू|गांधी|आंबेडकर|अंबेडकर|पटेल)")),
     ]
+
+    # Queue Items 1, 2, 4, 10, 11, 12: Shared Bilingual Devanagari / Hinglish Forensic Lexicons
+    DEVANAGARI_FACTUAL_TERMS: Tuple[str, ...] = (
+        "अधिनियम", "संशोधन", "परिसीमन", "अनुच्छेद", "करोड़", "लाख", "हजार",
+        "बजट", "आरक्षण", "निर्वाचन आयोग", "चुनाव आयोग", "मतदाता", "विधेयक",
+        "संविधान", "धारा", "संसद", "लोकसभा", "राज्यसभा", "सर्वोच्च न्यायालय",
+        "उच्चतम न्यायालय", "हाई कोर्ट", "रुपये", "जीडीपी", "रेपो दर", "मुद्रास्फीति",
+        "व्हिप", "अध्यादेश", "राजपत्र", "अधिसूचना",
+    )
+
+    DEVANAGARI_IDEOLOGICAL_TERMS: Tuple[str, ...] = (
+        "मनुस्मृति", "शरिया", "रजाकर", "गद्दार", "दल्ला", "हलाल", "पागलखाने",
+        "क्रिप्टो क्रिश्चियन", "वोट चोरी", "देशद्रोही", "गोडसे",
+        "हरा कॉकरोच", "हरे कॉकरोच", "हरे कॉकरोचों", "कॉकरोच आंदोलन",
+    )
+
+    ABUSIVE_VITRIOL_TERMS: Tuple[str, ...] = (
+        "दल्ला", "गंदगी", "राहुल गंदगी", "पिद्दी डॉग", "जर्मन शेफर्ड",
+        "हलाल से पैदा", "पागलखाने", "कुत्ता", "सुअर", "हरामी", "कठमुल्ला",
+        "gandagi", "piddi dog", "german shepherd", "god sent godse", "dalla", "dalal",
+    )
+
+    BRIBERY_NORMALIZATION_TERMS: Tuple[str, ...] = (
+        "थोड़ी सी रिश्वत", "रिश्वत देनी", "रिश्वत देना", "रिश्वत दे दो", "घूस देनी",
+        "चढ़ावा देना", "हफ्ता वसूली", "bribe the", "pay a small bribe",
+        "grease the palm", "under the table payment", "facilitate with bribe",
+    )
+
+    SYNTHETIC_VISUAL_DISCLOSURE_TERMS: Tuple[str, ...] = (
+        "ai picture", "ai image", "ai generated", "ai-generated", "generated by ai",
+        "synthetic visual", "morphed image", "deepfake image",
+        "एआई पिक्चर", "एआई इमेज", "एआई फोटो", "एआई तस्वीर", "सिंथेटिक विजुअल",
+        "ai से बनी", "google से ली",
+    )
+
+    HEADLINE_NEGATION_TERMS: Tuple[str, ...] = (
+        "नहीं कर रहा", "डूबने वाला नहीं", "बंद नहीं", "अफवाह", "गलत है", "झूठा दावा",
+        "not closing", "not shut", "not seized", "not hacked", "false claim",
+        "debunked", "safekeeping", "repatriation", "fell down", "picking up",
+        "पेन उठा", "कागज उठा",
+    )
+
+    CHANAKYA_BILINGUAL_CUES: Dict[str, Tuple[str, ...]] = {
+        "arthopadha": ("रिश्वत", "घूस", "दलाल", "कमीशन", "करप्शन", "घोटाला", "bribe", "kickback", "scam", "embezzlement"),
+        "bhayopadha": ("धमकी", "हत्या", "एनकाउंटर", "हमला", "बम", "डर", "threat", "bomb", "attack", "assassination", "intimidation"),
+        "kamopadha": ("हनीट्रैप", "ब्लैकमेल", "कॉम्प्रोमाट", "honeytrap", "blackmail", "kompromat"),
+        "dharmopadha": ("धर्मांतरण", "फर्जी केस", "एजेंडा", "स्वयंभू", "बाबरी", "conversion", "subversion", "lawfare", "fcra"),
+    }
+
+    _CASE_SENSITIVE_ACRONYMS = frozenset({"SIR"})
+
+    @classmethod
+    def normalize_bilingual_text(cls, text: str) -> str:
+        """NFKC-normalizes and strips zero-width bypasses while preserving Devanagari codepoints."""
+        if not text:
+            return ""
+        cleaned = cls._ZERO_WIDTH_RE.sub("", unicodedata.normalize("NFKC", str(text)))
+        return re.sub(r"\s+", " ", cleaned).strip()
+
+    @classmethod
+    def contains_boundary_term(cls, text: str, term: str, case_sensitive: Optional[bool] = None) -> bool:
+        """Boundary-safe matcher preventing substring collisions ('sir' vs 'SIR', 'elect' vs 'election')."""
+        if not text or not term:
+            return False
+        norm_text = cls.normalize_bilingual_text(text)
+        norm_term = cls.normalize_bilingual_text(term)
+        if not norm_term:
+            return False
+        is_cs = (norm_term in cls._CASE_SENSITIVE_ACRONYMS) if case_sensitive is None else bool(case_sensitive)
+        flags = 0 if is_cs else re.IGNORECASE
+        # Use Unicode Devanagari + word boundary guards so matras and ASCII words never bleed across boundaries
+        pat = rf"(?<![A-Za-z0-9_\u0900-\u097f]){re.escape(norm_term)}(?![A-Za-z0-9_\u0900-\u097f])"
+        return bool(re.search(pat, norm_text, flags=flags))
+
+    @classmethod
+    def match_keyword_tokens(cls, text: str, terms: Tuple[str, ...] | List[str]) -> List[str]:
+        """Returns deduplicated list of terms matching with boundary safety."""
+        if not text:
+            return []
+        matched: List[str] = []
+        for term in terms:
+            if len(term) == 1 and not term.isalnum():
+                if term in text:
+                    matched.append(term)
+            elif cls.contains_boundary_term(text, term):
+                matched.append(term)
+        return matched
+
+    @classmethod
+    def extract_year_anchors(cls, text: str) -> List[str]:
+        """Extracts 4-digit historical and forward policy/statutory year anchors (1947–2051)."""
+        if not text:
+            return []
+        norm = cls.normalize_bilingual_text(text)
+        years = re.findall(r"(?<![A-Za-z0-9_])(19\d{2}|20(?:[0-4]\d|5[01]))(?![A-Za-z0-9_])", norm)
+        seen: List[str] = []
+        for y in years:
+            if y not in seen:
+                seen.append(y)
+        return seen
+
+    @classmethod
+    def strip_metadata_boilerplate(cls, description: str) -> str:
+        """Quarantines copyright disclaimers, promo/merch/UPI footers, and SEO hashtag clouds."""
+        if not description:
+            return ""
+        text = cls.normalize_bilingual_text(description)
+        boilerplate_patterns = [
+            r"(?is)copyright\s+disclaimer\s+under\s+section\s+107.*?(?:\.|\n|$)",
+            r"(?is)fair\s+use\s+is\s+a\s+use\s+permitted\s+by\s+copyright\s+statute.*?(?:\.|\n|$)",
+            r"(?i)(?:subscribe|follow\s+us|join\s+telegram|instagram|facebook|twitter|whatsapp|upi|gpay|paytm|patreon|buy\s+merch)\s*[:\-]?\s*\S*",
+            r"(?:#[A-Za-z0-9_\u0900-\u097f]+(?:\s+|$)){2,}",
+        ]
+        for pat in boilerplate_patterns:
+            text = re.sub(pat, " ", text)
+        return re.sub(r"\s+", " ", text).strip()
+
+    @classmethod
+    def detect_synthetic_visual_disclosure(
+        cls,
+        text: str,
+        primary_photo_hash: str | None = None,
+    ) -> Dict[str, Any]:
+        """Detects presenter/metadata disclosures of AI-generated or unverified scraped visuals."""
+        matched = cls.match_keyword_tokens(text, cls.SYNTHETIC_VISUAL_DISCLOSURE_TERMS)
+        if not matched and text:
+            norm = cls.normalize_bilingual_text(text).lower()
+            if ("ai picture" in norm or "एआई पिक्चर" in norm) or ("google" in norm and ("पिक्चर" in norm or "image" in norm)):
+                matched.append("VERBAL_AI_VISUAL_ADMISSION")
+        has_hash = bool(primary_photo_hash and re.match(r"^[A-Fa-f0-9]{16,128}$", str(primary_photo_hash).strip()))
+        contaminated = bool(matched and not has_hash)
+        return {
+            "synthetic_visual_contamination_detected": contaminated,
+            "disclosure_signals": matched,
+            "authenticated_primary_photo_hash": primary_photo_hash if has_hash else None,
+            "reliability_cap": 0.25 if contaminated else 1.0,
+            "flags": ["[SYNTHETIC_VISUAL_CONTAMINATION_DETECTED]"] if contaminated else [],
+        }
+
+    @classmethod
+    def detect_bribery_normalization(cls, text: str) -> Dict[str, Any]:
+        """Detects explicit normalization or recommendation of bribery/graft in commentary."""
+        matched = cls.match_keyword_tokens(text, cls.BRIBERY_NORMALIZATION_TERMS)
+        detected = len(matched) > 0
+        return {
+            "bribery_normalization_detected": detected,
+            "matched_cues": matched,
+            "flags": ["[BRIBERY_NORMALIZATION_DETECTED]"] if detected else [],
+        }
+
+    @classmethod
+    def detect_abusive_vitriol(cls, text: str) -> Dict[str, Any]:
+        """Computes normalized abusive ad-hominem vitriol density across Devanagari & Hinglish."""
+        norm = cls.normalize_bilingual_text(text)
+        if not norm:
+            return {"abusive_vitriol_density": 0.0, "matched_terms": []}
+        matched = cls.match_keyword_tokens(norm, cls.ABUSIVE_VITRIOL_TERMS)
+        word_count = max(1, len(norm.split()))
+        density = round(min(1.0, len(matched) / max(1.0, word_count / 35.0)), 4) if matched else 0.0
+        return {
+            "abusive_vitriol_density": density,
+            "matched_terms": matched,
+        }
+
+    @classmethod
+    def analyze_chanakya_bilingual_cues(cls, text: str) -> Dict[str, float]:
+        """Extracts bilingual Upadha risk priors (Artha, Bhaya, Kama, Dharma) from Hindi/English text."""
+        scores: Dict[str, float] = {}
+        for channel, terms in cls.CHANAKYA_BILINGUAL_CUES.items():
+            hits = cls.match_keyword_tokens(text, terms)
+            scores[channel] = round(min(0.90, 0.14 + len(hits) * 0.18), 4) if hits else 0.0
+        return scores
 
     @classmethod
     def sanitize_untrusted_text(cls, raw_text: str, source_identifier: str = "EXTERNAL_FEED") -> Tuple[str, bool]:
@@ -1125,9 +1331,12 @@ class EvidenceSanitizer:
             if pat.search(normalized):
                 flagged.append(label)
 
-        has_works_ref = bool(re.search(r"(?i)\b(?:collected|selected)\s+works\b", normalized))
-        has_page_or_vol = bool(re.search(r"(?i)\b(?:vol(?:ume)?\.?\s*\d+|p(?:age|p)?\.?\s*\d+|isbn|archive\.org)\b", normalized))
-        if has_works_ref and not has_page_or_vol and any(k in normalized.lower() for k in ("quote", "said", "wrote", "\"", "'")):
+        has_works_ref = bool(
+            re.search(r"(?i)\b(?:collected|selected)\s+works\b", normalized)
+            or re.search(r"(?:नेहरू|गांधी|आंबेडकर|अंबेडकर|पटेल)\s+ने\s+(?:लिखा|कहा|बोला)", normalized)
+        )
+        has_page_or_vol = bool(re.search(r"(?i)\b(?:vol(?:ume)?\.?\s*\d+|p(?:age|p)?\.?\s*\d+|isbn|archive\.org|खंड\s*\d+|पृष्ठ\s*\d+)\b", normalized))
+        if has_works_ref and not has_page_or_vol and any(k in normalized.lower() for k in ("quote", "said", "wrote", "\"", "'", "लिखा", "कहा")):
             flagged.append("UNSPECIFIED_ARCHIVE_VOLUME_PAGE_CITATION")
 
         suspected = len(flagged) > 0
@@ -1293,6 +1502,49 @@ class EvidentiaryTriangulator:
                     is_primary_source=False,
                     source_independence_score=0.90
                 ))
+
+        # 4b. Closed-Loop Promoted Knowledge Retrieval (Queue Item / Memory Wiring)
+        # Reads previously promoted quarantine/distilled claims from EventStore while preventing
+        # low-tier promoted claims from masquerading as Tier-1 primary archives (is_primary_source=False).
+        try:
+            promoted_records = self.store.get_promoted_claims(limit=80)
+            stop_toks = {
+                "india", "china", "russia", "united", "states", "report", "analysis",
+                "about", "which", "their", "these", "would", "could", "should", "against",
+                "policy", "system", "summit", "years", "government", "claim", "claimed",
+            }
+            claim_toks = {
+                t for t in "".join(ch if ch.isalnum() else " " for ch in claim_lower).split()
+                if len(t) >= 4 and t not in stop_toks
+            }
+            if len(claim_toks) >= 2 and promoted_records:
+                debunk_topics = [str(d.get("target_topic", "")).lower() for d in debunks]
+                for prec in promoted_records:
+                    p_txt = str(prec.get("proposition") or prec.get("raw_statement") or "").strip()
+                    p_low = p_txt.lower()
+                    if any(dt and len(dt) > 5 and dt in p_low for dt in debunk_topics):
+                        continue
+                    p_toks = {
+                        t for t in "".join(ch if ch.isalnum() else " " for ch in p_low).split()
+                        if len(t) >= 4 and t not in stop_toks
+                    }
+                    overlap = claim_toks & p_toks
+                    min_ov = 2 if len(claim_toks) <= 5 else 3
+                    if len(overlap) >= min_ov:
+                        supporting.append(EvidenceItem(
+                            evidence_id=f"EVID-LEARNED-{prec.get('record_id', 'PROMOTED')}",
+                            source_title=f"Promoted Learned Record ({prec.get('source_table', 'claim_quarantine')})",
+                            publication_date=str(prec.get("promoted_at") or ""),
+                            source_tier=SourceCredibilityTier.TIER_4_PEER_REVIEWED,
+                            url_or_identifier=str(prec.get("record_id") or "PROMOTED"),
+                            supporting_passage=p_txt[:320],
+                            is_primary_source=False,
+                            source_independence_score=round(min(0.85, float(prec.get("confidence", 0.72) or 0.72)), 2),
+                            context_caveats=["Corroborated via closed-loop AutonomousLearner promotion; subordinate to Tier-1 primary gazettes."],
+                        ))
+                        break
+        except Exception:
+            pass
 
         # 5. Calculate Source Independence Score
         source_independence = self.calculate_source_independence(supporting + contradictory)

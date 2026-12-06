@@ -195,7 +195,7 @@ def modularize_and_index_library(store: Optional[EventStore] = None):
     index_path = os.path.join(KNOW_DIR, "00_MASTER_INDEX_AND_ROUTER.md")
     index_content = [
         "# BSKM: MASTER EPISTEMIC INDEX & ROUTING MATRIX",
-        "> Central Navigational Compass for the 157+ Multi-Domain Video Intelligence Dossiers.",
+        f"> Central Navigational Compass for the {len(matches)} Multi-Domain Video Intelligence Dossiers.",
         f"> Total Indexed Dossiers: {len(matches)} | Domain Files: {len(DOMAIN_FILES)}\n",
         "## 1. Domain Dossier Inventory\n",
         "| File | Domain Name | Sections Covered |",

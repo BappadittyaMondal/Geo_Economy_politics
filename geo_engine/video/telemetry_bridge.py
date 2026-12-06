@@ -127,3 +127,21 @@ class MultimodalMicroSignalBridge:
             bilateral_deliverables=["Strategic Framework", "Security Dialogue"]
         )
         return KinesicsLens.evaluate(summit=summit, observations=observations)
+
+    @classmethod
+    def audit_visual_provenance(
+        cls,
+        text: str = "",
+        primary_photo_hash: Optional[str] = None,
+        raw_reliability: float = 0.85,
+    ) -> Dict[str, Any]:
+        """
+        Audits verbal or metadata disclosures of unverified/AI-generated visuals during contested disputes,
+        tagging [SYNTHETIC_VISUAL_CONTAMINATION_DETECTED] and capping reliability unless verified hash exists.
+        """
+        from ..verification.sanitizer import EvidenceSanitizer
+        res = EvidenceSanitizer.detect_synthetic_visual_disclosure(text, primary_photo_hash=primary_photo_hash)
+        cap = float(res["reliability_cap"])
+        eff_reliability = round(min(float(raw_reliability), cap), 4)
+        res["effective_reliability"] = eff_reliability
+        return res

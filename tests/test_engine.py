@@ -4105,7 +4105,7 @@ class TestPhase66to69HeptarchyAndAtomicGuardrails:
 
         assert "modi" in PersonaNarrator.ARCHETYPES
         assert "sai_deepak" in PersonaNarrator.ARCHETYPES
-        assert len(PersonaNarrator.ARCHETYPES) in (8, 9, 13, 14, 17, 18, 19)  # 8/9 operational; 13 Vedic; 14 Sadhguru; 17 Phase 447; 18 HM Amit Shah; 19 Chanakya Neeti
+        assert len(PersonaNarrator.ARCHETYPES) in (8, 9, 13, 14, 17, 18, 19, 20)  # 8/9 operational; 13 Vedic; 14 Sadhguru; 17 Phase 447; 18 HM Amit Shah; 19 Chanakya Neeti; 20 Sudhanshu Trivedi
 
         mock_event = SummitEvent(summit_name="BRICS 2026 Test", year=2026, host_country="India")
         mock_report = SummitAnalysisReport(event=mock_event, overall_confidence_score=0.92)
@@ -4126,8 +4126,8 @@ class TestPhase66to69HeptarchyAndAtomicGuardrails:
 
         # 3. Test apply_all_personas
         all_res = PersonaNarrator.apply_all_personas(mock_report)
-        assert len(all_res) in (8, 9, 13, 14, 17, 18, 19)
-        for k in ["sanyal", "doval", "jaishankar", "ranganathan", "ankit_shah", "modi", "sai_deepak", "chanakya_neeti", "neutral"]:
+        assert len(all_res) in (8, 9, 13, 14, 17, 18, 19, 20)
+        for k in ["sanyal", "doval", "jaishankar", "ranganathan", "ankit_shah", "modi", "sai_deepak", "chanakya_neeti", "sudhanshu_trivedi", "neutral"]:
             assert k in all_res
 
     def test_phase67_atomic_chronology_gate(self):
@@ -15383,7 +15383,7 @@ class TestStagesABCAndPhases461To464:
         assert "propaganda" in q.prioritized_lenses
 
         expected_personas = list(PersonaNarrator.ARCHETYPES.keys())
-        assert len(expected_personas) == 19
+        assert len(expected_personas) == 20
         for tool in GeoEngineMCPServer.TOOLS_MANIFEST:
             if tool["name"] in ("geo_query", "geo_lenses"):
                 enum_vals = tool["inputSchema"]["properties"]["persona"]["enum"]
@@ -15521,7 +15521,7 @@ class TestStagesABCAndPhases461To464:
         from geo_engine.core.models import SummitEvent, SummitAnalysisReport
 
         assert "amit_shah" in PersonaNarrator.ARCHETYPES
-        assert len(PersonaNarrator.ARCHETYPES) == 19
+        assert len(PersonaNarrator.ARCHETYPES) == 20
         profile = PersonaNarrator.ARCHETYPES["amit_shah"]
         assert "HM Amit Shah" in profile["name"]
         assert "InstitutionalLawfareLens" in profile["lens_weights"]
@@ -15539,7 +15539,7 @@ class TestStagesABCAndPhases461To464:
         assert "HM Amit Shah Tradition" in narration
 
         all_res = PersonaNarrator.apply_all_personas(report)
-        assert "amit_shah" in all_res and "chanakya_neeti" in all_res and len(all_res) == 19
+        assert "amit_shah" in all_res and "chanakya_neeti" in all_res and "sudhanshu_trivedi" in all_res and len(all_res) == 20
 
         for tool in GeoEngineMCPServer.TOOLS_MANIFEST:
             if tool["name"] in ("geo_query", "geo_lenses"):
@@ -16029,8 +16029,9 @@ class TestPhases465To467AndSafeAutoQuarantineLearning:
         # 1. Constitutional invariants preserved + Mentor Board expanded to 19
         assert len(LENS_REGISTRY) == 20
         assert len(lenses.__all__) == 276
-        assert len(PersonaNarrator.ARCHETYPES) == 19
+        assert len(PersonaNarrator.ARCHETYPES) == 20
         assert "chanakya_neeti" in PersonaNarrator.ARCHETYPES
+        assert "sudhanshu_trivedi" in PersonaNarrator.ARCHETYPES
         assert "kautilya" in PersonaNarrator.ARCHETYPES
 
         # 2. ChanakyaOpticsEvaluator calibration across adversarial vs trusted scenarios

@@ -36,10 +36,26 @@ class CivilizationalLens:
                 else f"Civilizational Pragmatism ({forum}): Preserves independent sovereign trajectories without surrendering cultural or constitutional autonomy."
             )
         )
+        if forum == "VERIFICATION":
+            mandala_finding = (
+                "Primary Epistemic Audit (Pramāṇa): Evaluates viral or geopolitical claims strictly against direct "
+                "physical, archival, and photographic provenance before assigning bilateral or civilizational intent."
+            )
+            order_finding = (
+                "Contextual Sovereignty Guardrail: Isolates domestic or religious protocol gestures from foreign "
+                "multilateral alliance templates to prevent cross-context hallucination."
+            )
+        else:
+            mandala_finding = (
+                "Kautilyan Mandala Dynamics: In Arthashastra terms, China occupies the structural role of 'Ari' (immediate neighbor rival); Russia serves as 'Mitra' (rebalancing friend); Middle Eastern entrants act as 'Madhyama' (intermediate swing powers)."
+            )
+            order_finding = (
+                "Vasudhaiva Kutumbakam vs. Tianxia: India champions 'Vasudhaiva Kutumbakam' (polycentric pluralism where sovereign civilizations coexist as equals), explicitly countering the Sinocentric 'Tianxia' model (hierarchical tributary empire)."
+            )
         findings = [
-            "Kautilyan Mandala Dynamics: In Arthashastra terms, China occupies the structural role of 'Ari' (immediate neighbor rival); Russia serves as 'Mitra' (rebalancing friend); Middle Eastern entrants act as 'Madhyama' (intermediate swing powers).",
+            mandala_finding,
             "Rajdharma & Yogakshema: Indian foreign policy is governed not by abstract ideological alliances, but by Rajdharma—ensuring the physical security, affordable energy, and economic welfare (Yogakshema) of its 1.4 billion citizens.",
-            "Vasudhaiva Kutumbakam vs. Tianxia: India champions 'Vasudhaiva Kutumbakam' (polycentric pluralism where sovereign civilizations coexist as equals), explicitly countering the Sinocentric 'Tianxia' model (hierarchical tributary empire).",
+            order_finding,
             pluralism_finding,
             "Dandaniti & Sadguniya (Six-Fold Foreign Policy): Arthashastra Book VII prescribes Sandhi (alliance), Vigraha (hostility), Asana (neutrality), Yana (march/expedition), Samshraya (shelter-seeking), and Dvaidhibhava (dual policy) — India's current multi-alignment doctrine maps directly to Dvaidhibhava, maintaining simultaneous engagement with adversarial blocs.",
             "Symbolic Temporal Statecraft & Calendar Convergence: State maneuvers synchronize kinetic deterrence and diplomatic summits with civilizational calendar dates and historical anniversaries (e.g., Tagore Jayanti on May 7, Pushya Nakshatra, Kartik Purnima maritime trade memory), reinforcing national resolve through deep cultural memory.",
@@ -50,9 +66,17 @@ class CivilizationalLens:
         metrics = {
             "dharmic_framework": "Kautilya Raja Mandala (Ari-Mitra-Madhyama-Udasina)",
             "sovereignty_principle": "Yogakshema & Strategic Autonomy",
-            "civilizational_friction": "Dharmic Polycentric Pluralism vs. Sinocentric Tianxia Hierarchy",
+            "civilizational_friction": (
+                "Primary Source Provenance vs. Viral Narrative Extrapolation"
+                if forum == "VERIFICATION"
+                else "Dharmic Polycentric Pluralism vs. Sinocentric Tianxia Hierarchy"
+            ),
             "cultural_cohesion_index": 0.30,  # Low internal cultural cohesion; united purely by resistance to external hegemony
-            "sadguniya_policy_mapping": "Dvaidhibhava (Dual Policy) — Simultaneous BRICS/SCO + Quad/AUKUS engagement",
+            "sadguniya_policy_mapping": (
+                "Epistemic Verification Posture — Isolate primary provenance before bilateral attribution"
+                if forum == "VERIFICATION"
+                else "Dvaidhibhava (Dual Policy) — Simultaneous BRICS/SCO + Quad/AUKUS engagement"
+            ),
             "symbolic_temporal_resonance_score": 0.88,
             "saptanga_sovereignty_index": 0.81,
             "festival_liquidity_velocity_multiplier": 1.45,
@@ -495,30 +519,47 @@ class CulturalGrayzoneSieve:
         paradiplomacy_signals = 0
         findings = []
 
-        asym_keywords = ["temple control", "hrce", "places of worship act", "waqf", "endowment", "denominational rights", "article 26", "article 30"]
-        smrti_keywords = ["manusmriti", "caste oppression", "regressive sloka", "scriptural sanction", "puranic literalism", "smriti", "sruti", "śruti", "smṛti"]
-        laundering_keywords = ["majoritarian", "hindu nationalism", "anti-conversion", "saffron terror", "fascism", "demographic shift"]
+        asym_keywords = [
+            "temple control", "hrce", "places of worship act", "waqf", "endowment",
+            "denominational rights", "article 26", "article 30",
+            "fcra", "hill cross", "swayambhu", "karthigai deepam", "deepathoon",
+            "लिंगम मलाई", "स्वयंभू", "दीपथून", "कार्तिकेय दीपम", "मंदिर", "मस्जिद", "मूर्ति", "मदरसा",
+        ]
+        smrti_keywords = [
+            "manusmriti", "caste oppression", "regressive sloka", "scriptural sanction",
+            "puranic literalism", "smriti", "sruti", "śruti", "smṛti",
+            "मनुस्मृति", "श्लोक", "स्मृति", "श्रुति",
+        ]
+        laundering_keywords = [
+            "majoritarian", "hindu nationalism", "anti-conversion", "saffron terror",
+            "fascism", "demographic shift", "demon worship", "babri", "conversion",
+            "हरा कॉकरोच", "हरे कॉकरोच", "हरे कॉकरोचों", "कॉकरोच आंदोलन",
+            "गद्दार", "रजाकर", "बाबरी", "धर्मांतरण",
+        ]
         theological_cover_keywords = [
             "soli", "sons of liberty", "humanitarian military", "persecuted minority relief",
             "faith-based contractor", "evangelical corridor", "cross-border church",
-            "diaspora church fund", "free burma rangers"
+            "diaspora church fund", "free burma rangers",
+            "evangelist", "conversion ngo", "crypto christian", "क्रिप्टो क्रिश्चियन", "ईसाई मिशनरी",
         ]
         paradiplomacy_keywords = [
             "paradiplomacy", "sub-national paradiplomacy", "mizo-chin", "chin refugee sanctuary",
             "yma", "cross-border ethnic sanctuary", "tribal kinship corridor", "borderland kinship"
         ]
 
+        from ..verification.sanitizer import EvidenceSanitizer
         for c in claims:
-            txt = (c if isinstance(c, str) else (c.get("asserted_fact") or c.get("raw_text") or c.get("assertion") or "") if isinstance(c, dict) else getattr(c, "asserted_fact", getattr(c, "raw_text", getattr(c, "assertion", "")))).lower()
-            if any(k in txt for k in asym_keywords):
+            raw_txt = (c if isinstance(c, str) else (c.get("asserted_fact") or c.get("raw_text") or c.get("assertion") or "") if isinstance(c, dict) else getattr(c, "asserted_fact", getattr(c, "raw_text", getattr(c, "assertion", ""))))
+            txt = EvidenceSanitizer.normalize_bilingual_text(raw_txt)
+            if any(EvidenceSanitizer.contains_boundary_term(txt, k) for k in asym_keywords):
                 asymmetric_secular_signals += 1
-            if any(k in txt for k in smrti_keywords):
+            if any(EvidenceSanitizer.contains_boundary_term(txt, k) for k in smrti_keywords):
                 textual_stratigraphy_signals += 1
-            if any(k in txt for k in laundering_keywords):
+            if any(EvidenceSanitizer.contains_boundary_term(txt, k) for k in laundering_keywords):
                 narrative_laundering_signals += 1
-            if any(k in txt for k in theological_cover_keywords):
+            if any(EvidenceSanitizer.contains_boundary_term(txt, k) for k in theological_cover_keywords):
                 theological_cover_signals += 1
-            if any(k in txt for k in paradiplomacy_keywords):
+            if any(EvidenceSanitizer.contains_boundary_term(txt, k) for k in paradiplomacy_keywords):
                 paradiplomacy_signals += 1
 
         vulnerability_index = min(1.0, round(
@@ -1157,6 +1198,41 @@ class CulturalReligiousGrayzoneMicroSignalSieve:
             "administrative_deterrence": ad,
             "is_grayzone_destabilized": risk >= 0.55
         }
+
+    @classmethod
+    def evaluate_from_text(cls, text: str) -> Dict[str, Any]:
+        """Extracts bilingual cultural/grayzone micro-signals from raw Hindi/English text."""
+        from ..verification.sanitizer import EvidenceSanitizer
+        norm = EvidenceSanitizer.normalize_bilingual_text(text)
+        sacred_hits = EvidenceSanitizer.match_keyword_tokens(
+            norm,
+            ("karthigai deepam", "deepathoon", "swayambhu", "babri", "hill cross",
+             "कार्तिकेय दीपम", "दीपथून", "स्वयंभू", "बाबरी", "लिंगम मलाई", "मूर्ति", "मंदिर", "मस्जिद"),
+        )
+        stat_hits = EvidenceSanitizer.match_keyword_tokens(
+            norm,
+            ("fcra", "hrce", "waqf", "article 26", "article 30", "evangelist", "conversion ngo",
+             "धर्मांतरण", "मदरसा", "ईसाई मिशनरी", "क्रिप्टो क्रिश्चियन"),
+        )
+        demo_hits = EvidenceSanitizer.match_keyword_tokens(
+            norm,
+            ("demographic shift", "rohingya", "infiltration", "corridor", "घुसपैठ"),
+        )
+        veto_hits = EvidenceSanitizer.match_keyword_tokens(
+            norm,
+            ("हरा कॉकरोच", "हरे कॉकरोच", "हरे कॉकरोचों", "कॉकरोच आंदोलन", "street veto", "riot", "गद्दार", "रजाकर", "दंगा"),
+        )
+        deter_hits = EvidenceSanitizer.match_keyword_tokens(
+            norm,
+            ("high court order", "madras hc", "supreme court", "section 144", "order", "पुलिस प्रशासन"),
+        )
+        return cls.calculate_grayzone_risk(
+            sacred_calendar_friction=min(1.0, len(sacred_hits) * 0.28),
+            statutory_asymmetry=min(1.0, len(stat_hits) * 0.28),
+            corridor_demographic_shift=min(1.0, len(demo_hits) * 0.30),
+            street_veto_capacity=min(1.0, len(veto_hits) * 0.30),
+            administrative_deterrence=min(0.90, 0.25 + len(deter_hits) * 0.20) if deter_hits else 0.25,
+        )
 
 
 

@@ -1,7 +1,7 @@
-# KNOWLEDGE LIBRARY SECTIONS INDEX (SECTIONS 1 TO 210)
+# KNOWLEDGE LIBRARY SECTIONS INDEX (SECTIONS 1 TO 214)
 
-- **Total Indexed Sections:** 103
-- **Source Size (bytes):** 1418509
+- **Total Indexed Sections:** 107
+- **Source Size (bytes):** 1552225
 
 | Section # | Heading |
 | :--- | :--- |
@@ -108,3 +108,7 @@
 | 208 | Section 208: Deep DNA/RNA Audit (`7gJtoo9zbfg`, `Q2pYZ10wkBY`, `me4GoH_XnA0`) + Mandatory `Section 207 Fl0kQMmeh0M` Transcript-Unlock Revision (`2026-12-03`) |
 | 209 | Section 209: Deep DNA/RNA Audit — Temple Decolonization, Rajya Sabha Scriptural Rhetoric, Pakistan PoJK/Sindh Fission, Rockefeller Monopolies & Abu Dhabi–Suez Corridors (`2026-12-03`) |
 | 210 | Section 210: Deep DNA/RNA Audit — Rajya Sabha 132nd Amendment & Delimitation Passage (177–65), PoK Clause 3(4), Tirupati–Madurai Temple Optics & Micro-Signal Audit (`2026-12-03 / 04`) |
+| 211 | Section 211: 7-Target Multi-Domain DNA/RNA Forensic Audit — Delimitation Aftermath (`363–166` / `177`), TN `Deepathoon`–`Dec 6` Madurai Synchronization, `Lokmanthan` Heritage Doctrine & Devanagari Forensic Blind-Spot Discovery (`2026-12-04`) |
+| 212 | Section 212: Batch-212 Deep Multi-Domain Intelligence Audit — RBI +50 bps Tightening & NRI Bond Opening, IITK Sovereign Frontier AI, Delimitation Bihar–TN Parity, UP 2027 Yogi–Mayawati Sociology, Netflix Trinity Conditioning & Media Hygiene Traps (13 Unique Targets / 12 New + 1 Repeat, 2026-12-04) |
+| 213 | Section 213: Full-Channel `@neerajatri` (`1,479` Items / `47.0M+` Views) & Batch-213 Fail-Closed Diagnostic Audit (`9` Links: `3` Section-212 Repeats + `5` Speech-Gated New Videos + `@neerajatri` Catalog, `2026-12-05`) |
+| 214 | Section 214: Batch-214 Deep Multi-Domain, Quantum & DNA/RNA Audit — 132nd Delimitation (`363` LS / `177` RS) & DMK–TVK Realignment, FCRA `2026` JPC, Ladakh `8`-District Reorganization & Siachen `33 kV` Grid, Khajuraho/Lingamalai/UP `91.76%` Judicial Pivots, Reko Diq/Hormuz Check, CJP Surety & `aqkDXOBTYWw` Archival Trap (`7` Targets, `2026-12-06`) |

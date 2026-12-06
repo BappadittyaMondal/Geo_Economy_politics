@@ -1,6 +1,6 @@
 # BSKM: MASTER EPISTEMIC INDEX & ROUTING MATRIX
-> Central Navigational Compass for the 157+ Multi-Domain Video Intelligence Dossiers.
-> Total Indexed Dossiers: 211 | Domain Files: 6
+> Central Navigational Compass for the 215 Multi-Domain Video Intelligence Dossiers.
+> Total Indexed Dossiers: 215 | Domain Files: 6
 
 ## 1. Domain Dossier Inventory
 
@@ -9,9 +9,9 @@
 | [`01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md`](01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md) | Vedic & Sanatan Civilizational Epistemology, Shastras & Historiography | 38 sections |
 | [`02_INVISIBLE_CASH_FLOW_AND_GEO_ECONOMICS.md`](02_INVISIBLE_CASH_FLOW_AND_GEO_ECONOMICS.md) | Invisible Cash Flow, Shadow Banking, Bullion & Geo-Economic Realism | 55 sections |
 | [`03_GEOPOLITICAL_REALPOLITIK_AND_DEFENSE.md`](03_GEOPOLITICAL_REALPOLITIK_AND_DEFENSE.md) | Geopolitical Realpolitik, Border Defense, Multipolar Balance & ORBAT | 51 sections |
-| [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) | Hybrid Warfare, Deep State Subversion, Honeytraps & Mobocracy | 32 sections |
+| [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) | Hybrid Warfare, Deep State Subversion, Honeytraps & Mobocracy | 34 sections |
 | [`05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md`](05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md) | Deep-Tech Sovereignty, Compute, Semiconductors & Critical Minerals | 6 sections |
-| [`06_COGNITIVE_WARFARE_AND_LAWFARE.md`](06_COGNITIVE_WARFARE_AND_LAWFARE.md) | Cognitive Warfare, Media Deconstruction, Edutainment & Institutional Lawfare | 29 sections |
+| [`06_COGNITIVE_WARFARE_AND_LAWFARE.md`](06_COGNITIVE_WARFARE_AND_LAWFARE.md) | Cognitive Warfare, Media Deconstruction, Edutainment & Institutional Lawfare | 31 sections |
 
 ## 2. Complete Chronological Video & Section Registry
 
@@ -228,3 +228,7 @@
 | Section 208: Deep DNA/RNA Audit (`7gJtoo9zbfg`, `Q2pYZ10wkBY`, `me4GoH_XnA0`) + Mandatory `Section 207 Fl0kQMmeh0M` Transcript-Unlock Revision (`2026-12-03`) | `7gJtoo9zbfg` | [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) |
 | Section 209: Deep DNA/RNA Audit — Temple Decolonization, Rajya Sabha Scriptural Rhetoric, Pakistan PoJK/Sindh Fission, Rockefeller Monopolies & Abu Dhabi–Suez Corridors (`2026-12-03`) | `N/A` | [`01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md`](01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md) |
 | Section 210: Deep DNA/RNA Audit — Rajya Sabha 132nd Amendment & Delimitation Passage (177–65), PoK Clause 3(4), Tirupati–Madurai Temple Optics & Micro-Signal Audit (`2026-12-03 / 04`) | `N/A` | [`01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md`](01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md) |
+| Section 211: 7-Target Multi-Domain DNA/RNA Forensic Audit — Delimitation Aftermath (`363–166` / `177`), TN `Deepathoon`–`Dec 6` Madurai Synchronization, `Lokmanthan` Heritage Doctrine & Devanagari Forensic Blind-Spot Discovery (`2026-12-04`) | `N/A` | [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) |
+| Section 212: Batch-212 Deep Multi-Domain Intelligence Audit — RBI +50 bps Tightening & NRI Bond Opening, IITK Sovereign Frontier AI, Delimitation Bihar–TN Parity, UP 2027 Yogi–Mayawati Sociology, Netflix Trinity Conditioning & Media Hygiene Traps (13 Unique Targets / 12 New + 1 Repeat, 2026-12-04) | `N/A` | [`06_COGNITIVE_WARFARE_AND_LAWFARE.md`](06_COGNITIVE_WARFARE_AND_LAWFARE.md) |
+| Section 213: Full-Channel `@neerajatri` (`1,479` Items / `47.0M+` Views) & Batch-213 Fail-Closed Diagnostic Audit (`9` Links: `3` Section-212 Repeats + `5` Speech-Gated New Videos + `@neerajatri` Catalog, `2026-12-05`) | `N/A` | [`06_COGNITIVE_WARFARE_AND_LAWFARE.md`](06_COGNITIVE_WARFARE_AND_LAWFARE.md) |
+| Section 214: Batch-214 Deep Multi-Domain, Quantum & DNA/RNA Audit — 132nd Delimitation (`363` LS / `177` RS) & DMK–TVK Realignment, FCRA `2026` JPC, Ladakh `8`-District Reorganization & Siachen `33 kV` Grid, Khajuraho/Lingamalai/UP `91.76%` Judicial Pivots, Reko Diq/Hormuz Check, CJP Surety & `aqkDXOBTYWw` Archival Trap (`7` Targets, `2026-12-06`) | `aqkDXOBTYWw` | [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) |

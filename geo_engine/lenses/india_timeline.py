@@ -40,13 +40,26 @@ class IndiaTimelineLens:
             "primary_doctrinal_basis": "Arthashastra Mandala & Neighborhood-First (Mitra-Ari equilibrium)"
         }
 
-        # Dynamic adjustment if claims mention specific regional keywords
+        # Dynamic adjustment across summit text and grounded claims
         alignment = 0.62
+        corpus_parts = [
+            str(getattr(summit, "summit_name", "") or ""),
+            str(getattr(summit, "topic", "") or ""),
+            str(getattr(summit, "communique_text", "") or ""),
+            str(((getattr(summit, "metadata", None) or {}).get("raw_prompt", "")) if isinstance(getattr(summit, "metadata", None), dict) else ""),
+        ]
         if claims:
-            bengal_or_dhaka = any("bangladesh" in getattr(c, "asserted_fact", "").lower() or "hasina" in getattr(c, "asserted_fact", "").lower() for c in claims)
-            if bengal_or_dhaka:
-                findings.insert(0, "[GROUNDED TELEMETRY] Live signal detected regarding Bangladesh transition: Elevating border perimeter surveillance and cross-border energy supply audit.")
-                alignment = 0.45 # Reflects heightened neighborhood friction
+            corpus_parts.extend(str(getattr(c, "asserted_fact", getattr(c, "assertion", "")) or "") for c in claims)
+        corpus_low = " ".join(corpus_parts).lower()
+
+        if any(k in corpus_low for k in ("bangladesh", "hasina", "dhaka", "yunus", "border infiltration")):
+            findings.insert(0, "[GROUNDED TELEMETRY] Neighborhood transition/perimeter signal detected: Elevating Siliguri Corridor surveillance and cross-border energy audit.")
+            alignment = 0.45
+            metrics["neighborhood_strain_flagged"] = True
+        if any(k in corpus_low for k in ("ladakh", "siachen", "delimitation", "fcra", "bimstec")):
+            findings.insert(0, "[GROUNDED TELEMETRY] Himalayan frontier consolidation & statutory timeline markers verified across indigenous institutional trajectory.")
+            alignment = round(min(0.88, alignment + 0.12), 2)
+            metrics["frontier_consolidation_active"] = True
 
         return LensEvaluation(
             lens_name=cls.LENS_NAME,

@@ -52,19 +52,23 @@ class VideoRetriever:
         chunks: List[VideoChunk],
         query: str,
         top_k: int = 3,
-        max_total_tokens: int = 800
+        max_total_tokens: int = 800,
+        focus_start_seconds: float = 0.0,
     ) -> List[VideoChunk]:
         """
         Scores all chunks against query, ranks them, and selects top-k chunks
-        without exceeding max_total_tokens.
+        without exceeding max_total_tokens. Prioritizes chunks overlapping ?t=Xs when focus_start_seconds > 0.
         """
         if not chunks:
             return []
 
         query_tokens = cls._tokenize(query)
+        f_start = float(focus_start_seconds or 0.0)
         scored_chunks = []
         for chunk in chunks:
             score = cls.score_chunk(chunk, query_tokens)
+            if f_start > 0.0 and (f_start - 15.0) <= float(chunk.start_time) <= (f_start + 300.0):
+                score += 3.0
             scored_chunks.append((score, chunk))
 
         # Sort by score descending, then earlier timestamp ascending

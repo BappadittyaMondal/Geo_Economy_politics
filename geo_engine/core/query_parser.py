@@ -19,6 +19,7 @@ class StrategicQuery(BaseModel):
     focal_date: Optional[str] = None
     year: int = Field(default=2026)
     target_countries: List[str] = Field(default_factory=list)
+    secondary_summits: List[str] = Field(default_factory=list)
     target_leaders: List[str] = Field(default_factory=list)
     prioritized_lenses: List[str] = Field(default_factory=list)
     requires_kinesics: bool = False
@@ -474,20 +475,34 @@ class QueryParser:
             date_match = re.search(r"\b((?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2}(?:st|nd|rd|th)?)\b", text_lower)
         focal_date = date_match.group(1).title() if date_match else None
 
-        # 3. Detect Summit vs. Non-Summit Crisis Classification
-        summit_name = None
+        # 3. Detect Summit vs. Non-Summit Crisis Classification (collect ALL summits in multi-forum queries)
+        matched_summits: List[str] = []
         for pattern, name in cls.SUMMIT_PATTERNS.items():
-            if re.search(pattern, text_lower):
-                summit_name = name
-                break
+            if re.search(pattern, text_lower) and name not in matched_summits:
+                matched_summits.append(name)
+        summit_name = matched_summits[0] if matched_summits else None
+        secondary_summits = matched_summits[1:] if len(matched_summits) > 1 else []
 
-        # If user asks for "all member countries", populate full bloc-specific default roster
+        # If user asks for "all member countries", merge full bloc-specific rosters across all matched summits
         if "all member" in text_lower or "all country" in text_lower or "one by one" in text_lower:
-            matched_countries = list(cls.BLOC_DEFAULT_ROSTERS.get(summit_name or "", cls.BLOC_DEFAULT_ROSTERS["BRICS Summit"]))
+            if matched_summits:
+                merged_countries: List[str] = []
+                for s_name in matched_summits:
+                    for c in cls.BLOC_DEFAULT_ROSTERS.get(s_name, []):
+                        if c not in merged_countries:
+                            merged_countries.append(c)
+                if merged_countries:
+                    matched_countries = merged_countries
+            else:
+                matched_countries = list(cls.BLOC_DEFAULT_ROSTERS["BRICS Summit"])
 
         if summit_name:
             event_type = "SUMMIT"
-            summit_full_name = f"{summit_name.split()[0]} {year} Summit"
+            if secondary_summits:
+                all_tags = " + ".join(s.split()[0] for s in matched_summits)
+                summit_full_name = f"{all_tags} {year} Joint Summit Analysis"
+            else:
+                summit_full_name = f"{summit_name.split()[0]} {year} Summit"
         elif any(cls.matches_keyword(text_lower, kw) for kw in cls.MILITARY_BORDER_KEYWORDS) or ("border" in text_lower and any(cls.matches_keyword(text_lower, kw) for kw in ["military", "troop", "troops", "army", "pla", "clash", "standoff", "patrolling", "patrol"])):
             event_type = "BORDER_MILITARY"
             c_names = " - ".join(matched_countries[:2]) if matched_countries else "Regional"
@@ -500,7 +515,7 @@ class QueryParser:
             event_type = "GEO_ECONOMIC"
             summit_full_name = f"Geo-Economic Liquidity & Currency Crisis ({year})"
         elif any(cls.matches_keyword(text_lower, kw) for kw in ["feet", "touch feet", "spiritual", "shirk", "blasphemy", "civilizational crisis", "existential crisis", "famine", "food embargo"]):
-            if any(re.search(pat, text_lower) for pat in (r"\bis it true\b", r"\bfact[\s-]?check\b", r"\bviral\b", r"\bhoax\b", r"\brumou?r\b", r"\bdeepfake\b")):
+            if any(re.search(pat, text_lower) for pat in (r"\bis it true\b", r"\bfact[\s-]?check\b", r"\bviral\b", r"\bhoax\b", r"\brumou?r\b", r"\bdeepfake\b", r"\bphoto\b", r"\bphotocall\b")):
                 event_type = "STRATEGIC_EVENT"
                 summit_full_name = f"Verification & Narrative Audit ({year})"
             else:
@@ -1285,6 +1300,7 @@ class QueryParser:
             requires_extraterritorial_oem_precursor_choke=req_extraterritorial_oem_precursor_choke,
             # Phase 467: Checkpointed Creator Channel Ingestion & Stylometry Audit
             requires_creator_channel_audit=req_creator_channel_audit,
+            secondary_summits=secondary_summits,
             speaker_profiles=resolved_profiles,
             confidence_threshold=0.80
         )

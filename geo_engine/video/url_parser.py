@@ -101,3 +101,25 @@ class YouTubeURLParser:
             "start_seconds": start_seconds,
             "canonical_url": canonical_url
         }
+
+    @classmethod
+    def split_concatenated_urls(cls, raw_input: str) -> list:
+        """
+        Splits accidentally concatenated URLs (e.g. '...t=3069shttps://www.youtube.com/watch?v=...')
+        while preserving timestamps and deduplicating cleanly in original order.
+        """
+        if not raw_input:
+            return []
+        chunks = re.split(r"(?=https?://)", str(raw_input).strip())
+        urls = []
+        seen = set()
+        for chunk in chunks:
+            # Extract URL token up to whitespace or stray non-URL punctuation
+            m = re.match(r"(https?://[^\s<>\"'\)\]]+)", chunk.strip())
+            if not m:
+                continue
+            url = m.group(1).rstrip(",;")
+            if url not in seen:
+                seen.add(url)
+                urls.append(url)
+        return urls

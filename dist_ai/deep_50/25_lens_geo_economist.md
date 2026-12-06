@@ -372,12 +372,14 @@ class GeoEconomistLens:
             cny_reg = _kb_regimes.get("CNY_INR_EXPORT_COMPETITIVENESS", {})
             rbi_reg = _kb_regimes.get("RBI_DEC2026_TIGHTENING_CYCLE", {})
             metrics["cny_inr_export_band"] = cny_reg.get("cny_inr_current_band", 14.0)
-            metrics["rbi_repo_rate_pct"] = rbi_reg.get("repo_rate_pct", 5.50)
+            metrics["rbi_repo_rate_pct"] = rbi_reg.get("repo_rate_pct", 6.00)
+            metrics["rbi_sdf_pct"] = rbi_reg.get("sdf_pct", 5.75)
+            metrics["nri_oci_corp_bond_unrestricted"] = bool(rbi_reg.get("nri_oci_corp_bond_unrestricted", True))
             findings.insert(
                 0,
                 f"[KNOWLEDGE BRIDGE MACRO OVERLAY] CNY/INR band={metrics['cny_inr_export_band']} "
                 f"(+{cny_reg.get('inr_depreciation_vs_cny_pct', 10.5)}% PLI export edge); "
-                f"RBI MPC repo floor={metrics['rbi_repo_rate_pct']}% amid Q2 real GDP {rbi_reg.get('q2_fy27_real_gdp_pct', 7.9)}%."
+                f"RBI MPC repo floor={metrics['rbi_repo_rate_pct']:.2f}% (SDF={metrics['rbi_sdf_pct']:.2f}%) amid FY27 GDP {rbi_reg.get('fy27_gdp_pct', 7.5)}%."
             )
 
         return LensEvaluation(

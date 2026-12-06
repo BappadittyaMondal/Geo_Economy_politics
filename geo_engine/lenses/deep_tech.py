@@ -275,8 +275,12 @@ class DeepTechLens:
                 return str(e.get("raw_text") or e.get("asserted_fact") or e.get("assertion") or "")
             return str(getattr(e, "raw_text", getattr(e, "asserted_fact", getattr(e, "assertion", ""))))
 
+        _meta_obj = getattr(summit, "metadata", None)
+        _raw_prompt = _meta_obj.get("raw_prompt", "") if isinstance(_meta_obj, dict) else ""
         corpus = (
-            f"{getattr(summit, 'summit_name', '')} {getattr(summit, 'title', '')} " +
+            f"{getattr(summit, 'summit_name', '')} {getattr(summit, 'title', '')} "
+            f"{getattr(summit, 'topic', '')} {getattr(summit, 'description', '')} "
+            f"{getattr(summit, 'communique_text', '')} {_raw_prompt} " +
             " ".join(_extract_text(e) for e in (evidence or []))
         ).lower()
 
@@ -308,7 +312,9 @@ class DeepTechLens:
 
         quantum_terms = [
             "quantum", "superposition", "pqc", "observer effect", "measurement disturbance",
-            "q-day", "post-quantum", "cryptographic sovereignty", "shor's algorithm"
+            "q-day", "post-quantum", "cryptographic sovereignty", "shor's algorithm",
+            "qkd", "ml-kem", "ml-dsa", "kyber", "dilithium", "harvest now", "decrypt later",
+            "hndl", "rsa-2048", "qubit", "entanglement"
         ]
         quantum_detected = any(t in corpus for t in quantum_terms)
         if quantum_detected:
@@ -324,7 +330,28 @@ class DeepTechLens:
                 kinetic_escalation_score=k_esc,
                 collapse_threshold=0.75,
             )
-            pqc_res = QuantumInformationSieve.evaluate_pqc_sovereignty()
+            # Telemetry- and corpus-adaptive PQC baseline (aligned with HNDL vulnerability exposure)
+            _dt_meta = getattr(summit, "metadata", {}) or {}
+            _pqc_qday = float(_dt_meta.get("estimated_q_day_years", _dt_meta.get("q_day_horizon_years", 0.0)) or 0.0) if isinstance(_dt_meta, dict) else 0.0
+            _pqc_mig = _dt_meta.get("pqc_migration_progress_pct") if isinstance(_dt_meta, dict) else None
+            _pqc_c4 = _dt_meta.get("critical_infrastructure_c4isr_pqc_pct") if isinstance(_dt_meta, dict) else None
+            if _pqc_qday <= 0.0:
+                if any(k in corpus for k in ("harvest now", "decrypt later", "hndl", "shor's algorithm", "rsa-2048", "unmigrated", "exposed scada", "break encryption")):
+                    _pqc_qday, _default_mig, _default_c4 = 3.5, 15.0, 25.0
+                elif any(k in corpus for k in ("ml-kem", "ml-dsa", "kyber", "dilithium", "qkd active", "quantum hardened", "lattice migrated")):
+                    _pqc_qday, _default_mig, _default_c4 = 8.0, 75.0, 80.0
+                else:
+                    _pqc_qday, _default_mig, _default_c4 = 6.0, 35.0, 50.0
+            else:
+                _default_mig, _default_c4 = 35.0, 50.0
+            _pqc_mig_val = float(_default_mig if _pqc_mig is None else _pqc_mig)
+            _pqc_c4_val = float(_default_c4 if _pqc_c4 is None else _pqc_c4)
+
+            pqc_res = QuantumInformationSieve.evaluate_pqc_sovereignty(
+                q_day_horizon_years=_pqc_qday,
+                pqc_migration_progress_pct=_pqc_mig_val,
+                critical_infrastructure_c4isr_pqc_pct=_pqc_c4_val,
+            )
             findings.insert(0, (
                 f"[QUANTUM STRATEGIC SUPERPOSITION FORENSICS] {q_res['tactical_rationale']} "
                 f"Verdict: {q_res['operational_verdict']}."
@@ -497,11 +524,17 @@ class DeepTechLens:
         metrics["remote_silicon_microcode_killswitch_score"] = _rsm_res["remote_silicon_microcode_killswitch_score"]
 
         # Phase 406: Quantum Harvest-Now-Decrypt-Later (HNDL) Vulnerability Sieve
+        _hndl_hardened = any(k in corpus for k in ("ml-kem", "ml-dsa", "kyber", "dilithium", "qkd active", "quantum hardened", "lattice migrated"))
+        _hndl_exposed = any(k in corpus for k in ("harvest now", "decrypt later", "hndl", "shor's algorithm", "rsa-2048", "unmigrated", "exposed scada", "break encryption"))
+        _hndl_shelf_default = 10.0 if _hndl_hardened and not _hndl_exposed else 25.0
+        _hndl_qday_default = 3.5 if _hndl_exposed else 8.0
+        _hndl_mig_default = 0.85 if _hndl_hardened and not _hndl_exposed else (0.15 if _hndl_exposed else 0.25)
+        _hndl_scada_default = 0.15 if _hndl_hardened and not _hndl_exposed else (0.85 if _hndl_exposed else 0.70)
         _qhn_res = QuantumHarvestNowDecryptLaterVulnerabilitySieve.evaluate(
-            data_shelf_life_years=deep_meta.get("data_shelf_life_years", 25.0),
-            estimated_q_day_years=deep_meta.get("estimated_q_day_years", 8.0),
-            pqc_migration_progress=deep_meta.get("pqc_migration_progress", 0.25),
-            critical_scada_quantum_risk=deep_meta.get("critical_scada_quantum_risk", 0.70),
+            data_shelf_life_years=deep_meta.get("data_shelf_life_years", _hndl_shelf_default),
+            estimated_q_day_years=deep_meta.get("estimated_q_day_years", _hndl_qday_default),
+            pqc_migration_progress=deep_meta.get("pqc_migration_progress", _hndl_mig_default),
+            critical_scada_quantum_risk=deep_meta.get("critical_scada_quantum_risk", _hndl_scada_default),
         )
         metrics["quantum_hndl_vulnerability_score"] = _qhn_res["quantum_hndl_vulnerability_score"]
 

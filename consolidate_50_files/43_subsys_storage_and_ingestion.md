@@ -3487,6 +3487,43 @@ class EventStore:
                 for r in rows
             ]
 
+    def get_promoted_claims(self, limit: int = 100) -> List[Dict[str, Any]]:
+        """
+        Closed-loop read-back helper returning promoted quarantine records merged with
+        verified distilled conversation claims for EvidentiaryTriangulator retrieval.
+        """
+        promoted = self.list_quarantined_claims(status="PROMOTED")[:limit]
+        distilled = self.list_distilled_claims(status="VERIFIED", limit=limit)
+        seen_props = set()
+        merged: List[Dict[str, Any]] = []
+        for rec in promoted:
+            prop = str(rec.get("proposition") or rec.get("raw_statement") or "").strip()
+            if prop and prop.lower() not in seen_props:
+                seen_props.add(prop.lower())
+                merged.append({
+                    "record_id": rec.get("quarantine_id"),
+                    "proposition": prop,
+                    "raw_statement": rec.get("raw_statement", prop),
+                    "domain": rec.get("domain", "GENERAL"),
+                    "confidence": float(rec.get("confidence", 0.75) or 0.75),
+                    "source_table": "claim_quarantine",
+                    "promoted_at": rec.get("promoted_at") or rec.get("created_at"),
+                })
+        for dist in distilled:
+            prop = str(dist.get("claim_text") or dist.get("proposition") or "").strip()
+            if prop and prop.lower() not in seen_props:
+                seen_props.add(prop.lower())
+                merged.append({
+                    "record_id": dist.get("claim_id"),
+                    "proposition": prop,
+                    "raw_statement": prop,
+                    "domain": dist.get("epistemic_tier", "GENERAL"),
+                    "confidence": float(dist.get("confidence", 0.72) or 0.72),
+                    "source_table": "claim_distillations",
+                    "promoted_at": dist.get("created_at"),
+                })
+        return merged[:limit]
+
     def lookup_dharmik_anchors(self, tradition: Optional[str] = None) -> List[Dict[str, Any]]:
         """Phase 365: Returns authentic Sanskrit scriptural and strategic statecraft anchors."""
         with self._get_connection() as conn:

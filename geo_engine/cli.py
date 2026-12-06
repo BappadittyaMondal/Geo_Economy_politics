@@ -63,7 +63,8 @@ def render_full_report(
     evidence_items: Optional[List[Any]] = None,
     prioritized_lenses: Optional[List[str]] = None,
     export: Optional[str] = None,
-    output_dir: str = "reports"
+    output_dir: str = "reports",
+    fixture_mode: Optional[bool] = None,
 ):
     """Generates and renders the complete 5-tier report using rich terminal formatting."""
     if target_event is not None:
@@ -80,11 +81,13 @@ def render_full_report(
             ]
         )
 
+    resolved_fixture_mode = (target_event is None) if fixture_mode is None else bool(fixture_mode)
     report = SummitSynthesizer.synthesize_report(
         summit,
         claims=claims,
         evidence_items=evidence_items,
-        prioritized_lenses=prioritized_lenses
+        prioritized_lenses=prioritized_lenses,
+        fixture_mode=resolved_fixture_mode,
     )
 
     # Header Panel
@@ -495,7 +498,21 @@ def render_full_report(
             f"[bold white]Executive Takeaway:[/bold white]\n{p_data['executive_takeaway']}\n\n"
             f"[bold green]Key Strategic Recommendations:[/bold green]\n{p_recs}"
         )
-        console.print(Panel(p_box, title=f"[bold white on red] STRATEGIC PERSONA PROJECTION: {p_data['archetype_key'].upper()} [/bold white on red]", border_style="red"))
+        console.print(Panel(p_box, title=f"[bold white on red] STRATEGIC PERSONA PROJECTION: {p_data['archetype_key'].upper()} ({p_data.get('board_tier', 'COUNCIL')}) [/bold white on red]", border_style="red"))
+        console.print()
+
+    # Track 1 Plain-Language Citizen Brief
+    layman = getattr(report, "layman_intuitive_summary", None)
+    if isinstance(layman, dict) and layman:
+        t1 = layman.get("track_1_citizen_brief") or {}
+        t1_bullets = "\n".join([f"  * {b}" for b in (t1.get("citizen_investor_bullets") or layman.get("layman_takeaways") or [])])
+        t1_box = (
+            f"[bold]{layman.get('headline', 'Plain-Language Summary')}[/bold]\n\n"
+            f"{t1.get('summary') or (layman.get('core_metaphor') or {}).get('narrative', '')}\n\n"
+            f"{t1_bullets}\n\n"
+            f"[bold yellow]Bottom Line:[/bold yellow] {layman.get('verdict', '')}"
+        )
+        console.print(Panel(t1_box, title="[bold white on blue] TRACK 1: PLAIN-LANGUAGE CITIZEN & INVESTOR BRIEF [/bold white on blue]", border_style="blue"))
         console.print()
 
     if export:
@@ -735,7 +752,8 @@ def render_query_pipeline(prompt: str, persona: str = "neutral", export: Optiona
         evidence_items=evidence_items,
         prioritized_lenses=query.prioritized_lenses,
         export=export,
-        output_dir=output_dir
+        output_dir=output_dir,
+        fixture_mode=False,
     )
 
     if auto_learn:
@@ -821,7 +839,11 @@ def render_video_intelligence(video_url: str, query: str):
         + (
             "[red][T_UNTRANSCRIBED / QUARANTINED - Captions Disabled][/red]"
             if getattr(report, "transcripts_disabled", False)
-            else ("[yellow][Simulated Offline Fallback - Unverified][/yellow]" if report.is_simulated_transcript else "[green][Verified Captions][/green]")
+            else (
+                "[red][HTTP_429_RATE_LIMITED - Captions Blocked][/red]"
+                if getattr(report, "rate_limited_429", False)
+                else ("[yellow][Simulated Offline Fallback - Unverified][/yellow]" if report.is_simulated_transcript else "[green][Verified Captions][/green]")
+            )
         ),
         title="Question-First Video Intelligence",
         border_style="cyan"

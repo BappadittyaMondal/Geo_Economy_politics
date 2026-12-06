@@ -473,6 +473,17 @@ class PropagandaLens:
                 f"Verdict: {_p468_res['operational_verdict']}."
             )
 
+        # Queue Item 7: Entertainment Adversary Priming & Studio Script Conditioning Sieve
+        ent_meta = prop_meta.get("entertainment_adversary_priming", {}) if isinstance(prop_meta, dict) else {}
+        ent_res = cls.audit_entertainment_adversary_priming(
+            narrative_text=f"{corpus_p468} {getattr(summit, 'summit_name', '')} {getattr(summit, 'communique_text', '')}",
+            explicit_meta=ent_meta if isinstance(ent_meta, dict) else None,
+        )
+        metrics["entertainment_adversary_priming_risk"] = ent_res["adversary_priming_risk"]
+        metrics["entertainment_adversary_priming_detected"] = ent_res["entertainment_adversary_priming_detected"]
+        if ent_res["entertainment_adversary_priming_detected"]:
+            findings.insert(0, f"[ENTERTAINMENT_ADVERSARY_PRIMING] {ent_res['operational_verdict']}: {ent_res['tactical_rationale']}")
+
         return LensEvaluation(
             lens_name=cls.LENS_NAME,
             alignment_score=alignment,
@@ -481,6 +492,58 @@ class PropagandaLens:
             key_findings=findings,
             hard_metrics=metrics
         )
+
+    @staticmethod
+    def audit_entertainment_adversary_priming(
+        narrative_text: str = "",
+        explicit_meta: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """
+        Queue Item 7: Detects Western studio adversary-swap script conditioning
+        (e.g. Title 32 CFR Part 238 / CIA Entertainment Liaison framing swapping historical Russia
+        cases for fictional Indian naval aggression while erasing Quad alliances) while distinguishing
+        analytical critique of entertainment conditioning from real-world geopolitical crises.
+        """
+        text_low = (narrative_text or "").lower()
+        meta = explicit_meta or {}
+        studio_cues = sum(
+            1 for kw in (
+                "netflix", "trinity", "title 32 cfr", "cfr part 238", "entertainment liaison",
+                "script review", "pentagon entertainment", "hollywood", "web series",
+            )
+            if kw in text_low
+        )
+        swap_cues = sum(
+            1 for kw in (
+                "ins guldar", "adversary swap", "russia swapped for india", "brics defense pact",
+                "kostroma", "baton rouge", "erasing quad", "ignoring quad", "fictional 2032",
+            )
+            if kw in text_low
+        )
+        is_critique = any(
+            kw in text_low
+            for kw in ("analyzes", "exposes", "critique", "debunks", "prompted institutional scrutiny", "conditioning")
+        )
+        raw_risk = float(meta.get("adversary_priming_risk", min(1.0, studio_cues * 0.25 + swap_cues * 0.30)))
+        detected = raw_risk >= 0.45 or (studio_cues >= 1 and swap_cues >= 1)
+        if not detected:
+            verdict = "NO_ENTERTAINMENT_SCRIPT_CONDITIONING_DETECTED"
+        elif is_critique:
+            verdict = "MEDIA_LITERACY_AUDIT_OF_STUDIO_ADVERSARY_PRIMING"
+        else:
+            verdict = "[ENTERTAINMENT_ADVERSARY_PRIMING_DETECTED]"
+        return {
+            "entertainment_adversary_priming_detected": detected,
+            "is_analytical_critique": is_critique,
+            "adversary_priming_risk": round(raw_risk, 4),
+            "studio_cues_count": studio_cues,
+            "adversary_swap_cues_count": swap_cues,
+            "operational_verdict": verdict,
+            "tactical_rationale": (
+                f"Detected {studio_cues} studio liaison cue(s) and {swap_cues} fictional adversary-swap cue(s) "
+                f"(critique_mode={is_critique}); isolates fictional entertainment framing from Tier-1 kinetic events."
+            ),
+        }
 
 
 class AntitheticalRhetoricSieve:

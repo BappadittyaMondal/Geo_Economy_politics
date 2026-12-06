@@ -1042,9 +1042,27 @@ def detect_forum_context(summit: Optional[Any] = None, claims: Optional[List[Any
         if txt:
             parts.append(str(txt))
     text = " ".join(parts).lower()
-    if not text or "brics" in text:
+    ev_type = str(getattr(summit, "event_type", "") or "").upper()
+    has_verification_cue = any(
+        k in text
+        for k in (
+            "verification & narrative audit", "is it true", "fact check", "fact-check",
+            "is it a missile", "hematite", "red rain", "collected works",
+            "viral", "hoax", "rumor", "rumour", "deepfake", "morphed",
+            "touch feet", "touched", "spiritual leader", "iranian president",
+        )
+    )
+    if has_verification_cue and "brics" not in text and "g20" not in text and "g-20" not in text:
+        return "VERIFICATION"
+    if not text:
         return "BRICS"
-    if "g20" in text or "g-20" in text or "g 20" in text:
+    has_brics = "brics" in text
+    has_g20 = "g20" in text or "g-20" in text or "g 20" in text
+    if has_brics and has_g20:
+        return "BRICS+G20"
+    if has_brics:
+        return "BRICS"
+    if has_g20:
         return "G20"
     if "g7" in text or "g-7" in text:
         return "G7"
@@ -1052,15 +1070,7 @@ def detect_forum_context(summit: Optional[Any] = None, claims: Optional[List[Any
         return "QUAD"
     if "sco" in text or "shanghai cooperation" in text:
         return "SCO"
-    if (
-        "verification & narrative audit" in text
-        or "is it true" in text
-        or "fact check" in text
-        or "is it a missile" in text
-        or "hematite" in text
-        or "red rain" in text
-        or "collected works" in text
-    ):
+    if has_verification_cue or ev_type in ("STRATEGIC_EVENT", "BORDER_MILITARY", "CIVILIZATIONAL_CRISIS"):
         return "VERIFICATION"
     return "BRICS"
 
@@ -1090,6 +1100,7 @@ class StrategicQuery(BaseModel):
     focal_date: Optional[str] = None
     year: int = Field(default=2026)
     target_countries: List[str] = Field(default_factory=list)
+    secondary_summits: List[str] = Field(default_factory=list)
     target_leaders: List[str] = Field(default_factory=list)
     prioritized_lenses: List[str] = Field(default_factory=list)
     requires_kinesics: bool = False
@@ -1545,20 +1556,34 @@ class QueryParser:
             date_match = re.search(r"\b((?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2}(?:st|nd|rd|th)?)\b", text_lower)
         focal_date = date_match.group(1).title() if date_match else None
 
-        # 3. Detect Summit vs. Non-Summit Crisis Classification
-        summit_name = None
+        # 3. Detect Summit vs. Non-Summit Crisis Classification (collect ALL summits in multi-forum queries)
+        matched_summits: List[str] = []
         for pattern, name in cls.SUMMIT_PATTERNS.items():
-            if re.search(pattern, text_lower):
-                summit_name = name
-                break
+            if re.search(pattern, text_lower) and name not in matched_summits:
+                matched_summits.append(name)
+        summit_name = matched_summits[0] if matched_summits else None
+        secondary_summits = matched_summits[1:] if len(matched_summits) > 1 else []
 
-        # If user asks for "all member countries", populate full bloc-specific default roster
+        # If user asks for "all member countries", merge full bloc-specific rosters across all matched summits
         if "all member" in text_lower or "all country" in text_lower or "one by one" in text_lower:
-            matched_countries = list(cls.BLOC_DEFAULT_ROSTERS.get(summit_name or "", cls.BLOC_DEFAULT_ROSTERS["BRICS Summit"]))
+            if matched_summits:
+                merged_countries: List[str] = []
+                for s_name in matched_summits:
+                    for c in cls.BLOC_DEFAULT_ROSTERS.get(s_name, []):
+                        if c not in merged_countries:
+                            merged_countries.append(c)
+                if merged_countries:
+                    matched_countries = merged_countries
+            else:
+                matched_countries = list(cls.BLOC_DEFAULT_ROSTERS["BRICS Summit"])
 
         if summit_name:
             event_type = "SUMMIT"
-            summit_full_name = f"{summit_name.split()[0]} {year} Summit"
+            if secondary_summits:
+                all_tags = " + ".join(s.split()[0] for s in matched_summits)
+                summit_full_name = f"{all_tags} {year} Joint Summit Analysis"
+            else:
+                summit_full_name = f"{summit_name.split()[0]} {year} Summit"
         elif any(cls.matches_keyword(text_lower, kw) for kw in cls.MILITARY_BORDER_KEYWORDS) or ("border" in text_lower and any(cls.matches_keyword(text_lower, kw) for kw in ["military", "troop", "troops", "army", "pla", "clash", "standoff", "patrolling", "patrol"])):
             event_type = "BORDER_MILITARY"
             c_names = " - ".join(matched_countries[:2]) if matched_countries else "Regional"
@@ -1571,7 +1596,7 @@ class QueryParser:
             event_type = "GEO_ECONOMIC"
             summit_full_name = f"Geo-Economic Liquidity & Currency Crisis ({year})"
         elif any(cls.matches_keyword(text_lower, kw) for kw in ["feet", "touch feet", "spiritual", "shirk", "blasphemy", "civilizational crisis", "existential crisis", "famine", "food embargo"]):
-            if any(re.search(pat, text_lower) for pat in (r"\bis it true\b", r"\bfact[\s-]?check\b", r"\bviral\b", r"\bhoax\b", r"\brumou?r\b", r"\bdeepfake\b")):
+            if any(re.search(pat, text_lower) for pat in (r"\bis it true\b", r"\bfact[\s-]?check\b", r"\bviral\b", r"\bhoax\b", r"\brumou?r\b", r"\bdeepfake\b", r"\bphoto\b", r"\bphotocall\b")):
                 event_type = "STRATEGIC_EVENT"
                 summit_full_name = f"Verification & Narrative Audit ({year})"
             else:
@@ -2356,6 +2381,7 @@ class QueryParser:
             requires_extraterritorial_oem_precursor_choke=req_extraterritorial_oem_precursor_choke,
             # Phase 467: Checkpointed Creator Channel Ingestion & Stylometry Audit
             requires_creator_channel_audit=req_creator_channel_audit,
+            secondary_summits=secondary_summits,
             speaker_profiles=resolved_profiles,
             confidence_threshold=0.80
         )
@@ -2935,8 +2961,9 @@ Enforces strict boundaries between verified empirical archives, live data,
 and prospective/horizon (e.g., 2026) game-theoretic projections.
 """
 
+import re
 from datetime import datetime
-from typing import Tuple
+from typing import List, Optional, Tuple
 from .models import TemporalMode, SummitEvent, get_system_reference_date
 
 
@@ -3063,11 +3090,67 @@ class TemporalGuardrail:
         return get_system_reference_date()
 
     @classmethod
-    def evaluate_event_mode(cls, summit: SummitEvent) -> Tuple[TemporalMode, str]:
+    def _extract_intra_year_dates(cls, summit: SummitEvent, year: int) -> List[datetime]:
+        """Extracts month/day anchors inside the summit year for intra-year completed vs future partitioning."""
+        parts = [
+            str(getattr(summit, fld, "") or "")
+            for fld in ("focal_date", "date", "summit_name", "title", "communique_text")
+        ]
+        meta = getattr(summit, "metadata", None) or {}
+        if isinstance(meta, dict) and meta.get("raw_prompt"):
+            parts.append(str(meta["raw_prompt"]))
+        blob = " ".join(parts)
+        month_map = {
+            "jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3,
+            "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6, "jul": 7, "july": 7,
+            "aug": 8, "august": 8, "sep": 9, "sept": 9, "september": 9,
+            "oct": 10, "october": 10, "nov": 11, "november": 11, "dec": 12, "december": 12,
+        }
+        parsed: List[datetime] = []
+        # Match ISO YYYY-MM-DD
+        for iso_m in re.finditer(rf"\b({year})-(\d{{2}})-(\d{{2}})\b", blob):
+            try:
+                parsed.append(datetime(int(iso_m.group(1)), int(iso_m.group(2)), int(iso_m.group(3))))
+            except ValueError:
+                pass
+        # Match 'Sept 12-13' or 'Dec 14-15' or '12 Sept'
+        for m1 in re.finditer(
+            r"\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(\d{1,2})(?:\s*[-–to]+\s*(\d{1,2}))?(?:st|nd|rd|th)?\b",
+            blob,
+            re.IGNORECASE,
+        ):
+            mon = month_map.get(m1.group(1).lower().rstrip("."))
+            day = int(m1.group(3) or m1.group(2))
+            if mon and 1 <= day <= 31:
+                try:
+                    parsed.append(datetime(year, mon, day))
+                except ValueError:
+                    pass
+        for m2 in re.finditer(
+            r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b",
+            blob,
+            re.IGNORECASE,
+        ):
+            mon = month_map.get(m2.group(2).lower())
+            day = int(m2.group(1))
+            if mon and 1 <= day <= 31:
+                try:
+                    parsed.append(datetime(year, mon, day))
+                except ValueError:
+                    pass
+        return parsed
+
+    @classmethod
+    def evaluate_event_mode(
+        cls,
+        summit: SummitEvent,
+        reference_date: Optional[datetime] = None,
+    ) -> Tuple[TemporalMode, str]:
         """
-        Determines the epistemic temporal mode of the summit.
+        Determines the epistemic temporal mode of the summit with intra-year calendar resolution.
         """
-        current_year = get_system_reference_date().year
+        ref_dt = reference_date or get_system_reference_date()
+        current_year = ref_dt.year
         if summit.year < current_year:
             mode = TemporalMode.EMPIRICAL_HISTORICAL
             guidance = (
@@ -3075,6 +3158,26 @@ class TemporalGuardrail:
                 "Analysis must be grounded in ratified communiques and empirical balance-of-payments archives."
             )
         elif summit.year == current_year:
+            intra_dates = cls._extract_intra_year_dates(summit, summit.year)
+            if intra_dates:
+                past_dates = [d for d in intra_dates if d.date() < ref_dt.date()]
+                future_dates = [d for d in intra_dates if d.date() >= ref_dt.date()]
+                if past_dates and not future_dates:
+                    mode = TemporalMode.EMPIRICAL_HISTORICAL
+                    guidance = (
+                        f"Intra-year event date ({max(past_dates).strftime('%Y-%m-%d')}) is prior to reference "
+                        f"clock ({ref_dt.strftime('%Y-%m-%d')}); grounded as completed EMPIRICAL_HISTORICAL record."
+                    )
+                    return mode, guidance
+                if past_dates and future_dates:
+                    mode = TemporalMode.PROSPECTIVE_SCENARIO
+                    guidance = (
+                        f"Intra-year split horizon relative to {ref_dt.strftime('%Y-%m-%d')}: "
+                        f"completed past milestone(s) ({', '.join(d.strftime('%Y-%m-%d') for d in past_dates[:2])}) "
+                        f"must stay separated from prospective future leg(s) ({', '.join(d.strftime('%Y-%m-%d') for d in future_dates[:2])}). "
+                        "Zero hallucinated treaties permitted."
+                    )
+                    return mode, guidance
             mode = TemporalMode.PROSPECTIVE_SCENARIO
             guidance = (
                 f"Summit year {summit.year} is current/horizon. "
@@ -3195,14 +3298,20 @@ def build_geo_sectors_snapshot() -> Dict[str, Any]:
                 "severity": "MODERATE",
             },
             "RBI_DEC2026_TIGHTENING_CYCLE": {
-                "title": "Q2 FY27 GDP 7.9% / Nominal 12.5% & Hawkish RBI MPC (5.50%+ Tightening Bias)",
+                "as_of_date": "2026-12-04",
+                "title": "Q2 FY27 GDP 7.9% / Nominal 12.5% & Hawkish RBI MPC (+50 bps to 6.00%, SDF 5.75%)",
                 "q2_fy27_real_gdp_pct": 7.9,
                 "q2_fy27_nominal_gdp_pct": 12.5,
-                "repo_rate_pct": 5.50,
-                "cpi_above_tolerance_pct": 6.1,
+                "fy27_gdp_pct": 7.5,
+                "fy27_inflation_pct": 5.3,
+                "repo_rate_pct": 6.00,
+                "sdf_pct": 5.75,
+                "cpi_above_tolerance_pct": 6.09,
+                "nri_oci_corp_bond_unrestricted": True,
+                "fpi_general_vrr_merged": True,
                 "affected_sectors": ["BANKING", "NBFC", "REALTY"],
                 "requires_export_exposure": False,
-                "severity": "MODERATE",
+                "severity": "HIGH",
             },
         },
     }

@@ -364,6 +364,22 @@ class PersonaNarrator:
                 "misdirection (Indrajāla), coalition fracture (Bheda), or decisive punishment (Daṇḍa)."
             ),
         },
+        "sudhanshu_trivedi": {
+            "name": "Comparative Civilizational Empiricism & Parliamentary Dialectics Realist (Dr. Sudhanshu Trivedi Tradition)",
+            "doctrinal_axis": "Classical-Modern Knowledge Synthesis, Comparative Science-Scripture Empiricism & Constitutional Dialectical Precision",
+            "lens_weights": {
+                "CivilizationalLens": 1.9,
+                "HistoryLens": 1.8,
+                "PropagandaLens": 1.7,
+                "DeepTechLens": 1.6,
+                "InstitutionalLawfareLens": 1.6,
+            },
+            "conceptual_framing": (
+                "Synthesizes primary Sanskritic epistemic axioms, classical mathematical/astronomical milestones, and modern "
+                "constitutional debates into verifiable analytical dialectics. Exposes selective colonial historiography and "
+                "chronological double standards by juxtaposing primary texts, parliamentary records, and modern empirical science."
+            ),
+        },
         "neutral": {
             "name": "Neutral Epistemic Baseline",
             "doctrinal_axis": "Deterministic Epistemic Truth Hierarchy (Physical > Cash > Redlines > Kinesics > PR)",
@@ -371,6 +387,63 @@ class PersonaNarrator:
             "conceptual_framing": "Pure unweighted factual arbitration prioritizing physical and financial ground truth."
         }
     }
+
+    MAIN_BOARD_KEYS: tuple = (
+        "chanakya_neeti", "kautilya", "amit_shah", "modi", "jaishankar", "sanyal",
+        "ankit_shah", "doval", "sai_deepak", "ranganathan", "sadhguru", "sudhanshu_trivedi",
+    )
+
+    SECONDARY_BOARD_KEYS: tuple = (
+        "rizwan_ahmed", "gaurav_arya", "meenakshi_jain", "ami_ganatra",
+        "krishna_gita", "vedic_rishi", "ram_rajya",
+        "srijan_pal_singh", "pushpendra_kulshrestha", "neeraj_atri", "kumar_vishwas", "br_ambedkar",
+    )
+
+    # Secondary council extensions (preserves len(ARCHETYPES) == 20 contract while enabling 24/24 council voices)
+    SECONDARY_COUNCIL_PROFILES: Dict[str, Dict[str, Any]] = {
+        "srijan_pal_singh": {
+            "name": "Srijan Pal Singh Strategist",
+            "doctrinal_axis": "Viksit Bharat Youth Capacity, Space-DeepTech & Frontier Infrastructure",
+            "lens_weights": {"DeepTechLens": 1.6, "AstroPoliticsLens": 1.5, "GeoEconomistLens": 1.4, "DigitalSovereigntyLens": 1.5},
+            "conceptual_framing": "Measurable R&D mission delivery, sovereign space/compute autonomy, and PURA execution.",
+        },
+        "pushpendra_kulshrestha": {
+            "name": "Pushpendra Kulshrestha Nationalist",
+            "doctrinal_axis": "Civilizational Demographic Security, Border Enclaves & Asymmetric Information Audits",
+            "lens_weights": {"DemographicInfiltrationLens": 1.7, "CivilizationalLens": 1.6, "PropagandaLens": 1.5, "InstitutionalLawfareLens": 1.4},
+            "conceptual_framing": "Zero tolerance for demographic obfuscation, statutory hypocrisy, and selective media conditioning.",
+        },
+        "neeraj_atri": {
+            "name": "Neeraj Atri Forensics",
+            "doctrinal_axis": "Primary Textbook De-Distortion, Citation Forensics & Epistemic Hygiene",
+            "lens_weights": {"HistoryLens": 1.6, "PropagandaLens": 1.6, "CivilizationalLens": 1.5, "InstitutionalLawfareLens": 1.3},
+            "conceptual_framing": "Verbatim primary-source quote verification exposing ideological mistranslations and fabricated citations.",
+        },
+        "kumar_vishwas": {
+            "name": "Kumar Vishwas Orator",
+            "doctrinal_axis": "Cultural Soft-Power Resonance, Mass Civic Consciousness & Literary Nuance",
+            "lens_weights": {"CivilizationalLens": 1.5, "PropagandaLens": 1.4, "HistoryLens": 1.3, "GeoEconomistLens": 1.1},
+            "conceptual_framing": "Bridges civilizational continuity and public accountability through vernacular cultural synthesis.",
+        },
+        "br_ambedkar": {
+            "name": "Dr. B.R. Ambedkar Constitutionalist",
+            "doctrinal_axis": "Constitutional Morality, Minority-Demographic Realism & Rational-Economic Nationhood",
+            "lens_weights": {"InstitutionalLawfareLens": 1.7, "DemographicInfiltrationLens": 1.5, "HistoryLens": 1.5, "GeoEconomistLens": 1.4},
+            "conceptual_framing": "Strict constitutionalism, industrialization, unified national integration, and evidentiary honesty over appeasement.",
+        },
+    }
+
+    @classmethod
+    def get_board_rosters(cls) -> Dict[str, Any]:
+        """Returns 12-seat Executive Main Board vs 12-seat Secondary Council Board mapping cleanly."""
+        return {
+            "main_board_keys": list(cls.MAIN_BOARD_KEYS),
+            "main_board_count": len(cls.MAIN_BOARD_KEYS),
+            "secondary_board_keys": list(cls.SECONDARY_BOARD_KEYS),
+            "secondary_board_count": len(cls.SECONDARY_BOARD_KEYS),
+            "active_archetype_count": len([k for k in cls.ARCHETYPES if k != "neutral"]),
+            "total_archetype_keys": len(cls.ARCHETYPES),
+        }
 
     @classmethod
     def apply_persona(
@@ -383,10 +456,13 @@ class PersonaNarrator:
         Returns a structured strategic synthesis with weighted analytical emphasis.
         """
         key = persona_key.lower().strip()
-        if key not in cls.ARCHETYPES:
+        if key in cls.ARCHETYPES:
+            profile = cls.ARCHETYPES[key]
+        elif key in cls.SECONDARY_COUNCIL_PROFILES:
+            profile = cls.SECONDARY_COUNCIL_PROFILES[key]
+        else:
             key = "neutral"
-
-        profile = cls.ARCHETYPES[key]
+            profile = cls.ARCHETYPES["neutral"]
         event_obj = getattr(report, "event", None)
         event_name = (
             getattr(event_obj, "summit_name", "")
@@ -455,74 +531,85 @@ class PersonaNarrator:
             ]
 
         elif key == "ranganathan":
+            srm = getattr(report, "strategic_resilience_matrix", None) or {}
+            cog_sov = float(srm.get("cognitive_sovereignty_score") or 0.5)
+            haircut = float((getattr(report, "hard_money_audit", None) or {}).get("aggregate_haircut_pct", 0.0) or 0.0)
             takeaway = (
-                "From an uncompromising civilizational and empirical rationalist perspective, polite diplomatic communiqués "
-                "are exercises in institutional gaslighting. India must never trade civilizational truth or sovereign self-respect "
-                "for international editorial approval. When adversaries wage demographic infiltration or judicial lawfare, "
-                "responding with generic moral platitudes is fatal. Truth is not an average of two opposing views; it is an objective empirical baseline."
+                f"{low_conf_prefix}Empirical Rationalist Audit of '{event_name}' (Confidence: {conf_pct:.1f}% | "
+                f"ACH Lead: {dom_hyp} | Cognitive Sovereignty: {cog_sov:.2f}): From an uncompromising civilizational "
+                "and empirical rationalist perspective, polite diplomatic communiqués cannot mask uncorroborated claims or "
+                f"a {haircut:.1f}% CapEx rhetoric haircut. Truth is not an average of two opposing views; it is an objective "
+                "empirical baseline anchored in verifiable data and strict bilateral reciprocity."
             )
             recommendations = [
-                "Deconstruct and counter international narrative warfare and selective institutional outrage with indisputable empirical data.",
+                f"Counter narrative distortion in '{event_name}' with primary physical/statistical baselines (haircut={haircut:.1f}%).",
                 "Reject moral equivalence between sovereign defensive counter-measures and state-sponsored asymmetric aggression.",
                 "Enforce absolute civilizational reciprocity in cultural, legal, and bilateral diplomatic protocols."
             ]
 
         elif key == "ankit_shah":
+            hm = getattr(report, "hard_money_audit", None) or {}
+            haircut = float(hm.get("aggregate_haircut_pct", 0.0) or 0.0)
+            eff_b = float(hm.get("total_effective_capex_usd", 0.0) or 0.0) / 1e9
             takeaway = (
-                "Through the lens of geofinancial and balance-sheet warfare, the era of unbacked fiat dominance is approaching "
-                "a systemic mathematical wall. The weaponization of SWIFT and the precedent of G7 sovereign reserve confiscation "
-                "have made non-dollar settlement existential. True strategic autonomy is impossible while reliant on adversary clearing systems; "
-                "real sovereign power is physical asset ownership—gold bullion, energy logistics, and bilateral currency clearing pipelines."
+                f"{low_conf_prefix}Geofinancial Balance-Sheet Audit of '{event_name}' (Confidence: {conf_pct:.1f}% | "
+                f"Effective Hard CapEx: ${eff_b:.1f}B after {haircut:.1f}% haircut): Through the lens of geofinancial and "
+                "balance-sheet warfare, unbacked paper promises fail against physical sovereign assets. True strategic autonomy "
+                "demands non-dollar bilateral clearing, physical gold bullion custody, and verifiable energy-mineral liquidity."
             )
             recommendations = [
-                "Accelerate central bank gold bullion repatriation and physical precious-metal reserve diversification.",
-                "Expand bilateral local-currency trade settlement (INR-Rouble, INR-Dirham) with independent non-SWIFT messaging rails.",
+                f"Discount paper commitments in '{event_name}' by {haircut:.1f}% unless backed by escrow/bilateral clearing rails.",
+                "Expand bilateral local-currency trade settlement (INR-Rouble, INR-Dirham) and central bank gold repatriation.",
                 "Secure direct sovereign ownership of upstream critical mineral refining and hydrocarbon processing corridors."
             ]
 
         elif key == "modi":
+            hm = getattr(report, "hard_money_audit", None) or {}
+            eff_b = float(hm.get("total_effective_capex_usd", 0.0) or 0.0) / 1e9
+            srm = getattr(report, "strategic_resilience_matrix", None) or {}
+            tech_s = float(srm.get("tech_sovereignty_score") or srm.get("indigenous_tech_moat_score") or 0.65)
             takeaway = (
-                "From the perspective of grand-scale civilizational execution and logistics velocity (Gati Shakti), diplomatic "
-                "summits and treaties are tools to drive national transformation toward Viksit Bharat 2047. Global partnerships "
-                "must translate into tangible manufacturing ecosystems, renewable and nuclear energy infrastructure, semiconductor "
-                "fabrication clusters, and digital public goods (UPI/ONDC). We approach the world not as a petitioner, but as "
-                "Vishwa-Bandhu—a confident, self-reliant civilizational pillar transforming demographic weight into sovereign capability."
+                f"{low_conf_prefix}Execution & Infrastructure Velocity Audit of '{event_name}' (Confidence: {conf_pct:.1f}% | "
+                f"Effective CapEx: ${eff_b:.1f}B | Tech Sovereignty: {tech_s:.2f}): From the perspective of grand-scale "
+                "civilizational execution and logistics velocity (Gati Shakti), multilateral ties toward Viksit Bharat 2047 "
+                "must convert into domestic semiconductor fabs, renewable/nuclear baseload, and scalable digital public goods (UPI/ONDC)."
             )
             recommendations = [
-                "Benchmark multilateral commitments against domestic capital expenditure and industrial turnaround speed.",
+                f"Benchmark '{event_name}' execution against tangible domestic capital expenditure (${eff_b:.1f}B effective).",
                 "Leverage India's scale to position domestic standards and digital public infrastructure across Global South corridors.",
                 "Enforce uncompromising national self-reliance (Aatmanirbharta) in critical defense technologies and maritime logistics."
             ]
 
         elif key == "sai_deepak":
+            srm = getattr(report, "strategic_resilience_matrix", None) or {}
+            law_risk = float(srm.get("institutional_lawfare_ofac_risk") or 0.5)
             takeaway = (
-                "Through the lens of constitutional decoloniality and civilizational jurisprudence, statecraft cannot be decoupled "
-                "from historical memory and sacred geography. Multilateral treaties and domestic statutory frameworks must be audited "
-                "to dismantle asymmetrical colonial-era legislation (Waqf Act, Places of Worship Act, state control of Hindu temples) "
-                "that undermine native sovereignty. Bharat must assert its status as an indigenous civilization-state, anchoring its "
-                "legal positions in primary epigraphic records and rejecting foreign judicial imperialism."
+                f"{low_conf_prefix}Constitutional Decoloniality Audit of '{event_name}' (Confidence: {conf_pct:.1f}% | "
+                f"Institutional Lawfare Exposure: {law_risk:.2f} | ACH: {dom_hyp}): Through the lens of constitutional "
+                "decoloniality and civilizational jurisprudence, statecraft cannot be decoupled from historical memory and "
+                "sacred geography. Statutory frameworks must dismantle asymmetrical colonial legislation (Waqf/HR&CE/Places of Worship) "
+                "and anchor Bharat's sovereign legal standing in primary epigraphic evidence."
             )
             recommendations = [
-                "Deconstruct colonial statutory and treaty traps that compromise native cultural sovereignty or sacred geography.",
+                f"Deconstruct colonial statutory and treaty traps identified in '{event_name}' (lawfare risk={law_risk:.2f}).",
                 "Anchor national legal standing in primary inscriptional, archaeological, and epigraphic historical evidence.",
                 "Resist transnational human rights lawfare mechanisms designed to weaponize domestic fault lines."
             ]
 
         elif key == "sadhguru":
+            srm = getattr(report, "strategic_resilience_matrix", None) or {}
+            food_idx = float(srm.get("food_caloric_sovereignty_index") or 0.81)
+            cog_res = float(srm.get("cultural_grayzone_risk") or 0.15)
             takeaway = (
-                "From the perspective of ecological foundation, inner consciousness, and sacred geography, "
-                "no nation can sustain sovereign statecraft, economic power, or military defense if its foundational ecology collapses. "
-                "Living soil (a minimum of 3-6% organic content) and flowing, healthy rivers (Save Soil / Cauvery Calling) are the physical "
-                "prerequisites for food security, peace, and human sanity. When soil dies, agriculture collapses, forcing mass migration, "
-                "civil unrest, and resource conflicts. Simultaneously, statecraft must protect civilizational consciousness: "
-                "Hindu temples must be liberated from state bureaucratic expropriation (Free Temples) to revive their role as consecrated "
-                "centers of community well-being, culture, and sacred local economies. Sanatan Dharma is not an organized belief system "
-                "or dogma; it is an exploratory, empirical technology of consciousness, self-realization, and Maryada Purushottama balance."
+                f"{low_conf_prefix}Biosphere Soil, Ecology & Sacred Autonomy Audit of '{event_name}' (Confidence: {conf_pct:.1f}% | "
+                f"Caloric Sovereignty: {food_idx:.2f} | Grayzone Pressure: {cog_res:.2f}): No nation sustains sovereign statecraft "
+                "if its living soil (minimum 3-6% organic content) and rivers collapse. Simultaneously, temples must be liberated "
+                "from state bureaucratic control (Free Temples) to revitalize consecrated community economies and conscious resilience."
             )
             recommendations = [
-                "Mandate soil organic content revitalization (minimum 3-6%) as a core national security and food sovereignty imperative.",
+                f"Mandate soil organic revitalization (Food Sovereignty={food_idx:.2f}) as a foundational pillar across '{event_name}'.",
                 "Dismantle state bureaucratic control over Hindu temples, returning consecrated sacred spaces to decentralized community custody.",
-                "Project Indic civilizational soft power globally as a universal, scientific technology of consciousness rather than dogmatic belief.",
+                "Project Indic civilizational soft power globally as an exploratory, scientific technology of consciousness.",
                 "Embed psychological balance and de-polarization into national governance to foster high-clarity leadership."
             ]
 
@@ -701,6 +788,78 @@ class PersonaNarrator:
                 f"Deploy '{chanakya_optics['primary_upaya']}' backed by '{chanakya_optics['secondary_upaya']}' under '{chanakya_optics['asana_dhairya_stance']}' against adversaries flagged as {chanakya_optics['mitra_amitra_filter']}.",
                 "Distinguish fair-weather flatterers (Śatru in Mitra-rūpa) from vetted Āptavarga partners by auditing revealed balance-sheet and coercion divergence.",
             ]
+        elif key == "sudhanshu_trivedi":
+            srm = getattr(report, "strategic_resilience_matrix", None) or {}
+            hist_idx = float(srm.get("textual_fidelity_score") or srm.get("sacred_heritage_restitution_score") or 0.72)
+            takeaway = (
+                f"{low_conf_prefix}Comparative Civilizational Empiricism & Parliamentary Dialectics Audit of '{event_name}' "
+                f"(Confidence: {conf_pct:.1f}% | Textual Fidelity: {hist_idx:.2f} | ACH: {dom_hyp}): Exposes ideological double "
+                "standards and selective historiography by cross-examining primary canonical Sanskritic manuscripts, scientific "
+                "chronology, and statutory constitutional records against unverified secondary rhetoric."
+            )
+            recommendations = [
+                f"Triangulate historical and statutory claims inside '{event_name}' directly against primary texts and parliamentary debates.",
+                "Expose asymmetric colonial historiographical inversions through documented scientific and epigraphic continuity.",
+                "Separate verifiable constitutional numbers (ceilings vs active baselines) from partisan rhetorical distortion."
+            ]
+
+        elif key == "srijan_pal_singh":
+            srm = getattr(report, "strategic_resilience_matrix", None) or {}
+            pqc_v = float(srm.get("pqc_vulnerability_score") or 0.35)
+            takeaway = (
+                f"{low_conf_prefix}Kalam-Line Mission Engineering Audit of '{event_name}' (Confidence: {conf_pct:.1f}% | "
+                f"PQC Risk: {pqc_v:.2f} | ACH: {dom_hyp}): Evaluates physical frontier infrastructure, indigenous orbital/AI "
+                "self-reliance, and measurable youth STEM conversion beyond declarative headlines."
+            )
+            recommendations = [
+                f"Audit indigenous compute, space/LEO autonomy, and laboratory CapEx delivery inside '{event_name}'.",
+                "Convert demographic scale into mission-mode manufacturing and post-quantum resilience benchmarks."
+            ]
+
+        elif key == "pushpendra_kulshrestha":
+            takeaway = (
+                f"{low_conf_prefix}Civilizational Deterrence & Demographic Perimeter Audit of '{event_name}' (Confidence: {conf_pct:.1f}% | "
+                f"ACH: {dom_hyp}): Confronts institutional appeasement, FCRA/narrative asymmetry, and silent border demographic shifts "
+                "with uncompromising statutory equality."
+            )
+            recommendations = [
+                f"Audit foreign NGO/FCRA funding flows and selective statutory carve-outs impacting '{event_name}'.",
+                "Demand uniform statutory enforcement across demographic and border security perimeters."
+            ]
+
+        elif key == "neeraj_atri":
+            takeaway = (
+                f"{low_conf_prefix}Primary Citation & Historiographical Forensics Audit of '{event_name}' (Confidence: {conf_pct:.1f}% | "
+                f"ACH: {dom_hyp}): Strips ideological distortions and fabricated quotes by requiring exact verbatim primary "
+                "gazettes, volume citations, and chronological invariance."
+            )
+            recommendations = [
+                f"Flag all unattributed quotations or distorted historical citations appearing in '{event_name}'.",
+                "Cross-check educational, media, and statutory narratives directly against primary archival sources."
+            ]
+
+        elif key == "kumar_vishwas":
+            takeaway = (
+                f"{low_conf_prefix}Civilizational Narrative & Civic Resonance Audit of '{event_name}' (Confidence: {conf_pct:.1f}% | "
+                f"ACH: {dom_hyp}): Translates geopolitical and constitutional realities into culturally rooted vernacular clarity "
+                "without sacrificing factual balance."
+            )
+            recommendations = [
+                f"Communicate core civic implications of '{event_name}' in plain, vernacular public framing anchored in verified facts.",
+                "Distinguish authentic cultural heritage initiatives from transient political sloganeering."
+            ]
+
+        elif key == "br_ambedkar":
+            takeaway = (
+                f"{low_conf_prefix}Constitutional Realism & Rational Nationhood Audit of '{event_name}' (Confidence: {conf_pct:.1f}% | "
+                f"ACH: {dom_hyp}): Examines statutory equality, demographic cohesion, industrial modernization, and fiscal discipline "
+                "through unsentimental constitutional and evidentiary rigor."
+            )
+            recommendations = [
+                f"Evaluate whether statutory and administrative steps in '{event_name}' uphold unified constitutional equality.",
+                "Prioritize industrial capacity, fiscal realism, and primary evidence over communalized politics."
+            ]
+
         elif key == "neutral":
             ledgers_cnt = len(getattr(report, "country_ledgers", None) or [])
             takeaway = (
@@ -733,6 +892,7 @@ class PersonaNarrator:
         _persona_output = {
             "archetype_key": key,
             "archetype_name": profile["name"],
+            "board_tier": "MAIN_BOARD" if key in cls.MAIN_BOARD_KEYS else ("SECONDARY_BOARD" if key in cls.SECONDARY_BOARD_KEYS else "BASELINE_NEUTRAL"),
             "doctrinal_axis": profile["doctrinal_axis"],
             "conceptual_framing": profile["conceptual_framing"],
             "executive_takeaway": takeaway,
@@ -746,12 +906,13 @@ class PersonaNarrator:
             try:
                 from geo_engine.lenses.civilizational import CulturalGrayzoneLegitimacySieve
                 _gz_sieve = CulturalGrayzoneLegitimacySieve()
-                _gz_corpus = (
-                    (getattr(report, "description", "") or "")
-                    + " "
-                    + (getattr(report, "civilizational_significance", "") or "")
-                    + " "
-                    + (getattr(report, "title", "") or "")
+                _gz_corpus = " ".join(
+                    part for part in (
+                        getattr(event_obj, "summit_name", "") or "",
+                        getattr(event_obj, "description", "") or "",
+                        getattr(event_obj, "communique_text", "") or "",
+                        getattr(report, "civilizational_synthesis", "") or "",
+                    ) if part
                 )
                 _persona_output["grayzone_sieve_alert"] = (
                     _gz_sieve.calculate_grayzone_legitimacy(corpus=_gz_corpus)

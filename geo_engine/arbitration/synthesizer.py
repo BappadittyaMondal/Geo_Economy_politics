@@ -605,7 +605,8 @@ class SummitSynthesizer:
                         r"\bis it true\b", r"\bis it (?:a|an)\s+[a-z\s]{2,25}(?:attack|strike|war|hoax|fake|real|true)\b",
                         r"\bfact[\s-]?check\b", r"\bverify\s+(?:if|whether)\b",
                         r"\bviral\b", r"\bhoax\b", r"\brumou?r\b", r"\bdeepfake\b",
-                        r"\bfake news\b", r"\balleged(?:ly)?\b", r"\btouch(?:ed)?\b.*\bfeet\b",
+                        r"\bfake news\b", r"\balleged(?:ly)?\b", r"\btouch(?:ed|ing)?\b.*?\b(?:feet|foot)\b",
+                        r"\bphotocall\b", r"\bspiritual leader\b",
                         r"\bdid\b.*\breally\b", r"\bwithout\s+(?:volume|page)?\s*citation\b",
                         r"\bcollected works\b.*\bquote\b"
                     )
@@ -639,6 +640,35 @@ class SummitSynthesizer:
                 logger.warning("Pre-synthesis verification gate error (non-blocking): %s", exc)
 
         # Run all registered lenses with evidence claims if supported
+        # When live/non-fixture prompt text is provided without explicit claims/evidence, synthesize unified ClaimItem(s)
+        # (target_lenses=[] so every analytical lens evaluates the live topic rather than empty baselines).
+        if not fixture_mode and claims is None and evidence_items is None:
+            _raw_prompt_txt = str(
+                getattr(summit, "communique_text", "")
+                or getattr(summit, "description", "")
+                or ((getattr(summit, "metadata", None) or {}).get("raw_prompt", ""))
+            ).strip()
+            if len(_raw_prompt_txt) >= 12:
+                try:
+                    from ..ingestion.models import EvidenceItem, ClaimType
+                    from ..ingestion.normalizer import IngestionNormalizer
+                    _ev_auto = EvidenceItem(
+                        evidence_id=f"PROMPT-{getattr(summit, 'summit_id', getattr(summit, 'event_id', 'AUTO'))}",
+                        source_name="Primary User Prompt",
+                        source_type="PRIMARY_USER_PROMPT",
+                        timestamp=f"{getattr(summit, 'year', 2026)}-01-01",
+                        raw_text=_raw_prompt_txt,
+                        reliability_weight=0.80,
+                        claim_type=ClaimType.GENERAL_INTEL,
+                    )
+                    _norm_claims = IngestionNormalizer.normalize_evidence_batch([_ev_auto])
+                    for _nc in _norm_claims:
+                        _nc.target_lenses = []
+                    if _norm_claims:
+                        claims = _norm_claims
+                except Exception as exc:
+                    logger.warning("Prompt claim normalization skipped: %s", exc)
+
         import inspect
         lens_evals = []
         all_lens_evals = []
@@ -684,8 +714,15 @@ class SummitSynthesizer:
                     continue
             lens_evals.append(ev_res)
 
-        # Tier 1: Negative Space Diff
-        _, _, negative_space_synopsis = NegativeSpaceDiffEngine.analyze_diff()
+        # Tier 1: Negative Space Diff (isolated from multilateral BRICS boilerplate during claim verification)
+        if is_verification_claim_query and getattr(summit, "event_type", "SUMMIT") != "SUMMIT":
+            negative_space_synopsis = [
+                "Original Uncropped Visual Source & EXIF/Timestamp Metadata Omitted from Viral Claim",
+                "Independent Multi-Angle & Official State Protocol Transcript Absent",
+                "Causal Context Separation Required Before Assigning Bilateral Diplomatic Intent",
+            ]
+        else:
+            _, _, negative_space_synopsis = NegativeSpaceDiffEngine.analyze_diff()
         if mode == TemporalMode.PROSPECTIVE_SCENARIO:
             negative_space_synopsis = [
                 TemporalGuardrail.enforce_prospective_tagging(item, mode)
@@ -697,14 +734,14 @@ class SummitSynthesizer:
         country_ledgers = cls.generate_country_ledgers(
             target_countries=target_countries,
             summit_name=getattr(summit, "summit_name", getattr(summit, "title", "")),
-            fixture_mode=fixture_mode,
+            fixture_mode=bool(fixture_mode and not is_verification_claim_query),
             claims=claims,
         )
 
-        # Tier 3: Kinesics Forensics
+        # Tier 3: Kinesics Forensics (never inject hardcoded Modi-Xi/Russia corridor fixtures on verification audits)
         kinesic_eval: Optional[Any] = None
         if kinesic_observations is None:
-            if fixture_mode:
+            if fixture_mode and not is_verification_claim_query:
                 kinesic_eval = KinesicsLens.evaluate(summit)
                 kinesic_observations = [
                     KinesicObservation(
@@ -1004,7 +1041,11 @@ class SummitSynthesizer:
         if learn_from_session or (getattr(summit, "metadata", {}) or {}).get("enable_autonomous_learning", False):
             try:
                 from ..verification.learner import AutonomousLearner
-                _learn_res = AutonomousLearner().learn_from_event(summit, auto_promote=False)
+                _lrn = AutonomousLearner()
+                _learn_res = _lrn.learn_from_event(summit, auto_promote=False)
+                _chat_msg = (getattr(summit, "metadata", None) or {}).get("chat_distill_text")
+                if _chat_msg and isinstance(_chat_msg, str):
+                    _lrn.learn_from_chat(_chat_msg, auto_promote=False)
                 arbitration_log.append(
                     f"[AUTONOMOUS_LEARNER] Quarantined {_learn_res.get('quarantined_count', 0)} candidate claim(s) safely."
                 )
@@ -1026,7 +1067,10 @@ class SummitSynthesizer:
             arbitration_log.append(f"[ARBITRATION_T2_OVER_T5] Cash Flow Haircut applied: Nominal ${hard_money_audit['total_nominal_announced_usd']/1e9:.1f}B discounted by {hard_money_audit['aggregate_haircut_pct']}% to ${hard_money_audit['total_effective_capex_usd']/1e9:.1f}B effective CapEx.")
 
         if kinesic_observations:
-            arbitration_log.append("[ARBITRATION_T3_OVER_T4] India-China border military deployment (Tier 3) overrides staged photocall smiles (Tier 4): Categorized as 'TACTICAL_DE_ESCALATION_PERFORMANCE'.")
+            if is_verification_claim_query:
+                arbitration_log.append("[ARBITRATION_T3_OVER_T4] Primary physical/archival telemetry (Tiers 1-3) supersedes unverified viral visual framing (Tier 4).")
+            else:
+                arbitration_log.append("[ARBITRATION_T3_OVER_T4] India-China border military deployment (Tier 3) overrides staged photocall smiles (Tier 4): Categorized as 'TACTICAL_DE_ESCALATION_PERFORMANCE'.")
         else:
             arbitration_log.append("[EVIDENCE_DEGRADED] Zero empirical kinesic telemetry available. Tier 4 forensics suppressed to TIER_0_INSUFFICIENT_EVIDENCE.")
 
@@ -1162,7 +1206,6 @@ class SummitSynthesizer:
             # Phases 268-273: Bullion Sovereignty, Chokepoint Hydrocarbon, Cognitive Cortical Resilience, Nuclear Fuel Autonomy, Sovereign BOP Shield, Sub-Regional Electoral Polarization
             "bullion_sovereignty_score": cash_eval.hard_metrics.get("bullion_sovereignty_score") if cash_eval and "bullion_sovereignty_score" in cash_eval.hard_metrics else None,
             "hydrocarbon_chokepoint_vulnerability_score": petro_eval.hard_metrics.get("hydrocarbon_chokepoint_vulnerability_score") if petro_eval and "hydrocarbon_chokepoint_vulnerability_score" in petro_eval.hard_metrics else None,
-            "cognitive_sovereignty_score": propaganda_eval.hard_metrics.get("cognitive_sovereignty_score") if propaganda_eval and "cognitive_sovereignty_score" in propaganda_eval.hard_metrics else None,
             "nuclear_fuel_cycle_autonomy_score": deep_tech_eval.hard_metrics.get("nuclear_fuel_cycle_autonomy_score") if deep_tech_eval and "nuclear_fuel_cycle_autonomy_score" in deep_tech_eval.hard_metrics else None,
             "sovereign_bop_shield_score": cash_eval.hard_metrics.get("sovereign_bop_shield_score") if cash_eval and "sovereign_bop_shield_score" in cash_eval.hard_metrics else None,
             "electoral_governance_stability_score": lawfare_eval.hard_metrics.get("electoral_governance_stability_score") if lawfare_eval and "electoral_governance_stability_score" in lawfare_eval.hard_metrics else None,
@@ -1205,11 +1248,16 @@ class SummitSynthesizer:
             "spiritual_integration_score": civ_eval.hard_metrics.get("spiritual_integration_score") if civ_eval and "spiritual_integration_score" in civ_eval.hard_metrics else None,
             "dietary_plurality_score": civ_eval.hard_metrics.get("dietary_plurality_score") if civ_eval and "dietary_plurality_score" in civ_eval.hard_metrics else None,
             # Phase 308: Quantum Decision Theory (QDT) & Dynamic Epistemic Gating
+            # Phase angle responds to alignment divergence between Civilizational and Geopolitical amplitudes:
+            # parallel coherence preserves 45 deg baseline; strong cross-domain conflict induces interference damping.
             "quantum_interference_index": round(
                 min(1.0, max(0.0, 2.0 * math.sqrt(
                     max(0.01, (civ_eval.alignment_score + 1.0) / 2.0 if civ_eval else 0.5) *
                     max(0.01, (geo_eval.alignment_score + 1.0) / 2.0 if geo_eval else 0.5)
-                ) * math.cos(math.radians(45.0)))),
+                ) * math.cos(math.radians(45.0 + 90.0 * abs(
+                    max(0.01, (civ_eval.alignment_score + 1.0) / 2.0 if civ_eval else 0.5) -
+                    max(0.01, (geo_eval.alignment_score + 1.0) / 2.0 if geo_eval else 0.5)
+                ))))),
                 4
             ),
             "dynamic_epistemic_gating_active": bool(prioritized_lenses and len(prioritized_lenses) > 0),
@@ -1434,12 +1482,19 @@ class SummitSynthesizer:
             overall_confidence = min(overall_confidence, 0.35)
             arbitration_log.append("[EPISTEMIC_DOWNGRADE] Natural-hazard/geological disambiguator blocked uncorroborated kinetic attribution; overall confidence capped <= 0.35.")
 
-        # Record longitudinal diagnostic encounter in EventStore if available
+        # Read prior longitudinal encounters BEFORE writing the current one (closes longitudinal memory loop)
         enc_id = None
         try:
             from ..storage.event_store import EventStore
             es = EventStore()
             entity_name = getattr(summit, "summit_name", getattr(summit, "event_name", getattr(summit, "title", "Strategic Event")))
+            prior_chart = es.get_longitudinal_diagnostic_chart(entity_name, limit=10)
+            if prior_chart and prior_chart.get("total_encounters", 0) > 0:
+                arbitration_log.append(
+                    f"[LONGITUDINAL_MEMORY] Retrieved {prior_chart['total_encounters']} prior encounter(s) for "
+                    f"'{entity_name}' (mean_conf={prior_chart.get('mean_confidence', 0.0):.2f}, "
+                    f"stability={prior_chart.get('diagnostic_stability_index', 0.0):.2f})."
+                )
             query_repr = f"Synthesis of {entity_name} ({mode.value}) across {len(lens_evals)} lenses"
             anomalies = []
             if contradiction_penalty > 0:
@@ -1457,6 +1512,27 @@ class SummitSynthesizer:
                 session_id=getattr(summit, "event_id", "summit_synthesis")
             )
             arbitration_log.append(f"[LONGITUDINAL_ENCOUNTER] Registered diagnostic encounter {enc_id} in EventStore.")
+
+            # Queue Item 14: Register calibrated forecast card when learning/forecast persistence active
+            if learn_from_session or (getattr(summit, "metadata", {}) or {}).get("register_forecast_card", False):
+                from ..forecasting.calibration import ForecastingEngine
+                import hashlib
+                f_id = f"FC-{hashlib.sha256(entity_name.encode('utf-8')).hexdigest()[:10].upper()}"
+                base_r = 0.50 if getattr(summit, "event_type", "SUMMIT") == "SUMMIT" else 0.35
+                pt_p = max(0.10, min(0.90, round(0.5 * overall_confidence + 0.5 * base_r, 4)))
+                card = ForecastingEngine.build_calibrated_forecast_card(
+                    forecast_id=f_id,
+                    hypothesis=f"{entity_name} delivers verifiable physical/statutory execution within horizon",
+                    reference_class=f"{getattr(summit, 'event_type', 'SUMMIT')}_EXECUTION_BASELINE",
+                    base_rate=base_r,
+                    point_p=pt_p,
+                    interval_low=max(0.05, round(pt_p - 0.15, 4)),
+                    interval_high=min(0.95, round(pt_p + 0.15, 4)),
+                    resolution_date=f"{getattr(summit, 'year', 2026) + 1}-03-31",
+                    falsification_trigger="No gazette notification or escrow-backed disbursement verified by resolution date",
+                )
+                ForecastingEngine.register_forecast_card(es, card, event_name=entity_name)
+                arbitration_log.append(f"[FORECAST_LEDGER] Registered CalibratedForecastCard {f_id} (p={pt_p:.2f}, base={base_r:.2f}).")
         except Exception as exc:
             logger.debug("Longitudinal encounter registration skipped: %s", exc)
 
@@ -1528,7 +1604,7 @@ class SummitSynthesizer:
                 hard_metrics=_co_hm,
                 explicit_metadata=getattr(summit, "metadata", None) or {},
                 claims_count=len(claims) if claims else 0,
-                is_fixture_mode=bool(fixture_mode),
+                is_fixture_mode=bool(fixture_mode and not is_verification_claim_query),
                 negative_space_count=len(negative_space_synopsis) if negative_space_synopsis else 0,
                 overall_confidence=overall_confidence,
             )
@@ -1541,13 +1617,15 @@ class SummitSynthesizer:
         except Exception:
             chanakya_optics_res = {}
 
-        # Phase 111: Layman Intuitive Synthesis Layer
+        # Phase 111 + Queue Item 14: Event-Grounded Dual-Track Layman Intuitive Synthesis Layer
         layman_summary = LaymanSynthesizer.generate_intuitive_summary(
             event_name=getattr(summit, "summit_name", getattr(summit, "title", "Strategic Event")),
             hard_money_audit=hard_money_audit,
             overall_confidence=overall_confidence,
             contradiction_penalty=contradiction_penalty,
-            claims=claims
+            claims=claims,
+            verification_notes=verification_notes,
+            country_ledgers=country_ledgers,
         )
 
         return SummitAnalysisReport(
@@ -1718,7 +1796,8 @@ class SummitSynthesizer:
 class LaymanSynthesizer:
     """
     Translates complex forensic multi-lens tensors, 5-tier arbitration outputs,
-    and causal shock propagation into intuitive, real-world metaphors and plain-language answers.
+    and media audits into event-grounded Track 1 citizen summaries (0% raw jargon)
+    cleanly separated from Track 2 forensic technical tensors.
     """
 
     @staticmethod
@@ -1727,41 +1806,179 @@ class LaymanSynthesizer:
         hard_money_audit: Dict[str, Any],
         overall_confidence: float,
         contradiction_penalty: float,
-        claims: Optional[List[Any]] = None
+        claims: Optional[List[Any]] = None,
+        verification_notes: Optional[List[str]] = None,
+        country_ledgers: Optional[List[Any]] = None,
     ) -> Dict[str, Any]:
-        haircut = hard_money_audit.get("aggregate_haircut_pct", 85.0)
+        haircut = float((hard_money_audit or {}).get("aggregate_haircut_pct", 0.0) or 0.0)
+        eff_b = float((hard_money_audit or {}).get("total_effective_capex_usd", 0.0) or 0.0) / 1e9
+        nom_b = float((hard_money_audit or {}).get("total_nominal_announced_usd", 0.0) or 0.0) / 1e9
+        v_notes = verification_notes or []
+        claims_list = claims or []
+        is_verification = any("verification" in str(n).lower() or "unverifiable" in str(n).lower() for n in v_notes) or "verification" in str(event_name).lower()
 
-        # Dynamic Metaphor Selection
-        if haircut >= 75.0:
-            metaphor_title = "The Grand Gate & The Leaking Foundation (Ancestral House Metaphor)"
+        if is_verification:
+            metaphor_title = f"Fact-Check Verdict & Provenance Filter: {event_name}"
             metaphor_story = (
-                f"Like an ancestral estate where the management built grand decorative archways and hosted an expensive gala for {event_name}, "
-                f"while the internal rooms and foundation remain neglected. The official communiques claim total victory, "
-                f"but {haircut:.1f}% of the promised capital is speculative paper promises with zero escrow funding."
+                f"Claims circulating around '{event_name}' currently score {int(overall_confidence * 100)}% verified "
+                f"grounding. Viral or unattributed statements are separated from verified official records before "
+                f"drawing diplomatic or political conclusions."
+            )
+        elif haircut >= 75.0:
+            metaphor_title = f"The Grand Gate & The Leaking Foundation ({event_name})"
+            metaphor_story = (
+                f"Across '{event_name}', nominal pledges total ${nom_b:.1f}B, yet {haircut:.1f}% lacks binding escrow "
+                f"or physical disbursement trails—leaving ~${eff_b:.1f}B in hard operational execution."
+                if nom_b > 0.0
+                else f"Across '{event_name}', {haircut:.1f}% of announced commitments lack verified escrow or physical disbursement backing."
+            )
+        elif nom_b > 0.0:
+            metaphor_title = f"Physical Execution Track ({event_name})"
+            metaphor_story = (
+                f"'{event_name}' converts ${eff_b:.1f}B of ${nom_b:.1f}B announced deals ({max(0.0, 100.0 - haircut):.1f}% "
+                f"funded) into verifiable pipelines and infrastructure."
             )
         else:
-            metaphor_title = "The Calibrated Engine in Rough Terrain"
+            metaphor_title = f"Signal vs Noise Summary ({event_name})"
             metaphor_story = (
-                f"Like a heavy convoy navigating mountainous passes: substantial real fuel and engineering capacity are actively moving, "
-                f"though high friction and geopolitical turbulence require continuous defensive steering."
+                f"Audit of '{event_name}' relies on {len(claims_list)} tracked claim(s) and "
+                f"{len(country_ledgers or [])} country ledger(s) at {int(overall_confidence * 100)}% confidence."
             )
 
-        layman_takeaways = [
-            f"Optics vs Ground Truth: The public announcements look impressive, but the hard reality discount is {haircut:.1f}%.",
-            f"Confidence Score: The machine-audited truth confidence is {int(overall_confidence * 100)}% out of 100%.",
-            "Bottom Line: Real geopolitical power is measured in physical pipelines, verified ammunition reserves, and sovereign legal autonomy—never signed declarations."
+        lead_claims = [
+            str(getattr(c, "asserted_fact", getattr(c, "assertion", ""))).strip()[:160]
+            for c in claims_list[:2]
+            if str(getattr(c, "asserted_fact", getattr(c, "assertion", ""))).strip()
         ]
+        layman_takeaways = [
+            f"Plain Verdict: Audited confidence for '{event_name}' is {int(overall_confidence * 100)}% (contradiction penalty {contradiction_penalty:.2f}).",
+            (
+                f"Money Check: Only ${eff_b:.1f}B of ${nom_b:.1f}B announced pledges has concrete backing (discount {haircut:.1f}%)."
+                if nom_b > 0.0
+                else "Money Check: Zero binding multilateral capital escrow pledges were substantiated in this specific prompt."
+            ),
+            (
+                f"Key Grounded Facts: {' | '.join(lead_claims)}"
+                if lead_claims
+                else "What Matters Next: Watch primary gazette orders, central bank rules, and verified physical data rather than headlines."
+            ),
+        ]
+        if v_notes:
+            layman_takeaways.append(f"Verification Check: {v_notes[0][:180]}")
 
         return {
             "headline": f"Plain-Language Sovereign Audit: {event_name}",
+            "track_1_citizen_brief": {
+                "summary": metaphor_story,
+                "citizen_investor_bullets": layman_takeaways,
+                "jargon_free": True,
+            },
+            "track_2_technical_audit_ref": {
+                "confidence_score": round(float(overall_confidence), 4),
+                "contradiction_penalty": round(float(contradiction_penalty), 4),
+                "haircut_pct": round(haircut, 2),
+                "country_ledger_count": len(country_ledgers or []),
+            },
             "core_metaphor": {
                 "title": metaphor_title,
                 "narrative": metaphor_story
             },
             "layman_takeaways": layman_takeaways,
             "verdict": (
-                "Always separate the stage performance (Tier 5 Communique PR) from the physical pipelines, cash, and laws (Tiers 1 & 2 Reality)."
+                "Separate unverified stage claims or viral headlines from traceable physical infrastructure, "
+                "signed budgets, and verified primary documents."
             )
+        }
+
+    @staticmethod
+    def render_media_brief(
+        audit_result: Dict[str, Any],
+        event_title: str = "",
+        calibrated_forecasts: Optional[List[Dict[str, Any]]] = None,
+    ) -> Dict[str, Any]:
+        """
+        Queue Item 14 Dual-Track Extension: Renders an AudioStreamConnector media audit
+        into plain-English citizen/investor Track 1 takeaways cleanly separated from Track 2
+        forensic scores and structured CalibratedForecastCard entries (zero ornamental math).
+        """
+        media_id = str(audit_result.get("media_id", "unknown"))
+        title = event_title or f"Media Stream {media_id}"
+        reality_pct = audit_result.get("reality_percentage")
+        classification = audit_result.get("epistemic_classification_ascii", "UNVERIFIED_UNTRANSCRIBED")
+        decomp = audit_result.get("discourse_decomposition") or {}
+        flags = list(audit_result.get("media_integrity_flags") or [])
+        substantive = list(decomp.get("substantive_claims_extracted_despite_vitriol") or audit_result.get("substantive_claims_extracted_despite_vitriol") or [])
+        ts_focus = audit_result.get("timestamp_focus") or {}
+
+        if reality_pct is None or classification == "UNVERIFIED_UNTRANSCRIBED":
+            reason = audit_result.get("caption_block_reason") or "Captions disabled or blocked"
+            return {
+                "media_id": media_id,
+                "headline": f"Unverified Broadcast ({title}): Captions Unavailable",
+                "track_1_citizen_brief": {
+                    "plain_verdict": f"Cannot verify spoken claims because captions were unavailable ({reason}). Avoid sharing title-only claims as fact.",
+                    "verified_facts": [],
+                    "misleading_or_unverified_warnings": flags or [reason],
+                    "citizen_impact": "Wait for full transcript or official press release before acting on viral titles.",
+                },
+                "track_2_forensic_summary": {
+                    "reality_percentage": None,
+                    "epistemic_classification": "UNVERIFIED_UNTRANSCRIBED",
+                    "caption_block_reason": reason,
+                    "media_integrity_flags": flags,
+                },
+                "calibrated_forecasts": calibrated_forecasts or [],
+            }
+
+        warnings = []
+        if audit_result.get("bribery_normalization_detected"):
+            warnings.append("Speaker normalized paying bribes to officials instead of following legal procurement rules.")
+        if audit_result.get("synthetic_visual_contamination_detected"):
+            warnings.append("Speaker disclosed using unverified or AI-generated imagery instead of primary photos.")
+        if audit_result.get("is_archival_stale"):
+            warnings.append(f"Older upload ({audit_result.get('archival_age_days')} days old); check newer policy updates before relying on it today.")
+        if audit_result.get("headline_body_contradiction_detected"):
+            warnings.append("Clickbait headline contradicts what speakers actually clarified on air.")
+        q_fab = audit_result.get("quote_fabrication_audit") or {}
+        if q_fab.get("fabricated_quote_suspected"):
+            warnings.append("Attributed historical quote lacks primary volume/page verification.")
+        if float(decomp.get("abusive_vitriol_density", 0.0) or 0.0) >= 0.20:
+            warnings.append("High abusive/insult rhetoric detected alongside procedural points; separate insult from verifiable facts.")
+
+        focus_note = ""
+        if float(ts_focus.get("anchored_start_seconds", 0.0) or 0.0) > 0.0 and ts_focus.get("anchored_focus_text"):
+            focus_note = f"At timestamp {int(ts_focus['anchored_start_seconds'])}s: {str(ts_focus['anchored_focus_text'])[:220]}"
+
+        verdict_plain = (
+            f"Mostly grounded in factual anchors ({reality_pct:.1f}% fact signal; {classification})."
+            if float(reality_pct) >= 65.0
+            else (
+                f"Mixed reliability ({reality_pct:.1f}% fact signal; {classification}): check highlighted warnings before citing."
+                if float(reality_pct) >= 40.0
+                else f"Low factual grounding ({reality_pct:.1f}% fact signal; {classification}): heavy polemic, distortion, or unverified claims."
+            )
+        )
+
+        return {
+            "media_id": media_id,
+            "headline": f"Plain-English Media Check: {title}",
+            "track_1_citizen_brief": {
+                "plain_verdict": verdict_plain,
+                "verified_or_procedural_points": substantive[:5],
+                "misleading_or_unverified_warnings": warnings,
+                "timestamp_focus_note": focus_note,
+                "citizen_impact": "Use verified statutory figures, budget documents, and court orders—not viral clips or insults—for decisions.",
+            },
+            "track_2_forensic_summary": {
+                "reality_percentage": float(reality_pct),
+                "propaganda_percentage": audit_result.get("propaganda_percentage"),
+                "epistemic_classification": classification,
+                "abusive_vitriol_density": float(decomp.get("abusive_vitriol_density", 0.0) or 0.0),
+                "cultural_grayzone_risk": (audit_result.get("cultural_grayzone_audit") or {}).get("cultural_grayzone_risk", 0.0),
+                "chanakya_upaya": (audit_result.get("chanakya_optics") or {}).get("primary_upaya"),
+                "media_integrity_flags": flags,
+            },
+            "calibrated_forecasts": calibrated_forecasts or [],
         }
 class PuranicMetaphysicalBoundarySieve:
     """

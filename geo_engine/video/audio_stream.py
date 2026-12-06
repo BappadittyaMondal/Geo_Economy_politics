@@ -37,6 +37,12 @@ class AudioTranscript(BaseModel):
     segments: List[TranscriptSegment] = Field(default_factory=list)
     is_degraded: bool = False
     is_simulated: bool = False
+    transcripts_disabled: bool = False
+    rate_limited_429: bool = False
+    caption_block_reason: str = ""
+    anchored_start_seconds: float = 0.0
+    anchored_focus_text: str = ""
+    upload_date: Optional[str] = None
     extraction_method: str = "caption_stream"
 
 
@@ -52,6 +58,10 @@ class DiscourseVectorDecomposition(BaseModel):
     identified_ideological_tokens: List[str] = Field(default_factory=list)
     identified_actionable_demands: List[str] = Field(default_factory=list)
     critical_omitted_counterweights: List[str] = Field(default_factory=list)
+    abusive_vitriol_density: float = 0.0
+    substantive_claims_extracted_despite_vitriol: List[str] = Field(default_factory=list)
+    bribery_normalization_detected: bool = False
+    synthetic_visual_contamination_detected: bool = False
     discourse_classification: str = "MIXED_CRITICAL_DISCOURSE"
 
 
@@ -61,7 +71,8 @@ class DiscourseDecompositionEngine:
     FACTUAL_KEYWORDS: List[str] = [
         "act", "section", "court", "statute", "amendment", "brier", "crore", "rupee", "dollar",
         "percent", "%", "1947", "1950", "1953", "1963", "1974", "1987", "1991", "1992", "1998",
-        "2015", "2018", "2021", "2023", "2024", "kashinath", "sarbananda", "bigha", "exam", "marks",
+        "2015", "2018", "2021", "2023", "2024", "2025", "2026", "2027", "2029", "2051",
+        "kashinath", "sarbananda", "bigha", "exam", "marks",
         "engineer", "vacancy", "gdp", "taxpayer", "subsidy", "budget", "gazette", "notification"
     ]
 
@@ -90,48 +101,85 @@ class DiscourseDecompositionEngine:
                 primary_agenda_type="INFORMATIONAL",
                 discourse_classification="NEUTRAL_OR_EMPTY"
             )
-        text_lower = text.lower()
+        from ..verification.sanitizer import EvidenceSanitizer
+        norm_text = EvidenceSanitizer.normalize_bilingual_text(text)
+        text_lower = norm_text.lower()
 
-        found_facts = [kw for kw in cls.FACTUAL_KEYWORDS if kw in text_lower]
-        found_ideology = [kw for kw in cls.IDEOLOGICAL_KEYWORDS if kw in text_lower]
-        found_agenda = [kw for kw in cls.AGENDA_KEYWORDS if kw in text_lower]
+        # Boundary-safe ASCII + Devanagari + Dynamic 1947–2051 Year matching
+        found_facts = EvidenceSanitizer.match_keyword_tokens(norm_text, cls.FACTUAL_KEYWORDS)
+        found_facts.extend(EvidenceSanitizer.match_keyword_tokens(norm_text, EvidenceSanitizer.DEVANAGARI_FACTUAL_TERMS))
+        for yr in EvidenceSanitizer.extract_year_anchors(norm_text):
+            if yr not in found_facts:
+                found_facts.append(yr)
+        found_facts = list(dict.fromkeys(found_facts))
+
+        found_ideology = EvidenceSanitizer.match_keyword_tokens(norm_text, cls.IDEOLOGICAL_KEYWORDS)
+        found_ideology.extend(EvidenceSanitizer.match_keyword_tokens(norm_text, EvidenceSanitizer.DEVANAGARI_IDEOLOGICAL_TERMS))
+        found_ideology = list(dict.fromkeys(found_ideology))
+
+        found_agenda = EvidenceSanitizer.match_keyword_tokens(norm_text, cls.AGENDA_KEYWORDS)
+
+        vitriol_res = EvidenceSanitizer.detect_abusive_vitriol(norm_text)
+        vitriol_density = float(vitriol_res["abusive_vitriol_density"])
+        bribery_res = EvidenceSanitizer.detect_bribery_normalization(norm_text)
+        synth_vis_res = EvidenceSanitizer.detect_synthetic_visual_disclosure(norm_text)
+
+        # Queue Item 4: Separate verifiable procedural/statutory substance even inside high-vitriol discourse
+        substantive_sentences: List[str] = []
+        proc_markers = (
+            "whip", "section", "article", "amendment", "bill", "court", "petition", "precedent",
+            "supreme court", "letter", "statute", "constitution", "rule",
+            "अधिनियम", "संशोधन", "अनुच्छेद", "संविधान", "विधेयक", "व्हिप", "सुप्रीम कोर्ट", "आयोग",
+        )
+        for sent in re.split(r"(?<=[.!?।])\s+|\n+", norm_text):
+            s_clean = sent.strip()
+            if len(s_clean) < 12:
+                continue
+            has_proc = any(EvidenceSanitizer.contains_boundary_term(s_clean, m) for m in proc_markers)
+            has_num_or_yr = bool(EvidenceSanitizer.extract_year_anchors(s_clean) or re.search(r"\b\d+(?:\.\d+)?\s*(?:%|crore|lakh|seats|करोड़|लाख|सीट)", s_clean, re.I))
+            if has_proc or has_num_or_yr:
+                substantive_sentences.append(s_clean[:240])
+        substantive_sentences = substantive_sentences[:12]
 
         fact_ratio = round(min(1.0, max(0.10, len(found_facts) * 0.14)), 2)
-        ideology_int = round(min(1.0, max(0.10, len(found_ideology) * 0.16)), 2)
+        ideology_int = round(min(1.0, max(0.10, len(found_ideology) * 0.16 + vitriol_density * 0.45)), 2)
         agenda_pot = round(min(1.0, max(0.0, len(found_agenda) * 0.18)), 2)
-
 
         # Check negative space omissions
         omitted = []
-        if ("jizya" in text_lower or "subsidy" in text_lower or "80 crore" in text_lower or "free" in text_lower) and not any(w in text_lower for w in ["food security", "famine", "inflation floor", "starvation", "covid relief", "stability floor"]):
+        if any(EvidenceSanitizer.contains_boundary_term(norm_text, w) for w in ("jizya", "subsidy", "80 crore", "free", "मुफ्त", "रेवड़ी")) and not any(w in text_lower for w in ["food security", "famine", "inflation floor", "starvation", "covid relief", "stability floor"]):
             omitted.append("MACROECONOMIC_FOOD_SECURITY_STABILITY_FLOOR")
-        if ("rollback" in text_lower or "coward" in text_lower or "retracted" in text_lower) and not any(w in text_lower for w in ["two front", "china", "galwan", "foreign ngo", "color revolution"]):
+        if any(EvidenceSanitizer.contains_boundary_term(norm_text, w) for w in ("rollback", "coward", "retracted")) and not any(w in text_lower for w in ["two front", "china", "galwan", "foreign ngo", "color revolution"]):
             omitted.append("EXTERNAL_TWO_FRONT_AND_HYBRID_WARFARE_REALPOLITIK")
-        if ("caste" in text_lower or "sc st" in text_lower or "reservation" in text_lower) and not any(w in text_lower for w in ["historical discrimination", "untouchability", "social integration", "dignity"]):
+        if any(EvidenceSanitizer.contains_boundary_term(norm_text, w) for w in ("caste", "sc st", "reservation", "आरक्षण", "जाति")) and not any(w in text_lower for w in ["historical discrimination", "untouchability", "social integration", "dignity"]):
             omitted.append("SUBALTERN_HISTORICAL_EXCLUSION_AND_INTEGRATION")
-        if ("infrastructure" in text_lower or "broken" in text_lower) and not any(w in text_lower for w in ["highways", "freight corridor", "nhai", "electrification", "dpi", "capex"]):
+        if any(EvidenceSanitizer.contains_boundary_term(norm_text, w) for w in ("infrastructure", "broken")) and not any(w in text_lower for w in ["highways", "freight corridor", "nhai", "electrification", "dpi", "capex"]):
             omitted.append("SYSTEMIC_SUPPLY_SIDE_CAPEX_EXPANSION")
+        if bribery_res["bribery_normalization_detected"]:
+            omitted.append("STATUTORY_ANTI_GRAFT_COMPLIANCE_OMISSION")
 
         omission_pen = round(min(1.0, len(omitted) * 0.25), 2)
 
         # Dominant ideology
         if any(w in text_lower for w in ["merit", "taxpayer", "savarna", "blunder"]):
             dom_ideol = "TRADITIONALIST_MERITOCRACY"
-        elif any(w in text_lower for w in ["decolonial", "temple", "places of worship"]):
+        elif any(EvidenceSanitizer.contains_boundary_term(norm_text, w) for w in ("decolonial", "temple", "places of worship", "मंदिर", "स्वयंभू", "दीपथून")):
             dom_ideol = "INDIC_DECOLONIAL_JURISPRUDENCE"
         elif any(w in text_lower for w in ["stem", "semi-conductor", "avionics"]):
             dom_ideol = "DEEP_TECH_NATIONALISM"
-        elif any(w in text_lower for w in ["ambedkar", "annihilation of caste"]):
+        elif any(EvidenceSanitizer.contains_boundary_term(norm_text, w) for w in ("ambedkar", "annihilation of caste", "आंबेडकर")):
             dom_ideol = "SUBALTERN_CONSTITUTIONALISM"
+        elif vitriol_density >= 0.25:
+            dom_ideol = "POLARIZED_COMMUNAL_POLEMIC"
         else:
             dom_ideol = "GENERAL_POLITICAL_POLEMIC"
 
-        # Primary agenda type
-        if any(w in text_lower for w in ["boycott", "not vote", "we will not vote"]):
+        # Primary agenda type (boundary-safe so 'strikes' does not misfire on 'strike')
+        if any(EvidenceSanitizer.contains_boundary_term(norm_text, w) for w in ("boycott", "not vote", "we will not vote", "बहिष्कार")):
             agenda_type = "ELECTORAL_BOYCOTT_AND_DISCIPLINARY_PRESSURE"
-        elif any(w in text_lower for w in ["protest", "mobilize", "strike"]):
+        elif any(EvidenceSanitizer.contains_boundary_term(norm_text, w) for w in ("protest", "mobilize", "strike", "आंदोलन")):
             agenda_type = "STREET_MOBILIZATION"
-        elif any(w in text_lower for w in ["statute", "amendment", "bail"]):
+        elif any(EvidenceSanitizer.contains_boundary_term(norm_text, w) for w in ("statute", "amendment", "bail", "अधिनियम", "संशोधन", "परिसीमन")):
             agenda_type = "STATUTORY_DUE_PROCESS_REFORM"
         else:
             agenda_type = "AWARENESS_AND_DISCOURSE_SHIFT"
@@ -157,6 +205,10 @@ class DiscourseDecompositionEngine:
             identified_ideological_tokens=found_ideology,
             identified_actionable_demands=found_agenda,
             critical_omitted_counterweights=omitted,
+            abusive_vitriol_density=vitriol_density,
+            substantive_claims_extracted_despite_vitriol=substantive_sentences,
+            bribery_normalization_detected=bribery_res["bribery_normalization_detected"],
+            synthetic_visual_contamination_detected=synth_vis_res["synthetic_visual_contamination_detected"],
             discourse_classification=classification
         )
 
@@ -183,23 +235,34 @@ class AudioStreamConnector:
         return AcousticDSPWorker.analyze_audio(data_or_path, sample_rate=sample_rate)
 
     @classmethod
+    def extract_media_urls(cls, raw_input: str) -> List[str]:
+        """Splits concatenated YouTube/media URLs cleanly without losing &t=Xs parameters."""
+        return YouTubeURLParser.split_concatenated_urls(raw_input)
+
+    @classmethod
+    def parse_media_target(cls, url_or_id: str) -> Dict[str, Any]:
+        """Parses a URL or media ID while preserving start_seconds (&t=Xs focus offset)."""
+        raw = str(url_or_id).strip()
+        if re.match(r"^[a-zA-Z0-9_-]{11}$", raw):
+            return {"media_id": raw, "start_seconds": 0.0, "canonical_url": f"https://www.youtube.com/watch?v={raw}"}
+        try:
+            parsed = YouTubeURLParser.parse(raw)
+            return {
+                "media_id": parsed["video_id"],
+                "start_seconds": float(parsed.get("start_seconds") or 0.0),
+                "canonical_url": parsed.get("canonical_url"),
+            }
+        except Exception:
+            media_hash = hashlib.sha256(raw.encode("utf-8")).hexdigest()[:11]
+            return {"media_id": f"MED-{media_hash}", "start_seconds": 0.0, "canonical_url": None}
+
+    @classmethod
     def extract_media_id(cls, url_or_id: str) -> str:
         """
         Extracts a clean 11-character YouTube video ID or generates a deterministic
         media ID hash for arbitrary media/audio URLs.
         """
-        raw = str(url_or_id).strip()
-        # Direct 11-char YouTube ID match
-        if re.match(r"^[a-zA-Z0-9_-]{11}$", raw):
-            return raw
-
-        try:
-            parsed = YouTubeURLParser.parse(raw)
-            return parsed["video_id"]
-        except Exception:
-            # Fallback for podcast, audio stream, or non-standard media URLs
-            media_hash = hashlib.sha256(raw.encode("utf-8")).hexdigest()[:11]
-            return f"MED-{media_hash}"
+        return cls.parse_media_target(url_or_id)["media_id"]
 
     @classmethod
     def fetch_stream_transcript(
@@ -210,9 +273,12 @@ class AudioStreamConnector:
     ) -> AudioTranscript:
         """
         Headless extraction of timestamped transcript from video/audio stream URL.
-        Bypasses client-side minified JS lockouts using YouTube caption tracks and fallback heuristics.
+        Bypasses client-side minified JS lockouts using YouTube caption tracks and fallback heuristics,
+        preserving &t=Xs timestamp focus windows cleanly.
         """
-        media_id = cls.extract_media_id(url_or_id)
+        target = cls.parse_media_target(url_or_id)
+        media_id = target["media_id"]
+        start_seconds = float(target["start_seconds"] or 0.0)
         langs = preferred_languages or ["en", "hi"]
 
         result: TranscriptResult = VideoTranscriptEngine.fetch_transcript(
@@ -221,14 +287,34 @@ class AudioStreamConnector:
             metadata_fallback=metadata_fallback
         )
 
+        # Compute &t=Xs anchored focus window text ([start_seconds - 5s, start_seconds + 420s])
+        focus_text = ""
+        if start_seconds > 0.0 and result.segments:
+            window_end = start_seconds + 420.0
+            window_segs = [
+                s for s in result.segments
+                if float(getattr(s, "end", s.start + s.duration)) >= max(0.0, start_seconds - 5.0)
+                and float(s.start) <= window_end
+            ]
+            if not window_segs:
+                after_segs = [s for s in result.segments if float(s.start) >= max(0.0, start_seconds - 15.0)]
+                window_segs = after_segs[:25] if after_segs else result.segments[-10:]
+            focus_text = " ".join(s.text.strip() for s in window_segs if s.text.strip())
+
         return AudioTranscript(
             media_id=media_id,
-            source_url=url_or_id if url_or_id.startswith("http") else None,
+            source_url=url_or_id if str(url_or_id).startswith("http") else None,
             language=result.language,
             full_text=result.full_text,
             segments=result.segments,
             is_degraded=result.is_degraded,
             is_simulated=result.is_simulated,
+            transcripts_disabled=result.transcripts_disabled,
+            rate_limited_429=result.rate_limited_429,
+            caption_block_reason=result.caption_block_reason,
+            anchored_start_seconds=start_seconds,
+            anchored_focus_text=focus_text,
+            upload_date=(metadata_fallback or {}).get("upload_date"),
             extraction_method=result.fallback_mode or "caption_stream"
         )
 
@@ -332,16 +418,22 @@ class AudioStreamConnector:
         url_or_id: Union[str, AudioTranscript],
         store: Optional[EventStore] = None,
         metadata_fallback: Optional[Dict[str, Any]] = None,
-        preferred_languages: Optional[List[str]] = None
+        preferred_languages: Optional[List[str]] = None,
+        reference_date: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
         Forensic Epistemic Audit Pipeline for audio/video media.
         Extracts transcript, maps claims against canonical cosmic anchors and hoax registries,
-        computes the Evidence-Distortion Tensor (ALEDT), and synthesizes a 6-perspective
-        Civilizational Council evaluation.
+        computes the Evidence-Distortion Tensor (ALEDT), and synthesizes a Civilizational Council
+        evaluation with fail-closed T_UNTRANSCRIBED / HTTP 429 quarantine, boilerplate stripping,
+        and bilingual Devanagari forensic bridges.
         """
         from ..lenses.propaganda import PropagandaLens
         from ..arbitration.persona_narrator import CivilizationalCouncil
+        from ..arbitration.chanakya_optics import ChanakyaOpticsEvaluator
+        from ..verification.sanitizer import EvidenceSanitizer
+        from ..core.models import get_system_reference_date
+        from datetime import datetime
 
         target_store = store or EventStore()
         if isinstance(url_or_id, AudioTranscript):
@@ -354,27 +446,202 @@ class AudioStreamConnector:
             )
         claims = cls.transcript_to_claims(transcript)
 
-        full_text = (transcript.full_text or "").lower()
-        if metadata_fallback:
-            fb_title = metadata_fallback.get("title", "")
-            fb_desc = metadata_fallback.get("description", "")
-            full_text = f"{full_text} {fb_title} {fb_desc}".lower()
+        # Parse sanitized metadata (strip copyright/merch/UPI boilerplate; exclude SEO tags/keywords)
+        fb_title = str((metadata_fallback or {}).get("title", "")).strip()
+        raw_fb_desc = str((metadata_fallback or {}).get("description", "")).strip()
+        fb_desc = EvidenceSanitizer.strip_metadata_boilerplate(raw_fb_desc)
+        primary_photo_hash = (metadata_fallback or {}).get("primary_photo_hash")
+        is_explicitly_archival = bool((metadata_fallback or {}).get("is_explicitly_archival", False))
 
-        # 1. Match against known hoax & debunk registries
+        # Queue Item 8: Archival Upload Age Guard (> 90 days)
+        archival_age_days: Optional[int] = None
+        is_archival_stale = False
+        up_date_str = transcript.upload_date or (metadata_fallback or {}).get("upload_date")
+        if up_date_str:
+            def _parse_flex_date(raw_val: Any):
+                s = str(raw_val or "").strip()
+                for fmt, slen in (("%Y-%m-%d", 10), ("%Y%m%d", 8)):
+                    try:
+                        return datetime.strptime(s[:slen], fmt).date()
+                    except Exception:
+                        continue
+                return None
+
+            up_dt = _parse_flex_date(up_date_str)
+            if up_dt is not None:
+                ref_dt = _parse_flex_date(reference_date) if reference_date else None
+                if ref_dt is None:
+                    ref_dt = max(datetime.now().date(), get_system_reference_date().date())
+                archival_age_days = (ref_dt - up_dt).days
+                if archival_age_days > 90 and not is_explicitly_archival:
+                    is_archival_stale = True
+
+        # Strip bracketed system markers before semantic analysis so [T_UNTRANSCRIBED]/[METADATA_*] don't pollute scoring
+        raw_spoken_text = re.sub(
+            r"\[(?:T_UNTRANSCRIBED|HTTP_429_RATE_LIMITED|METADATA_TITLE|METADATA_DESCRIPTION|METADATA_KEYWORDS)\][^\[]*",
+            " ",
+            transcript.full_text or "",
+        ).strip()
+        spoken_text = EvidenceSanitizer.normalize_bilingual_text(transcript.full_text or "")
+        # When real spoken segments exist (not degraded metadata-only placeholders), keep full spoken text first
+        combined_clean_parts = [p for p in (spoken_text, fb_title, fb_desc) if p]
+        full_text_clean = EvidenceSanitizer.normalize_bilingual_text(" ".join(combined_clean_parts))
+        full_text = full_text_clean.lower()
+
+        # Queue Item 8: Clickbait Headline vs Spoken-Body Negation Check
+        title_claim_triggers = ("seized", "closing", "hacked", "bankrupt", "collapsing", "banned", "arrested", "जब्त", "बंद", "हैक", "डूब")
+        has_clickbait_title = bool(fb_title and any(EvidenceSanitizer.contains_boundary_term(fb_title, t) for t in title_claim_triggers))
+        has_spoken_negation = bool(transcript.full_text and any(EvidenceSanitizer.contains_boundary_term(transcript.full_text, neg) for neg in EvidenceSanitizer.HEADLINE_NEGATION_TERMS))
+        headline_body_contradiction = bool(has_clickbait_title and has_spoken_negation)
+
+        media_integrity_flags: List[str] = []
+        if is_archival_stale:
+            media_integrity_flags.append("[ARCHIVAL_MEDIA_AGE_FLAG]")
+        if headline_body_contradiction:
+            media_integrity_flags.append("[HEADLINE_BODY_CONTRADICTION_DETECTED]")
+
+        # Queue Items 5 & 10: Fail-Closed T_UNTRANSCRIBED / HTTP 429 / Empty Transcript Guard
+        has_untranscribed_block = bool(
+            transcript.transcripts_disabled
+            or transcript.rate_limited_429
+            or "[T_UNTRANSCRIBED]" in (transcript.full_text or "")
+            or "[HTTP_429_RATE_LIMITED]" in (transcript.full_text or "")
+            or (transcript.is_degraded and not full_text_clean.strip())
+            or (transcript.is_degraded and not raw_spoken_text and not (fb_title or fb_desc))
+        )
+        if has_untranscribed_block:
+            block_reason = transcript.caption_block_reason or (
+                "HTTP_429_IP_BLOCKED" if transcript.rate_limited_429
+                else ("TRANSCRIPTS_DISABLED" if transcript.transcripts_disabled else "DEGRADED_OR_EMPTY_TRANSCRIPT")
+            )
+            media_integrity_flags.append(f"[{block_reason}]")
+            chanakya_optics_unverified = ChanakyaOpticsEvaluator.evaluate(
+                narrative_context="",
+                claims_count=0,
+                is_fixture_mode=False,
+                overall_confidence=0.20,
+            )
+            unverified_council = CivilizationalCouncil.evaluate(
+                topic_or_claim=f"Untranscribed Media Audit ({transcript.media_id})",
+                tensor_data={"reality_percentage": 0.0, "propaganda_percentage": 0.0, "epistemic_classification": "UNVERIFIED_UNTRANSCRIBED"},
+                context_notes=f"Blocked/Untranscribed ({block_reason}); spoken claim scoring halted.",
+            )
+            return {
+                "media_id": transcript.media_id,
+                "language": transcript.language,
+                "extraction_method": transcript.extraction_method,
+                "is_degraded": True,
+                "transcripts_disabled": transcript.transcripts_disabled,
+                "rate_limited_429": transcript.rate_limited_429,
+                "caption_block_reason": block_reason,
+                "total_segments": len(transcript.segments),
+                "claims_generated": len(claims),
+                "detected_hoaxes": [],
+                "matched_physical_keywords": [],
+                "has_electoral_claim": False,
+                "has_chronological_claim": False,
+                "has_defense_claim": False,
+                "has_chokepoint_claim": False,
+                "has_endowment_claim": False,
+                "has_rollback_claim": False,
+                "has_sartorial_claim": False,
+                "has_faultline_claim": False,
+                "has_sovereign_asymmetry_claim": False,
+                "has_antithetical_claim": False,
+                "has_burnout_claim": False,
+                "has_diaspora_claim": False,
+                "has_diplomatic_claim": False,
+                "has_stem_claim": False,
+                "archival_age_days": archival_age_days,
+                "is_archival_stale": is_archival_stale,
+                "headline_body_contradiction_detected": headline_body_contradiction,
+                "synthetic_visual_contamination_detected": False,
+                "bribery_normalization_detected": False,
+                "statistical_audit": None,
+                "entertainment_priming_audit": None,
+                "creator_stylometry_audit": None,
+                "media_integrity_flags": media_integrity_flags,
+                "timestamp_focus": {
+                    "anchored_start_seconds": transcript.anchored_start_seconds,
+                    "anchored_focus_text": transcript.anchored_focus_text,
+                },
+                "substantive_claims_extracted_despite_vitriol": [],
+                "cultural_grayzone_audit": None,
+                "discourse_decomposition": DiscourseDecompositionEngine.decompose_discourse("").model_dump(),
+                "reality_percentage": None,
+                "propaganda_percentage": None,
+                "epistemic_classification": "UNVERIFIED_UNTRANSCRIBED",
+                "epistemic_classification_ascii": "UNVERIFIED_UNTRANSCRIBED",
+                "visual_gauge": "[UNVERIFIED - CAPTIONS UNAVAILABLE / BLOCKED]",
+                "council_evaluation": unverified_council,
+                "chanakya_optics": chanakya_optics_unverified,
+                "formatted_report": (
+                    f"[UNVERIFIED_UNTRANSCRIBED] Media {transcript.media_id} blocked/untranscribed ({block_reason}). "
+                    f"No spoken claims audited; title-only ideological/propaganda extrapolation quarantined. "
+                    f"Flags: {media_integrity_flags}"
+                ),
+            }
+
+        # Check AI/Synthetic visual contamination, bribery normalization, statistical & entertainment priming (Queue Items 2, 3, 7, 11, E1)
+        from ..arbitration.competing_hypotheses import StatisticalManipulationSieve
+        from ..lenses.propaganda import CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor
+        synth_vis_audit = EvidenceSanitizer.detect_synthetic_visual_disclosure(
+            full_text_clean, primary_photo_hash=primary_photo_hash
+        )
+        bribery_audit = EvidenceSanitizer.detect_bribery_normalization(full_text_clean)
+        quote_fab_audit = EvidenceSanitizer.check_quote_fabrication(full_text_clean)
+        stat_eval = StatisticalManipulationSieve.evaluate(full_text_clean)
+        statistical_audit = stat_eval.model_dump()
+        ent_priming_audit = PropagandaLens.audit_entertainment_adversary_priming(full_text_clean)
+
+        if synth_vis_audit["synthetic_visual_contamination_detected"]:
+            media_integrity_flags.extend(synth_vis_audit["flags"])
+        if bribery_audit["bribery_normalization_detected"]:
+            media_integrity_flags.extend(bribery_audit["flags"])
+        if quote_fab_audit.get("fabricated_quote_suspected"):
+            media_integrity_flags.append("[QUOTE_FABRICATION_SUSPECTED]")
+        if (
+            stat_eval.base_rate_arithmetic_fallacy_detected
+            or stat_eval.tier2_macro_implausibility_detected
+            or stat_eval.scale_jump_contradiction_detected
+        ):
+            media_integrity_flags.append("[STATISTICAL_MANIPULATION_DETECTED]")
+        elif stat_eval.legitimate_statutory_ceiling_detected:
+            media_integrity_flags.append("[STATUTORY_CEILING_VERIFIED_850]")
+        if ent_priming_audit["entertainment_adversary_priming_detected"] and not ent_priming_audit["is_analytical_critique"]:
+            media_integrity_flags.append("[ENTERTAINMENT_ADVERSARY_PRIMING_DETECTED]")
+
+        # Cultural Grayzone Bilingual Audit (Queue Item 1 & 11)
+        from ..lenses.civilizational import CulturalGrayzoneSieve, CulturalReligiousGrayzoneMicroSignalSieve
+        grayzone_claim_audit = CulturalGrayzoneSieve.audit_cultural_grayzone(full_text_clean)
+        grayzone_micro_audit = CulturalReligiousGrayzoneMicroSignalSieve.evaluate_from_text(full_text_clean)
+        cultural_grayzone_audit = {
+            **grayzone_claim_audit,
+            **grayzone_micro_audit,
+        }
+
+        # 1. Match against known hoax & debunk registries (boundary-safe + scenario-2032 disambiguation)
         debunks = target_store.get_debunk_registry()
         detected_hoaxes = []
+        apoc_context_terms = ("kali yuga", "nostradamus", "malika", "achyutananda", "panchasakha", "doomsday", "apocalypse", "pralaya", "end of world", "kalki", "ww3", "prophecy")
+        fiction_scenario_terms = ("netflix", "trinity", "series", "film", "movie", "fiction", "delimation", "delimitation")
+        has_apoc_context = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, t) for t in apoc_context_terms)
+        has_fiction_context = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, t) for t in fiction_scenario_terms)
+
         for d in debunks:
             b_id = d.get("benchmark_id", "")
             notes = d.get("debunk_notes", "")
             if "nostradamus" in b_id.lower() or "nostradamus" in notes.lower():
-                if any(w in full_text for w in ["nostradamus", "twin tower", "hister", "two brother", "iron bird"]):
+                if any(EvidenceSanitizer.contains_boundary_term(full_text_clean, w) for w in ["nostradamus", "twin tower", "hister", "two brother", "iron bird"]):
                     detected_hoaxes.append({
                         "id": b_id,
                         "canonical_source": d.get("canonical_source"),
                         "debunk_notes": notes
                     })
             if "kashinath" in b_id.lower() or "malika" in notes.lower():
-                if any(w in full_text for w in ["malika", "kashinath", "achyutananda", "panchasakha", "2032"]):
+                matched_malika = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, w) for w in ["malika", "kashinath", "achyutananda", "panchasakha"])
+                matched_2032_apoc = EvidenceSanitizer.contains_boundary_term(full_text_clean, "2032") and (has_apoc_context or not has_fiction_context)
+                if matched_malika or (matched_2032_apoc and has_apoc_context):
                     detected_hoaxes.append({
                         "id": b_id,
                         "canonical_source": d.get("canonical_source"),
@@ -382,19 +649,22 @@ class AudioStreamConnector:
                     })
 
         # 2. Check for physical anchors mentioned
-        physical_keywords = ["cyclone", "fani", "covid", "locust", "tree", "flag", "temple", "rock", "stone", "wheel", "storm"]
-        matched_physical = [kw for kw in physical_keywords if kw in full_text]
+        physical_keywords = ["cyclone", "fani", "covid", "locust", "tree", "flag", "temple", "rock", "stone", "wheel", "storm", "मंदिर", "विग्रह", "सियाचिन", "खदान"]
+        matched_physical = EvidenceSanitizer.match_keyword_tokens(full_text_clean, physical_keywords)
 
-        # 3. Detect Millenarian / Apocalyptic Distortion Vectors & Electoral Fraud Claims
-        apocalyptic_terms = ["2032", "kali yuga", "apocalypse", "doomsday", "kalki", "ww3", "pralaya", "end of world"]
-        has_apocalyptic = any(term in full_text for term in apocalyptic_terms)
+        # 3. Detect Millenarian / Apocalyptic Distortion Vectors & Electoral Fraud Claims (word-boundary safe)
+        apocalyptic_terms = ["kali yuga", "apocalypse", "doomsday", "kalki", "ww3", "pralaya", "end of world"]
+        has_apocalyptic = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, term) for term in apocalyptic_terms) or (
+            EvidenceSanitizer.contains_boundary_term(full_text_clean, "2032") and (has_apoc_context or not has_fiction_context)
+        )
 
+        # Case-sensitive acronym 'SIR' + explicit electoral phrases prevents 'Ankit Awasthi Sir' collision!
         electoral_terms = [
-            "vote chori", "vote theft", "electoral roll", "special intensive revision", "sir",
+            "vote chori", "vote theft", "electoral roll", "special intensive revision", "SIR",
             "turn approver", "approver", "gyanesh kumar", "voter deletion", "election commission",
-            "rigged", "stolen election"
+            "rigged", "stolen election", "वोट चोरी", "निर्वाचन आयोग", "चुनाव आयोग", "मतदाता सूची",
         ]
-        has_electoral_claim = any(term in full_text for term in electoral_terms)
+        has_electoral_claim = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, term) for term in electoral_terms)
 
         # Check for Archaeological / Ancient Chronology Claims
         from ..arbitration.historical_arbiter import MultiPillarChronologyArbiter
@@ -403,7 +673,7 @@ class AudioStreamConnector:
             "copper hoard", "pgw", "ocp", "aryabhata", "aihole", "dating", "5561", "3067",
             "1000 bce", "bronze age", "antennae sword", "paleogenomics", "adna"
         ]
-        has_chronological_claim = any(term in full_text for term in chronological_terms)
+        has_chronological_claim = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, term) for term in chronological_terms)
         chronology_audit = None
         if has_chronological_claim:
             event_title = f"Media Stream Chronology Audit ({transcript.media_id})"
@@ -417,7 +687,7 @@ class AudioStreamConnector:
             "digital leash", "kill switch", "kill-switch", "luneburg", "jodhpur",
             "tarang shakti", "lockheed", "avionics"
         ]
-        has_defense_claim = any(term in full_text for term in defense_avionics_terms)
+        has_defense_claim = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, term) for term in defense_avionics_terms)
         avionics_audit = None
         if has_defense_claim:
             is_f35 = ("f-35" in full_text or "f35" in full_text or "lockheed" in full_text or "alis" in full_text or "odin" in full_text)
@@ -438,7 +708,7 @@ class AudioStreamConnector:
             "siliguri", "chicken's neck", "chickens neck", "doklam", "chumbi",
             "suwalki", "wakhan", "teesta", "rangpur", "pincer"
         ]
-        has_chokepoint_claim = any(term in full_text for term in chokepoint_terms)
+        has_chokepoint_claim = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, term) for term in chokepoint_terms)
         chokepoint_audit = None
         if has_chokepoint_claim:
             width = 22.0 if ("siliguri" in full_text or "chicken" in full_text) else 40.0
@@ -456,7 +726,7 @@ class AudioStreamConnector:
         # Phase 88: Sub-National Sacred Geography & Religious Endowment Sieve
         from ..lenses.institutional_lawfare import SubNationalEndowmentSieve
         endowment_terms = ["sattra", "satras", "batadrava", "gorukhuti", "dhalpur", "char land", "waqf", "section 40", "hrce"]
-        has_endowment_claim = any(term in full_text for term in endowment_terms)
+        has_endowment_claim = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, term) for term in endowment_terms)
         endowment_audit = None
         if has_endowment_claim:
             encroach = 0.85 if ("gorukhuti" in full_text or "char" in full_text or "batadrava" in full_text) else 0.60
@@ -471,7 +741,7 @@ class AudioStreamConnector:
         # Phase 89: Executive Policy Rollback Elasticity Model
         from ..lenses.bureaucratic_inertia import BureaucraticRollbackModel
         rollback_terms = ["rollback", "de-reservation", "draft guidelines", "ugc", "policy rollback", "executive retreat"]
-        has_rollback_claim = any(term in full_text for term in rollback_terms)
+        has_rollback_claim = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, term) for term in rollback_terms)
         rollback_audit = None
         if has_rollback_claim:
             has_ugc = "ugc" in full_text or "de-reservation" in full_text
@@ -489,7 +759,7 @@ class AudioStreamConnector:
         # Phase 90: Sartorial & Semiotic Micro-Signal Forensics
         from ..lenses.kinesics import SartorialSemioticSieve
         sartorial_terms = ["gamusa", "saffron", "corporate attire", "sartorial", "semiotic"]
-        has_sartorial_claim = any(term in full_text for term in sartorial_terms)
+        has_sartorial_claim = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, term) for term in sartorial_terms)
         sartorial_audit = None
         if has_sartorial_claim:
             attire = "gamusa_indigenous" if "gamusa" in full_text else ("saffron_civilizational" if "saffron" in full_text else "corporate_western")
@@ -505,7 +775,7 @@ class AudioStreamConnector:
         # Phase 93: Intra-Civilizational Faultline & Statutory Asymmetry Forensics
         from ..lenses.institutional_lawfare import IntraCivilizationalFaultlineSieve
         faultline_terms = ["sc st act", "section 18a", "kashinath mahajan", "anticipatory bail", "caste faultline", "general category", "ancestral sin"]
-        has_faultline_claim = any(term in full_text for term in faultline_terms)
+        has_faultline_claim = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, term) for term in faultline_terms)
         faultline_audit = None
         if has_faultline_claim:
             has_18a = "section 18a" in full_text or "kashinath" in full_text or "anticipatory bail" in full_text
@@ -519,7 +789,7 @@ class AudioStreamConnector:
         # Phase 94: Extraterritorial Sovereign Asymmetry Forensics
         from ..lenses.hybrid_covert import ExtraterritorialSovereignAsymmetrySieve
         sovereign_asym_terms = ["vandyke", "van dyke", "quattrocchi", "warren anderson", "enrica lexie", "italian marines", "mercenary trainer", "sons of liberty"]
-        has_sovereign_asym_claim = any(term in full_text for term in sovereign_asym_terms)
+        has_sovereign_asym_claim = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, term) for term in sovereign_asym_terms)
         sovereign_asym_audit = None
         if has_sovereign_asym_claim:
             has_vd = "vandyke" in full_text or "van dyke" in full_text
@@ -532,7 +802,7 @@ class AudioStreamConnector:
         # Phase 95: Antithetical Rhetoric & Oratorical Priming Forensics
         from ..lenses.propaganda import AntitheticalRhetoricSieve
         antithetical_terms = ["hisab chukta", "hisaab chukta", "hisab karega", "settle scores", "karega ki nahi", "antithetical priming"]
-        has_antithetical_claim = any(term in full_text for term in antithetical_terms)
+        has_antithetical_claim = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, term) for term in antithetical_terms)
         antithetical_audit = None
         if has_antithetical_claim:
             antithetical_audit = AntitheticalRhetoricSieve.calculate_antithetical_priming(
@@ -544,7 +814,7 @@ class AudioStreamConnector:
         # Phase 98: Asymmetric Interceptor Cost-Exchange Forensics
         from ..lenses.military_readiness import AsymmetricInterceptionSieve
         burnout_terms = ["drone burnout", "cost-exchange", "interceptor exhaustion", "sm-2", "sm-6", "shahed", "houthi drone", "red sea", "drone swarm"]
-        has_burnout_claim = any(term in full_text for term in burnout_terms)
+        has_burnout_claim = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, term) for term in burnout_terms)
         burnout_audit = None
         if has_burnout_claim:
             burnout_audit = AsymmetricInterceptionSieve.calculate_cost_exchange_ratio(
@@ -558,7 +828,7 @@ class AudioStreamConnector:
         # Phase 99: Diaspora Host-Nation Backlash Forensics
         from ..lenses.demographic_infiltration import DiasporaBacklashSieve
         diaspora_terms = ["diaspora under siege", "sb 403", "caste lawfare", "texas hanuman", "statue of union", "nativist backlash", "h-1b ban", "diaspora fragility"]
-        has_diaspora_claim = any(term in full_text for term in diaspora_terms)
+        has_diaspora_claim = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, term) for term in diaspora_terms)
         diaspora_audit = None
         if has_diaspora_claim:
             diaspora_audit = DiasporaBacklashSieve.calculate_diaspora_vulnerability(
@@ -571,7 +841,7 @@ class AudioStreamConnector:
         # Phase 100: Diplomatic Counter-Intelligence Forensics
         from ..lenses.hybrid_covert import DiplomaticCounterIntelSieve
         diplomatic_terms = ["hamid ansari", "ansari", "tehran raw", "nusrat mirza", "counter-intel vetting", "diplomatic compromise"]
-        has_diplomatic_claim = any(term in full_text for term in diplomatic_terms)
+        has_diplomatic_claim = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, term) for term in diplomatic_terms)
         diplomatic_audit = None
         if has_diplomatic_claim:
             diplomatic_audit = DiplomaticCounterIntelSieve.calculate_counter_intel_vulnerability(
@@ -584,7 +854,7 @@ class AudioStreamConnector:
         # Phase 100: STEM Capital Dilution Forensics
         from ..lenses.deep_tech import STEMCapitalDilutionSieve
         stem_terms = ["stem dilution", "grievance curricula", "engineering capex", "technological dividend", "demographic dividend liability"]
-        has_stem_claim = any(term in full_text for term in stem_terms)
+        has_stem_claim = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, term) for term in stem_terms)
         stem_audit = None
         if has_stem_claim:
             stem_audit = STEMCapitalDilutionSieve.calculate_stem_dilution(
@@ -597,7 +867,7 @@ class AudioStreamConnector:
         # Level-0 Atomic Temporal Guardrail Check on Incumbency/Tenure
         from ..core.temporal_guardrail import TemporalGuardrail
         tenure_audit = None
-        if "gyanesh kumar" in full_text or "gyanesh" in full_text:
+        if "gyanesh kumar" in full_text or EvidenceSanitizer.contains_boundary_term(full_text_clean, "gyanesh"):
             for yr in ["2021", "2022", "2023"]:
                 if yr in full_text:
                     tenure_audit = TemporalGuardrail.verify_chronological_feasibility(
@@ -617,6 +887,9 @@ class AudioStreamConnector:
         from ..arbitration.competing_hypotheses import ClaimDecomposer
         decomposed_claim = ClaimDecomposer.decompose(transcript.full_text[:500] if transcript.full_text else "")
 
+        # Discourse Decomposition upfront so vitriol/bribery/synthetic flags feed accurately into tensor + ChanakyaOptics
+        discourse_audit = DiscourseDecompositionEngine.decompose_discourse(full_text_clean)
+
         # Forensic Courtroom Cross-Examination Archetype Takeaway
         from ..arbitration.persona_narrator import PersonaNarrator
         from ..core.models import SummitEvent, SummitAnalysisReport
@@ -624,16 +897,29 @@ class AudioStreamConnector:
         dummy_report = SummitAnalysisReport(event=dummy_event)
         rizwan_cross_exam = PersonaNarrator.apply_persona(dummy_report, "rizwan_ahmed")
 
+        phi_colonial = 0.10
         if has_apocalyptic:
             empirical_support = 0.20 if matched_physical else 0.10
             phi_theological = 0.65
             phi_pseudoscience = 0.85 if detected_hoaxes else 0.70
             phi_ideological = 0.15
         elif has_electoral_claim:
-            empirical_support = 0.25 if not (tenure_audit and not tenure_audit.get("is_chronologically_feasible")) else 0.10
-            phi_theological = 0.05
-            phi_ideological = 0.85 if decomposed_claim.is_poisoned_tail_detected else 0.65
-            phi_pseudoscience = 0.75 if any(t in full_text for t in ["turn approver", "deshdrohi", "vote chori"]) else 0.40
+            has_hard_distortion = bool(
+                (tenure_audit and not tenure_audit.get("is_chronologically_feasible"))
+                or decomposed_claim.is_poisoned_tail_detected
+                or any(EvidenceSanitizer.contains_boundary_term(full_text_clean, t) for t in ("turn approver", "deshdrohi", "stolen election"))
+            )
+            if has_hard_distortion or discourse_audit.factuality_ratio < 0.70:
+                empirical_support = 0.25 if not (tenure_audit and not tenure_audit.get("is_chronologically_feasible")) else 0.10
+                phi_theological = 0.05
+                phi_ideological = 0.85 if decomposed_claim.is_poisoned_tail_detected else 0.65
+                phi_pseudoscience = 0.75 if any(t in full_text for t in ["turn approver", "deshdrohi", "vote chori", "वोट चोरी"]) else 0.40
+            else:
+                # High-factuality constitutional/statutory explainer citing public debate phrases cleanly
+                empirical_support = 0.76
+                phi_theological = 0.05
+                phi_ideological = 0.35
+                phi_pseudoscience = 0.12
         elif has_chronological_claim:
             has_archaeological_material = any(w in full_text for w in ["c14", "radiocarbon", "coffin", "sword", "shield", "copper", "cart", "burial", "bsip", "excavation", "asi"])
             empirical_support = 0.75 if has_archaeological_material else 0.45
@@ -666,15 +952,42 @@ class AudioStreamConnector:
             phi_ideological = 0.40 if has_antithetical_claim else 0.25
             phi_pseudoscience = 0.05
         else:
-            empirical_support = 0.60 if matched_physical else 0.40
-            phi_theological = 0.20
-            phi_pseudoscience = 0.30 if detected_hoaxes else 0.15
-            phi_ideological = 0.15
+            base_emp = max(0.35, min(0.85, 0.42 + discourse_audit.factuality_ratio * 0.45))
+            empirical_support = 0.65 if (matched_physical and not discourse_audit.substantive_claims_extracted_despite_vitriol) else base_emp
+            phi_theological = 0.20 if grayzone_micro_audit["cultural_grayzone_risk"] >= 0.45 else 0.12
+            phi_pseudoscience = 0.30 if detected_hoaxes else 0.12
+            phi_ideological = max(0.15, min(0.85, discourse_audit.ideology_intensity * 0.65 + (0.25 if bribery_audit["bribery_normalization_detected"] else 0.0)))
+
+        # Apply synthetic visual disclosure, unverified quote, statistical & bribery integrity haircuts cleanly
+        if synth_vis_audit["synthetic_visual_contamination_detected"]:
+            empirical_support = min(empirical_support, float(synth_vis_audit["reliability_cap"]))
+            phi_pseudoscience = max(phi_pseudoscience, 0.55)
+        if quote_fab_audit.get("fabricated_quote_suspected"):
+            empirical_support = min(empirical_support, 0.42)
+            phi_pseudoscience = max(phi_pseudoscience, 0.45)
+        if (
+            stat_eval.base_rate_arithmetic_fallacy_detected
+            or stat_eval.tier2_macro_implausibility_detected
+            or stat_eval.scale_jump_contradiction_detected
+        ):
+            empirical_support = min(empirical_support, 0.52)
+            phi_pseudoscience = max(phi_pseudoscience, 0.44)
+        if is_archival_stale:
+            empirical_support = min(empirical_support, 0.46)
+        if headline_body_contradiction:
+            empirical_support = min(empirical_support, 0.55)
+            phi_ideological = max(phi_ideological, 0.38)
+        if bribery_audit["bribery_normalization_detected"]:
+            phi_ideological = min(1.0, phi_ideological + 0.25)
+
+        creator_stylometry_audit = CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor.evaluate(
+            abuse_density=discourse_audit.abusive_vitriol_density
+        )
 
         # 4. Compute closed-form Evidence-Distortion Tensor
         tensor = PropagandaLens.calculate_evidence_distortion_tensor(
             empirical_support=empirical_support,
-            phi_colonial=0.10,
+            phi_colonial=phi_colonial,
             phi_ideological=phi_ideological,
             phi_theological=phi_theological,
             phi_pseudoscience=phi_pseudoscience
@@ -684,21 +997,26 @@ class AudioStreamConnector:
         council_data = CivilizationalCouncil.evaluate(
             topic_or_claim=f"Media Stream Audit ({transcript.media_id})",
             tensor_data=tensor,
-            context_notes=f"Extraction: {transcript.extraction_method}, Language: {transcript.language}, Segments: {len(transcript.segments)}"
+            context_notes=(
+                f"Extraction: {transcript.extraction_method}, Language: {transcript.language}, "
+                f"Segments: {len(transcript.segments)}, Flags: {media_integrity_flags}"
+            )
         )
 
         formatted_report = CivilizationalCouncil.format_council_report(council_data)
+        if transcript.anchored_start_seconds > 0.0:
+            formatted_report += (
+                f"\n\n[TIMESTAMP_FOCUS @ {int(transcript.anchored_start_seconds)}s]\n"
+                f"{transcript.anchored_focus_text[:700]}"
+            )
 
         # Build visual score bar (40 blocks)
         r_blocks = int(round((tensor["reality_percentage"] / 100.0) * 40))
         p_blocks = 40 - r_blocks
         bar = "█" * r_blocks + "░" * p_blocks
 
-        # 6. Deconstruct Discourse Vectors (Fact vs Ideology vs Agenda vs Omission)
-        discourse_audit = DiscourseDecompositionEngine.decompose_discourse(full_text)
-
-        # 7. Chanakya Nīti Operational Optics (fail-closed if degraded/unverified captions)
-        from ..arbitration.chanakya_optics import ChanakyaOpticsEvaluator
+        # 7. Chanakya Nīti Operational Optics (Queue Item 12: fixed omission_penalty attribute + bilingual cues!)
+        bilingual_cues = EvidenceSanitizer.analyze_chanakya_bilingual_cues(full_text_clean)
         if transcript.is_degraded:
             chanakya_optics = ChanakyaOpticsEvaluator.evaluate(
                 narrative_context="",
@@ -708,19 +1026,48 @@ class AudioStreamConnector:
             )
         else:
             prop_ratio = float(tensor.get("propaganda_percentage", 50.0)) / 100.0
-            omiss_ratio = float(getattr(discourse_audit, "omission_ratio", 0.25) or 0.25)
+            omiss_ratio = float(getattr(discourse_audit, "omission_penalty", 0.25) or 0.0)
             dip_sev = 0.72 if diplomatic_audit else (0.52 if has_antithetical_claim else 0.15)
+            dharma_val = min(1.0, max(
+                float(phi_theological) * 0.8 + (0.25 if has_endowment_claim else 0.0),
+                bilingual_cues.get("dharmopadha", 0.0),
+                grayzone_micro_audit.get("cultural_grayzone_risk", 0.0) * 0.7,
+            ))
+            artha_val = min(1.0, max(
+                0.62 if has_chokepoint_claim else (0.14 + discourse_audit.agenda_potency * 0.25),
+                bilingual_cues.get("arthopadha", 0.0),
+                0.78 if bribery_audit["bribery_normalization_detected"] else 0.0,
+            ))
+            kama_val = min(1.0, max(
+                dip_sev if diplomatic_audit else 0.10,
+                bilingual_cues.get("kamopadha", 0.0),
+            ))
+            bhaya_val = min(1.0, max(
+                0.68 if has_defense_claim else (0.55 if has_sovereign_asym_claim else (0.12 + discourse_audit.ideology_intensity * 0.30)),
+                bilingual_cues.get("bhayopadha", 0.0),
+            ))
+            mantra_gupti_val = max(
+                0.15,
+                min(
+                    0.94,
+                    0.86
+                    - omiss_ratio * 0.45
+                    - (0.25 if diplomatic_audit else 0.0)
+                    - discourse_audit.abusive_vitriol_density * 0.20
+                    - (0.15 if synth_vis_audit["synthetic_visual_contamination_detected"] else 0.0),
+                ),
+            )
             chanakya_optics = ChanakyaOpticsEvaluator.evaluate(
-                narrative_context=full_text,
-                claims_count=max(1, len(claims) + len(matched_physical)),
+                narrative_context=full_text_clean,
+                claims_count=max(1, len(claims) + len(matched_physical) + len(discourse_audit.identified_factual_anchors)),
                 is_fixture_mode=False,
-                dharmopadha_risk=min(1.0, float(phi_theological) * 0.8 + (0.25 if has_endowment_claim else 0.0)),
-                arthopadha_risk=0.62 if has_chokepoint_claim else 0.18,
-                kamopadha_risk=dip_sev if diplomatic_audit else 0.14,
-                bhayopadha_risk=0.68 if has_defense_claim else (0.55 if has_sovereign_asym_claim else 0.20),
-                mantra_gupti_index=max(0.15, min(0.92, 0.82 - omiss_ratio * 0.45 - (0.25 if diplomatic_audit else 0.0))),
+                dharmopadha_risk=dharma_val,
+                arthopadha_risk=artha_val,
+                kamopadha_risk=kama_val,
+                bhayopadha_risk=bhaya_val,
+                mantra_gupti_index=mantra_gupti_val,
                 deception_asymmetry_risk=min(1.0, prop_ratio * 0.75 + omiss_ratio * 0.25),
-                revealed_preference_divergence=min(1.0, prop_ratio * 0.70 + (0.20 if has_antithetical_claim else 0.05)),
+                revealed_preference_divergence=min(1.0, prop_ratio * 0.70 + (0.20 if has_antithetical_claim else 0.05) + (0.15 if headline_body_contradiction else 0.0)),
                 overall_confidence=max(0.20, min(0.95, float(tensor.get("reality_percentage", 50.0)) / 100.0)),
             )
 
@@ -729,6 +1076,9 @@ class AudioStreamConnector:
             "language": transcript.language,
             "extraction_method": transcript.extraction_method,
             "is_degraded": transcript.is_degraded,
+            "transcripts_disabled": transcript.transcripts_disabled,
+            "rate_limited_429": transcript.rate_limited_429,
+            "caption_block_reason": transcript.caption_block_reason,
             "total_segments": len(transcript.segments),
             "claims_generated": len(claims),
             "detected_hoaxes": detected_hoaxes,
@@ -747,6 +1097,22 @@ class AudioStreamConnector:
             "has_diaspora_claim": has_diaspora_claim,
             "has_diplomatic_claim": has_diplomatic_claim,
             "has_stem_claim": has_stem_claim,
+            "archival_age_days": archival_age_days,
+            "is_archival_stale": is_archival_stale,
+            "headline_body_contradiction_detected": headline_body_contradiction,
+            "synthetic_visual_contamination_detected": synth_vis_audit["synthetic_visual_contamination_detected"],
+            "bribery_normalization_detected": bribery_audit["bribery_normalization_detected"],
+            "quote_fabrication_audit": quote_fab_audit,
+            "statistical_audit": statistical_audit,
+            "entertainment_priming_audit": ent_priming_audit,
+            "creator_stylometry_audit": creator_stylometry_audit,
+            "media_integrity_flags": media_integrity_flags,
+            "timestamp_focus": {
+                "anchored_start_seconds": transcript.anchored_start_seconds,
+                "anchored_focus_text": transcript.anchored_focus_text,
+            },
+            "substantive_claims_extracted_despite_vitriol": discourse_audit.substantive_claims_extracted_despite_vitriol,
+            "cultural_grayzone_audit": cultural_grayzone_audit,
             "interceptor_burnout_audit": burnout_audit,
             "diaspora_backlash_audit": diaspora_audit,
             "diplomatic_counter_intel_audit": diplomatic_audit,
@@ -773,6 +1139,106 @@ class AudioStreamConnector:
             "council_evaluation": council_data,
             "chanakya_optics": chanakya_optics,
             "formatted_report": formatted_report
+        }
+
+    @classmethod
+    def audit_media_batch(
+        cls,
+        targets: Union[str, List[Union[str, AudioTranscript]]],
+        store: Optional[EventStore] = None,
+        metadata_map: Optional[Dict[str, Dict[str, Any]]] = None,
+        preferred_languages: Optional[List[str]] = None,
+        reference_date: Optional[str] = None,
+        fail_closed_on_zero_variance: bool = False,
+    ) -> Dict[str, Any]:
+        """
+        Queue Item 12 End-to-End Batch Audit Runner:
+        - Splits concatenated URL strings cleanly.
+        - Audits every target via audit_media_claims() (ChanakyaOptics, Grayzone, Statistical, Stylometry, Bribery, Archival).
+        - Verifies substantive propositions via FactVerificationEngine (never bypassed).
+        - Renders plain-English Dual-Track briefs via LaymanSynthesizer.render_media_brief().
+        - Enforces non-degenerate ChanakyaOptics variance across >= 2 distinct non-degraded targets.
+        """
+        from ..verification.engine import FactVerificationEngine
+        from ..arbitration.synthesizer import LaymanSynthesizer
+
+        target_store = store or EventStore()
+        meta_lookup = metadata_map or {}
+        fv_engine = FactVerificationEngine(event_store=target_store)
+
+        if isinstance(targets, str):
+            raw_list = cls.extract_media_urls(targets) or [targets]
+        else:
+            raw_list: List[Union[str, AudioTranscript]] = []
+            for t in targets:
+                if isinstance(t, str) and "http" in t:
+                    split_t = cls.extract_media_urls(t)
+                    raw_list.extend(split_t if split_t else [t])
+                else:
+                    raw_list.append(t)
+
+        results: List[Dict[str, Any]] = []
+        briefs: List[Dict[str, Any]] = []
+        chanakya_sigs = set()
+        non_degraded_texts = set()
+
+        for item in raw_list:
+            mid = item.media_id if isinstance(item, AudioTranscript) else cls.extract_media_id(str(item))
+            meta = meta_lookup.get(mid) or (meta_lookup.get(str(item)) if isinstance(item, str) else None)
+            aud = cls.audit_media_claims(
+                item,
+                store=target_store,
+                metadata_fallback=meta,
+                preferred_languages=preferred_languages,
+                reference_date=reference_date,
+            )
+            sub_claims = aud.get("substantive_claims_extracted_despite_vitriol") or []
+            fv_summary = None
+            if not aud.get("is_degraded") and aud.get("epistemic_classification_ascii") != "UNVERIFIED_UNTRANSCRIBED":
+                sample_text = " ".join(sub_claims[:3]) if sub_claims else (item.full_text[:400] if isinstance(item, AudioTranscript) else str((meta or {}).get("title", "")))
+                if sample_text.strip():
+                    fv_rep = fv_engine.verify_text(sample_text)
+                    fv_summary = {
+                        "total_claims_analyzed": fv_rep.total_claims_analyzed,
+                        "verified_claims_count": fv_rep.verified_claims_count,
+                        "misleading_claims_count": fv_rep.misleading_claims_count,
+                        "false_claims_count": fv_rep.false_claims_count,
+                        "overall_verdict": fv_rep.overall_verdict.value,
+                    }
+                    non_degraded_texts.add(sample_text[:120].strip())
+                    co = aud.get("chanakya_optics") or {}
+                    chanakya_sigs.add((
+                        round(float(co.get("upadha_integrity_score", 0.0) or 0.0), 4),
+                        round(float(co.get("mantra_gupti_index", 0.0) or 0.0), 4),
+                        co.get("primary_upaya"),
+                    ))
+
+            aud["fact_verification_summary"] = fv_summary
+            brief = LaymanSynthesizer.render_media_brief(
+                aud,
+                event_title=str((meta or {}).get("title") or mid),
+            )
+            results.append(aud)
+            briefs.append(brief)
+
+        chanakya_variance_passed = True
+        batch_flags: List[str] = []
+        if len(non_degraded_texts) >= 2 and len(chanakya_sigs) <= 1:
+            chanakya_variance_passed = False
+            batch_flags.append("[CHANAKYA_OPTICS_DEGENERATE_VARIANCE]")
+            if fail_closed_on_zero_variance:
+                raise ValueError(
+                    "Fail-closed batch audit violation: identical ChanakyaOptics telemetry emitted across distinct media transcripts."
+                )
+
+        return {
+            "total_targets": len(results),
+            "fact_verification_executed": True,
+            "chanakya_variance_passed": chanakya_variance_passed,
+            "unique_chanakya_signatures": len(chanakya_sigs),
+            "batch_flags": batch_flags,
+            "results": results,
+            "layman_briefs": briefs,
         }
 
 

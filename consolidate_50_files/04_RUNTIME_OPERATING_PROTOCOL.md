@@ -1,7 +1,7 @@
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 04_RUNTIME_OPERATING_PROTOCOL.md
-CANONICAL_COMMIT: e8a9ae0
+CANONICAL_COMMIT: e027bf2
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -27,7 +27,7 @@ When a raw natural language prompt is received, the AI must deconstruct it deter
 
 ---
 
-## 2. THE 19 DOCTRINAL PERSONA PROJECTIONS (`18` ACTIVE + `neutral`) & BOUNDARY ISOLATION
+## 2. THE 20 DOCTRINAL PERSONA PROJECTIONS (`19` ACTIVE + `neutral`) & BOUNDARY ISOLATION
 
 When a persona flag is supplied (`--persona <name>`), the AI must lock its analysis strictly to that intellectual tradition and append the non-attributable disclaimer:
 `[Analytical modeling of doctrinal tradition — not a statement by or attributable to the named individual]`
@@ -53,7 +53,10 @@ When a persona flag is supplied (`--persona <name>`), the AI must lock its analy
 16. **`meenakshi_jain` — Dr. Meenakshi Jain Tradition:** Epigraphic archaeology, inscriptional provenance & primary historiography (`HistoryLens` 2.0x, `CivilizationalLens` 1.8x, `InstitutionalLawfareLens` 1.6x).
 17. **`ami_ganatra` — Ami Ganatra Tradition:** Canonical Sanskrit epic textual precision & anti-interpolation reconciliation (`CivilizationalLens` 2.0x, `HistoryLens` 1.8x, `PropagandaLens` 1.7x).
 18. **`chanakya_neeti` — Cāṇakya Nīti Operational Strategist:** Behavioral & covert vetting (*Upadhā-Parīkṣā*, *Mantra-Gupti*, *7-Upāya* matrix, *Āsana/Dhairya*, and *Śatru-in-Mitra-Rūpa* screening via `ChanakyaOpticsEvaluator`; `CivilizationalLens` 2.0x, `HybridCovertLens` 1.9x, `PropagandaLens` 1.8x, `KinesicsLens` 1.7x).
-19. **`neutral` — Neutral Epistemic Baseline:** Pure deterministic Tier 1–5 arbitration (`Physical > Cash > Redlines > Kinesics > PR`) without lens weighting distortion.
+19. **`sudhanshu_trivedi` — Dr. Sudhanshu Trivedi Tradition:** Comparative civilizational empiricism, primary manuscript vs scientific continuity, and parliamentary dialectics (`CivilizationalLens` 1.9x, `HistoryLens` 1.8x, `PropagandaLens` 1.7x, `DeepTechLens` 1.6x, `InstitutionalLawfareLens` 1.6x).
+20. **`neutral` — Neutral Epistemic Baseline:** Pure deterministic Tier 1–5 arbitration (`Physical > Cash > Redlines > Kinesics > PR`) without lens weighting distortion.
+
+*Board Roster Partition (`PersonaNarrator.MAIN_BOARD_KEYS` / `SECONDARY_BOARD_KEYS`)*: `12` Executive Main Board seats (`chanakya_neeti`, `kautilya`, `amit_shah`, `modi`, `jaishankar`, `sanyal`, `ankit_shah`, `doval`, `sai_deepak`, `ranganathan`, `sadhguru`, `sudhanshu_trivedi`) and `12` Secondary Council Board seats (`rizwan_ahmed`, `gaurav_arya`, `meenakshi_jain`, `ami_ganatra`, `krishna_gita`, `vedic_rishi`, `ram_rajya`, `srijan_pal_singh`, `pushpendra_kulshrestha`, `neeraj_atri`, `kumar_vishwas`, `br_ambedkar`).
 
 ---
 

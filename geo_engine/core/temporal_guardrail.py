@@ -4,8 +4,9 @@ Enforces strict boundaries between verified empirical archives, live data,
 and prospective/horizon (e.g., 2026) game-theoretic projections.
 """
 
+import re
 from datetime import datetime
-from typing import Tuple
+from typing import List, Optional, Tuple
 from .models import TemporalMode, SummitEvent, get_system_reference_date
 
 
@@ -132,11 +133,67 @@ class TemporalGuardrail:
         return get_system_reference_date()
 
     @classmethod
-    def evaluate_event_mode(cls, summit: SummitEvent) -> Tuple[TemporalMode, str]:
+    def _extract_intra_year_dates(cls, summit: SummitEvent, year: int) -> List[datetime]:
+        """Extracts month/day anchors inside the summit year for intra-year completed vs future partitioning."""
+        parts = [
+            str(getattr(summit, fld, "") or "")
+            for fld in ("focal_date", "date", "summit_name", "title", "communique_text")
+        ]
+        meta = getattr(summit, "metadata", None) or {}
+        if isinstance(meta, dict) and meta.get("raw_prompt"):
+            parts.append(str(meta["raw_prompt"]))
+        blob = " ".join(parts)
+        month_map = {
+            "jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3,
+            "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6, "jul": 7, "july": 7,
+            "aug": 8, "august": 8, "sep": 9, "sept": 9, "september": 9,
+            "oct": 10, "october": 10, "nov": 11, "november": 11, "dec": 12, "december": 12,
+        }
+        parsed: List[datetime] = []
+        # Match ISO YYYY-MM-DD
+        for iso_m in re.finditer(rf"\b({year})-(\d{{2}})-(\d{{2}})\b", blob):
+            try:
+                parsed.append(datetime(int(iso_m.group(1)), int(iso_m.group(2)), int(iso_m.group(3))))
+            except ValueError:
+                pass
+        # Match 'Sept 12-13' or 'Dec 14-15' or '12 Sept'
+        for m1 in re.finditer(
+            r"\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(\d{1,2})(?:\s*[-–to]+\s*(\d{1,2}))?(?:st|nd|rd|th)?\b",
+            blob,
+            re.IGNORECASE,
+        ):
+            mon = month_map.get(m1.group(1).lower().rstrip("."))
+            day = int(m1.group(3) or m1.group(2))
+            if mon and 1 <= day <= 31:
+                try:
+                    parsed.append(datetime(year, mon, day))
+                except ValueError:
+                    pass
+        for m2 in re.finditer(
+            r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b",
+            blob,
+            re.IGNORECASE,
+        ):
+            mon = month_map.get(m2.group(2).lower())
+            day = int(m2.group(1))
+            if mon and 1 <= day <= 31:
+                try:
+                    parsed.append(datetime(year, mon, day))
+                except ValueError:
+                    pass
+        return parsed
+
+    @classmethod
+    def evaluate_event_mode(
+        cls,
+        summit: SummitEvent,
+        reference_date: Optional[datetime] = None,
+    ) -> Tuple[TemporalMode, str]:
         """
-        Determines the epistemic temporal mode of the summit.
+        Determines the epistemic temporal mode of the summit with intra-year calendar resolution.
         """
-        current_year = get_system_reference_date().year
+        ref_dt = reference_date or get_system_reference_date()
+        current_year = ref_dt.year
         if summit.year < current_year:
             mode = TemporalMode.EMPIRICAL_HISTORICAL
             guidance = (
@@ -144,6 +201,26 @@ class TemporalGuardrail:
                 "Analysis must be grounded in ratified communiques and empirical balance-of-payments archives."
             )
         elif summit.year == current_year:
+            intra_dates = cls._extract_intra_year_dates(summit, summit.year)
+            if intra_dates:
+                past_dates = [d for d in intra_dates if d.date() < ref_dt.date()]
+                future_dates = [d for d in intra_dates if d.date() >= ref_dt.date()]
+                if past_dates and not future_dates:
+                    mode = TemporalMode.EMPIRICAL_HISTORICAL
+                    guidance = (
+                        f"Intra-year event date ({max(past_dates).strftime('%Y-%m-%d')}) is prior to reference "
+                        f"clock ({ref_dt.strftime('%Y-%m-%d')}); grounded as completed EMPIRICAL_HISTORICAL record."
+                    )
+                    return mode, guidance
+                if past_dates and future_dates:
+                    mode = TemporalMode.PROSPECTIVE_SCENARIO
+                    guidance = (
+                        f"Intra-year split horizon relative to {ref_dt.strftime('%Y-%m-%d')}: "
+                        f"completed past milestone(s) ({', '.join(d.strftime('%Y-%m-%d') for d in past_dates[:2])}) "
+                        f"must stay separated from prospective future leg(s) ({', '.join(d.strftime('%Y-%m-%d') for d in future_dates[:2])}). "
+                        "Zero hallucinated treaties permitted."
+                    )
+                    return mode, guidance
             mode = TemporalMode.PROSPECTIVE_SCENARIO
             guidance = (
                 f"Summit year {summit.year} is current/horizon. "

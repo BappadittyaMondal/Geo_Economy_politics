@@ -182,6 +182,26 @@ class FactVerificationEngine:
                 identified_biases_or_fallacies=biases,
             )
 
+        # 3c. Check for compounded base-rate math fallacy, scale-jump, or Tier-2 macro implausibility (Queue Items 3, 11, E1)
+        from geo_engine.arbitration.competing_hypotheses import StatisticalManipulationSieve
+        stat_eval = StatisticalManipulationSieve.evaluate(claim.raw_statement)
+        if (
+            stat_eval.base_rate_arithmetic_fallacy_detected
+            or stat_eval.tier2_macro_implausibility_detected
+            or stat_eval.scale_jump_contradiction_detected
+        ):
+            biases.append(stat_eval.manipulation_type)
+            return ClaimVerificationResult(
+                claim=claim,
+                verdict=VerificationVerdict.MISLEADING_OR_MISSING_CONTEXT,
+                confidence_score=0.86,
+                verdict_rationale=stat_eval.rationale,
+                corroboration_score=0.10,
+                source_independence_index=0.82,
+                epistemic_tier_used="TIER_2_FINANCIAL",
+                identified_biases_or_fallacies=biases,
+            )
+
         # 4. Triangulate with ground truth
         supporting, contradictory, independence = self.triangulator.triangulate_claim(claim)
 

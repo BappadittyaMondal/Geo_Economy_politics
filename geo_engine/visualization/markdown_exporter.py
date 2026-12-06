@@ -280,6 +280,24 @@ class MarkdownExporter:
                 lines.append(f"- `{entry}`")
             lines.append("")
 
+        layman = getattr(report, "layman_intuitive_summary", None)
+        if isinstance(layman, dict) and layman:
+            t1 = layman.get("track_1_citizen_brief") or {}
+            lines.extend([
+                "---",
+                "",
+                "## 9. Track 1: Plain-Language Citizen & Investor Brief",
+                "",
+                f"**{layman.get('headline', 'Plain-Language Summary')}**",
+                "",
+                str(t1.get("summary") or (layman.get("core_metaphor") or {}).get("narrative", "")),
+                "",
+            ])
+            for b in t1.get("citizen_investor_bullets") or layman.get("layman_takeaways") or []:
+                lines.append(f"- {b}")
+            if layman.get("verdict"):
+                lines.extend(["", f"> **Bottom Line:** {layman['verdict']}", ""])
+
         return "\n".join(lines)
 
 

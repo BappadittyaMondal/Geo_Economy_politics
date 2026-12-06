@@ -149,6 +149,49 @@ class EvidentiaryTriangulator:
                     source_independence_score=0.90
                 ))
 
+        # 4b. Closed-Loop Promoted Knowledge Retrieval (Queue Item / Memory Wiring)
+        # Reads previously promoted quarantine/distilled claims from EventStore while preventing
+        # low-tier promoted claims from masquerading as Tier-1 primary archives (is_primary_source=False).
+        try:
+            promoted_records = self.store.get_promoted_claims(limit=80)
+            stop_toks = {
+                "india", "china", "russia", "united", "states", "report", "analysis",
+                "about", "which", "their", "these", "would", "could", "should", "against",
+                "policy", "system", "summit", "years", "government", "claim", "claimed",
+            }
+            claim_toks = {
+                t for t in "".join(ch if ch.isalnum() else " " for ch in claim_lower).split()
+                if len(t) >= 4 and t not in stop_toks
+            }
+            if len(claim_toks) >= 2 and promoted_records:
+                debunk_topics = [str(d.get("target_topic", "")).lower() for d in debunks]
+                for prec in promoted_records:
+                    p_txt = str(prec.get("proposition") or prec.get("raw_statement") or "").strip()
+                    p_low = p_txt.lower()
+                    if any(dt and len(dt) > 5 and dt in p_low for dt in debunk_topics):
+                        continue
+                    p_toks = {
+                        t for t in "".join(ch if ch.isalnum() else " " for ch in p_low).split()
+                        if len(t) >= 4 and t not in stop_toks
+                    }
+                    overlap = claim_toks & p_toks
+                    min_ov = 2 if len(claim_toks) <= 5 else 3
+                    if len(overlap) >= min_ov:
+                        supporting.append(EvidenceItem(
+                            evidence_id=f"EVID-LEARNED-{prec.get('record_id', 'PROMOTED')}",
+                            source_title=f"Promoted Learned Record ({prec.get('source_table', 'claim_quarantine')})",
+                            publication_date=str(prec.get("promoted_at") or ""),
+                            source_tier=SourceCredibilityTier.TIER_4_PEER_REVIEWED,
+                            url_or_identifier=str(prec.get("record_id") or "PROMOTED"),
+                            supporting_passage=p_txt[:320],
+                            is_primary_source=False,
+                            source_independence_score=round(min(0.85, float(prec.get("confidence", 0.72) or 0.72)), 2),
+                            context_caveats=["Corroborated via closed-loop AutonomousLearner promotion; subordinate to Tier-1 primary gazettes."],
+                        ))
+                        break
+        except Exception:
+            pass
+
         # 5. Calculate Source Independence Score
         source_independence = self.calculate_source_independence(supporting + contradictory)
 

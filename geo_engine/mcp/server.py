@@ -429,7 +429,7 @@ class GeoEngineMCPServer:
             report = SummitSynthesizer.synthesize_report(
                 summit=target_event,
                 prioritized_lenses=parsed_query.prioritized_lenses,
-                fixture_mode=bool(arguments.get("fixture_mode", True)),
+                fixture_mode=bool(arguments.get("fixture_mode", False)),
                 learn_from_session=bool(arguments.get("learn_from_session", False)),
             )
             persona_view = PersonaNarrator.apply_persona(report, persona_key=persona)
@@ -452,15 +452,21 @@ class GeoEngineMCPServer:
             ))[:4]
             return {
                 "query": prompt,
+                "summit_name": getattr(report.event, "summit_name", parsed_query.target_summit),
+                "secondary_summits": getattr(parsed_query, "secondary_summits", []),
+                "temporal_mode": getattr(getattr(report.event, "temporal_mode", None), "value", str(getattr(report.event, "temporal_mode", ""))),
                 "event_type": str(target_event.event_type),
                 "prioritized_lenses": parsed_query.prioritized_lenses,
                 "overall_confidence": report.overall_confidence_score,
                 "persona": persona,
+                "board_tier": persona_view.get("board_tier", "SECONDARY_BOARD"),
+                "board_rosters": PersonaNarrator.get_board_rosters(),
                 "country_ledgers_count": len(report.country_ledgers),
                 "strategic_resilience_channels": len(report.strategic_resilience_matrix),
                 "negative_space_omissions": report.negative_space_synopsis,
                 "civilizational_synthesis": persona_view.get("executive_takeaway") or report.civilizational_synthesis,
                 "chanakya_optics": getattr(report, "chanakya_optics", {}),
+                "layman_brief": getattr(report, "layman_intuitive_summary", None),
                 "persona_recommendations": persona_view.get("strategic_recommendations", []),
                 "key_findings": ordered_findings,
             }
@@ -635,12 +641,16 @@ class GeoEngineMCPServer:
             return report.model_dump()
 
         elif tool_name == "geo_quantum_evaluation":
-            from ..lenses.deep_tech import QuantumInformationSieve
-            statement = arguments.get("statement", "Multi-vector strategic alignment")
-            c_west = float(arguments.get("c_west", 0.45))
-            c_eurasia = float(arguments.get("c_eurasia", 0.55))
-            c_south = float(arguments.get("c_south", 0.70))
-            k_score = float(arguments.get("kinetic_escalation_score", 0.20))
+            from ..lenses.deep_tech import (
+                QuantumInformationSieve,
+                QuantumHarvestNowDecryptLaterVulnerabilitySieve,
+            )
+            statement = str(arguments.get("statement", "Multi-vector strategic alignment"))
+            st_low = statement.lower()
+            c_west = float(arguments.get("c_west", 0.50 if any(w in st_low for w in ("west", "us", "nato")) else 0.45))
+            c_eurasia = float(arguments.get("c_eurasia", 0.55 if any(w in st_low for w in ("eurasia", "russia", "china")) else 0.55))
+            c_south = float(arguments.get("c_south", 0.75 if any(w in st_low for w in ("india", "south", "bharat")) else 0.70))
+            k_score = float(arguments.get("kinetic_escalation_score", 0.80 if any(w in st_low for w in ("war", "collapse", "kinetic", "strike")) else 0.20))
             thresh = float(arguments.get("collapse_threshold", 0.75))
             diag = QuantumInformationSieve.calculate_geopolitical_superposition(
                 c_west=c_west,
@@ -649,13 +659,36 @@ class GeoEngineMCPServer:
                 kinetic_escalation_score=k_score,
                 collapse_threshold=thresh,
             )
-            pqc = QuantumInformationSieve.evaluate_pqc_sovereignty()
-            obs = QuantumInformationSieve.calculate_channel_observer_disturbance()
+            _exposed = any(k in st_low for k in ("harvest now", "decrypt later", "hndl", "shor", "rsa-2048", "unmigrated", "exposed"))
+            _hardened = any(k in st_low for k in ("ml-kem", "ml-dsa", "kyber", "dilithium", "qkd", "quantum hardened", "lattice migrated"))
+            q_day_default = 3.5 if _exposed else (8.0 if _hardened and not _exposed else 6.0)
+            mig_default = 15.0 if _exposed else (75.0 if _hardened and not _exposed else 35.0)
+            c4_default = 25.0 if _exposed else (80.0 if _hardened and not _exposed else 50.0)
+            q_day_yrs = float(arguments.get("q_day_horizon_years", q_day_default))
+            pqc_mig_pct = float(arguments.get("pqc_migration_progress_pct", mig_default))
+            c4_pqc_pct = float(arguments.get("critical_infrastructure_c4isr_pqc_pct", c4_default))
+            pqc = QuantumInformationSieve.evaluate_pqc_sovereignty(
+                q_day_horizon_years=q_day_yrs,
+                pqc_migration_progress_pct=pqc_mig_pct,
+                critical_infrastructure_c4isr_pqc_pct=c4_pqc_pct,
+            )
+            obs = QuantumInformationSieve.calculate_channel_observer_disturbance(
+                surveillance_queries_count=int(arguments.get("surveillance_queries_count", 15 if "leak" in st_low or "surveillance" in st_low else 5)),
+                leak_severity_factor=float(arguments.get("leak_severity_factor", 0.65 if "leak" in st_low else 0.40)),
+                lambda_rate=float(arguments.get("lambda_rate", 0.08)),
+            )
+            hndl = QuantumHarvestNowDecryptLaterVulnerabilitySieve.evaluate(
+                data_shelf_life_years=float(arguments.get("data_shelf_life_years", 10.0 if _hardened and not _exposed else 25.0)),
+                estimated_q_day_years=q_day_yrs,
+                pqc_migration_progress=min(1.0, max(0.0, pqc_mig_pct / 100.0)),
+                critical_scada_quantum_risk=float(arguments.get("critical_scada_quantum_risk", 0.85 if _exposed else (0.15 if _hardened else 0.70))),
+            )
             return {
                 "statement": statement,
                 "superposition": diag,
                 "pqc_sovereignty": pqc,
                 "observer_disturbance": obs,
+                "hndl_vulnerability": hndl,
             }
 
         elif tool_name == "geo_chokepoint_sensitivity":

@@ -19,6 +19,8 @@ class VideoIntelligenceReport(BaseModel):
     query: str
     is_simulated_transcript: bool
     transcripts_disabled: bool = False
+    rate_limited_429: bool = False
+    anchored_start_seconds: int = 0
     relevant_chunks: List[VideoChunk] = Field(default_factory=list)
     cited_timestamps: List[Dict[str, str]] = Field(default_factory=list)
     prompt_envelope: str
@@ -55,6 +57,7 @@ class VideoSynthesizer:
         parsed_url = YouTubeURLParser.parse(video_url)
         video_id = parsed_url["video_id"]
         canonical_url = parsed_url["canonical_url"]
+        start_seconds = int(parsed_url.get("start_seconds") or 0)
 
         transcript_result: TranscriptResult = VideoTranscriptEngine.fetch_transcript(
             video_id=video_id,
@@ -76,7 +79,8 @@ class VideoSynthesizer:
             chunks=all_chunks,
             query=query,
             top_k=3,
-            max_total_tokens=800
+            max_total_tokens=800,
+            focus_start_seconds=float(start_seconds),
         )
 
         # Construct clickable citations and safe envelope
@@ -106,17 +110,19 @@ class VideoSynthesizer:
             for item in cited_timestamps
         )
 
-        if transcript_result.transcripts_disabled or transcript_result.is_simulated:
-            mode_label = (
-                "T_UNTRANSCRIBED (Transcripts Disabled)"
-                if transcript_result.transcripts_disabled
-                else f"OFFLINE_SIMULATED_FIXTURE ({transcript_result.fallback_mode or 'synthetic'})"
-            )
+        if transcript_result.transcripts_disabled or getattr(transcript_result, "rate_limited_429", False) or transcript_result.is_simulated:
+            if transcript_result.transcripts_disabled:
+                mode_label = "T_UNTRANSCRIBED (Transcripts Disabled)"
+            elif getattr(transcript_result, "rate_limited_429", False):
+                mode_label = "HTTP_429_RATE_LIMITED (Captions Blocked)"
+            else:
+                mode_label = f"OFFLINE_SIMULATED_FIXTURE ({transcript_result.fallback_mode or 'synthetic'})"
             synthesis_md = (
                 f"### Video Intelligence Analysis: `{video_id}` [{mode_label}]\n\n"
                 f"**Query Focus:** *\"{query}\"*\n\n"
                 f"#### Epistemic Fail-Closed Notice (Phase 468):\n"
                 f"Verified spoken captions are unavailable (`transcripts_disabled={transcript_result.transcripts_disabled}`, "
+                f"`rate_limited_429={getattr(transcript_result, 'rate_limited_429', False)}`, "
                 f"`is_simulated={transcript_result.is_simulated}`). Spoken assertions in `{video_id}` cannot be inferred "
                 f"from upload titles or synthetic fixtures until real captions unlock.\n\n"
                 f"#### Reference Segments Returned (`{transcript_result.fallback_mode or 'fallback'}`):\n{citations_md}"
@@ -160,7 +166,7 @@ class VideoSynthesizer:
             )
 
         from geo_engine.arbitration.chanakya_optics import ChanakyaOpticsEvaluator
-        if transcript_result.transcripts_disabled or transcript_result.is_simulated:
+        if transcript_result.transcripts_disabled or getattr(transcript_result, "rate_limited_429", False) or transcript_result.is_simulated:
             vid_chanakya_optics = ChanakyaOpticsEvaluator.evaluate(
                 narrative_context="",
                 claims_count=0,
@@ -181,6 +187,8 @@ class VideoSynthesizer:
             query=query,
             is_simulated_transcript=transcript_result.is_simulated,
             transcripts_disabled=transcript_result.transcripts_disabled,
+            rate_limited_429=bool(getattr(transcript_result, "rate_limited_429", False)),
+            anchored_start_seconds=start_seconds,
             relevant_chunks=selected_chunks,
             cited_timestamps=cited_timestamps,
             prompt_envelope=envelope_text,

@@ -22,8 +22,9 @@ with open("geo_engine/arbitration/synthesizer.py", "r", encoding="utf-8") as f:
 m = re.search(r"strategic_resilience_matrix\s*=\s*\{(.*?)\n        \}", stxt, re.DOTALL)
 if m:
     keys = re.findall(r'"([^"]+)"\s*:', m.group(1))
-    print(f"\nLive SRM channel keys: {len(keys)}")
-    print("Last 6 keys:", keys[-6:])
+    unique_keys = list(dict.fromkeys(keys))
+    print(f"\nLive SRM channel keys: {len(unique_keys)} (literal matches={len(keys)})")
+    print("Last 6 keys:", unique_keys[-6:])
 
 import geo_engine.lenses as lmod
 print("Lenses __all__ count:", len(getattr(lmod, "__all__", [])))

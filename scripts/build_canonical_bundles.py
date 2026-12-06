@@ -260,6 +260,8 @@ def build_deep_50_bundle(commit_hash: str) -> List[str]:
         ("41_subsys_verification_and_learner.md", "FACT VERIFICATION ENGINE & AUTONOMOUS LEARNER", ["geo_engine/verification"]),
         ("42_subsys_simulation_forecast_and_mcp.md", "SIMULATION, FORECASTING & MCP SERVER", ["geo_engine/simulation", "geo_engine/forecasting", "geo_engine/mcp"]),
         ("43_subsys_storage_and_ingestion.md", "SQLITE EVENT STORE & INGESTION PIPELINE", ["geo_engine/storage", "geo_engine/ingestion"]),
+        ("46_subsys_video_vision_audio_and_cli.md", "VIDEO, AUDIO STREAM & CLI PIPELINE", ["geo_engine/video", "geo_engine/cli.py"]),
+        ("47_subsys_visualization_studio_and_digest.md", "VISUALIZATION, STUDIO & MORNING DIGEST", ["geo_engine/visualization", "geo_engine/studio", "morning_digest"]),
     ]
     for dest_md, group_title, paths in subsystem_specs:
         dst = os.path.join(DEEP_50_DIR, dest_md)
@@ -366,12 +368,13 @@ def build_consolidated_folders(commit_hash: str):
         shutil.rmtree(CONSOLIDATE_50_DIR)
     os.makedirs(CONSOLIDATE_50_DIR, exist_ok=True)
 
+    deep_md_count = len([f for f in os.listdir(DEEP_50_DIR) if f.endswith(".md")])
     deep_combined_sections = [
         f"# CONSOLIDATED ALL-IN-ONE DEEP RESEARCH UNIVERSE SPECIFICATION\n\n"
         f"- **Canonical Git Commit:** `{commit_hash}`\n"
         f"- **Project Identity:** `Geo_Economy_politics`\n"
         f"- **Version Lineage:** Project: `0.0.5` | Contract: `C2` | Architecture: `A3` | Registry: `R20`\n\n"
-        f"This master document consolidates all 32 research universe specifications, 20 analytical lenses, contracts, and archives into a single continuous reference for single-file upload environments.\n\n"
+        f"This master document consolidates all {deep_md_count} research universe specifications, 20 analytical lenses, contracts, and archives into a single continuous reference for single-file upload environments.\n\n"
         f"---\n"
     ]
 

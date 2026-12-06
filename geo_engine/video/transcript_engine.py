@@ -37,6 +37,8 @@ class TranscriptResult(BaseModel):
     is_simulated: bool = False
     is_degraded: bool = False
     transcripts_disabled: bool = False
+    rate_limited_429: bool = False
+    caption_block_reason: str = ""
     fallback_mode: Optional[str] = None
 
     @property
@@ -115,6 +117,24 @@ class VideoTranscriptEngine:
 
         # Attempt dynamic extraction via youtube_transcript_api (modern and legacy interfaces)
         transcripts_disabled_flag = bool((metadata_fallback or {}).get("transcripts_disabled", False))
+        rate_limited_429_flag = bool((metadata_fallback or {}).get("rate_limited_429", False))
+        caption_block_reason = (
+            "HTTP_429_IP_BLOCKED" if rate_limited_429_flag
+            else ("TRANSCRIPTS_DISABLED" if transcripts_disabled_flag else "")
+        )
+
+        def _classify_exc(exc: Exception) -> None:
+            nonlocal transcripts_disabled_flag, rate_limited_429_flag, caption_block_reason
+            ename = type(exc).__name__
+            emsg = str(exc).lower()
+            if "IpBlocked" in ename or "RequestBlocked" in ename or "TooManyRequests" in ename or "429" in emsg or "too many requests" in emsg:
+                rate_limited_429_flag = True
+                caption_block_reason = "HTTP_429_IP_BLOCKED"
+            elif "TranscriptsDisabled" in ename or "disabled" in emsg:
+                transcripts_disabled_flag = True
+                if not caption_block_reason:
+                    caption_block_reason = "TRANSCRIPTS_DISABLED"
+
         try:
             from youtube_transcript_api import YouTubeTranscriptApi
             langs = list(preferred_languages) if preferred_languages else ["en", "hi"]
@@ -136,8 +156,7 @@ class VideoTranscriptEngine:
                     detected_lang = getattr(transcript_obj, "language_code", langs[0])
                     fetched = transcript_obj.fetch()
                 except Exception as inner_exc:
-                    if "TranscriptsDisabled" in type(inner_exc).__name__ or "disabled" in str(inner_exc).lower():
-                        transcripts_disabled_flag = True
+                    _classify_exc(inner_exc)
                     fetched = api.fetch(video_id, languages=langs)
 
             segments = []
@@ -161,11 +180,12 @@ class VideoTranscriptEngine:
                     is_simulated=False,
                     is_degraded=False,
                     transcripts_disabled=False,
+                    rate_limited_429=False,
+                    caption_block_reason="",
                     fallback_mode=None
                 )
         except Exception as outer_exc:
-            if "TranscriptsDisabled" in type(outer_exc).__name__ or "disabled" in str(outer_exc).lower():
-                transcripts_disabled_flag = True
+            _classify_exc(outer_exc)
 
         # Attempt direct web player response caption scraping if API failed
         try:
@@ -212,8 +232,8 @@ class VideoTranscriptEngine:
                                 is_degraded=False,
                                 fallback_mode=None
                             )
-        except Exception:
-            pass
+        except Exception as scrape_exc:
+            _classify_exc(scrape_exc)
 
         # Check for authentic video metadata fallback before resorting to synthetic corpus
         if metadata_fallback:
@@ -227,6 +247,12 @@ class VideoTranscriptEngine:
                     start=0.0,
                     duration=5.0,
                 ))
+            if rate_limited_429_flag:
+                meta_segments.append(TranscriptSegment(
+                    text="[HTTP_429_RATE_LIMITED] YouTube caption request blocked (HTTP 429); spoken speech unverified.",
+                    start=0.0,
+                    duration=5.0,
+                ))
             if title:
                 meta_segments.append(TranscriptSegment(text=f"[METADATA_TITLE] {title}", start=0.0, duration=10.0))
             if desc:
@@ -235,6 +261,10 @@ class VideoTranscriptEngine:
                 kw_str = ", ".join(kws) if isinstance(kws, list) else str(kws)
                 meta_segments.append(TranscriptSegment(text=f"[METADATA_KEYWORDS] {kw_str}", start=40.0, duration=20.0))
             if meta_segments:
+                fb_mode = (
+                    "rate_limited_429_metadata" if rate_limited_429_flag
+                    else ("transcripts_disabled_metadata" if transcripts_disabled_flag else "video_metadata")
+                )
                 return TranscriptResult(
                     video_id=video_id,
                     segments=meta_segments,
@@ -242,10 +272,16 @@ class VideoTranscriptEngine:
                     is_simulated=False,
                     is_degraded=True,
                     transcripts_disabled=transcripts_disabled_flag,
-                    fallback_mode="transcripts_disabled_metadata" if transcripts_disabled_flag else "video_metadata"
+                    rate_limited_429=rate_limited_429_flag,
+                    caption_block_reason=caption_block_reason,
+                    fallback_mode=fb_mode
                 )
 
         # Resilient fallback: return structured simulated transcript with explicit simulation and degradation flags
+        sim_mode = (
+            "rate_limited_429_simulated" if rate_limited_429_flag
+            else ("transcripts_disabled_simulated" if transcripts_disabled_flag else "synthetic_offline_fixture")
+        )
         return TranscriptResult(
             video_id=video_id,
             segments=cls.SIMULATED_CORPUS,
@@ -253,5 +289,7 @@ class VideoTranscriptEngine:
             is_simulated=True,
             is_degraded=True,
             transcripts_disabled=transcripts_disabled_flag,
-            fallback_mode="transcripts_disabled_simulated" if transcripts_disabled_flag else "synthetic_offline_fixture"
+            rate_limited_429=rate_limited_429_flag,
+            caption_block_reason=caption_block_reason,
+            fallback_mode=sim_mode
         )

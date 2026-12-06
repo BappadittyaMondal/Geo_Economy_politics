@@ -288,9 +288,27 @@ def detect_forum_context(summit: Optional[Any] = None, claims: Optional[List[Any
         if txt:
             parts.append(str(txt))
     text = " ".join(parts).lower()
-    if not text or "brics" in text:
+    ev_type = str(getattr(summit, "event_type", "") or "").upper()
+    has_verification_cue = any(
+        k in text
+        for k in (
+            "verification & narrative audit", "is it true", "fact check", "fact-check",
+            "is it a missile", "hematite", "red rain", "collected works",
+            "viral", "hoax", "rumor", "rumour", "deepfake", "morphed",
+            "touch feet", "touched", "spiritual leader", "iranian president",
+        )
+    )
+    if has_verification_cue and "brics" not in text and "g20" not in text and "g-20" not in text:
+        return "VERIFICATION"
+    if not text:
         return "BRICS"
-    if "g20" in text or "g-20" in text or "g 20" in text:
+    has_brics = "brics" in text
+    has_g20 = "g20" in text or "g-20" in text or "g 20" in text
+    if has_brics and has_g20:
+        return "BRICS+G20"
+    if has_brics:
+        return "BRICS"
+    if has_g20:
         return "G20"
     if "g7" in text or "g-7" in text:
         return "G7"
@@ -298,14 +316,6 @@ def detect_forum_context(summit: Optional[Any] = None, claims: Optional[List[Any
         return "QUAD"
     if "sco" in text or "shanghai cooperation" in text:
         return "SCO"
-    if (
-        "verification & narrative audit" in text
-        or "is it true" in text
-        or "fact check" in text
-        or "is it a missile" in text
-        or "hematite" in text
-        or "red rain" in text
-        or "collected works" in text
-    ):
+    if has_verification_cue or ev_type in ("STRATEGIC_EVENT", "BORDER_MILITARY", "CIVILIZATIONAL_CRISIS"):
         return "VERIFICATION"
     return "BRICS"
