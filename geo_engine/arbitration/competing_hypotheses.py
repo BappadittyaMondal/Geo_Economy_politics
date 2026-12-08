@@ -323,6 +323,7 @@ class StatisticalManipulationEvaluation(BaseModel):
     base_rate_arithmetic_fallacy_detected: bool = False
     tier2_macro_implausibility_detected: bool = False
     scale_jump_contradiction_detected: bool = False
+    llm_macro_oracle_hallucination_detected: bool = False
     legitimate_statutory_ceiling_detected: bool = False
     verdict: str = "BALANCED_STATISTICAL_REPORTING"
     rationale: str = ""
@@ -405,8 +406,20 @@ class StatisticalManipulationSieve:
         surplus_sovereigns = ("saudi arabia", "uae", "united arab emirates", "norway", "singapore", "switzerland", "सऊदी अरब")
         has_surplus_sovereign = any(s in text_lower for s in surplus_sovereigns)
         has_bailout_loan_claim = bool(re.search(r"\b(?:asked\s+india\s+for|seeking|begged\s+for|requested)\s+.*?\b(?:loan|bailout|करज|कर्ज|ऋण)\b|\b\$?\d+\s*(?:b|billion)\s+loan\b", text_lower))
-        has_primary_macro_cite = bool(re.search(r"\b(?:mea|rbi|treasury|imf|pib|gazette|ministry\s+of\s+finance)\b", text_lower))
+        macro_check_txt = re.sub(
+            r"\b(?:without|no|lacking|absent|missing|unverified\s+by)\s+(?:any\s+)?(?:mea|rbi|treasury|imf|world\s+bank|bis|pib|gazette|ministry\s+of\s+finance)\b",
+            " ",
+            text_lower,
+        )
+        has_primary_macro_cite = bool(re.search(r"\b(?:mea|rbi|treasury|imf|world\s+bank|bis|pib|gazette|ministry\s+of\s+finance)\b", macro_check_txt))
         has_tier2_macro_implaus = bool(has_surplus_sovereign and has_bailout_loan_claim and not has_primary_macro_cite)
+
+        # Queue Item 12.3: LLM / Macro Oracle Hallucination Guard (e.g. "Claude $93 trillion gap" without primary institutional backing)
+        has_llm_oracle = bool(re.search(r"\b(?:claude|chatgpt|gpt-?4|grok|ai\s+model|oracle|llm)\b", text_lower))
+        has_trillion_oracle_jump = bool(
+            re.search(r"(?:\$?\s*93\s*(?:t\b|trillion)|\$?\s*\d{2,3}\s*(?:t\b|trillion)\s*(?:gap|deficit|loss|crash|bubble))", text_lower)
+        )
+        has_llm_macro_oracle_halluc = bool((has_llm_oracle and (has_trillion_oracle_jump or "gap" in text_lower)) or re.search(r"\$?\s*93\s*(?:t\b|trillion)\s*(?:claude|gap)", text_lower)) and not has_primary_macro_cite
 
         denom_score = 0.85 if (is_suppressed_denom or has_base_rate_fallacy) else (0.45 if has_magnitude and not denom_hits and not has_constitutional_cap_context else 0.10)
         gross_distortion = 2.50 if (is_gross_without_net and is_suppressed_denom) else (2.10 if has_base_rate_fallacy else (1.75 if is_gross_without_net else 1.0))
@@ -416,6 +429,7 @@ class StatisticalManipulationSieve:
             or has_base_rate_fallacy
             or has_scale_jump
             or has_tier2_macro_implaus
+            or has_llm_macro_oracle_halluc
         )
 
         if has_base_rate_fallacy:
@@ -424,6 +438,13 @@ class StatisticalManipulationSieve:
             rationale = (
                 "Base-rate multiplication fallacy detected: linear subtraction (g% - r%) applied instead of "
                 "compounded invariant (1 - r) * (1 + g). Wait: (1 - 0.33) * (1 + 0.50) = 1.005 (~0.5% delta vs claimed +17%)."
+            )
+        elif has_llm_macro_oracle_halluc:
+            m_type = "LLM_MACRO_ORACLE_HALLUCINATION"
+            verdict = "[LLM_MACRO_ORACLE_HALLUCINATION]"
+            rationale = (
+                "Unverified LLM/oracle macro-economic extrapolation detected (e.g. multi-trillion-dollar AI estimate) "
+                "without primary IMF/World Bank/RBI/BEA national-accounts reconciliation."
             )
         elif has_tier2_macro_implaus:
             m_type = "TIER_2_MACRO_IMPLAUSIBILITY_UNCORROBORATED"
@@ -479,6 +500,7 @@ class StatisticalManipulationSieve:
             base_rate_arithmetic_fallacy_detected=has_base_rate_fallacy,
             tier2_macro_implausibility_detected=has_tier2_macro_implaus,
             scale_jump_contradiction_detected=has_scale_jump,
+            llm_macro_oracle_hallucination_detected=has_llm_macro_oracle_halluc,
             legitimate_statutory_ceiling_detected=has_constitutional_cap_context,
             verdict=verdict,
             rationale=rationale

@@ -450,7 +450,31 @@ class GeoEngineMCPServer:
             ordered_findings = list(dict.fromkeys(
                 disambig_findings + arb_alerts + non_t0_findings + [f for l in report.lens_evaluations[:2] for f in l.key_findings[:2]]
             ))[:4]
-            return {
+            p_low = prompt.lower()
+            wants_multi_role = bool(
+                arguments.get("multi_perspectives")
+                or any(r in p_low for r in ("economist", "religious", "areligious", "politician", "historian", "civilisition", "civilization", "all aspect", "all aspects"))
+            )
+            multi_persp = (
+                {
+                    pk: PersonaNarrator.apply_persona(report, persona_key=pk).get("executive_takeaway", "")
+                    for pk in ("ankit_shah", "sai_deepak", "jaishankar", "sanyal", "meenakshi_jain")
+                }
+                if wants_multi_role
+                else None
+            )
+            country_ledger_entries = [
+                {
+                    "country": c.country_name,
+                    "narrative": c.public_domestic_narrative[:240],
+                    "geopolitical_yield": c.geopolitical_yield[:200],
+                    "hard_cash_yield_usd": c.hard_cash_yield_usd,
+                    "strategic_autonomy_score": c.strategic_autonomy_score,
+                    "provenance": "[HARD_DATA]" if c.hard_cash_yield_usd > 0 else "[INFERRED_BEHAVIORAL]",
+                }
+                for c in report.country_ledgers
+            ]
+            out_payload = {
                 "query": prompt,
                 "summit_name": getattr(report.event, "summit_name", parsed_query.target_summit),
                 "secondary_summits": getattr(parsed_query, "secondary_summits", []),
@@ -462,6 +486,7 @@ class GeoEngineMCPServer:
                 "board_tier": persona_view.get("board_tier", "SECONDARY_BOARD"),
                 "board_rosters": PersonaNarrator.get_board_rosters(),
                 "country_ledgers_count": len(report.country_ledgers),
+                "country_ledgers": country_ledger_entries,
                 "strategic_resilience_channels": len(report.strategic_resilience_matrix),
                 "negative_space_omissions": report.negative_space_synopsis,
                 "civilizational_synthesis": persona_view.get("executive_takeaway") or report.civilizational_synthesis,
@@ -470,6 +495,9 @@ class GeoEngineMCPServer:
                 "persona_recommendations": persona_view.get("strategic_recommendations", []),
                 "key_findings": ordered_findings,
             }
+            if multi_persp is not None:
+                out_payload["multi_perspectives"] = multi_persp
+            return out_payload
 
         elif tool_name == "geo_simulate":
             domain = arguments["domain"]
@@ -481,7 +509,10 @@ class GeoEngineMCPServer:
                 severity=severity,
                 description=description,
             )
-            result = CascadingSimulationEngine.simulate_shock(shock)
+            result = CascadingSimulationEngine.simulate_shock(
+                shock,
+                behavioral_state=arguments.get("behavioral_state"),
+            )
             return {
                 "domain": result.shock.domain,
                 "severity": result.shock.severity,
@@ -492,6 +523,7 @@ class GeoEngineMCPServer:
                 "order_2_impacts": [i.model_dump() for i in result.order_2_impacts],
                 "order_3_impacts": [i.model_dump() for i in result.order_3_impacts],
                 "strategic_hedges": result.recommended_mitigations,
+                "behavioral_feedback": result.behavioral_feedback,
             }
 
         elif tool_name == "geo_red_team":
@@ -508,6 +540,8 @@ class GeoEngineMCPServer:
                 severity=severity,
                 action_description=action,
                 intent=intent,
+                macro_stress_context=arguments.get("macro_stress_context"),
+                behavioral_state=arguments.get("behavioral_state"),
             )
             return interaction.model_dump()
 
@@ -643,6 +677,7 @@ class GeoEngineMCPServer:
         elif tool_name == "geo_quantum_evaluation":
             from ..lenses.deep_tech import (
                 QuantumInformationSieve,
+                QDTWhistleblowerCognitiveStateSieve,
                 QuantumHarvestNowDecryptLaterVulnerabilitySieve,
             )
             statement = str(arguments.get("statement", "Multi-vector strategic alignment"))
@@ -683,12 +718,29 @@ class GeoEngineMCPServer:
                 pqc_migration_progress=min(1.0, max(0.0, pqc_mig_pct / 100.0)),
                 critical_scada_quantum_risk=float(arguments.get("critical_scada_quantum_risk", 0.85 if _exposed else (0.15 if _hardened else 0.70))),
             )
+            ord_eval = str(arguments.get("evaluation_order", "DUTY_THEN_FEAR")).strip().upper()
+            qdt_order = QDTWhistleblowerCognitiveStateSieve.evaluate(
+                psi_duty=float(arguments.get("psi_duty", 0.65)),
+                psi_fear=float(arguments.get("psi_fear", 0.45)),
+                theta_retaliation_rad=float(arguments.get("theta_retaliation_rad", 1.10)),
+                evaluation_order=ord_eval,
+            )
+            proj_order = QuantumInformationSieve.calculate_non_commutative_projection_order(
+                amp_primary=float(arguments.get("amp_primary", 0.70)),
+                amp_secondary=float(arguments.get("amp_secondary", 0.55)),
+                phase_shift_rad=float(arguments.get("phase_shift_rad", 1.05)),
+                order=str(arguments.get("projection_order", "FIRST_THEN_SECOND")),
+            )
             return {
                 "statement": statement,
                 "superposition": diag,
                 "pqc_sovereignty": pqc,
                 "observer_disturbance": obs,
                 "hndl_vulnerability": hndl,
+                "qdt_order_non_commutativity": {
+                    "cognitive_order": qdt_order,
+                    "projection_operator_order": proj_order,
+                },
             }
 
         elif tool_name == "geo_chokepoint_sensitivity":

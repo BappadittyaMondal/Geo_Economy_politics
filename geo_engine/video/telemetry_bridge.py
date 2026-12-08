@@ -83,6 +83,16 @@ class MultimodalMicroSignalBridge:
             guard_tags.append(f"[AUDIO_TELEMETRY_FAILED: {audio_error_msg or 'decode_error'}]")
         if no_facs_present:
             guard_tags.append("[NO_FACS_GUARDRAIL: Visual Action Units absent; facial deception cannot be asserted]")
+        no_physical_signals = (
+            audio_data_or_path is None
+            and not facs_action_units
+            and sartorial_hue is None
+            and sartorial_hue_degrees is None
+            and float(torso_angle_degrees or 0.0) == 0.0
+            and str(handshake_torque_vector or "neutral_vertical") == "neutral_vertical"
+        )
+        if no_physical_signals:
+            guard_tags.append("[NO_PHYSICAL_TELEMETRY_UNVERIFIED]")
 
         base_note = notes or f"Multimodal telemetry: sartorial={sart_meaning}, leakage={leakage}"
         observation_notes = f"{base_note} {' '.join(guard_tags)}".strip() if guard_tags else base_note
@@ -114,18 +124,47 @@ class MultimodalMicroSignalBridge:
     ) -> LensEvaluation:
         """
         Wraps observations in a SummitEvent and evaluates directly via KinesicsLens.
+        Fails closed to TIER_0_INSUFFICIENT_EVIDENCE whenever zero physical telemetry exists.
         """
-        actors = list({obs.actor_primary for obs in observations} | {obs.actor_secondary for obs in observations})
+        actors = sorted({obs.actor_primary for obs in observations if obs.actor_primary} | {obs.actor_secondary for obs in observations if obs.actor_secondary})
+        try:
+            parsed_year = int(str(date).strip()[:4]) if date and len(str(date).strip()) >= 4 else 2026
+        except Exception:
+            parsed_year = 2026
         summit = SummitEvent(
-            event_id=f"summit_{summit_title.lower().replace(' ', '_')[:25]}",
-            title=summit_title,
-            date=date,
+            summit_name=summit_title,
+            year=parsed_year,
             location=location,
-            actors=actors,
-            formal_communique_text=formal_communique_text,
-            joint_statement_issued=True,
-            bilateral_deliverables=["Strategic Framework", "Security Dialogue"]
+            countries=actors,
+            communique_text=formal_communique_text,
         )
+        has_any_physical = bool(observations) and any(
+            "[NO_PHYSICAL_TELEMETRY_UNVERIFIED]" not in (obs.notes or "")
+            and (
+                bool(obs.facs_action_units)
+                or float(obs.residual_tension_score or 0.0) > 0.0
+                or float(obs.prosodic_pause_index or 0.0) > 0.0
+                or float(obs.torso_angle_degrees or 0.0) != 0.0
+                or str(obs.handshake_torque_vector or "neutral_vertical") != "neutral_vertical"
+            )
+            for obs in observations
+        )
+        if not has_any_physical:
+            return LensEvaluation(
+                lens_name=KinesicsLens.LENS_NAME,
+                alignment_score=0.0,
+                confidence=0.10,
+                primary_epistemic_tier=EpistemicTier.TIER_0_INSUFFICIENT_EVIDENCE,
+                key_findings=[
+                    "FAIL-CLOSED [TIER_0]: Zero physical audio DSP, FACS action units, or sartorial hue measurements supplied; behavioral/kinesic inference withheld."
+                ],
+                hard_metrics={
+                    "telemetry_present": False,
+                    "epistemic_tier": EpistemicTier.TIER_0_INSUFFICIENT_EVIDENCE.name,
+                    "source_provenance_tag": "[UNVERIFIED_ABSENT_TELEMETRY]",
+                    "micro_signal_channels_active": 0,
+                },
+            )
         return KinesicsLens.evaluate(summit=summit, observations=observations)
 
     @classmethod

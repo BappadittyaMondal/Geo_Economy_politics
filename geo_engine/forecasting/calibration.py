@@ -11,16 +11,46 @@ from pydantic import BaseModel, Field
 from ..core.models import get_system_reference_date
 
 
+BEHAVIORAL_CLOCK_HALF_LIVES_DAYS: Dict[str, float] = {
+    "FAST_AFFECTIVE": 5.0,
+    "MEDIUM_COLLECTIVE": 30.0,
+    "SLOW_INSTITUTIONAL": 730.0,
+}
+
+BEHAVIORAL_REFERENCE_CLASSES: Dict[str, Dict[str, Any]] = {
+    "BEHAVIORAL_CROWD": {
+        "default_base_rate": 0.28,
+        "half_life_days": 30.0,
+        "description": "Collective public protest, boycott, turnout shock, or sentiment contagion events",
+    },
+    "ELITE_DECISION": {
+        "default_base_rate": 0.35,
+        "half_life_days": 90.0,
+        "description": "Sovereign executive retreat, cabinet coalition defection, or deterrence brinkmanship",
+    },
+    "MACRO_GEOPOLITICAL": {
+        "default_base_rate": 0.42,
+        "half_life_days": 180.0,
+        "description": "Structural treaty, FX, CapEx, or sanctions escalation outcomes",
+    },
+}
+
+
 def calculate_temporal_decay(
     event_date: str,
     reference_date: Optional[str] = None,
-    half_life_days: float = 90.0
+    half_life_days: float = 90.0,
+    behavioral_timescale: Optional[str] = None,
 ) -> float:
     """
     Calculates exponential temporal decay weight: w(t) = exp(-ln(2) * delta_t / tau).
     For statutory treaties, constitutional articles, and legal covenants, tau = inf, returning 1.0.
+    Supports optional behavioral_timescale clocks:
+      FAST_AFFECTIVE (5d), MEDIUM_COLLECTIVE (30d), SLOW_INSTITUTIONAL (730d).
     For volatile macro telemetry and headline events, default tau = 90.0 days.
     """
+    if behavioral_timescale and half_life_days == 90.0:
+        half_life_days = BEHAVIORAL_CLOCK_HALF_LIVES_DAYS.get(str(behavioral_timescale).strip().upper(), half_life_days)
     if half_life_days <= 0 or math.isinf(half_life_days):
         return 1.0
 
@@ -856,11 +886,37 @@ class ForecastingEngine:
         }
 
     @staticmethod
+    def calculate_behavioral_reference_brier_breakdown(records: List[Dict[str, Any]]) -> Dict[str, Any]:
+        """Evaluates resolved Brier scores separately across BEHAVIORAL_CROWD and ELITE_DECISION reference classes."""
+        by_class: Dict[str, List[Dict[str, Any]]] = {"BEHAVIORAL_CROWD": [], "ELITE_DECISION": []}
+        for rec in records:
+            if rec.get("actual_outcome") is None:
+                continue
+            hyp = str(rec.get("hypothesis", "")) + " " + str(rec.get("epistemic_basis", ""))
+            for rcls in by_class:
+                if rcls in hyp:
+                    by_class[rcls].append(rec)
+        summary: Dict[str, Any] = {}
+        for rcls, cls_recs in by_class.items():
+            if not cls_recs:
+                summary[rcls] = {"resolved_count": 0, "brier_score": None, "status": "UNRESOLVED"}
+                continue
+            probs = [float(r["predicted_probability"]) for r in cls_recs]
+            outcomes = [int(r["actual_outcome"]) for r in cls_recs]
+            bs = BrierScorer.calculate_brier_score(probs, outcomes)
+            summary[rcls] = {
+                "resolved_count": len(cls_recs),
+                "brier_score": bs,
+                "status": "CALIBRATED" if bs <= 0.18 else "RECALIBRATE_BEHAVIORAL_WEIGHTS",
+            }
+        return summary
+
+    @staticmethod
     def build_calibrated_forecast_card(
         forecast_id: str,
         hypothesis: str,
         reference_class: str,
-        base_rate: float,
+        base_rate: Optional[float],
         point_p: float,
         interval_low: float,
         interval_high: float,
@@ -868,8 +924,13 @@ class ForecastingEngine:
         falsification_trigger: str,
     ) -> CalibratedForecastCard:
         """Constructs and validates a CalibratedForecastCard obeying [low <= point_p <= high] invariants."""
+        ref_key = str(reference_class).strip()
+        if base_rate is None:
+            br_raw = BEHAVIORAL_REFERENCE_CLASSES.get(ref_key.upper(), {}).get("default_base_rate", 0.35)
+        else:
+            br_raw = float(base_rate)
         p = max(0.01, min(0.99, float(point_p)))
-        br = max(0.01, min(0.99, float(base_rate)))
+        br = max(0.01, min(0.99, br_raw))
         low = max(0.0, min(p, float(interval_low)))
         high = min(1.0, max(p, float(interval_high)))
         if not str(reference_class).strip() or not str(falsification_trigger).strip() or not str(resolution_date).strip():

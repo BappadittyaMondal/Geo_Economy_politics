@@ -66,6 +66,7 @@ class GameTheoreticSimulationResult(BaseModel):
     equilibrium_stability_index: float = Field(..., ge=0.0, le=1.0)
     net_strategic_payoff: Dict[str, float] = Field(default_factory=dict)
     chanakya_upaya_mapping: Dict[str, str] = Field(default_factory=dict)
+    behavioral_feedback: Dict[str, Any] = Field(default_factory=dict)
     summary: str = ""
     timestamp: str = ""
 
@@ -159,23 +160,48 @@ class GameTheoreticEngine:
         intent: str = "",
         persist: bool = False,
         store: Optional[Any] = None,
-        session_id: Optional[str] = None
+        session_id: Optional[str] = None,
+        macro_stress_context: Optional[Dict[str, float]] = None,
+        behavioral_state: Optional[Dict[str, Any]] = None,
     ) -> GameTheoreticSimulationResult:
         """
-        Executes a 3-turn sequential game-theoretic simulation.
+        Executes a 3-turn sequential game-theoretic simulation with optional
+        macro-stress -> risk_tolerance feedback and single-owner behavioral state consumption.
         Optionally persists campaign session and turn state into EventStore SQLite database.
         """
         ref_time = get_system_reference_date().strftime("%Y-%m-%d %H:%M:%S UTC")
         clamped_severity = max(0.0, min(1.0, float(severity)))
 
-        initiator = cls.ACTOR_ROSTER.get(
+        base_init = cls.ACTOR_ROSTER.get(
             initiator_name,
             StrategicActor(name=initiator_name, strategic_autonomy_score=0.70, risk_tolerance=0.60)
         )
-        target = cls.ACTOR_ROSTER.get(
+        base_target = cls.ACTOR_ROSTER.get(
             target_name,
             StrategicActor(name=target_name, strategic_autonomy_score=0.70, risk_tolerance=0.60)
         )
+        initiator = base_init.model_copy(deep=True)
+        target = base_target.model_copy(deep=True)
+
+        # Single-owner behavioral state override (avoids Critique #6 silent double counting)
+        canonical_bhaya = None
+        if isinstance(behavioral_state, dict):
+            canonical_bhaya = behavioral_state.get("upadha_breakdown", {}).get("BHAYOPADHA")
+            if canonical_bhaya is None:
+                canonical_bhaya = behavioral_state.get("upadha_compromise_risk")
+            if canonical_bhaya is not None:
+                target.risk_tolerance = round(max(0.15, min(0.95, 1.0 - 0.55 * float(canonical_bhaya))), 4)
+
+        # Bidirectional Macro-Stress -> Dynamic Risk-Tolerance Feedback
+        stress_shift = 0.0
+        if isinstance(macro_stress_context, dict) and macro_stress_context:
+            sanct = float(macro_stress_context.get("sanctions_intensity", 0.0) or 0.0)
+            oil_sh = float(macro_stress_context.get("oil_shock", 0.0) or 0.0)
+            infl = float(macro_stress_context.get("inflation_pct", 0.0) or 0.0)
+            infl_norm = min(1.0, max(0.0, (infl - 4.0) / 10.0)) if infl > 4.0 else 0.0
+            stress_shift = round(min(0.35, 0.25 * sanct + 0.20 * oil_sh + 0.15 * infl_norm), 4)
+            target.risk_tolerance = round(max(0.15, min(0.95, target.risk_tolerance - stress_shift)), 4)
+            initiator.risk_tolerance = round(max(0.15, min(0.95, initiator.risk_tolerance - stress_shift * 0.5)), 4)
 
         sim_id = session_id or f"SIM-GT-{initiator.name[:3].upper()}-{target.name[:3].upper()}-{domain[:4].upper()}"
 
@@ -338,6 +364,17 @@ class GameTheoreticEngine:
             ]
             target_store.save_wargame_session(session_data, turns)
 
+        behavioral_feedback_payload = {
+            "macro_stress_risk_shift": stress_shift,
+            "canonical_behavioral_owner_consumed": canonical_bhaya is not None,
+            "effective_target_risk_tolerance": target.risk_tolerance,
+            "effective_initiator_risk_tolerance": initiator.risk_tolerance,
+            "post_backlash_target_risk_tolerance": round(max(0.10, min(0.95, target.risk_tolerance - 0.18 * inflation_score - 0.12 * spiral_risk)), 4),
+            "post_backlash_initiator_risk_tolerance": round(max(0.10, min(0.95, initiator.risk_tolerance - 0.22 * domestic_friction - 0.10 * inflation_score)), 4),
+            "induced_bhayopadha_delta": round(min(0.45, 0.25 * spiral_risk + 0.15 * inflation_score), 4),
+            "induced_moha_restraint_delta": round(min(0.45, 0.30 * domestic_friction + 0.15 * spiral_risk), 4),
+        }
+
         return GameTheoreticSimulationResult(
             simulation_id=sim_id,
             initiator=initiator,
@@ -348,6 +385,7 @@ class GameTheoreticEngine:
             equilibrium_stability_index=stability,
             net_strategic_payoff={initiator.name: init_payoff, target.name: target_payoff},
             chanakya_upaya_mapping=chanakya_mapping,
+            behavioral_feedback=behavioral_feedback_payload,
             summary=summary_text,
             timestamp=ref_time
         )

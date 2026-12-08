@@ -77,10 +77,11 @@ class DiscourseDecompositionEngine:
     ]
 
     IDEOLOGICAL_KEYWORDS: List[str] = [
-        "merit", "jizya", "appeasement", "caste", "decolonial", "hindutva", "secular", "left",
-        "right", "marxist", "trad", "dharma", "social justice", "savarna", "bahujan", "victimhood",
+        "merit", "jizya", "appeasement", "caste", "decolonial", "hindutva", "secular",
+        "left-wing", "far-left", "leftist", "right-wing", "far-right",
+        "marxist", "trad", "dharma", "social justice", "savarna", "bahujan", "victimhood",
         "leech", "bribe", "traitor", "demonic", "blunder", "colonized", "freebies", "free", "welfarism",
-        "general category", "caste reservation", "safeguard"
+        "general category", "caste reservation", "caste safeguard",
     ]
 
     AGENDA_KEYWORDS: List[str] = [
@@ -103,6 +104,11 @@ class DiscourseDecompositionEngine:
             )
         from ..verification.sanitizer import EvidenceSanitizer
         norm_text = EvidenceSanitizer.normalize_bilingual_text(text)
+        # Mask bibliographic titles & benign legal/anatomical/military idioms before ideology & agenda matching
+        disc_text = EvidenceSanitizer.strip_published_book_titles(norm_text)
+        disc_text = re.sub(r"(?i)\b(?:on\s+(?:its\s+|the\s+)?|final\s+)merits\b|\bmerits\s+of\s+the\b", " [LEGAL_MERITS] ", disc_text)
+        disc_text = re.sub(r"(?i)\b(?:498a|section\s*\d+[a-z]*|law|process|misuse\s+and)\s+abuse\b|\babuse\s+of\s+(?:law|process|power|section\s*\d+[a-z]*)\b", " [STATUTORY_ABUSE] ", disc_text)
+        disc_text = re.sub(r"(?i)\b(?:strike\s+(?:down|a\s+distinction|a\s+balance|out)|struck\s+down|(?:surgical|drone|air|missile|counter|precision|preemptive)[-\s]+strikes?)\b", " [NON_MOBILIZATION_STRIKE] ", disc_text)
         text_lower = norm_text.lower()
 
         # Boundary-safe ASCII + Devanagari + Dynamic 1947–2051 Year matching
@@ -113,14 +119,15 @@ class DiscourseDecompositionEngine:
                 found_facts.append(yr)
         found_facts = list(dict.fromkeys(found_facts))
 
-        found_ideology = EvidenceSanitizer.match_keyword_tokens(norm_text, cls.IDEOLOGICAL_KEYWORDS)
-        found_ideology.extend(EvidenceSanitizer.match_keyword_tokens(norm_text, EvidenceSanitizer.DEVANAGARI_IDEOLOGICAL_TERMS))
+        found_ideology = EvidenceSanitizer.match_keyword_tokens(disc_text, cls.IDEOLOGICAL_KEYWORDS)
+        found_ideology.extend(EvidenceSanitizer.match_keyword_tokens(disc_text, EvidenceSanitizer.DEVANAGARI_IDEOLOGICAL_TERMS))
         found_ideology = list(dict.fromkeys(found_ideology))
 
-        found_agenda = EvidenceSanitizer.match_keyword_tokens(norm_text, cls.AGENDA_KEYWORDS)
+        found_agenda = EvidenceSanitizer.match_keyword_tokens(disc_text, cls.AGENDA_KEYWORDS)
 
         vitriol_res = EvidenceSanitizer.detect_abusive_vitriol(norm_text)
         vitriol_density = float(vitriol_res["abusive_vitriol_density"])
+        genocidal_dehumanization = bool(vitriol_res.get("genocidal_dehumanization_detected"))
         bribery_res = EvidenceSanitizer.detect_bribery_normalization(norm_text)
         synth_vis_res = EvidenceSanitizer.detect_synthetic_visual_disclosure(norm_text)
 
@@ -143,6 +150,10 @@ class DiscourseDecompositionEngine:
 
         fact_ratio = round(min(1.0, max(0.10, len(found_facts) * 0.14)), 2)
         ideology_int = round(min(1.0, max(0.10, len(found_ideology) * 0.16 + vitriol_density * 0.45)), 2)
+        if genocidal_dehumanization:
+            ideology_int = max(ideology_int, 0.55)
+        elif vitriol_density >= 0.005:
+            ideology_int = max(ideology_int, 0.48)
         agenda_pot = round(min(1.0, max(0.0, len(found_agenda) * 0.18)), 2)
 
         # Check negative space omissions
@@ -161,31 +172,36 @@ class DiscourseDecompositionEngine:
         omission_pen = round(min(1.0, len(omitted) * 0.25), 2)
 
         # Dominant ideology
-        if any(w in text_lower for w in ["merit", "taxpayer", "savarna", "blunder"]):
+        if any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("merit", "taxpayer", "savarna", "blunder")):
             dom_ideol = "TRADITIONALIST_MERITOCRACY"
-        elif any(EvidenceSanitizer.contains_boundary_term(norm_text, w) for w in ("decolonial", "temple", "places of worship", "मंदिर", "स्वयंभू", "दीपथून")):
+        elif any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("decolonial", "temple", "places of worship", "मंदिर", "स्वयंभू", "दीपथून")):
             dom_ideol = "INDIC_DECOLONIAL_JURISPRUDENCE"
-        elif any(w in text_lower for w in ["stem", "semi-conductor", "avionics"]):
+        elif any(EvidenceSanitizer.contains_boundary_term(disc_text, w, case_sensitive=(w == "STEM")) for w in ("STEM", "semi-conductor", "semiconductor", "avionics", "stem dilution", "stem education")):
             dom_ideol = "DEEP_TECH_NATIONALISM"
-        elif any(EvidenceSanitizer.contains_boundary_term(norm_text, w) for w in ("ambedkar", "annihilation of caste", "आंबेडकर")):
+        elif any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("ambedkar", "annihilation of caste", "आंबेडकर")):
             dom_ideol = "SUBALTERN_CONSTITUTIONALISM"
-        elif vitriol_density >= 0.25:
+        elif vitriol_density >= 0.25 or genocidal_dehumanization:
             dom_ideol = "POLARIZED_COMMUNAL_POLEMIC"
         else:
             dom_ideol = "GENERAL_POLITICAL_POLEMIC"
 
-        # Primary agenda type (boundary-safe so 'strikes' does not misfire on 'strike')
-        if any(EvidenceSanitizer.contains_boundary_term(norm_text, w) for w in ("boycott", "not vote", "we will not vote", "बहिष्कार")):
+        # Primary agenda type (boundary-safe + memoir/kinetic/judicial strike exemptions)
+        is_retro_memoir = bool(re.search(r"\b(?:197[0-9]|2013)\b|जब\s+मैं|याद\s+है|memoir", norm_text, re.I)) and not any(
+            EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("protest", "mobilize", "strike")
+        )
+        if any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("boycott", "not vote", "we will not vote", "बहिष्कार")):
             agenda_type = "ELECTORAL_BOYCOTT_AND_DISCIPLINARY_PRESSURE"
-        elif any(EvidenceSanitizer.contains_boundary_term(norm_text, w) for w in ("protest", "mobilize", "strike", "आंदोलन")):
+        elif any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("protest", "mobilize", "strike", "आंदोलन")) and not is_retro_memoir:
             agenda_type = "STREET_MOBILIZATION"
         elif any(EvidenceSanitizer.contains_boundary_term(norm_text, w) for w in ("statute", "amendment", "bail", "अधिनियम", "संशोधन", "परिसीमन")):
             agenda_type = "STATUTORY_DUE_PROCESS_REFORM"
         else:
             agenda_type = "AWARENESS_AND_DISCOURSE_SHIFT"
 
-        # Classification
-        if fact_ratio >= 0.55 and ideology_int >= 0.45:
+        # Classification (strictly blocks vitriolic/dehumanizing streams from FORENSIC_OBJECTIVE_AUDIT)
+        if vitriol_density >= 0.005 or genocidal_dehumanization:
+            classification = "EVIDENTIARY_POLEMIC" if fact_ratio >= 0.55 else "POLARIZED_VITRIOL_POLEMIC"
+        elif fact_ratio >= 0.55 and ideology_int >= 0.45:
             classification = "EVIDENTIARY_POLEMIC"
         elif fact_ratio >= 0.65 and ideology_int < 0.40:
             classification = "FORENSIC_OBJECTIVE_AUDIT"
@@ -483,10 +499,28 @@ class AudioStreamConnector:
             transcript.full_text or "",
         ).strip()
         spoken_text = EvidenceSanitizer.normalize_bilingual_text(transcript.full_text or "")
-        # When real spoken segments exist (not degraded metadata-only placeholders), keep full spoken text first
-        combined_clean_parts = [p for p in (spoken_text, fb_title, fb_desc) if p]
+        # When real spoken segments exist (not degraded metadata-only placeholders), keep full spoken text first and cap boilerplate description bleed
+        fb_desc_effective = fb_desc[:600] if len(raw_spoken_text) > 1500 else fb_desc
+        combined_clean_parts = [p for p in (spoken_text, fb_title, fb_desc_effective) if p]
         full_text_clean = EvidenceSanitizer.normalize_bilingual_text(" ".join(combined_clean_parts))
         full_text = full_text_clean.lower()
+
+        # Queue Item 14.2: Spoken-content staleness mismatch on recycled re-uploads (e.g. 2026 upload speaking strictly 2018-2024 timeline)
+        spoken_content_staleness_mismatch = False
+        up_date_parsed = None
+        if up_date_str:
+            for fmt, slen in (("%Y-%m-%d", 10), ("%Y%m%d", 8)):
+                try:
+                    up_date_parsed = datetime.strptime(str(up_date_str).strip()[:slen], fmt).date()
+                    break
+                except Exception:
+                    continue
+        if up_date_parsed is not None and not is_explicitly_archival and len(raw_spoken_text) >= 400:
+            up_yr = up_date_parsed.year
+            if up_yr >= 2025 and str(up_yr) not in raw_spoken_text and str(up_yr - 1) not in raw_spoken_text:
+                span_matches = re.findall(r"(?:from\s+(?:19|20)\d{2}\s+to\s+|(?:19|20)\d{2}\s*(?:से|-)\s*)(20\d{2})", raw_spoken_text, re.I)
+                if any(int(y) <= up_yr - 2 for y in span_matches):
+                    spoken_content_staleness_mismatch = True
 
         # Queue Item 8: Clickbait Headline vs Spoken-Body Negation Check
         title_claim_triggers = ("seized", "closing", "hacked", "bankrupt", "collapsing", "banned", "arrested", "जब्त", "बंद", "हैक", "डूब")
@@ -497,16 +531,19 @@ class AudioStreamConnector:
         media_integrity_flags: List[str] = []
         if is_archival_stale:
             media_integrity_flags.append("[ARCHIVAL_MEDIA_AGE_FLAG]")
+        if spoken_content_staleness_mismatch:
+            media_integrity_flags.append("[SPOKEN_CONTENT_STALENESS_MISMATCH]")
         if headline_body_contradiction:
             media_integrity_flags.append("[HEADLINE_BODY_CONTRADICTION_DETECTED]")
 
-        # Queue Items 5 & 10: Fail-Closed T_UNTRANSCRIBED / HTTP 429 / Empty Transcript Guard
+        # Queue Items 5, 10, 13.1, 15.4: Fail-Closed T_UNTRANSCRIBED / HTTP 429 / Empty Transcript Guard
         has_untranscribed_block = bool(
             transcript.transcripts_disabled
             or transcript.rate_limited_429
             or "[T_UNTRANSCRIBED]" in (transcript.full_text or "")
             or "[HTTP_429_RATE_LIMITED]" in (transcript.full_text or "")
             or (transcript.is_degraded and not full_text_clean.strip())
+            or (transcript.is_degraded and not raw_spoken_text and len(transcript.segments) == 0)
             or (transcript.is_degraded and not raw_spoken_text and not (fb_title or fb_desc))
         )
         if has_untranscribed_block:
@@ -554,6 +591,11 @@ class AudioStreamConnector:
                 "has_stem_claim": False,
                 "archival_age_days": archival_age_days,
                 "is_archival_stale": is_archival_stale,
+                "spoken_content_staleness_mismatch": spoken_content_staleness_mismatch,
+                "partial_asr_caption_drop": False,
+                "headline_entity_omission_detected": False,
+                "description_entity_omission_detected": False,
+                "promotional_conflict_of_interest_detected": False,
                 "headline_body_contradiction_detected": headline_body_contradiction,
                 "synthetic_visual_contamination_detected": False,
                 "bribery_normalization_detected": False,
@@ -608,8 +650,76 @@ class AudioStreamConnector:
             media_integrity_flags.append("[STATISTICAL_MANIPULATION_DETECTED]")
         elif stat_eval.legitimate_statutory_ceiling_detected:
             media_integrity_flags.append("[STATUTORY_CEILING_VERIFIED_850]")
+        if stat_eval.llm_macro_oracle_hallucination_detected:
+            media_integrity_flags.append("[LLM_MACRO_ORACLE_HALLUCINATION]")
         if ent_priming_audit["entertainment_adversary_priming_detected"] and not ent_priming_audit["is_analytical_critique"]:
             media_integrity_flags.append("[ENTERTAINMENT_ADVERSARY_PRIMING_DETECTED]")
+
+        # Queue 12.3 & 15.3: Headline / Description Entity Omission + Promotional Conflict of Interest
+        headline_entity_omission = False
+        description_entity_omission = False
+        promotional_coi_detected = False
+        partial_asr_caption_drop = False
+        _tracked_entities = (
+            ("thalapathy vijay", ("thalapathy vijay", "vijay", "विजय")),
+            ("salman khan", ("salman khan", "सलमान खान")),
+            ("shahrukh khan", ("shahrukh khan", "shah rukh khan", "शाहरुख खान")),
+            ("honey singh", ("honey singh", "हनी सिंह")),
+            ("deepstate", ("deepstate", "deep state", "deepstateagents")),
+            ("egypt", ("egypt", "मिस्र")),
+            ("china", ("china", "चीन")),
+            ("binance", ("binance", "बाइनेंस")),
+            ("president modi", ("modi", "pm modi", "president modi", "मोदी")),
+        )
+        if len(raw_spoken_text) >= 250 and not transcript.is_degraded:
+            raw_spoken_lower = raw_spoken_text.lower()
+            if fb_title:
+                fb_t_l = fb_title.lower()
+                for canon, aliases in _tracked_entities:
+                    if any(a in fb_t_l for a in aliases) and not any(a in raw_spoken_lower for a in aliases):
+                        headline_entity_omission = True
+                        break
+            if fb_desc_effective:
+                fb_d_l = fb_desc_effective.lower()
+                for canon, aliases in _tracked_entities:
+                    if any(a in fb_d_l for a in aliases) and not any(a in raw_spoken_lower for a in aliases):
+                        description_entity_omission = True
+                        break
+        if headline_entity_omission:
+            media_integrity_flags.append("[HEADLINE_ENTITY_OMISSION]")
+        if description_entity_omission:
+            media_integrity_flags.append("[DESCRIPTION_ENTITY_OMISSION]")
+
+        has_affiliate_funnel = bool(
+            raw_fb_desc
+            and re.search(r"(?i)(?:\?code=|delta\.exchange|angelone|angel-one|zerodha|upstox|binance\.com/register|ref=|promo\s*code|affiliate)", raw_fb_desc)
+        )
+        has_crisis_alarmism = bool(
+            re.search(r"(?i)\b(?:end\s+of\s+crypto|crash|hacked|bankrupt|collapsing|ponzi|scam)\b|बर्बाद|हैक|डूब", f"{fb_title} {raw_spoken_text[:1500]}")
+        )
+        if has_affiliate_funnel and has_crisis_alarmism:
+            promotional_coi_detected = True
+            media_integrity_flags.append("[PROMOTIONAL_CONFLICT_OF_INTEREST]")
+
+        # Queue 15.4: Silent-minute partial ASR caption drop tracking on long (>= 20 min) streams
+        if transcript.segments:
+            max_end = max(float(getattr(s, "end", float(s.start) + float(s.duration))) for s in transcript.segments)
+            dur_meta = float((metadata_fallback or {}).get("duration_seconds") or 0.0)
+            total_dur_sec = max(max_end, dur_meta)
+            if total_dur_sec >= 1200.0:
+                distinct_mins = {int(float(s.start) // 60) for s in transcript.segments if str(s.text).strip()}
+                expected_mins = max(1, (int(total_dur_sec) + 59) // 60)
+                if (len(distinct_mins) / expected_mins) < 0.90:
+                    partial_asr_caption_drop = True
+                    media_integrity_flags.append("[PARTIAL_ASR_CAPTION_DROP]")
+
+        # Queue 13.3: New-Age Pseudoscience / Hypnagogic Manifestation Detection (never flags bare physics 'frequency')
+        has_new_age_pseudoscience = bool(
+            re.search(r"(?i)\b(?:manifestation|hypnagogic|cymatics|thought\s+gardening|bend\s+your\s+reality|subconscious\s+reprogramming|theta\s+state|manifest\s+your)\b", full_text_clean)
+            and re.search(r"(?i)\b(?:frequency|vibration|quantum|resonance|nalanda|vedic|21[-\s]?day|432\s*hz|solfeggio)\b", full_text_clean)
+        )
+        if has_new_age_pseudoscience:
+            media_integrity_flags.append("[PSEUDOSCIENCE_SYNTHETIC_HISTORY_PIVOT]")
 
         # Cultural Grayzone Bilingual Audit (Queue Item 1 & 11)
         from ..lenses.civilizational import CulturalGrayzoneSieve, CulturalReligiousGrayzoneMicroSignalSieve
@@ -620,11 +730,11 @@ class AudioStreamConnector:
             **grayzone_micro_audit,
         }
 
-        # 1. Match against known hoax & debunk registries (boundary-safe + scenario-2032 disambiguation)
+        # 1. Match against known hoax & debunk registries (boundary-safe + scenario-2032 disambiguation + Queue 15.2 delimation->delimitation)
         debunks = target_store.get_debunk_registry()
         detected_hoaxes = []
-        apoc_context_terms = ("kali yuga", "nostradamus", "malika", "achyutananda", "panchasakha", "doomsday", "apocalypse", "pralaya", "end of world", "kalki", "ww3", "prophecy")
-        fiction_scenario_terms = ("netflix", "trinity", "series", "film", "movie", "fiction", "delimation", "delimitation")
+        apoc_context_terms = ("nostradamus", "malika", "achyutananda", "panchasakha", "doomsday", "apocalypse", "pralaya", "end of world", "kalki", "ww3", "prophecy")
+        fiction_scenario_terms = ("netflix", "trinity", "series", "film", "movie", "fiction", "delimitation", "डी लिमिटेशन", "परिसीमन", "नेटफ्लिक्स", "राष्ट्रपति", "चुनाव", "इलेक्शन")
         has_apoc_context = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, t) for t in apoc_context_terms)
         has_fiction_context = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, t) for t in fiction_scenario_terms)
 
@@ -640,8 +750,8 @@ class AudioStreamConnector:
                     })
             if "kashinath" in b_id.lower() or "malika" in notes.lower():
                 matched_malika = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, w) for w in ["malika", "kashinath", "achyutananda", "panchasakha"])
-                matched_2032_apoc = EvidenceSanitizer.contains_boundary_term(full_text_clean, "2032") and (has_apoc_context or not has_fiction_context)
-                if matched_malika or (matched_2032_apoc and has_apoc_context):
+                matched_2032_apoc = EvidenceSanitizer.contains_boundary_term(full_text_clean, "2032") and has_apoc_context and not has_fiction_context
+                if matched_malika or matched_2032_apoc:
                     detected_hoaxes.append({
                         "id": b_id,
                         "canonical_source": d.get("canonical_source"),
@@ -652,10 +762,13 @@ class AudioStreamConnector:
         physical_keywords = ["cyclone", "fani", "covid", "locust", "tree", "flag", "temple", "rock", "stone", "wheel", "storm", "मंदिर", "विग्रह", "सियाचिन", "खदान"]
         matched_physical = EvidenceSanitizer.match_keyword_tokens(full_text_clean, physical_keywords)
 
-        # 3. Detect Millenarian / Apocalyptic Distortion Vectors & Electoral Fraud Claims (word-boundary safe)
-        apocalyptic_terms = ["kali yuga", "apocalypse", "doomsday", "kalki", "ww3", "pralaya", "end of world"]
-        has_apocalyptic = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, term) for term in apocalyptic_terms) or (
-            EvidenceSanitizer.contains_boundary_term(full_text_clean, "2032") and (has_apoc_context or not has_fiction_context)
+        # 3. Detect Millenarian / Apocalyptic Distortion Vectors & Electoral Fraud Claims (Queue 14.3 Kali Yuga + 15.2 2032 decoupled)
+        apocalyptic_terms = ["apocalypse", "doomsday", "kalki", "ww3", "pralaya", "end of world"]
+        has_kali_yuga_apoc = EvidenceSanitizer.contains_boundary_term(full_text_clean, "kali yuga") and has_apoc_context
+        has_apocalyptic = (
+            any(EvidenceSanitizer.contains_boundary_term(full_text_clean, term) for term in apocalyptic_terms)
+            or has_kali_yuga_apoc
+            or (EvidenceSanitizer.contains_boundary_term(full_text_clean, "2032") and has_apoc_context and not has_fiction_context)
         )
 
         # Case-sensitive acronym 'SIR' + explicit electoral phrases prevents 'Ankit Awasthi Sir' collision!
@@ -756,13 +869,16 @@ class AudioStreamConnector:
                 consultation_deficit=deficit
             )
 
-        # Phase 90: Sartorial & Semiotic Micro-Signal Forensics
+        # Phase 90: Sartorial & Semiotic Micro-Signal Forensics (attire-scoped 'saffron' prevents metaphorical color false-hits)
         from ..lenses.kinesics import SartorialSemioticSieve
-        sartorial_terms = ["gamusa", "saffron", "corporate attire", "sartorial", "semiotic"]
-        has_sartorial_claim = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, term) for term in sartorial_terms)
+        sartorial_terms = ["gamusa", "corporate attire", "sartorial", "semiotic"]
+        saffron_attire_match = bool(
+            re.search(r"(?i)\bsaffron\b.{0,28}\b(?:robe|robes|attire|dress|wear|wearing|turban|pagdi|shawl|kurta|stole|angavastram|vastra|flag)\b|\b(?:robe|robes|attire|dress|wear|wearing|turban|pagdi|shawl|kurta|stole|angavastram|vastra|flag)\b.{0,28}\bsaffron\b", full_text_clean)
+        )
+        has_sartorial_claim = any(EvidenceSanitizer.contains_boundary_term(full_text_clean, term) for term in sartorial_terms) or saffron_attire_match
         sartorial_audit = None
         if has_sartorial_claim:
-            attire = "gamusa_indigenous" if "gamusa" in full_text else ("saffron_civilizational" if "saffron" in full_text else "corporate_western")
+            attire = "gamusa_indigenous" if "gamusa" in full_text else ("saffron_civilizational" if saffron_attire_match else "corporate_western")
             dissonance = 0.55 if ("war" in full_text or "conflict" in full_text) else 0.20
             masking = 0.50 if ("peace" in full_text or "protocol" in full_text) else 0.20
             sartorial_audit = SartorialSemioticSieve.calculate_sartorial_congruence(
@@ -909,7 +1025,14 @@ class AudioStreamConnector:
                 or decomposed_claim.is_poisoned_tail_detected
                 or any(EvidenceSanitizer.contains_boundary_term(full_text_clean, t) for t in ("turn approver", "deshdrohi", "stolen election"))
             )
-            if has_hard_distortion or discourse_audit.factuality_ratio < 0.70:
+            vitriol_res_inline = EvidenceSanitizer.detect_abusive_vitriol(full_text_clean)
+            is_clean_statutory_explainer = (
+                not has_hard_distortion
+                and discourse_audit.factuality_ratio >= 0.40
+                and len(discourse_audit.substantive_claims_extracted_despite_vitriol) >= 1
+                and not vitriol_res_inline.get("genocidal_dehumanization_detected")
+            )
+            if has_hard_distortion or (discourse_audit.factuality_ratio < 0.70 and not is_clean_statutory_explainer):
                 empirical_support = 0.25 if not (tenure_audit and not tenure_audit.get("is_chronologically_feasible")) else 0.10
                 phi_theological = 0.05
                 phi_ideological = 0.85 if decomposed_claim.is_poisoned_tail_detected else 0.65
@@ -918,8 +1041,8 @@ class AudioStreamConnector:
                 # High-factuality constitutional/statutory explainer citing public debate phrases cleanly
                 empirical_support = 0.76
                 phi_theological = 0.05
-                phi_ideological = 0.35
-                phi_pseudoscience = 0.12
+                phi_ideological = 0.30
+                phi_pseudoscience = 0.10
         elif has_chronological_claim:
             has_archaeological_material = any(w in full_text for w in ["c14", "radiocarbon", "coffin", "sword", "shield", "copper", "cart", "burial", "bsip", "excavation", "asi"])
             empirical_support = 0.75 if has_archaeological_material else 0.45
@@ -958,7 +1081,17 @@ class AudioStreamConnector:
             phi_pseudoscience = 0.30 if detected_hoaxes else 0.12
             phi_ideological = max(0.15, min(0.85, discourse_audit.ideology_intensity * 0.65 + (0.25 if bribery_audit["bribery_normalization_detected"] else 0.0)))
 
-        # Apply synthetic visual disclosure, unverified quote, statistical & bribery integrity haircuts cleanly
+        # Apply synthetic visual, unverified quote, statistical, pseudoscience, vitriol, COI & bribery integrity haircuts cleanly
+        if has_new_age_pseudoscience:
+            empirical_support = min(empirical_support, 0.32)
+            phi_pseudoscience = max(phi_pseudoscience, 0.74)
+        vitriol_eval_cap = EvidenceSanitizer.detect_abusive_vitriol(full_text_clean)
+        if vitriol_eval_cap.get("genocidal_dehumanization_detected"):
+            empirical_support = min(empirical_support, 0.45)
+            phi_ideological = max(phi_ideological, 0.68)
+        elif discourse_audit.abusive_vitriol_density >= 0.005:
+            empirical_support = min(empirical_support, 0.55)
+            phi_ideological = max(phi_ideological, 0.48)
         if synth_vis_audit["synthetic_visual_contamination_detected"]:
             empirical_support = min(empirical_support, float(synth_vis_audit["reliability_cap"]))
             phi_pseudoscience = max(phi_pseudoscience, 0.55)
@@ -972,11 +1105,22 @@ class AudioStreamConnector:
         ):
             empirical_support = min(empirical_support, 0.52)
             phi_pseudoscience = max(phi_pseudoscience, 0.44)
-        if is_archival_stale:
-            empirical_support = min(empirical_support, 0.46)
+        if stat_eval.llm_macro_oracle_hallucination_detected:
+            empirical_support = min(empirical_support, 0.42)
+            phi_pseudoscience = max(phi_pseudoscience, 0.55)
+        if is_archival_stale or spoken_content_staleness_mismatch:
+            empirical_support = min(empirical_support, 0.44)
+            phi_ideological = max(phi_ideological, 0.35)
         if headline_body_contradiction:
             empirical_support = min(empirical_support, 0.55)
             phi_ideological = max(phi_ideological, 0.38)
+        if promotional_coi_detected:
+            empirical_support = min(empirical_support, 0.36)
+            phi_ideological = max(phi_ideological, 0.54)
+            phi_pseudoscience = max(phi_pseudoscience, 0.36)
+        if headline_entity_omission or description_entity_omission:
+            empirical_support = min(empirical_support, 0.56)
+            phi_ideological = min(1.0, max(phi_ideological, 0.38) + (0.12 if (headline_entity_omission and description_entity_omission) else 0.0))
         if bribery_audit["bribery_normalization_detected"]:
             phi_ideological = min(1.0, phi_ideological + 0.25)
 
@@ -1069,6 +1213,8 @@ class AudioStreamConnector:
                 deception_asymmetry_risk=min(1.0, prop_ratio * 0.75 + omiss_ratio * 0.25),
                 revealed_preference_divergence=min(1.0, prop_ratio * 0.70 + (0.20 if has_antithetical_claim else 0.05) + (0.15 if headline_body_contradiction else 0.0)),
                 overall_confidence=max(0.20, min(0.95, float(tensor.get("reality_percentage", 50.0)) / 100.0)),
+                independent_telemetry_present=bool(matched_physical),
+                source_evidence_type="[HARD_PHYSICAL]" if matched_physical else "[INFERRED_BEHAVIORAL]",
             )
 
         return {
@@ -1099,6 +1245,11 @@ class AudioStreamConnector:
             "has_stem_claim": has_stem_claim,
             "archival_age_days": archival_age_days,
             "is_archival_stale": is_archival_stale,
+            "spoken_content_staleness_mismatch": spoken_content_staleness_mismatch,
+            "partial_asr_caption_drop": partial_asr_caption_drop,
+            "headline_entity_omission_detected": headline_entity_omission,
+            "description_entity_omission_detected": description_entity_omission,
+            "promotional_conflict_of_interest_detected": promotional_coi_detected,
             "headline_body_contradiction_detected": headline_body_contradiction,
             "synthetic_visual_contamination_detected": synth_vis_audit["synthetic_visual_contamination_detected"],
             "bribery_normalization_detected": bribery_audit["bribery_normalization_detected"],

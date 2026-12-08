@@ -1,6 +1,6 @@
 # BSKM DOMAIN DOSSIER: GEOPOLITICAL REALPOLITIK, BORDER DEFENSE, MULTIPOLAR BALANCE & ORBAT
 > Canonical Sub-Dossier of the Bharat-Centric Sovereign Knowledge Matrix.
-> Source: `knowledge_library/03_GEOPOLITICAL_REALPOLITIK_AND_DEFENSE.md` | Sections: 51
+> Source: `knowledge_library/03_GEOPOLITICAL_REALPOLITIK_AND_DEFENSE.md` | Sections: 52
 
 ---
 
@@ -2249,6 +2249,18 @@ Synthesizing all 12 targets reveals **zero value in adding narrow headline-speci
 ### 5. Wheel-Spinning Verification & Upgrade Filtering (`Phase 466` Queued Only for Genuine Gaps)
 * **Explicitly Rejected as Pure Wheel-Spinning:** Delimitation 132nd Amendment (`Phase 463` already covers), Cultural & Religious Grayzone Micro-Signal (`Phases 253/408/436/463` already cover), Sheshnaag Swarm vs SAM (`Phases 98/398` already cover), Shenzhen G3 Trilateral (`TripolarSuperpowerCondominiumAndExclusionTensor` already covers), and standalone BHU pottery / Pune nuclear battery / Yogic cosmology modules.
 * **Queued Next Phase (`Phase 466` in `UPGRADE_PLANING` after `Phase 465`):** `ExtraterritorialOemSubTierChokeAndMaritimePrecursorContrabandTensor` — uniquely models (1) **Allied-OEM-in-Adversary-Territory 1% Rare-Earth Export Chokes** (German Herrenknecht TBMs built in China halted Nov 18, 2026), (2) **Flag-of-Convenience Unmanifested Dual-Use Chemical Precursor & Dark-SIM Maritime Transit** (`MV Star Line` 405t sodium perchlorate + unregistered LTE SIMs without IGM on direct Karachi–Chittagong / China–Mongla lanes), and (3) **Global Data-Traffic vs Sovereign Repair/Capacity Rent Mismatch** (`20% traffic / 3% infrastructure`).
+---
+
+---
+
+## Section 216.5: Forensic Re-Check & Micro-Errata of Section 216 (`2026-12-07 00:10 IST` Audit)
+
+Rigorous post-audit verification across `Section 216` surfaced `4` precision corrections incorporated permanently before `Section 217`:
+1. **`97b_hAiqXNY` (`#cmfadanavis` Maharashtra Waqf Order, Dec 2026):** While the Republic Bharat LIVE stream still lacked captions (`0` spoken lines -> engine fail-closed bug remains real!), live checks confirm **CM Devendra Fadnavis & Revenue Minister Chandrashekhar Bawankule DID issue a December 2026 notification** empowering all **`6` divisional commissioners (`36` districts)** to reclaim allegedly encroached government lands registered as Waqf within `3` months (sparking pushback from Congress's Naseem Khan). Calling it merely *"routine UP/Bihar UMEED"* missed this specific Maharashtra notification!
+2. **`P69Ntrqi99g` (`StudyIQ` Parliamentary Ratios) & `132nd` Ratification (`Art. 368(2)`):** Corrected ratio arithmetic (`exact LS 850 : RS 245 = 3.47:1 [or 3.40:1 vs 250 RS max]`; `US House:Senate = 435:100 = 4.35:1`; `LS share in VP vote = 850/1095 = 77.63%`, `Presidential parliamentary share = 850/1083 = 78.49%`; flagged StudyIQ's `"815 and 33"` slip vs real `815 + 35 = 850`). Under **Art. `368(2)`**, `132nd` requires `>= 50%` state legislature ratification (`Maharashtra & Manipur` moving Dec `2026`).
+3. **`NCRB 3,491` UP Murder Metric (`RGHvZDOqR3s`):** Verified that `3,491` UP murder FIRs corresponded to **NCRB's `2022` report (`released late 2023`)**, not `2024` as *AKTK* loosely implied on air.
+4. **`TVK / Actor Vijay` Timeline Link (`zhs3izkU5Ps` vs `dHZcS7694FI`):** Resolved how *TVK* had `0` MPs in Lok Sabha (`zhs3izkU5Ps`) while heading the **Tamil Nadu State Government since May `2026`** under **CM C. Joseph Vijay** (`_oHS8oMJ8iU`).
+
 ---
 
 ---

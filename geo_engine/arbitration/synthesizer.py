@@ -381,8 +381,22 @@ class SummitSynthesizer:
         summit_name: str = "",
         fixture_mode: bool = True,
         claims: Optional[List[Any]] = None,
+        financial_flows: Optional[List[Any]] = None,
     ) -> List[MemberCountryAudit]:
-        """Generates 4-dimensional country audits, augmenting templates dynamically when fixture_mode is False."""
+        """Generates 4-dimensional country audits, suppressing unverified dollar templates when fixture_mode is False."""
+        verified_flow_actors = set()
+        for ff in (financial_flows or []):
+            for attr in ("source_country", "target_country", "donor_country", "recipient_country", "country"):
+                val = str(getattr(ff, attr, "") if not isinstance(ff, dict) else ff.get(attr, "")).strip().lower()
+                if val:
+                    verified_flow_actors.add(val)
+
+        def _has_verified_cash(country: str, rel_claims: List[str]) -> bool:
+            c_low = country.lower()
+            if c_low in verified_flow_actors or any(c_low in va for va in verified_flow_actors):
+                return True
+            return any(bool(re.search(r"(?:\$\s*\d|\bbillion\b|\bescrow\b|\btranche\b)", rc, re.I)) for rc in rel_claims)
+
         def _dynamic_augment(base: MemberCountryAudit, country: str) -> MemberCountryAudit:
             if fixture_mode and not claims:
                 return base
@@ -396,11 +410,18 @@ class SummitSynthesizer:
             context_snippet = rel_claims[0][:160] if rel_claims else f"Evaluated dynamically under {event_label}."
             if fixture_mode:
                 return base
+            cash_ok = _has_verified_cash(country, rel_claims)
+            cash_yield = base.hard_cash_yield_usd if cash_ok else 0.0
+            geo_yield = (
+                base.geopolitical_yield
+                if cash_ok
+                else f"[INFERRED_BEHAVIORAL] {base.geopolitical_yield} (Zero verified binding CapEx escrow in prompt)"
+            )
             return MemberCountryAudit(
                 country_name=base.country_name,
                 public_domestic_narrative=f"[{event_label}] {context_snippet} | Baseline Posture: {base.public_domestic_narrative}",
-                geopolitical_yield=base.geopolitical_yield,
-                hard_cash_yield_usd=base.hard_cash_yield_usd,
+                geopolitical_yield=geo_yield,
+                hard_cash_yield_usd=cash_yield,
                 concessions_or_vulnerabilities=base.concessions_or_vulnerabilities,
                 strategic_autonomy_score=base.strategic_autonomy_score,
                 key_bilateral_postures=dict(base.key_bilateral_postures),
@@ -425,11 +446,21 @@ class SummitSynthesizer:
                 if matched and all(l.country_name != matched.country_name for l in ledgers):
                     ledgers.append(matched)
                 elif not matched:
+                    rel_c = [
+                        str(getattr(c, "asserted_fact", getattr(c, "assertion", ""))).strip()
+                        for c in (claims or [])
+                        if c_norm in str(getattr(c, "asserted_fact", getattr(c, "assertion", ""))).lower()
+                    ]
+                    unlisted_cash_ok = fixture_mode or _has_verified_cash(country, rel_c)
                     ledgers.append(MemberCountryAudit(
                         country_name=country,
                         public_domestic_narrative=f"[{summit_name or 'Strategic Audit'}] Domestic state media in {country} frames event through national sovereignty, economic security, and regional stability lenses.",
-                        geopolitical_yield=f"Bilateral strategic leverage and diplomatic posture consolidation for {country}.",
-                        hard_cash_yield_usd=1_000_000_000.0,
+                        geopolitical_yield=(
+                            f"Bilateral strategic leverage and diplomatic posture consolidation for {country}."
+                            if unlisted_cash_ok
+                            else f"[INFERRED_BEHAVIORAL] Bilateral strategic leverage and diplomatic posture for {country} (Zero verified CapEx escrow in prompt)."
+                        ),
+                        hard_cash_yield_usd=1_000_000_000.0 if unlisted_cash_ok else 0.0,
                         concessions_or_vulnerabilities="Exposure to regional friction, supply chain disruption, and external trade/sanctions pressures.",
                         strategic_autonomy_score=0.70,
                         key_bilateral_postures={"Multilateral": "Pragmatic sovereign hedging."}
@@ -736,6 +767,7 @@ class SummitSynthesizer:
             summit_name=getattr(summit, "summit_name", getattr(summit, "title", "")),
             fixture_mode=bool(fixture_mode and not is_verification_claim_query),
             claims=claims,
+            financial_flows=financial_flows,
         )
 
         # Tier 3: Kinesics Forensics (never inject hardcoded Modi-Xi/Russia corridor fixtures on verification audits)
@@ -1845,22 +1877,37 @@ class LaymanSynthesizer:
                 f"{len(country_ledgers or [])} country ledger(s) at {int(overall_confidence * 100)}% confidence."
             )
 
-        lead_claims = [
-            str(getattr(c, "asserted_fact", getattr(c, "assertion", ""))).strip()[:160]
-            for c in claims_list[:2]
-            if str(getattr(c, "asserted_fact", getattr(c, "assertion", ""))).strip()
-        ]
+        lead_claims = []
+        for c in claims_list:
+            ev_id = str(getattr(c, "evidence_id", getattr(c, "claim_id", "")) or "")
+            src_nm = str(getattr(c, "source_name", "") or "")
+            c_txt = str(getattr(c, "asserted_fact", getattr(c, "assertion", ""))).strip()
+            if not c_txt:
+                continue
+            # Gap #4 fix: never display raw user prompt questions under 'Key Grounded Facts'
+            is_raw_prompt_question = (
+                ev_id.startswith("PROMPT-")
+                or src_nm == "Primary User Prompt"
+                or c_txt.endswith("?")
+                or bool(re.search(r"(?i)\b(?:is it true|what think|what thank)\b", c_txt))
+            )
+            if is_raw_prompt_question:
+                continue
+            prov_badge = "[HARD_DATA]" if any(k in c_txt.lower() for k in ("$", "billion", "crore", "act", "section", "treaty", "rbi", "gdpr", "statute")) else "[INFERRED_BEHAVIORAL]"
+            lead_claims.append(f"{prov_badge} {c_txt[:150]}")
+            if len(lead_claims) >= 2:
+                break
         layman_takeaways = [
             f"Plain Verdict: Audited confidence for '{event_name}' is {int(overall_confidence * 100)}% (contradiction penalty {contradiction_penalty:.2f}).",
             (
-                f"Money Check: Only ${eff_b:.1f}B of ${nom_b:.1f}B announced pledges has concrete backing (discount {haircut:.1f}%)."
+                f"Money Check [HARD_DATA]: Only ${eff_b:.1f}B of ${nom_b:.1f}B announced pledges has concrete backing (discount {haircut:.1f}%)."
                 if nom_b > 0.0
-                else "Money Check: Zero binding multilateral capital escrow pledges were substantiated in this specific prompt."
+                else "Money Check [HARD_DATA]: Zero binding multilateral capital escrow pledges were substantiated in this specific prompt."
             ),
             (
                 f"Key Grounded Facts: {' | '.join(lead_claims)}"
                 if lead_claims
-                else "What Matters Next: Watch primary gazette orders, central bank rules, and verified physical data rather than headlines."
+                else "Evidence Status [UNVERIFIED_PROMPT_QUERY]: No verified primary documents supplied in prompt; physical/regulatory corroboration pending."
             ),
         ]
         if v_notes:

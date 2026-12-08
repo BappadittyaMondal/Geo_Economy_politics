@@ -10,11 +10,46 @@ synthetic lens defaults never manufacture false-positive espionage panics.
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 
 class ChanakyaOpticsEvaluator:
     """Deterministic Chanakya Nīti operational optics and betrayal/secrecy evaluator."""
+
+    CULTURAL_FRAMEWORK_REGIMES: Tuple[str, ...] = (
+        "CIVILIZATIONAL_DHARMIC",
+        "CLERICAL_THEOCRATIC",
+        "LENINIST_PARTY_STATE",
+        "WESTPHALIAN_ELECTORAL",
+    )
+
+    @classmethod
+    def infer_cultural_framework_regime(
+        cls,
+        narrative_text: str,
+        explicit_regime: Optional[str] = None,
+    ) -> Tuple[str, List[str]]:
+        """Classifies institutional decision psychology regime and guards against Western model-fitting bias."""
+        txt = (narrative_text or "").lower()
+        warnings: List[str] = []
+        if explicit_regime and str(explicit_regime).strip().upper() in cls.CULTURAL_FRAMEWORK_REGIMES:
+            regime = str(explicit_regime).strip().upper()
+        elif any(k in txt for k in ("iran", "ayatollah", "vilayat", "khamenei", "pezeshkian", "theocratic", "irgc", "sharia")):
+            regime = "CLERICAL_THEOCRATIC"
+        elif any(k in txt for k in ("ccp", "politburo", "xi jinping", "tianxia", "beijing", "united front", "pla")):
+            regime = "LENINIST_PARTY_STATE"
+        elif any(k in txt for k in ("bharat", "sanatan", "dharma", "rishi", "swayambhu", "temple", "chanakya", "hindu")):
+            regime = "CIVILIZATIONAL_DHARMIC"
+        else:
+            regime = "WESTPHALIAN_ELECTORAL"
+
+        if regime == "CLERICAL_THEOCRATIC":
+            warnings.append("[CULTURAL_REGIME_WARNING] Clerical-revolutionary hierarchy governs ultimate veto; pure secular-electoral assumptions suspended.")
+        elif regime == "LENINIST_PARTY_STATE":
+            warnings.append("[CULTURAL_REGIME_WARNING] Party-state apex discipline suppresses public voter-median bargaining.")
+        elif regime == "CIVILIZATIONAL_DHARMIC":
+            warnings.append("[CULTURAL_REGIME_AUDIT] Sacred-fractal & Jana-Pranali institutional dynamics prioritized over binary Western left/right axes.")
+        return regime, warnings
 
     SEVEN_UPAYAS = (
         "SAMA",       # Measured conciliation from strength
@@ -74,13 +109,31 @@ class ChanakyaOpticsEvaluator:
         deception_asymmetry_risk: Optional[float] = None,
         revealed_preference_divergence: Optional[float] = None,
         overall_confidence: float = 0.75,
+        cultural_framework_regime: Optional[str] = None,
+        independent_telemetry_present: Optional[bool] = None,
+        behavioral_timescale: str = "MEDIUM_COLLECTIVE",
+        source_evidence_type: Optional[str] = None,
+        event_date: Optional[str] = None,
+        reference_date: Optional[str] = None,
     ) -> Dict[str, Any]:
-        """Compute deterministic Chanakya Neeti operational optics with epistemic baseline gating."""
+        """Compute deterministic Chanakya Neeti operational optics with epistemic baseline, temporal clock decay, reflexivity, and cultural-regime gating."""
         srm = strategic_resilience_matrix or {}
         hm = hard_metrics or {}
         meta = explicit_metadata or {}
         merged: Dict[str, Any] = {**srm, **hm}
         txt = (narrative_context or "").lower()
+        eff_regime, cultural_warnings = cls.infer_cultural_framework_regime(txt, cultural_framework_regime)
+        source_tag = str(source_evidence_type or (
+            "[HARD_PHYSICAL]" if independent_telemetry_present is True else "[INFERRED_BEHAVIORAL]"
+        ))
+        temporal_decay_weight = 1.0
+        if event_date:
+            from ..forecasting.calibration import calculate_temporal_decay
+            temporal_decay_weight = calculate_temporal_decay(
+                event_date=event_date,
+                reference_date=reference_date,
+                behavioral_timescale=behavioral_timescale,
+            )
 
         # 1. Resolve explicit metadata overrides (deterministic caller inputs)
         meta_dharma = cls._first_present(meta, "dharmopadha_risk", "dharmopadha_vulnerability")
@@ -104,12 +157,21 @@ class ChanakyaOpticsEvaluator:
             for x in (eff_dharma_in, eff_artha_in, eff_kama_in, eff_bhaya_in, eff_gupti_in, eff_decep_in, eff_rev_in)
         )
 
-        # 2. Textual Chanakya-Neeti behavioral risk cues (strictly bounded boosts)
-        txt_dharma_boost = 0.28 if any(w in txt for w in ["temple", "sacral", "sectarian", "moralizing", "hypocrisy", "caste"]) else 0.0
-        txt_artha_boost = 0.28 if any(w in txt for w in ["bribe", "bribery", "hawala", "kickback", "offshore", "shell", "oligarch", "tariff"]) else 0.0
-        txt_kama_boost = 0.28 if any(w in txt for w in ["honeytrap", "kompromat", "flatter", "vanity", "ego", "extravagant"]) else 0.0
-        txt_bhaya_boost = 0.28 if any(w in txt for w in ["coercion", "sanctions", "blackmail", "extortion", "threat", "ultimatum", "intimidation"]) else 0.0
-        txt_leak_penalty = 0.22 if any(w in txt for w in ["premature leak", "loose talk", "whistleblow", "broadcast intent", "public brag", "insider leak"]) else 0.0
+        # 2. Textual Chanakya-Neeti behavioral risk cues (strictly bounded + reflexivity dampened when uncorroborated)
+        raw_dharma_boost = 0.28 if any(w in txt for w in ["temple", "sacral", "sectarian", "moralizing", "hypocrisy", "caste"]) else 0.0
+        raw_artha_boost = 0.28 if any(w in txt for w in ["bribe", "bribery", "hawala", "kickback", "offshore", "shell", "oligarch", "tariff"]) else 0.0
+        raw_kama_boost = 0.28 if any(w in txt for w in ["honeytrap", "kompromat", "flatter", "vanity", "ego", "extravagant"]) else 0.0
+        raw_bhaya_boost = 0.28 if any(w in txt for w in ["coercion", "sanctions", "blackmail", "extortion", "threat", "ultimatum", "intimidation"]) else 0.0
+        raw_leak_penalty = 0.22 if any(w in txt for w in ["premature leak", "loose talk", "whistleblow", "broadcast intent", "public brag", "insider leak"]) else 0.0
+
+        media_reflexivity_attenuated = bool(independent_telemetry_present is False and not has_explicit_inputs and not is_fixture_mode)
+        reflexivity_mult = 0.50 if media_reflexivity_attenuated else 1.0
+        eff_mult = reflexivity_mult * temporal_decay_weight
+        txt_dharma_boost = round(raw_dharma_boost * eff_mult, 4)
+        txt_artha_boost = round(raw_artha_boost * eff_mult, 4)
+        txt_kama_boost = round(raw_kama_boost * eff_mult, 4)
+        txt_bhaya_boost = round(raw_bhaya_boost * eff_mult, 4)
+        txt_leak_penalty = round(raw_leak_penalty * eff_mult, 4)
         has_textual_trigger = (txt_dharma_boost + txt_artha_boost + txt_kama_boost + txt_bhaya_boost + txt_leak_penalty) > 0.0
 
         # 3. Determine Epistemic Grounding Tier & Attenuate Synthetic Defaults if Uncorroborated
@@ -297,6 +359,14 @@ class ChanakyaOpticsEvaluator:
             ),
             "chanakya_maxims_triggered": maxims,
             "optics_summary": optics_summary,
+            "cultural_framework_regime": eff_regime,
+            "cultural_regime_warnings": cultural_warnings,
+            "behavioral_timescale": str(behavioral_timescale or "MEDIUM_COLLECTIVE").upper(),
+            "temporal_decay_weight": temporal_decay_weight,
+            "media_reflexivity_attenuated": media_reflexivity_attenuated,
+            "reflexivity_multiplier": reflexivity_mult,
+            "source_provenance_tag": source_tag,
+            "canonical_owner": "ChanakyaOpticsEvaluator",
         }
 
     @classmethod

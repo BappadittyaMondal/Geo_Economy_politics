@@ -124,8 +124,8 @@ class PersonaNarrator:
             )
         },
         "sai_deepak": {
-            "name": "Constitutional Decoloniality & Epigraphic Sovereignty Realist (J. Sai Deepak Tradition)",
-            "doctrinal_axis": "Civilizational Jurisprudence, Sacred Geography & Deconstruction of Colonial Institutional Lawfare",
+            "name": "Constitutional Decoloniality & Sacred-Fractal Jurisprudence Realist (J. Sai Deepak Tradition)",
+            "doctrinal_axis": "Veda vs. Shastra, Sacred Fractals, Rishi-over-Raja State Restraint, Truth & Reconciliation Tribunals & Migration Law",
             "lens_weights": {
                 "InstitutionalLawfareLens": 1.8,
                 "CivilizationalLens": 1.7,
@@ -134,10 +134,12 @@ class PersonaNarrator:
                 "PropagandaLens": 1.3
             },
             "conceptual_framing": (
-                "A rigorous decolonial legal and constitutional jurisprudence framework: statecraft and diplomacy must be audited "
-                "against civilizational permanence, epigraphic and inscriptional evidence, and the systematic dismantling of "
-                "asymmetrical statutory regimes (Waqf Act, Places of Worship Act, state temple expropriation). Rejects post-colonial "
-                "institutional mimicry and Western-dominated human rights lawfare designed to hollow out native sovereignty."
+                "A five-pillar Indic decolonial jurisprudence framework: (1) distinguishes Veda (basic foundational science) from Shastra "
+                "(applied civilizational engineering) across Sacred Fractals (Individual -> Family -> Society/Jana Pranali -> State as topsoil); "
+                "(2) rejects premature 'Vishwaguru' posturing until 140 Cr citizens hold modern education and ITI vocational dignity; "
+                "(3) enforces Rishi-over-Raja restraint shielding family and sacred autonomy from state expropriation while separating "
+                "legal Merits from Contempt; (4) advocates statutory Truth & Reconciliation Tribunals plus a standalone National Migration Law "
+                "& Immigration Task Force; and (5) guards against name-only identity inference or demographic report conflation."
             )
         },
         "sadhguru": {
@@ -583,17 +585,20 @@ class PersonaNarrator:
         elif key == "sai_deepak":
             srm = getattr(report, "strategic_resilience_matrix", None) or {}
             law_risk = float(srm.get("institutional_lawfare_ofac_risk") or 0.5)
+            demo_risk = float(srm.get("demographic_infiltration_risk") or 0.35)
             takeaway = (
-                f"{low_conf_prefix}Constitutional Decoloniality Audit of '{event_name}' (Confidence: {conf_pct:.1f}% | "
-                f"Institutional Lawfare Exposure: {law_risk:.2f} | ACH: {dom_hyp}): Through the lens of constitutional "
-                "decoloniality and civilizational jurisprudence, statecraft cannot be decoupled from historical memory and "
-                "sacred geography. Statutory frameworks must dismantle asymmetrical colonial legislation (Waqf/HR&CE/Places of Worship) "
-                "and anchor Bharat's sovereign legal standing in primary epigraphic evidence."
+                f"{low_conf_prefix}Constitutional Decoloniality & Sacred-Fractal Audit of '{event_name}' (Confidence: {conf_pct:.1f}% | "
+                f"Institutional Lawfare Exposure: {law_risk:.2f} | Demographic Pressure: {demo_risk:.2f} | ACH: {dom_hyp}): "
+                "Grounded in Veda (basic science) vs. Shastra (applied social engineering) and Sacred Fractals (Individual -> Family -> Society -> State as topsoil), "
+                "durable Bharatva rejects hollow 'Vishwaguru' slogans until 140 Cr citizens achieve ITI vocational dignity and domestic institutional capability. "
+                "Enforcing Rishi-over-Raja restraint keeps the executive out of family/puja sanctity while courts strictly separate statutory Merits from Contempt, "
+                "pairing epigraphic Truth & Reconciliation Tribunals with a standalone National Migration Law — and auditing every demographic claim "
+                "strictly against primary records rather than name-based assumptions or regional report conflation."
             )
             recommendations = [
-                f"Deconstruct colonial statutory and treaty traps identified in '{event_name}' (lawfare risk={law_risk:.2f}).",
-                "Anchor national legal standing in primary inscriptional, archaeological, and epigraphic historical evidence.",
-                "Resist transnational human rights lawfare mechanisms designed to weaponize domestic fault lines."
+                f"Separate statutory Merits from executive/contempt overreach in '{event_name}' (lawfare risk={law_risk:.2f}) and uphold Rishi-over-Raja institutional autonomy.",
+                "Prioritize domestic capability ('140 Cr education & ITI skill dignity') and Sacred Fractal cohesion over premature 'Vishwaguru' rhetoric.",
+                "Institutionalize Truth & Reconciliation Tribunals for sacred-geography disputes and enact a dedicated National Migration Law with verifiable census/archival rigor.",
             ]
 
         elif key == "sadhguru":

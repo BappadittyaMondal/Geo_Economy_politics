@@ -1420,7 +1420,7 @@ class QueryParser:
         r"\brussia\b|\brussian\b|\bmoscow\b": "Russia",
         r"\bbrazil\b|\bbrazilian\b": "Brazil",
         r"\bsouth africa\b|\bsouth african\b": "South Africa",
-        r"\biran\b|\biranian\b|\btehran\b": "Iran",
+        r"\biran\b|\biranian\b|\birenian\b|\birani\b|\btehran\b": "Iran",
         r"\bsaudi\b|\bsaudi arabia\b|\briyadh\b": "Saudi Arabia",
         r"\buae\b|\bemirates\b|\bdubai\b|\babu dhabi\b": "UAE",
         r"\begypt\b|\begyptian\b|\bcairo\b": "Egypt",
@@ -1508,10 +1508,10 @@ class QueryParser:
 
     LENS_KEYWORDS: Dict[str, List[str]] = {
         "deep_tech": ["ai", "deep tech", "quantum", "compute", "algorithm", "frontier tech", "supercomputer", "synthetic", "biotech", "avionics", "digital leash", "odin", "alis", "mission data file", "electronic sovereignty", "stem dilution", "grievance curricula", "engineering capex", "technological dividend", "demographic dividend liability", "hard engineering", "lab capex"],
-        "history": ["treaty", "precedent", "historical", "panchsheel", "1962", "1971", "1993", "cold war", "bretton woods", "bandung", "partition", "kargil", "balakot", "galwan", "pokhran", "sindoor", "sykes-picot", "1947", "1998", "1999", "somnath", "nalanda", "tarain", "chola", "srivijaya", "shivaji", "swarajya", "reversal", "millennial", "1000 year", "watson", "bernays", "mkultra", "mockingbird", "who code", "1920", "1928", "1953", "1981", "nilesh oak", "arundhati vasistha", "5561 bce", "3067 bce", "3102 bce", "bori critical edition", "sanauli chariot", "saraswati desiccation", "chronology arbitration", "historical timeline", "kahuta", "kanishka", "air india 182", "sriperumbudur", "ic 814", "kandahar hijack", "1993 mumbai blasts", "sinauli", "sanauli", "rakhigarhi", "copper hoard", "ocp", "pgw", "antennae sword", "chariot vs cart", "paleogenomics", "adna", "bsip"],
-        "civilizational": ["meaning", "inner meaning", "civilization", "sanatan", "history", "kautilya", "chanakya neeti", "chanakya optics", "mandala", "rajdharma", "dharmashastra", "smriti", "sadachara", "deshadharma", "kuladharma", "shankaracharya", "peetham", "matha", "parampara", "sampradaya", "dharma", "reversal", "symbolic date", "calendar", "temporal", "panchanga", "swarajya", "nalanda", "saptanga", "swami", "amatya", "janapada", "durga", "kosha", "danda", "upeksha", "indrajala", "mitrabheda", "seven limbs", "state sovereignty", "itihasa", "itihaasa", "mahabharata timeline", "ramayana timeline", "nilesh oak", "bori", "kali yuga epoch", "paradiplomacy", "sub-national paradiplomacy", "mizo-chin", "chin refugee", "yma", "soli", "sons of liberty", "faith-based contractor", "evangelical corridor", "sinauli", "sanauli", "rakhigarhi", "copper hoard", "ocp", "rigveda 10.18", "inhumation", "shmashana", "paleogenomics", "adna", "sattra", "srimanta sankardev", "batadrava", "gamusa"],
-        "geo_economist": ["geo-economic", "geoeconomic", "trilemma", "mundell-fleming", "cips", "mbridge", "swift", "de-dollarization", "dedollarization", "dedollar", "vostro", "current account", "gold reserve", "central bank gold", "sovereign debt", "srva", "trapped rupee", "capital recycling", "vostro recycling", "g-sec reinvestment", "trade gap", "under-invoicing", "china deficit", "gdp discrepancy", "double deflation", "single deflation", "iebr", "fuel tax"],
-        "geopolitical": ["geopolitics", "geopolitical", "diplomacy", "diplomatic", "power", "alliance", "rivalry", "border", "lac", "loc", "military", "troops", "standoff", "hedging", "security", "aukus", "imec", "i2u2", "quad", "bri", "belt and road", "game theory", "red team", "counter-move", "escalation spiral", "wargame campaign", "persistent campaign", "wargame session", "siliguri", "chicken's neck", "chickens neck", "chumbi", "doklam", "suwalki", "wakhan", "teesta", "rangpur", "pincer", "chokepoint kinetic"],
+        "history": ["historian", "treaty", "precedent", "historical", "panchsheel", "1962", "1971", "1993", "cold war", "bretton woods", "bandung", "partition", "kargil", "balakot", "galwan", "pokhran", "sindoor", "sykes-picot", "1947", "1998", "1999", "somnath", "nalanda", "tarain", "chola", "srivijaya", "shivaji", "swarajya", "reversal", "millennial", "1000 year", "watson", "bernays", "mkultra", "mockingbird", "who code", "1920", "1928", "1953", "1981", "nilesh oak", "arundhati vasistha", "5561 bce", "3067 bce", "3102 bce", "bori critical edition", "sanauli chariot", "saraswati desiccation", "chronology arbitration", "historical timeline", "kahuta", "kanishka", "air india 182", "sriperumbudur", "ic 814", "kandahar hijack", "1993 mumbai blasts", "sinauli", "sanauli", "rakhigarhi", "copper hoard", "ocp", "pgw", "antennae sword", "chariot vs cart", "paleogenomics", "adna", "bsip"],
+        "civilizational": ["civilisition", "civilisation", "civilizational", "religious", "religous", "areligious", "meaning", "inner meaning", "civilization", "sanatan", "history", "kautilya", "chanakya neeti", "chanakya optics", "mandala", "rajdharma", "dharmashastra", "smriti", "sadachara", "deshadharma", "kuladharma", "shankaracharya", "peetham", "matha", "parampara", "sampradaya", "dharma", "reversal", "symbolic date", "calendar", "temporal", "panchanga", "swarajya", "nalanda", "saptanga", "swami", "amatya", "janapada", "durga", "kosha", "danda", "upeksha", "indrajala", "mitrabheda", "seven limbs", "state sovereignty", "itihasa", "itihaasa", "mahabharata timeline", "ramayana timeline", "nilesh oak", "bori", "kali yuga epoch", "paradiplomacy", "sub-national paradiplomacy", "mizo-chin", "chin refugee", "yma", "soli", "sons of liberty", "faith-based contractor", "evangelical corridor", "sinauli", "sanauli", "rakhigarhi", "copper hoard", "ocp", "rigveda 10.18", "inhumation", "shmashana", "paleogenomics", "adna", "sattra", "srimanta sankardev", "batadrava", "gamusa"],
+        "geo_economist": ["economist", "economists", "geo-economic", "geoeconomic", "trilemma", "mundell-fleming", "cips", "mbridge", "swift", "de-dollarization", "dedollarization", "dedollar", "vostro", "current account", "gold reserve", "central bank gold", "sovereign debt", "srva", "trapped rupee", "capital recycling", "vostro recycling", "g-sec reinvestment", "trade gap", "under-invoicing", "china deficit", "gdp discrepancy", "double deflation", "single deflation", "iebr", "fuel tax"],
+        "geopolitical": ["politician", "politicians", "geopolitics", "geopolitical", "diplomacy", "diplomatic", "power", "alliance", "rivalry", "border", "lac", "loc", "military", "troops", "standoff", "hedging", "security", "aukus", "imec", "i2u2", "quad", "bri", "belt and road", "game theory", "red team", "counter-move", "escalation spiral", "wargame campaign", "persistent campaign", "wargame session", "siliguri", "chicken's neck", "chickens neck", "chumbi", "doklam", "suwalki", "wakhan", "teesta", "rangpur", "pincer", "chokepoint kinetic"],
         "kinesics": ["bodylanguage", "body language", "photoshoot", "photo", "handshake", "posture", "gaze", "facial", "gamusa", "gamosa", "sartorial", "semiotic", "sartorial dissonance", "theatrical optics", "touch feet", "touching feet", "bowing", "is it true", "deepfake", "morphed", "cropped"],
         "cash_flow": ["cash", "investment", "fdi", "capex", "mou", "currency", "settlement", "money", "vostro", "funding", "npa write-off", "bad loan", "bank recapitalization", "haircut ratio", "ibc resolution", "write-off", "hawala", "d-company", "drone drop", "illicit finance", "crime-terror nexus", "syndicate liquidity", "asset freeze"],
         "propaganda": ["optics", "narrative", "narrative warfare", "viral", "fact check", "fact-check", "message", "propaganda", "spin", "media", "watson", "bernays", "behavioral conditioning", "fear marketing", "anxiety capture", "torches of freedom", "mkultra", "mockingbird", "breast-milk substitutes", "teleological", "social engineering", "engineering of consent", "guilt marketing", "psychological warfare", "turn approver", "approver", "deshdrohi", "vote chori", "vote theft", "hisab chukta", "hisaab chukta", "hisab karega", "settle scores", "karega ki nahi", "antithetical priming", "oratorical priming", "grievance priming"],
@@ -1540,12 +1540,19 @@ class QueryParser:
             prompt = prompt[:5000]
         text_lower = prompt.lower()
 
+        # Normalize glued punctuation typos ("areligious", "precident", "spritual") on regex search copy without altering prompt
+        text_norm = re.sub(r"\bareligious\b", "religious", text_lower)
+        text_norm = re.sub(r"\bprecident\b", "president", text_norm)
+        text_norm = re.sub(r"\bspritual\b", "spiritual", text_norm)
+
         # 1. Extract Target Countries first to inform event titles
         matched_countries = []
         for pattern, country in cls.COUNTRY_PATTERNS.items():
-            if re.search(pattern, text_lower):
+            if re.search(pattern, text_norm):
                 if country not in matched_countries:
                     matched_countries.append(country)
+        if ("hindu" in text_norm and any(k in text_norm for k in ("spiritual", "guru", "swami", "ashram", "temple", "sanatan"))) and "India" not in matched_countries:
+            matched_countries.append("India")
 
         # 2. Extract Year and Focal Date
         year_match = re.search(r"\b(20[2-3][0-9])\b", text_lower)
@@ -1622,15 +1629,23 @@ class QueryParser:
                 if leader not in matched_leaders:
                     matched_leaders.append(leader)
 
-        # 5. Extract Prioritized Lenses
+        # 5. Extract Prioritized Lenses (including 'all aspect' & multi-perspective queries)
         active_lenses = []
         for lens_name, keywords in cls.LENS_KEYWORDS.items():
             colloquial = cls.COLLOQUIAL_ROUTING_MAP.get(lens_name, [])
             all_kw = keywords + colloquial
-            if any(cls.matches_keyword(text_lower, kw) for kw in all_kw):
+            if any(cls.matches_keyword(text_norm, kw) for kw in all_kw):
                 active_lenses.append(lens_name)
+        if any(p in text_norm for p in ("all aspect", "all aspects", "all 20 lens", "all angles", "multi-domain")):
+            for major_lens in (
+                "geopolitical", "geo_economist", "cash_flow", "civilizational", "history",
+                "propaganda", "institutional_lawfare", "hybrid_covert", "kinesics",
+                "negative_space", "deep_tech", "military_readiness",
+            ):
+                if major_lens not in active_lenses:
+                    active_lenses.append(major_lens)
         if "geopolitical" not in active_lenses and any(
-            cls.matches_keyword(text_lower, kw)
+            cls.matches_keyword(text_norm, kw)
             for kw in ("hematite", "iron oxide", "red rain", "algal bloom", "turbidity plume", "sediment plume")
         ):
             active_lenses.insert(0, "geopolitical")
@@ -2543,21 +2558,27 @@ _CANONICAL_PROFILES = [
         canonical_id="PROF-J-SAI-DEEPAK",
         archetype=SpeakerArchetype.INDIC_DECOLONIAL_JURISPRUDENCE,
         core_frameworks=[
-            "Indic decoloniality & civilizational constitutionalism",
-            "Temple autonomy & HRCE statutory dismantling",
-            "Statutory double-standards (Places of Worship Act, Waqf Act Section 40)",
-            "Epistemic decolonization of Indian jurisprudence",
+            "Veda (basic science) vs. Shastra (applied civilizational engineering) & Sacred Fractals (Individual -> Family -> Society -> State)",
+            "Rishi-over-Raja state skepticism & separation of statutory Merits from Contempt/executive overreach",
+            "Anti-'Vishwaguru' domestic realism (educating 140 Cr Indians & ITI skill dignity before global lecturing)",
+            "Institutional remediation: Truth & Reconciliation Tribunals + standalone National Migration Law & Task Force",
+            "Decolonial constitutionalism (HRCE temple liberation, Waqf Act Section 40, Places of Worship Act parity)",
         ],
         characteristic_strengths=[
-            "Exhaustive legal and constitutional analysis of colonial continuities",
-            "Deep textual and historical grounding in Indic jurisprudence and Sanatan traditions",
-            "Rigorous courtroom advocacy for institutional autonomy of Hindu institutions",
+            "Exhaustive legal and constitutional analysis of colonial continuities and sacred-fractal continuity",
+            "Constructs concrete legislative solutions (National Migration Law, Truth & Reconciliation Commissions)",
+            "Deep textual grounding separating philosophical epoch frameworks from literalist colonial caricatures",
         ],
         primary_blind_spots=[
-            "Over-reliance on legal and constitutional remedies for deep socioeconomic fractures",
-            "Less emphasis on industrial manufacturing, defense technology, and kinetic deterrence",
+            "Name-based identity inference risk without biographical verification (e.g., K. Regina Devi)",
+            "Occasional supernatural causation framing for natural disasters and selective campus free-speech boundaries",
+            "Periodic conflation of historical regional demographic estimates (1998 S.K. Sinha Assam report) with later all-India totals",
         ],
-        frequent_thematic_tokens=["j. sai deepak", "sai deepak", "india that is bharat", "india bharat and pakistan", "temple autonomy", "places of worship act", "waqf act"],
+        frequent_thematic_tokens=[
+            "j. sai deepak", "sai deepak", "india that is bharat", "india bharat and pakistan",
+            "sacred fractals", "veda and shastra", "rishi over raja", "truth and reconciliation",
+            "national migration law", "temple autonomy", "places of worship act", "waqf act",
+        ],
         baseline_reliability_weight=0.92,
     ),
     SpeakerProfile(

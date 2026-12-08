@@ -297,6 +297,22 @@ def build_deep_50_bundle(commit_hash: str) -> List[str]:
             f.write(f"# KNOWLEDGE LIBRARY RECENT DOCTRINES (SECTIONS {start_recent}-{max_sec})\n\n{recent_slice}")
         emitted.append(dst_rec)
 
+    # 4c. Compile Master Prompt & Active Queue / Operational Runbook Digest (slot 48 <= 50)
+    ops_parts = [f"# MASTER AUDIT PROTOCOL, RUNTIME RUNBOOK & QUEUE OPS\n\n- **Canonical Commit:** `{commit_hash}`\n"]
+    for rel_op in ("MASTER_MULTI_DOMAIN_AUDIT_PROMPT.md", "UPGRADE_PLANING", "README.md"):
+        op_path = os.path.join(REPO_ROOT, rel_op)
+        if os.path.isfile(op_path):
+            with open(op_path, "r", encoding="utf-8", errors="ignore") as pf:
+                op_txt = pf.read().strip()
+            if op_txt:
+                ops_parts.append(f"\n## Document: `{rel_op}`\n\n{op_txt}\n")
+            else:
+                ops_parts.append(f"\n## Document: `{rel_op}`\n\n*(Queue cleared: 0 pending bytes)*\n")
+    dst_ops = os.path.join(DEEP_50_DIR, "48_master_prompt_and_ops_runbook.md")
+    with open(dst_ops, "w", encoding="utf-8") as f:
+        f.write("\n".join(ops_parts))
+    emitted.append(dst_ops)
+
     # 5. Emit Deep 50 BUNDLE_MANIFEST.md
     manifest_text = (
         f"# BUNDLE MANIFEST: DEEP 50 RESEARCH UNIVERSE\n\n"

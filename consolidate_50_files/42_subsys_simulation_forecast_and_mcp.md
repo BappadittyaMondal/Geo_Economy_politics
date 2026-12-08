@@ -101,6 +101,7 @@ class CascadingSimulationResult(BaseModel):
     critical_tipping_lenses: List[str] = Field(default_factory=list)
     systemic_phase_transition_risk: float = 0.0
     recommended_mitigations: List[str] = Field(default_factory=list)
+    behavioral_feedback: Dict[str, Any] = Field(default_factory=dict)
     timestamp: str = ""
 
     def to_markdown(self) -> str:
@@ -618,11 +619,13 @@ class CascadingSimulationEngine:
     def simulate_shock(
         cls,
         shock: SimulationShock,
-        resilience_matrix: Optional[Dict[str, float]] = None
+        resilience_matrix: Optional[Dict[str, float]] = None,
+        behavioral_state: Optional[Dict[str, Any]] = None,
     ) -> CascadingSimulationResult:
         """
         Calculates multi-order impact scores across the 20 analytical lenses.
-        Applies resilience dampening factors based on the resilience_matrix.
+        Applies resilience dampening factors based on the resilience_matrix and
+        optionally couples macro cascade vulnerability back into behavioral psychology.
         """
         ref_time = get_system_reference_date().strftime("%Y-%m-%d %H:%M:%S UTC")
         domain_data = cls.CONTAGION_REGISTRY.get(shock.domain)
@@ -708,6 +711,11 @@ class CascadingSimulationEngine:
                 else:
                     dampened_impact = base_impact
 
+                if order_num == 3 and isinstance(behavioral_state, dict):
+                    bhaya = float(behavioral_state.get("upadha_breakdown", {}).get("BHAYOPADHA") or behavioral_state.get("upadha_compromise_risk") or 0.0)
+                    if bhaya > 0.50:
+                        dampened_impact *= (1.0 + min(0.25, (bhaya - 0.50) * 0.50))
+
                 final_impact = max(0.0, min(1.0, round(dampened_impact, 4)))
 
                 imp = CascadingImpact(
@@ -752,16 +760,24 @@ class CascadingSimulationEngine:
             if imp.recommendation and imp.recommendation not in unique_recs:
                 unique_recs.append(imp.recommendation)
 
+        vuln_clamped = min(1.0, max(0.0, vulnerability))
+        feedback_payload = {
+            "induced_crowd_anxiety_delta": round(min(0.45, 0.35 * vuln_clamped + 0.15 * phase_transition_risk), 4),
+            "induced_elite_restraint_delta": round(min(0.40, 0.25 * vuln_clamped + 0.20 * phase_transition_risk), 4),
+            "canonical_source_consumed": isinstance(behavioral_state, dict),
+        }
+
         return CascadingSimulationResult(
             shock=shock,
             order_1_impacts=order_1,
             order_2_impacts=order_2,
             order_3_impacts=order_3,
-            systemic_vulnerability_index=min(1.0, max(0.0, vulnerability)),
+            systemic_vulnerability_index=vuln_clamped,
             propagation_depth=3,
             critical_tipping_lenses=critical_tipping,
             systemic_phase_transition_risk=phase_transition_risk,
             recommended_mitigations=unique_recs[:5],
+            behavioral_feedback=feedback_payload,
             timestamp=ref_time
         )
 
@@ -838,6 +854,7 @@ class GameTheoreticSimulationResult(BaseModel):
     equilibrium_stability_index: float = Field(..., ge=0.0, le=1.0)
     net_strategic_payoff: Dict[str, float] = Field(default_factory=dict)
     chanakya_upaya_mapping: Dict[str, str] = Field(default_factory=dict)
+    behavioral_feedback: Dict[str, Any] = Field(default_factory=dict)
     summary: str = ""
     timestamp: str = ""
 
@@ -931,23 +948,48 @@ class GameTheoreticEngine:
         intent: str = "",
         persist: bool = False,
         store: Optional[Any] = None,
-        session_id: Optional[str] = None
+        session_id: Optional[str] = None,
+        macro_stress_context: Optional[Dict[str, float]] = None,
+        behavioral_state: Optional[Dict[str, Any]] = None,
     ) -> GameTheoreticSimulationResult:
         """
-        Executes a 3-turn sequential game-theoretic simulation.
+        Executes a 3-turn sequential game-theoretic simulation with optional
+        macro-stress -> risk_tolerance feedback and single-owner behavioral state consumption.
         Optionally persists campaign session and turn state into EventStore SQLite database.
         """
         ref_time = get_system_reference_date().strftime("%Y-%m-%d %H:%M:%S UTC")
         clamped_severity = max(0.0, min(1.0, float(severity)))
 
-        initiator = cls.ACTOR_ROSTER.get(
+        base_init = cls.ACTOR_ROSTER.get(
             initiator_name,
             StrategicActor(name=initiator_name, strategic_autonomy_score=0.70, risk_tolerance=0.60)
         )
-        target = cls.ACTOR_ROSTER.get(
+        base_target = cls.ACTOR_ROSTER.get(
             target_name,
             StrategicActor(name=target_name, strategic_autonomy_score=0.70, risk_tolerance=0.60)
         )
+        initiator = base_init.model_copy(deep=True)
+        target = base_target.model_copy(deep=True)
+
+        # Single-owner behavioral state override (avoids Critique #6 silent double counting)
+        canonical_bhaya = None
+        if isinstance(behavioral_state, dict):
+            canonical_bhaya = behavioral_state.get("upadha_breakdown", {}).get("BHAYOPADHA")
+            if canonical_bhaya is None:
+                canonical_bhaya = behavioral_state.get("upadha_compromise_risk")
+            if canonical_bhaya is not None:
+                target.risk_tolerance = round(max(0.15, min(0.95, 1.0 - 0.55 * float(canonical_bhaya))), 4)
+
+        # Bidirectional Macro-Stress -> Dynamic Risk-Tolerance Feedback
+        stress_shift = 0.0
+        if isinstance(macro_stress_context, dict) and macro_stress_context:
+            sanct = float(macro_stress_context.get("sanctions_intensity", 0.0) or 0.0)
+            oil_sh = float(macro_stress_context.get("oil_shock", 0.0) or 0.0)
+            infl = float(macro_stress_context.get("inflation_pct", 0.0) or 0.0)
+            infl_norm = min(1.0, max(0.0, (infl - 4.0) / 10.0)) if infl > 4.0 else 0.0
+            stress_shift = round(min(0.35, 0.25 * sanct + 0.20 * oil_sh + 0.15 * infl_norm), 4)
+            target.risk_tolerance = round(max(0.15, min(0.95, target.risk_tolerance - stress_shift)), 4)
+            initiator.risk_tolerance = round(max(0.15, min(0.95, initiator.risk_tolerance - stress_shift * 0.5)), 4)
 
         sim_id = session_id or f"SIM-GT-{initiator.name[:3].upper()}-{target.name[:3].upper()}-{domain[:4].upper()}"
 
@@ -1110,6 +1152,17 @@ class GameTheoreticEngine:
             ]
             target_store.save_wargame_session(session_data, turns)
 
+        behavioral_feedback_payload = {
+            "macro_stress_risk_shift": stress_shift,
+            "canonical_behavioral_owner_consumed": canonical_bhaya is not None,
+            "effective_target_risk_tolerance": target.risk_tolerance,
+            "effective_initiator_risk_tolerance": initiator.risk_tolerance,
+            "post_backlash_target_risk_tolerance": round(max(0.10, min(0.95, target.risk_tolerance - 0.18 * inflation_score - 0.12 * spiral_risk)), 4),
+            "post_backlash_initiator_risk_tolerance": round(max(0.10, min(0.95, initiator.risk_tolerance - 0.22 * domestic_friction - 0.10 * inflation_score)), 4),
+            "induced_bhayopadha_delta": round(min(0.45, 0.25 * spiral_risk + 0.15 * inflation_score), 4),
+            "induced_moha_restraint_delta": round(min(0.45, 0.30 * domestic_friction + 0.15 * spiral_risk), 4),
+        }
+
         return GameTheoreticSimulationResult(
             simulation_id=sim_id,
             initiator=initiator,
@@ -1120,6 +1173,7 @@ class GameTheoreticEngine:
             equilibrium_stability_index=stability,
             net_strategic_payoff={initiator.name: init_payoff, target.name: target_payoff},
             chanakya_upaya_mapping=chanakya_mapping,
+            behavioral_feedback=behavioral_feedback_payload,
             summary=summary_text,
             timestamp=ref_time
         )
@@ -1605,16 +1659,46 @@ from pydantic import BaseModel, Field
 from ..core.models import get_system_reference_date
 
 
+BEHAVIORAL_CLOCK_HALF_LIVES_DAYS: Dict[str, float] = {
+    "FAST_AFFECTIVE": 5.0,
+    "MEDIUM_COLLECTIVE": 30.0,
+    "SLOW_INSTITUTIONAL": 730.0,
+}
+
+BEHAVIORAL_REFERENCE_CLASSES: Dict[str, Dict[str, Any]] = {
+    "BEHAVIORAL_CROWD": {
+        "default_base_rate": 0.28,
+        "half_life_days": 30.0,
+        "description": "Collective public protest, boycott, turnout shock, or sentiment contagion events",
+    },
+    "ELITE_DECISION": {
+        "default_base_rate": 0.35,
+        "half_life_days": 90.0,
+        "description": "Sovereign executive retreat, cabinet coalition defection, or deterrence brinkmanship",
+    },
+    "MACRO_GEOPOLITICAL": {
+        "default_base_rate": 0.42,
+        "half_life_days": 180.0,
+        "description": "Structural treaty, FX, CapEx, or sanctions escalation outcomes",
+    },
+}
+
+
 def calculate_temporal_decay(
     event_date: str,
     reference_date: Optional[str] = None,
-    half_life_days: float = 90.0
+    half_life_days: float = 90.0,
+    behavioral_timescale: Optional[str] = None,
 ) -> float:
     """
     Calculates exponential temporal decay weight: w(t) = exp(-ln(2) * delta_t / tau).
     For statutory treaties, constitutional articles, and legal covenants, tau = inf, returning 1.0.
+    Supports optional behavioral_timescale clocks:
+      FAST_AFFECTIVE (5d), MEDIUM_COLLECTIVE (30d), SLOW_INSTITUTIONAL (730d).
     For volatile macro telemetry and headline events, default tau = 90.0 days.
     """
+    if behavioral_timescale and half_life_days == 90.0:
+        half_life_days = BEHAVIORAL_CLOCK_HALF_LIVES_DAYS.get(str(behavioral_timescale).strip().upper(), half_life_days)
     if half_life_days <= 0 or math.isinf(half_life_days):
         return 1.0
 
@@ -2450,11 +2534,37 @@ class ForecastingEngine:
         }
 
     @staticmethod
+    def calculate_behavioral_reference_brier_breakdown(records: List[Dict[str, Any]]) -> Dict[str, Any]:
+        """Evaluates resolved Brier scores separately across BEHAVIORAL_CROWD and ELITE_DECISION reference classes."""
+        by_class: Dict[str, List[Dict[str, Any]]] = {"BEHAVIORAL_CROWD": [], "ELITE_DECISION": []}
+        for rec in records:
+            if rec.get("actual_outcome") is None:
+                continue
+            hyp = str(rec.get("hypothesis", "")) + " " + str(rec.get("epistemic_basis", ""))
+            for rcls in by_class:
+                if rcls in hyp:
+                    by_class[rcls].append(rec)
+        summary: Dict[str, Any] = {}
+        for rcls, cls_recs in by_class.items():
+            if not cls_recs:
+                summary[rcls] = {"resolved_count": 0, "brier_score": None, "status": "UNRESOLVED"}
+                continue
+            probs = [float(r["predicted_probability"]) for r in cls_recs]
+            outcomes = [int(r["actual_outcome"]) for r in cls_recs]
+            bs = BrierScorer.calculate_brier_score(probs, outcomes)
+            summary[rcls] = {
+                "resolved_count": len(cls_recs),
+                "brier_score": bs,
+                "status": "CALIBRATED" if bs <= 0.18 else "RECALIBRATE_BEHAVIORAL_WEIGHTS",
+            }
+        return summary
+
+    @staticmethod
     def build_calibrated_forecast_card(
         forecast_id: str,
         hypothesis: str,
         reference_class: str,
-        base_rate: float,
+        base_rate: Optional[float],
         point_p: float,
         interval_low: float,
         interval_high: float,
@@ -2462,8 +2572,13 @@ class ForecastingEngine:
         falsification_trigger: str,
     ) -> CalibratedForecastCard:
         """Constructs and validates a CalibratedForecastCard obeying [low <= point_p <= high] invariants."""
+        ref_key = str(reference_class).strip()
+        if base_rate is None:
+            br_raw = BEHAVIORAL_REFERENCE_CLASSES.get(ref_key.upper(), {}).get("default_base_rate", 0.35)
+        else:
+            br_raw = float(base_rate)
         p = max(0.01, min(0.99, float(point_p)))
-        br = max(0.01, min(0.99, float(base_rate)))
+        br = max(0.01, min(0.99, br_raw))
         low = max(0.0, min(p, float(interval_low)))
         high = min(1.0, max(p, float(interval_high)))
         if not str(reference_class).strip() or not str(falsification_trigger).strip() or not str(resolution_date).strip():
@@ -3126,7 +3241,31 @@ class GeoEngineMCPServer:
             ordered_findings = list(dict.fromkeys(
                 disambig_findings + arb_alerts + non_t0_findings + [f for l in report.lens_evaluations[:2] for f in l.key_findings[:2]]
             ))[:4]
-            return {
+            p_low = prompt.lower()
+            wants_multi_role = bool(
+                arguments.get("multi_perspectives")
+                or any(r in p_low for r in ("economist", "religious", "areligious", "politician", "historian", "civilisition", "civilization", "all aspect", "all aspects"))
+            )
+            multi_persp = (
+                {
+                    pk: PersonaNarrator.apply_persona(report, persona_key=pk).get("executive_takeaway", "")
+                    for pk in ("ankit_shah", "sai_deepak", "jaishankar", "sanyal", "meenakshi_jain")
+                }
+                if wants_multi_role
+                else None
+            )
+            country_ledger_entries = [
+                {
+                    "country": c.country_name,
+                    "narrative": c.public_domestic_narrative[:240],
+                    "geopolitical_yield": c.geopolitical_yield[:200],
+                    "hard_cash_yield_usd": c.hard_cash_yield_usd,
+                    "strategic_autonomy_score": c.strategic_autonomy_score,
+                    "provenance": "[HARD_DATA]" if c.hard_cash_yield_usd > 0 else "[INFERRED_BEHAVIORAL]",
+                }
+                for c in report.country_ledgers
+            ]
+            out_payload = {
                 "query": prompt,
                 "summit_name": getattr(report.event, "summit_name", parsed_query.target_summit),
                 "secondary_summits": getattr(parsed_query, "secondary_summits", []),
@@ -3138,6 +3277,7 @@ class GeoEngineMCPServer:
                 "board_tier": persona_view.get("board_tier", "SECONDARY_BOARD"),
                 "board_rosters": PersonaNarrator.get_board_rosters(),
                 "country_ledgers_count": len(report.country_ledgers),
+                "country_ledgers": country_ledger_entries,
                 "strategic_resilience_channels": len(report.strategic_resilience_matrix),
                 "negative_space_omissions": report.negative_space_synopsis,
                 "civilizational_synthesis": persona_view.get("executive_takeaway") or report.civilizational_synthesis,
@@ -3146,6 +3286,9 @@ class GeoEngineMCPServer:
                 "persona_recommendations": persona_view.get("strategic_recommendations", []),
                 "key_findings": ordered_findings,
             }
+            if multi_persp is not None:
+                out_payload["multi_perspectives"] = multi_persp
+            return out_payload
 
         elif tool_name == "geo_simulate":
             domain = arguments["domain"]
@@ -3157,7 +3300,10 @@ class GeoEngineMCPServer:
                 severity=severity,
                 description=description,
             )
-            result = CascadingSimulationEngine.simulate_shock(shock)
+            result = CascadingSimulationEngine.simulate_shock(
+                shock,
+                behavioral_state=arguments.get("behavioral_state"),
+            )
             return {
                 "domain": result.shock.domain,
                 "severity": result.shock.severity,
@@ -3168,6 +3314,7 @@ class GeoEngineMCPServer:
                 "order_2_impacts": [i.model_dump() for i in result.order_2_impacts],
                 "order_3_impacts": [i.model_dump() for i in result.order_3_impacts],
                 "strategic_hedges": result.recommended_mitigations,
+                "behavioral_feedback": result.behavioral_feedback,
             }
 
         elif tool_name == "geo_red_team":
@@ -3184,6 +3331,8 @@ class GeoEngineMCPServer:
                 severity=severity,
                 action_description=action,
                 intent=intent,
+                macro_stress_context=arguments.get("macro_stress_context"),
+                behavioral_state=arguments.get("behavioral_state"),
             )
             return interaction.model_dump()
 
@@ -3319,6 +3468,7 @@ class GeoEngineMCPServer:
         elif tool_name == "geo_quantum_evaluation":
             from ..lenses.deep_tech import (
                 QuantumInformationSieve,
+                QDTWhistleblowerCognitiveStateSieve,
                 QuantumHarvestNowDecryptLaterVulnerabilitySieve,
             )
             statement = str(arguments.get("statement", "Multi-vector strategic alignment"))
@@ -3359,12 +3509,29 @@ class GeoEngineMCPServer:
                 pqc_migration_progress=min(1.0, max(0.0, pqc_mig_pct / 100.0)),
                 critical_scada_quantum_risk=float(arguments.get("critical_scada_quantum_risk", 0.85 if _exposed else (0.15 if _hardened else 0.70))),
             )
+            ord_eval = str(arguments.get("evaluation_order", "DUTY_THEN_FEAR")).strip().upper()
+            qdt_order = QDTWhistleblowerCognitiveStateSieve.evaluate(
+                psi_duty=float(arguments.get("psi_duty", 0.65)),
+                psi_fear=float(arguments.get("psi_fear", 0.45)),
+                theta_retaliation_rad=float(arguments.get("theta_retaliation_rad", 1.10)),
+                evaluation_order=ord_eval,
+            )
+            proj_order = QuantumInformationSieve.calculate_non_commutative_projection_order(
+                amp_primary=float(arguments.get("amp_primary", 0.70)),
+                amp_secondary=float(arguments.get("amp_secondary", 0.55)),
+                phase_shift_rad=float(arguments.get("phase_shift_rad", 1.05)),
+                order=str(arguments.get("projection_order", "FIRST_THEN_SECOND")),
+            )
             return {
                 "statement": statement,
                 "superposition": diag,
                 "pqc_sovereignty": pqc,
                 "observer_disturbance": obs,
                 "hndl_vulnerability": hndl,
+                "qdt_order_non_commutativity": {
+                    "cognitive_order": qdt_order,
+                    "projection_operator_order": proj_order,
+                },
             }
 
         elif tool_name == "geo_chokepoint_sensitivity":

@@ -1,6 +1,6 @@
 # BSKM DOMAIN DOSSIER: COGNITIVE WARFARE, MEDIA DECONSTRUCTION, EDUTAINMENT & INSTITUTIONAL LAWFARE
 > Canonical Sub-Dossier of the Bharat-Centric Sovereign Knowledge Matrix.
-> Source: `knowledge_library/06_COGNITIVE_WARFARE_AND_LAWFARE.md` | Sections: 31
+> Source: `knowledge_library/06_COGNITIVE_WARFARE_AND_LAWFARE.md` | Sections: 32
 
 ---
 
@@ -1684,6 +1684,19 @@ Executing `GeoEngine` (`AudioStreamConnector.audit_media_claims`, `DiscourseDeco
 >   1. **Description Boilerplate & SEO-Tag Quarantine:** Strip US Copyright Act Sec. 107 disclaimers (`"act"`, `"section"`, `"right"`, `"free"` leaked on `PIIxcuR-mfc`), merch/UPI promos, and raw uploader `tags` (like `B4iknYqtSeQ` stuffing `"Ankit Awasthi Sir"` & `"2022"` or `LwhPLxcx-oM` `#ankitsircurrentaffairs`) before running `DiscourseDecompositionEngine`.
 >   2. **`HTTP 429 IpBlocked` Explicit State vs `TranscriptsDisabled` (`geo_engine/video/transcript_engine.py L139–246`):** Separate rate-limit `rate_limited_429` telemetry cleanly from creator-disabled captions (`transcripts_disabled=True`), halting misleading `PRAMANIKA` / `KUTA-YUKTI` guesses cleanly.
 
+
+---
+
+---
+
+## Section 215.5: Forensic Re-Check & Micro-Errata of Section 215 (`2026-12-06 23:45 IST` Audit)
+
+A rigorous secondary audit of `Section 215` caught `4` micro-gaps requiring transparent correction before accumulating `Section 216`:
+
+1. **`MCGS Barracuda` Timeline & CSET Attribution (`buMN0eHI4_E` — Lt. Col. Sodhi):** `MCGS Barracuda` (built by GRSE Kolkata for Mauritius) was launched Dec `2014` and commissioned **`March 12, 2015`** as India's first exported warship — refuting Sodhi's `"for the first time"` recent-export framing; the `77,000` China vs `~40,000` US STEM PhD contrast traces specifically to **Georgetown CSET (`2021`)**.
+2. **`Mumbai BMC` (`Jan 2026`) vs `KMC / GBA` + `ASSOCHAM 93%` (`lbHhWaeKcTM` — Shamik Moitra):** Live civic checks confirm Mumbai **BMC (`Jan 2026`) DID elect BJP Mayor Ritu Tawde** via Mahayuti majority (refuting a loose blanket `"none flipped"` summary on BMC specifically, while **Kolkata KMC** and **Bengaluru BBMP/GBA** had NOT flipped); simultaneously, the oft-cited **ASSOCHAM `"93% unemployable"`** stat originally measured **non-IIM B-school MBAs**, not every undergraduate stream.
+3. **`UAE UK Scholarship Ban & Scott Bessent BVI Warning` (`e1qP1Yeu3hw` — Sattology):** Two underlying `2026` headlines WERE real: (**a**) UAE (`Jan 2026`) dropped UK universities from federal government scholarships over campus *Muslim Brotherhood* radicalization concerns, and (**b**) US Treasury Secretary **Scott Bessent** publicly warned Iran over assets routed through **British Virgin Islands (`BVI`)** trust firms — proving *Sattology* mutates **real `2026` headlines into fabricated conspiracy conclusions** (`"BVI banks already seized"`, `"MI6 chief saying UK belongs to Islam"`).
+4. **`Ladakh Dec 2026` Turnout & Seat Split (`W9XG6BAE11Y` vs `brvlUIS8HVw`):** Verified turnout was **`71.85%`** (not `75%` rounded on air), yielding **INC `50`, Indep `23`, BJP `20` (winning Zanskar but just `1` Leh seat), JKNC `4`, `3` Kargil vacant**.
 
 ---
 

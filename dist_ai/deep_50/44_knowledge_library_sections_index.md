@@ -1,7 +1,7 @@
-# KNOWLEDGE LIBRARY SECTIONS INDEX (SECTIONS 1 TO 214)
+# KNOWLEDGE LIBRARY SECTIONS INDEX (SECTIONS 1 TO 218)
 
-- **Total Indexed Sections:** 107
-- **Source Size (bytes):** 1552225
+- **Total Indexed Sections:** 114
+- **Source Size (bytes):** 1631883
 
 | Section # | Heading |
 | :--- | :--- |
@@ -112,3 +112,10 @@
 | 212 | Section 212: Batch-212 Deep Multi-Domain Intelligence Audit — RBI +50 bps Tightening & NRI Bond Opening, IITK Sovereign Frontier AI, Delimitation Bihar–TN Parity, UP 2027 Yogi–Mayawati Sociology, Netflix Trinity Conditioning & Media Hygiene Traps (13 Unique Targets / 12 New + 1 Repeat, 2026-12-04) |
 | 213 | Section 213: Full-Channel `@neerajatri` (`1,479` Items / `47.0M+` Views) & Batch-213 Fail-Closed Diagnostic Audit (`9` Links: `3` Section-212 Repeats + `5` Speech-Gated New Videos + `@neerajatri` Catalog, `2026-12-05`) |
 | 214 | Section 214: Batch-214 Deep Multi-Domain, Quantum & DNA/RNA Audit — 132nd Delimitation (`363` LS / `177` RS) & DMK–TVK Realignment, FCRA `2026` JPC, Ladakh `8`-District Reorganization & Siachen `33 kV` Grid, Khajuraho/Lingamalai/UP `91.76%` Judicial Pivots, Reko Diq/Hormuz Check, CJP Surety & `aqkDXOBTYWw` Archival Trap (`7` Targets, `2026-12-06`) |
+| 215 | Section 215: Batch-215 Deep Multi-Domain, Quantum & DNA/RNA Audit — Thiruparankundram Deepam & `132nd` Aftermath, `₹38,424 Cr` Defense Exports & Three-Front/Mecca Pact Reality, Ex-IAS Anil Swarup Memoir (`1981–2018`) & ECI `14`-Dissent Probe, MH (`Rohit Pawar–Adani`) & WB `2026` Consolidation vs. Claude `` `$93T` ``/MI6/BoE Distortions (`10` Links / `9` Unique Targets, `2026-12-06`) |
+| 215 | Section 215.5: Forensic Re-Check & Micro-Errata of Section 215 (`2026-12-06 23:45 IST` Audit) |
+| 216 | Section 216: Batch 216 & `@GhoomtaAaina_AnupamMishra` (`248`-Video Channel + `13` Brand-New / `3` KB Repeat Targets, `2026-12-07 00:10 IST`) |
+| 216 | Section 216.5: Forensic Re-Check & Micro-Errata of Section 216 (`2026-12-07 00:10 IST` Audit) |
+| 217 | Section 217: Main Board Council Calibration — Advocate J. Sai Deepak (`7`-Video Primary Profile, `331,411` Chars, `2026-12-07 16:20 IST`) |
+| 217 | Section 217.5: Errata & Micro-Verification Re-Check of Section 217 (`J. Sai Deepak — 7 Videos`) |
+| 218 | Section 218: Multi-Domain, Quantum, DNA/RNA & Council of 24 Forensic Audit — 41 URLs -> 38 Unique IDs (`35` New `[33 YTT_OK + 2 MISSING]` + `3` KB Cross-Refs) (`2026-12-08 00:45 IST`) |

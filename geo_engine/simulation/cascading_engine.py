@@ -45,6 +45,7 @@ class CascadingSimulationResult(BaseModel):
     critical_tipping_lenses: List[str] = Field(default_factory=list)
     systemic_phase_transition_risk: float = 0.0
     recommended_mitigations: List[str] = Field(default_factory=list)
+    behavioral_feedback: Dict[str, Any] = Field(default_factory=dict)
     timestamp: str = ""
 
     def to_markdown(self) -> str:
@@ -562,11 +563,13 @@ class CascadingSimulationEngine:
     def simulate_shock(
         cls,
         shock: SimulationShock,
-        resilience_matrix: Optional[Dict[str, float]] = None
+        resilience_matrix: Optional[Dict[str, float]] = None,
+        behavioral_state: Optional[Dict[str, Any]] = None,
     ) -> CascadingSimulationResult:
         """
         Calculates multi-order impact scores across the 20 analytical lenses.
-        Applies resilience dampening factors based on the resilience_matrix.
+        Applies resilience dampening factors based on the resilience_matrix and
+        optionally couples macro cascade vulnerability back into behavioral psychology.
         """
         ref_time = get_system_reference_date().strftime("%Y-%m-%d %H:%M:%S UTC")
         domain_data = cls.CONTAGION_REGISTRY.get(shock.domain)
@@ -652,6 +655,11 @@ class CascadingSimulationEngine:
                 else:
                     dampened_impact = base_impact
 
+                if order_num == 3 and isinstance(behavioral_state, dict):
+                    bhaya = float(behavioral_state.get("upadha_breakdown", {}).get("BHAYOPADHA") or behavioral_state.get("upadha_compromise_risk") or 0.0)
+                    if bhaya > 0.50:
+                        dampened_impact *= (1.0 + min(0.25, (bhaya - 0.50) * 0.50))
+
                 final_impact = max(0.0, min(1.0, round(dampened_impact, 4)))
 
                 imp = CascadingImpact(
@@ -696,15 +704,23 @@ class CascadingSimulationEngine:
             if imp.recommendation and imp.recommendation not in unique_recs:
                 unique_recs.append(imp.recommendation)
 
+        vuln_clamped = min(1.0, max(0.0, vulnerability))
+        feedback_payload = {
+            "induced_crowd_anxiety_delta": round(min(0.45, 0.35 * vuln_clamped + 0.15 * phase_transition_risk), 4),
+            "induced_elite_restraint_delta": round(min(0.40, 0.25 * vuln_clamped + 0.20 * phase_transition_risk), 4),
+            "canonical_source_consumed": isinstance(behavioral_state, dict),
+        }
+
         return CascadingSimulationResult(
             shock=shock,
             order_1_impacts=order_1,
             order_2_impacts=order_2,
             order_3_impacts=order_3,
-            systemic_vulnerability_index=min(1.0, max(0.0, vulnerability)),
+            systemic_vulnerability_index=vuln_clamped,
             propagation_depth=3,
             critical_tipping_lenses=critical_tipping,
             systemic_phase_transition_risk=phase_transition_risk,
             recommended_mitigations=unique_recs[:5],
+            behavioral_feedback=feedback_payload,
             timestamp=ref_time
         )

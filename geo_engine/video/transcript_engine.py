@@ -130,7 +130,11 @@ class VideoTranscriptEngine:
             if "IpBlocked" in ename or "RequestBlocked" in ename or "TooManyRequests" in ename or "429" in emsg or "too many requests" in emsg:
                 rate_limited_429_flag = True
                 caption_block_reason = "HTTP_429_IP_BLOCKED"
-            elif "TranscriptsDisabled" in ename or "disabled" in emsg:
+            elif "TranscriptsDisabled" in ename or ("disabled" in emsg and "unavailable" not in emsg):
+                transcripts_disabled_flag = True
+                if not caption_block_reason:
+                    caption_block_reason = "TRANSCRIPTS_DISABLED"
+            elif "NoTranscriptFound" in ename:
                 transcripts_disabled_flag = True
                 if not caption_block_reason:
                     caption_block_reason = "TRANSCRIPTS_DISABLED"
@@ -232,6 +236,14 @@ class VideoTranscriptEngine:
                                 is_degraded=False,
                                 fallback_mode=None
                             )
+                else:
+                    # Queue 13.1 / 15.4: Live YouTube playable video (OK / LOGIN_REQUIRED) with zero caption tracks -> fail-closed untranscribed flag
+                    # Invalid/nonexistent mock IDs (playabilityStatus == ERROR / Video unavailable) fall back cleanly for offline/mock tests.
+                    play_status = str(player_data.get("playabilityStatus", {}).get("status", "")).upper()
+                    if play_status in ("OK", "LOGIN_REQUIRED"):
+                        transcripts_disabled_flag = True
+                        if not caption_block_reason:
+                            caption_block_reason = "LOGIN_REQUIRED" if play_status == "LOGIN_REQUIRED" else "TRANSCRIPTS_DISABLED"
         except Exception as scrape_exc:
             _classify_exc(scrape_exc)
 

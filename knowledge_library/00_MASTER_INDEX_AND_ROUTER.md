@@ -1,6 +1,6 @@
 # BSKM: MASTER EPISTEMIC INDEX & ROUTING MATRIX
-> Central Navigational Compass for the 215 Multi-Domain Video Intelligence Dossiers.
-> Total Indexed Dossiers: 215 | Domain Files: 6
+> Central Navigational Compass for the 222 Multi-Domain Video Intelligence Dossiers.
+> Total Indexed Dossiers: 222 | Domain Files: 6
 
 ## 1. Domain Dossier Inventory
 
@@ -8,10 +8,10 @@
 | :--- | :--- | :--- |
 | [`01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md`](01_SANATAN_CIVILIZATIONAL_EPISTEMOLOGY.md) | Vedic & Sanatan Civilizational Epistemology, Shastras & Historiography | 38 sections |
 | [`02_INVISIBLE_CASH_FLOW_AND_GEO_ECONOMICS.md`](02_INVISIBLE_CASH_FLOW_AND_GEO_ECONOMICS.md) | Invisible Cash Flow, Shadow Banking, Bullion & Geo-Economic Realism | 55 sections |
-| [`03_GEOPOLITICAL_REALPOLITIK_AND_DEFENSE.md`](03_GEOPOLITICAL_REALPOLITIK_AND_DEFENSE.md) | Geopolitical Realpolitik, Border Defense, Multipolar Balance & ORBAT | 51 sections |
-| [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) | Hybrid Warfare, Deep State Subversion, Honeytraps & Mobocracy | 34 sections |
-| [`05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md`](05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md) | Deep-Tech Sovereignty, Compute, Semiconductors & Critical Minerals | 6 sections |
-| [`06_COGNITIVE_WARFARE_AND_LAWFARE.md`](06_COGNITIVE_WARFARE_AND_LAWFARE.md) | Cognitive Warfare, Media Deconstruction, Edutainment & Institutional Lawfare | 31 sections |
+| [`03_GEOPOLITICAL_REALPOLITIK_AND_DEFENSE.md`](03_GEOPOLITICAL_REALPOLITIK_AND_DEFENSE.md) | Geopolitical Realpolitik, Border Defense, Multipolar Balance & ORBAT | 52 sections |
+| [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) | Hybrid Warfare, Deep State Subversion, Honeytraps & Mobocracy | 37 sections |
+| [`05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md`](05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md) | Deep-Tech Sovereignty, Compute, Semiconductors & Critical Minerals | 8 sections |
+| [`06_COGNITIVE_WARFARE_AND_LAWFARE.md`](06_COGNITIVE_WARFARE_AND_LAWFARE.md) | Cognitive Warfare, Media Deconstruction, Edutainment & Institutional Lawfare | 32 sections |
 
 ## 2. Complete Chronological Video & Section Registry
 
@@ -232,3 +232,10 @@
 | Section 212: Batch-212 Deep Multi-Domain Intelligence Audit — RBI +50 bps Tightening & NRI Bond Opening, IITK Sovereign Frontier AI, Delimitation Bihar–TN Parity, UP 2027 Yogi–Mayawati Sociology, Netflix Trinity Conditioning & Media Hygiene Traps (13 Unique Targets / 12 New + 1 Repeat, 2026-12-04) | `N/A` | [`06_COGNITIVE_WARFARE_AND_LAWFARE.md`](06_COGNITIVE_WARFARE_AND_LAWFARE.md) |
 | Section 213: Full-Channel `@neerajatri` (`1,479` Items / `47.0M+` Views) & Batch-213 Fail-Closed Diagnostic Audit (`9` Links: `3` Section-212 Repeats + `5` Speech-Gated New Videos + `@neerajatri` Catalog, `2026-12-05`) | `N/A` | [`06_COGNITIVE_WARFARE_AND_LAWFARE.md`](06_COGNITIVE_WARFARE_AND_LAWFARE.md) |
 | Section 214: Batch-214 Deep Multi-Domain, Quantum & DNA/RNA Audit — 132nd Delimitation (`363` LS / `177` RS) & DMK–TVK Realignment, FCRA `2026` JPC, Ladakh `8`-District Reorganization & Siachen `33 kV` Grid, Khajuraho/Lingamalai/UP `91.76%` Judicial Pivots, Reko Diq/Hormuz Check, CJP Surety & `aqkDXOBTYWw` Archival Trap (`7` Targets, `2026-12-06`) | `aqkDXOBTYWw` | [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) |
+| Section 215: Batch-215 Deep Multi-Domain, Quantum & DNA/RNA Audit — Thiruparankundram Deepam & `132nd` Aftermath, `₹38,424 Cr` Defense Exports & Three-Front/Mecca Pact Reality, Ex-IAS Anil Swarup Memoir (`1981–2018`) & ECI `14`-Dissent Probe, MH (`Rohit Pawar–Adani`) & WB `2026` Consolidation vs. Claude `` `$93T` ``/MI6/BoE Distortions (`10` Links / `9` Unique Targets, `2026-12-06`) | `N/A` | [`05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md`](05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md) |
+| Section 215.5: Forensic Re-Check & Micro-Errata of Section 215 (`2026-12-06 23:45 IST` Audit) | `N/A` | [`06_COGNITIVE_WARFARE_AND_LAWFARE.md`](06_COGNITIVE_WARFARE_AND_LAWFARE.md) |
+| Section 216: Batch 216 & `@GhoomtaAaina_AnupamMishra` (`248`-Video Channel + `13` Brand-New / `3` KB Repeat Targets, `2026-12-07 00:10 IST`) | `N/A` | [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) |
+| Section 216.5: Forensic Re-Check & Micro-Errata of Section 216 (`2026-12-07 00:10 IST` Audit) | `N/A` | [`03_GEOPOLITICAL_REALPOLITIK_AND_DEFENSE.md`](03_GEOPOLITICAL_REALPOLITIK_AND_DEFENSE.md) |
+| Section 217: Main Board Council Calibration — Advocate J. Sai Deepak (`7`-Video Primary Profile, `331,411` Chars, `2026-12-07 16:20 IST`) | `N/A` | [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) |
+| Section 217.5: Errata & Micro-Verification Re-Check of Section 217 (`J. Sai Deepak — 7 Videos`) | `N/A` | [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) |
+| Section 218: Multi-Domain, Quantum, DNA/RNA & Council of 24 Forensic Audit — 41 URLs -> 38 Unique IDs (`35` New `[33 YTT_OK + 2 MISSING]` + `3` KB Cross-Refs) (`2026-12-08 00:45 IST`) | `N/A` | [`05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md`](05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md) |

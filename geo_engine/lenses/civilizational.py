@@ -6,6 +6,7 @@ contrasted against Chinese Tianxia, Russian Eurasianism, and Western Hegemony.
 """
 
 import math
+import re
 from typing import Any, Dict, List, Optional
 from ..core.models import EpistemicTier, LensEvaluation, SummitEvent, detect_forum_context
 
@@ -523,7 +524,8 @@ class CulturalGrayzoneSieve:
             "temple control", "hrce", "places of worship act", "waqf", "endowment",
             "denominational rights", "article 26", "article 30",
             "fcra", "hill cross", "swayambhu", "karthigai deepam", "deepathoon",
-            "लिंगम मलाई", "स्वयंभू", "दीपथून", "कार्तिकेय दीपम", "मंदिर", "मस्जिद", "मूर्ति", "मदरसा",
+            "लिंगम मलाई", "स्वयंभू", "दीपथून", "कार्तिकेय दीपम",
+            "मंदिर अधिग्रहण", "मंदिर नियंत्रण", "मंदिर मूर्ति विवाद", "मस्जिद विवाद", "मदरसा बोर्ड", "वक्फ बोर्ड",
         ]
         smrti_keywords = [
             "manusmriti", "caste oppression", "regressive sloka", "scriptural sanction",
@@ -544,22 +546,36 @@ class CulturalGrayzoneSieve:
         ]
         paradiplomacy_keywords = [
             "paradiplomacy", "sub-national paradiplomacy", "mizo-chin", "chin refugee sanctuary",
-            "yma", "cross-border ethnic sanctuary", "tribal kinship corridor", "borderland kinship"
+            "yma", "cross-border ethnic sanctuary", "tribal kinship corridor", "borderland kinship",
+            "chittagong", "sylhet", "rangpur", "unabsorbable", "कब्जा", "छीन लो", "remove it without court",
         ]
 
         from ..verification.sanitizer import EvidenceSanitizer
+        school_institution_whitelist = (
+            "सरस्वती शिशु मंदिर", "शिशु मंदिर", "विद्या मंदिर", "शिक्षा मंदिर", "saraswati shishu mandir"
+        )
+        memoir_etymology_markers = (
+            "1992", "1960", "1962", "hansard", "lok sabha", "जब मैं", "शब्द का अर्थ", "etymology", "अनुवाद", "memoir"
+        )
         for c in claims:
             raw_txt = (c if isinstance(c, str) else (c.get("asserted_fact") or c.get("raw_text") or c.get("assertion") or "") if isinstance(c, dict) else getattr(c, "asserted_fact", getattr(c, "raw_text", getattr(c, "assertion", ""))))
             txt = EvidenceSanitizer.normalize_bilingual_text(raw_txt)
-            if any(EvidenceSanitizer.contains_boundary_term(txt, k) for k in asym_keywords):
+            txt_sanitized = EvidenceSanitizer.strip_published_book_titles(txt)
+            for sw in school_institution_whitelist:
+                txt_sanitized = re.sub(re.escape(sw), " [EDUCATIONAL_INSTITUTION] ", txt_sanitized, flags=re.IGNORECASE)
+            txt_lower = txt_sanitized.lower()
+            is_memoir_or_etymology = any(m in txt_lower for m in memoir_etymology_markers) and not any(
+                v in txt_lower for v in ("chittagong", "sylhet", "rangpur", "unabsorbable", "कब्जा", "छीन लो", "remove it without court", "conversion", "धर्मांतरण")
+            )
+            if any(EvidenceSanitizer.contains_boundary_term(txt_sanitized, k) for k in asym_keywords):
                 asymmetric_secular_signals += 1
-            if any(EvidenceSanitizer.contains_boundary_term(txt, k) for k in smrti_keywords):
+            if any(EvidenceSanitizer.contains_boundary_term(txt_sanitized, k) for k in smrti_keywords) and not is_memoir_or_etymology:
                 textual_stratigraphy_signals += 1
-            if any(EvidenceSanitizer.contains_boundary_term(txt, k) for k in laundering_keywords):
+            if any(EvidenceSanitizer.contains_boundary_term(txt_sanitized, k) for k in laundering_keywords) and not is_memoir_or_etymology:
                 narrative_laundering_signals += 1
-            if any(EvidenceSanitizer.contains_boundary_term(txt, k) for k in theological_cover_keywords):
+            if any(EvidenceSanitizer.contains_boundary_term(txt_sanitized, k) for k in theological_cover_keywords):
                 theological_cover_signals += 1
-            if any(EvidenceSanitizer.contains_boundary_term(txt, k) for k in paradiplomacy_keywords):
+            if any(EvidenceSanitizer.contains_boundary_term(txt_sanitized, k) for k in paradiplomacy_keywords):
                 paradiplomacy_signals += 1
 
         vulnerability_index = min(1.0, round(
@@ -1204,15 +1220,19 @@ class CulturalReligiousGrayzoneMicroSignalSieve:
         """Extracts bilingual cultural/grayzone micro-signals from raw Hindi/English text."""
         from ..verification.sanitizer import EvidenceSanitizer
         norm = EvidenceSanitizer.normalize_bilingual_text(text)
+        norm_clean = EvidenceSanitizer.strip_published_book_titles(norm)
+        for sw in ("सरस्वती शिशु मंदिर", "शिशु मंदिर", "विद्या मंदिर", "शिक्षा मंदिर", "saraswati shishu mandir"):
+            norm_clean = re.sub(re.escape(sw), " [EDUCATIONAL_INSTITUTION] ", norm_clean, flags=re.IGNORECASE)
         sacred_hits = EvidenceSanitizer.match_keyword_tokens(
-            norm,
+            norm_clean,
             ("karthigai deepam", "deepathoon", "swayambhu", "babri", "hill cross",
-             "कार्तिकेय दीपम", "दीपथून", "स्वयंभू", "बाबरी", "लिंगम मलाई", "मूर्ति", "मंदिर", "मस्जिद"),
+             "कार्तिकेय दीपम", "दीपथून", "स्वयंभू", "बाबरी", "लिंगम मलाई",
+             "मंदिर मूर्ति विवाद", "मंदिर विवाद", "मस्जिद विवाद", "मूर्ति विवाद", "मंदिर अधिग्रहण"),
         )
         stat_hits = EvidenceSanitizer.match_keyword_tokens(
-            norm,
+            norm_clean,
             ("fcra", "hrce", "waqf", "article 26", "article 30", "evangelist", "conversion ngo",
-             "धर्मांतरण", "मदरसा", "ईसाई मिशनरी", "क्रिप्टो क्रिश्चियन"),
+             "धर्मांतरण", "मदरसा बोर्ड", "वक्फ बोर्ड", "ईसाई मिशनरी", "क्रिप्टो क्रिश्चियन"),
         )
         demo_hits = EvidenceSanitizer.match_keyword_tokens(
             norm,

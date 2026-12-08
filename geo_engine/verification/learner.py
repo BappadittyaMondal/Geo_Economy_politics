@@ -172,11 +172,21 @@ class AutonomousLearner:
     )
     _NEGATION_TOKENS = frozenset({"not", "never", "no", "neither", "nor", "false", "fake", "hoax", "debunked", "refuted"})
 
+    _DEVANAGARI_STOPWORDS = frozenset({
+        "करने", "किया", "होगा", "नहीं", "अथवा", "उन्होंने", "इसके", "द्वारा", "साथ",
+        "होता", "करता", "प्रकार", "यहाँ", "वहाँ", "लेकिन", "क्योंकि", "जबकि", "जिसमें",
+        "उनके", "अपनी", "अपने", "सभी", "बहुत", "कुछ", "यदि", "तथा", "एवं", "गया", "गयी",
+    })
+    _DEVANAGARI_NEGATION_TOKENS = frozenset({"नहीं", "झूठा", "फर्जी", "गलत", "अफवाह", "खारिज", "असंभव", "बकवास"})
+
     @classmethod
     def _extract_content_tokens(cls, text: str) -> set:
         import re
-        raw_tokens = re.findall(r"[a-z0-9]{4,}", (text or "").lower())
-        return {tok for tok in raw_tokens if tok not in cls._STOPWORDS}
+        raw_tokens = re.findall(r"[a-z0-9]{4,}|[\u0900-\u097f]{3,}", (text or "").lower())
+        return {
+            tok for tok in raw_tokens
+            if tok not in cls._STOPWORDS and tok not in cls._DEVANAGARI_STOPWORDS
+        }
 
     @classmethod
     def _has_contradiction_or_debunk(cls, proposition: str, candidate_text: str) -> bool:
@@ -187,8 +197,11 @@ class AutonomousLearner:
         if any(marker in cand_low for marker in cls._DEBUNK_MARKERS):
             return True
         import re
-        prop_neg = bool(cls._NEGATION_TOKENS.intersection(re.findall(r"[a-z]+", prop_low)))
-        cand_neg = bool(cls._NEGATION_TOKENS.intersection(re.findall(r"[a-z]+", cand_low)))
+        all_neg = cls._NEGATION_TOKENS | cls._DEVANAGARI_NEGATION_TOKENS
+        prop_words = set(re.findall(r"[a-z]+|[\u0900-\u097f]+", prop_low))
+        cand_words = set(re.findall(r"[a-z]+|[\u0900-\u097f]+", cand_low))
+        prop_neg = bool(all_neg.intersection(prop_words))
+        cand_neg = bool(all_neg.intersection(cand_words))
         return prop_neg != cand_neg
 
     def auto_harmonize_quarantine(self, min_corroboration_count: int = 3) -> dict:

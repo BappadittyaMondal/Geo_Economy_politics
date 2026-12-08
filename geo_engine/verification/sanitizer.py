@@ -29,13 +29,13 @@ class EvidenceSanitizer:
         re.compile(r"(?i)<\s*script[^>]*>.*?</\s*script\s*>"),
     ]
 
-    # Batch-210 + Queue Item 1: Fabricated quote / spurious archival citation heuristics (English + Devanagari/Hinglish)
+    # Batch-210 + Queue Item 1 + Queue Item 13.4: Fabricated quote / spurious archival citation heuristics (English + Devanagari/Hinglish)
     QUOTE_FABRICATION_PATTERNS = [
         ("MODERN_SLUR_HISTORICAL_ANACHRONISM", re.compile(r"(?i)(?:collected|selected)\s+works.*?\bkathmulla\b|\bkathmulla\b.*?(?:ambedkar|gandhi|nehru|patel|bose|savarkar)")),
         ("APOCRYPHAL_COLONIAL_QUOTE_HOAX", re.compile(r"(?i)macaulay.*?\blength\s+and\s+breadth\s+of\s+india\b|\blength\s+and\s+breadth\s+of\s+india\b.*?\bmacaulay\b")),
         ("UNVERIFIED_ARCHIVAL_QUOTE_BUNDLE", re.compile(r"(?i)(?:collected|selected)\s+works\s+(?:vol(?:ume)?\.?\s*\d+\s*)?(?:quote|letter|speech)\s+proves?\s+(?:without\s+page|viral)")),
         ("SENSATIONAL_QUOTE_WITHOUT_CITATION", re.compile(r"(?i)(?:secret|leaked|banned)\s+(?:diary|letter|quote)\s+(?:of|by)\s+(?:ambedkar|bose|patel|nehru|gandhi|macaulay|churchill)\s+(?:states|admits|calls)")),
-        ("DEVANAGARI_UNVERIFIED_ARCHIVAL_QUOTE", re.compile(r"(?:नेहरू|गांधी|आंबेडकर|अंबेडकर|पटेल|सावरकर|बोस)\s+ने\s+(?:लिखा|कहा|बोला)\s*(?:था|है|कि)?")),
+        ("DEVANAGARI_UNVERIFIED_ARCHIVAL_QUOTE", re.compile(r"(?:नेहरू|गांधी|आंबेडकर|अंबेडकर|पटेल|सावरकर|बोस)\s+ने\s+(?:(?:अपनी\s+)?(?:किताब|पुस्तक|डायरी|पत्र|चिट्ठी|ग्रंथ)\s+में\s+)?लिखा\s*(?:था|है|कि)?")),
         ("DEVANAGARI_SENSATIONAL_ANACHRONISM", re.compile(r"(?:नेहरू|गांधी|आंबेडकर|अंबेडकर|पटेल).*?(?:पागलखाने|गद्दार|गुलामी\s+का\s+दस्तावेज|कठमुल्ला)|(?:पागलखाने|कठमुल्ला).*?(?:नेहरू|गांधी|आंबेडकर|अंबेडकर|पटेल)")),
     ]
 
@@ -56,8 +56,27 @@ class EvidenceSanitizer:
 
     ABUSIVE_VITRIOL_TERMS: Tuple[str, ...] = (
         "दल्ला", "गंदगी", "राहुल गंदगी", "पिद्दी डॉग", "जर्मन शेफर्ड",
-        "हलाल से पैदा", "पागलखाने", "कुत्ता", "सुअर", "हरामी", "कठमुल्ला",
+        "हलाल से पैदा", "पागलखाने", "कुत्ता", "कुत्ते", "सुअर", "सूअर", "गधे",
+        "हरामी", "कठमुल्ला", "वायरस", "इंसेक्ट", "गंदी कौम", "पैदा ही ना होने दो",
+        "लिंग काट", "फांसी दे दो", "कॉकरोचों", "कॉकरोच हैं", "कॉकरोच की",
+        "जूता मारना", "जूता मारना चाहिए", "रांड", "चूतिया",
         "gandagi", "piddi dog", "german shepherd", "god sent godse", "dalla", "dalal",
+    )
+
+    GENOCIDAL_DEHUMANIZATION_TERMS: Tuple[str, ...] = (
+        "गंदी कौम", "पैदा ही ना होने दो", "लिंग काट", "फांसी दे दो",
+        "वायरस", "इंसेक्ट", "सूअर", "सुअर", "कुत्ते", "कुत्ता", "गधे",
+        "कॉकरोचों", "कॉकरोच हैं", "कॉकरोच की",
+    )
+
+    PUBLISHED_BOOK_TITLE_WHITELIST: Tuple[str, ...] = (
+        "the world of fatwas: shariah in action",
+        "the world of fatwas",
+        "shariah in action",
+        "शरिया इन एक्शन",
+        "missionaries in india",
+        "eminent historians",
+        "worshipping false gods",
     )
 
     BRIBERY_NORMALIZATION_TERMS: Tuple[str, ...] = (
@@ -140,15 +159,27 @@ class EvidenceSanitizer:
         return seen
 
     @classmethod
+    def strip_published_book_titles(cls, text: str) -> str:
+        """Masks cited published nonfiction book titles (e.g., 'Shariah in Action') so bibliographical citations do not trip ideological lexicons."""
+        if not text:
+            return ""
+        cleaned = cls.normalize_bilingual_text(text)
+        for title in cls.PUBLISHED_BOOK_TITLE_WHITELIST:
+            cleaned = re.sub(rf"(?i)\b{re.escape(title)}\b" if title.isascii() else re.escape(title), " [BOOK_CITATION] ", cleaned)
+        return re.sub(r"\s+", " ", cleaned).strip()
+
+    @classmethod
     def strip_metadata_boilerplate(cls, description: str) -> str:
-        """Quarantines copyright disclaimers, promo/merch/UPI footers, and SEO hashtag clouds."""
+        """Quarantines copyright disclaimers, promo/merch/UPI footers, YouTube chapter timestamps, and SEO hashtag clouds."""
         if not description:
             return ""
         text = cls.normalize_bilingual_text(description)
         boilerplate_patterns = [
             r"(?is)copyright\s+disclaimer\s+under\s+section\s+107.*?(?:\.|\n|$)",
             r"(?is)fair\s+use\s+is\s+a\s+use\s+permitted\s+by\s+copyright\s+statute.*?(?:\.|\n|$)",
-            r"(?i)(?:subscribe|follow\s+us|join\s+telegram|instagram|facebook|twitter|whatsapp|upi|gpay|paytm|patreon|buy\s+merch)\s*[:\-]?\s*\S*",
+            r"(?i)[A-Za-z0-9._-]+@(?:ok(?:icici|sbi|axis|hdfcbank)|ybl|paytm|ibl|axl|upi)\b",
+            r"(?i)(?:subscribe|follow\s+us|join\s+telegram|instagram|facebook|twitter|whatsapp|upi(?:\s*id)?|gpay|google\s*pay|phonepe|paytm|bhim|razorpay|patreon|buy\s+merch)\s*[:\-]?\s*\S*(?:\s+\S+)?",
+            r"(?m)(?:^|\s)\d{1,2}:\d{2}(?::\d{2})?\s*[-–—]?\s*[^\n]+",
             r"(?:#[A-Za-z0-9_\u0900-\u097f]+(?:\s+|$)){2,}",
         ]
         for pat in boilerplate_patterns:
@@ -161,11 +192,25 @@ class EvidenceSanitizer:
         text: str,
         primary_photo_hash: str | None = None,
     ) -> Dict[str, Any]:
-        """Detects presenter/metadata disclosures of AI-generated or unverified scraped visuals."""
-        matched = cls.match_keyword_tokens(text, cls.SYNTHETIC_VISUAL_DISCLOSURE_TERMS)
-        if not matched and text:
-            norm = cls.normalize_bilingual_text(text).lower()
-            if ("ai picture" in norm or "एआई पिक्चर" in norm) or ("google" in norm and ("पिक्चर" in norm or "image" in norm)):
+        """Detects presenter/metadata disclosures of AI-generated or unverified scraped visuals without tripping on Google Pay UPI footers."""
+        cleaned_for_visual = cls.strip_metadata_boilerplate(text or "")
+        cleaned_for_visual = re.sub(r"(?i)\bgoogle\s*pay\b", " ", cleaned_for_visual)
+        matched = cls.match_keyword_tokens(cleaned_for_visual, cls.SYNTHETIC_VISUAL_DISCLOSURE_TERMS)
+        if not matched and cleaned_for_visual:
+            norm = cls.normalize_bilingual_text(cleaned_for_visual).lower()
+            has_ai_pic = bool(
+                re.search(r"(?i)\b(?:ai|एआई)\s*(?:पिक्चर|इमेज|फोटो|तस्वीर|image|picture)\b", norm)
+                or "ai picture" in norm
+                or "एआई पिक्चर" in norm
+            )
+            has_proximal_google_scrape = bool(
+                re.search(
+                    r"(?i)(?:google(?:\s+(?:से|image|images|photo|photos))?.{0,40}(?:पिक्चर|इमेज|फोटो|तस्वीर|image|photo|picture).{0,25}(?:ली|उठाई|निकाली|डाउनलोड|taken|from|scraped|pulled|copied)"
+                    r"|(?:पिक्चर|इमेज|फोटो|तस्वीर|image|photo|picture).{0,40}(?:from\s+google|google\s+से\s*(?:ली|उठाई|निकाली|डाउनलोड)))",
+                    norm,
+                )
+            )
+            if has_ai_pic or has_proximal_google_scrape:
                 matched.append("VERBAL_AI_VISUAL_ADMISSION")
         has_hash = bool(primary_photo_hash and re.match(r"^[A-Fa-f0-9]{16,128}$", str(primary_photo_hash).strip()))
         contaminated = bool(matched and not has_hash)
@@ -193,13 +238,21 @@ class EvidenceSanitizer:
         """Computes normalized abusive ad-hominem vitriol density across Devanagari & Hinglish."""
         norm = cls.normalize_bilingual_text(text)
         if not norm:
-            return {"abusive_vitriol_density": 0.0, "matched_terms": []}
-        matched = cls.match_keyword_tokens(norm, cls.ABUSIVE_VITRIOL_TERMS)
+            return {"abusive_vitriol_density": 0.0, "matched_terms": [], "genocidal_dehumanization_detected": False}
+        norm_for_vitriol = re.sub(r"कॉकरोच\s+जनता\s+पार्टी", " ", norm)
+        matched = cls.match_keyword_tokens(norm_for_vitriol, cls.ABUSIVE_VITRIOL_TERMS)
+        genocidal_hits = cls.match_keyword_tokens(norm_for_vitriol, cls.GENOCIDAL_DEHUMANIZATION_TERMS)
+        # Queue 15.1: Group-erasure & caste-mock compound detection (e.g., "30 करोड़ पाकिस्तानी... पैदा ही ना होने दो")
+        if re.search(r"(?i)(?:\d+\s*करोड़\s*पाकिस्तानी|पाकिस्तानियों\s*को|हर\s*पाकिस्तानी).{0,60}(?:फांसी|मार\s*दो|नष्ट|खत्म)", norm_for_vitriol):
+            if "GROUP_ELIMINATION_RHETORIC" not in matched:
+                matched.append("GROUP_ELIMINATION_RHETORIC")
+                genocidal_hits.append("GROUP_ELIMINATION_RHETORIC")
         word_count = max(1, len(norm.split()))
         density = round(min(1.0, len(matched) / max(1.0, word_count / 35.0)), 4) if matched else 0.0
         return {
             "abusive_vitriol_density": density,
             "matched_terms": matched,
+            "genocidal_dehumanization_detected": len(genocidal_hits) > 0,
         }
 
     @classmethod
@@ -267,15 +320,24 @@ class EvidenceSanitizer:
 
         normalized = cls._ZERO_WIDTH_RE.sub("", unicodedata.normalize("NFKC", text))
         flagged: List[str] = []
+        has_hansard_record = bool(
+            re.search(r"(?i)\b(?:lok\s+sabha|rajya\s+sabha|parliamentary\s+debate|hansard|constituent\s+assembly\s+debate)\b|लोकसभा\s*(?:बहस|डिबेट|रिकॉर्ड)|संसद\s*(?:बहस|रिकॉर्ड)", normalized)
+            and re.search(r"\b(?:19(?:5\d|6[02]|6\d))\b", normalized)
+        )
         for label, pat in cls.QUOTE_FABRICATION_PATTERNS:
+            if label == "DEVANAGARI_UNVERIFIED_ARCHIVAL_QUOTE" and has_hansard_record:
+                continue
             if pat.search(normalized):
                 flagged.append(label)
 
         has_works_ref = bool(
             re.search(r"(?i)\b(?:collected|selected)\s+works\b", normalized)
-            or re.search(r"(?:नेहरू|गांधी|आंबेडकर|अंबेडकर|पटेल)\s+ने\s+(?:लिखा|कहा|बोला)", normalized)
+            or re.search(r"(?:नेहरू|गांधी|आंबेडकर|अंबेडकर|पटेल)\s+ने\s+(?:(?:अपनी\s+)?(?:किताब|पुस्तक|डायरी|पत्र|चिट्ठी|ग्रंथ)\s+में\s+)?लिखा", normalized)
         )
-        has_page_or_vol = bool(re.search(r"(?i)\b(?:vol(?:ume)?\.?\s*\d+|p(?:age|p)?\.?\s*\d+|isbn|archive\.org|खंड\s*\d+|पृष्ठ\s*\d+)\b", normalized))
+        has_page_or_vol = bool(
+            has_hansard_record
+            or re.search(r"(?i)\b(?:vol(?:ume)?\.?\s*\d+|p(?:age|p)?\.?\s*\d+|isbn|archive\.org|खंड\s*\d+|पृष्ठ\s*\d+)\b", normalized)
+        )
         if has_works_ref and not has_page_or_vol and any(k in normalized.lower() for k in ("quote", "said", "wrote", "\"", "'", "लिखा", "कहा")):
             flagged.append("UNSPECIFIED_ARCHIVE_VOLUME_PAGE_CITATION")
 

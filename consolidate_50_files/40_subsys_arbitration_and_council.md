@@ -1264,11 +1264,46 @@ synthetic lens defaults never manufacture false-positive espionage panics.
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 
 class ChanakyaOpticsEvaluator:
     """Deterministic Chanakya Nīti operational optics and betrayal/secrecy evaluator."""
+
+    CULTURAL_FRAMEWORK_REGIMES: Tuple[str, ...] = (
+        "CIVILIZATIONAL_DHARMIC",
+        "CLERICAL_THEOCRATIC",
+        "LENINIST_PARTY_STATE",
+        "WESTPHALIAN_ELECTORAL",
+    )
+
+    @classmethod
+    def infer_cultural_framework_regime(
+        cls,
+        narrative_text: str,
+        explicit_regime: Optional[str] = None,
+    ) -> Tuple[str, List[str]]:
+        """Classifies institutional decision psychology regime and guards against Western model-fitting bias."""
+        txt = (narrative_text or "").lower()
+        warnings: List[str] = []
+        if explicit_regime and str(explicit_regime).strip().upper() in cls.CULTURAL_FRAMEWORK_REGIMES:
+            regime = str(explicit_regime).strip().upper()
+        elif any(k in txt for k in ("iran", "ayatollah", "vilayat", "khamenei", "pezeshkian", "theocratic", "irgc", "sharia")):
+            regime = "CLERICAL_THEOCRATIC"
+        elif any(k in txt for k in ("ccp", "politburo", "xi jinping", "tianxia", "beijing", "united front", "pla")):
+            regime = "LENINIST_PARTY_STATE"
+        elif any(k in txt for k in ("bharat", "sanatan", "dharma", "rishi", "swayambhu", "temple", "chanakya", "hindu")):
+            regime = "CIVILIZATIONAL_DHARMIC"
+        else:
+            regime = "WESTPHALIAN_ELECTORAL"
+
+        if regime == "CLERICAL_THEOCRATIC":
+            warnings.append("[CULTURAL_REGIME_WARNING] Clerical-revolutionary hierarchy governs ultimate veto; pure secular-electoral assumptions suspended.")
+        elif regime == "LENINIST_PARTY_STATE":
+            warnings.append("[CULTURAL_REGIME_WARNING] Party-state apex discipline suppresses public voter-median bargaining.")
+        elif regime == "CIVILIZATIONAL_DHARMIC":
+            warnings.append("[CULTURAL_REGIME_AUDIT] Sacred-fractal & Jana-Pranali institutional dynamics prioritized over binary Western left/right axes.")
+        return regime, warnings
 
     SEVEN_UPAYAS = (
         "SAMA",       # Measured conciliation from strength
@@ -1328,13 +1363,31 @@ class ChanakyaOpticsEvaluator:
         deception_asymmetry_risk: Optional[float] = None,
         revealed_preference_divergence: Optional[float] = None,
         overall_confidence: float = 0.75,
+        cultural_framework_regime: Optional[str] = None,
+        independent_telemetry_present: Optional[bool] = None,
+        behavioral_timescale: str = "MEDIUM_COLLECTIVE",
+        source_evidence_type: Optional[str] = None,
+        event_date: Optional[str] = None,
+        reference_date: Optional[str] = None,
     ) -> Dict[str, Any]:
-        """Compute deterministic Chanakya Neeti operational optics with epistemic baseline gating."""
+        """Compute deterministic Chanakya Neeti operational optics with epistemic baseline, temporal clock decay, reflexivity, and cultural-regime gating."""
         srm = strategic_resilience_matrix or {}
         hm = hard_metrics or {}
         meta = explicit_metadata or {}
         merged: Dict[str, Any] = {**srm, **hm}
         txt = (narrative_context or "").lower()
+        eff_regime, cultural_warnings = cls.infer_cultural_framework_regime(txt, cultural_framework_regime)
+        source_tag = str(source_evidence_type or (
+            "[HARD_PHYSICAL]" if independent_telemetry_present is True else "[INFERRED_BEHAVIORAL]"
+        ))
+        temporal_decay_weight = 1.0
+        if event_date:
+            from ..forecasting.calibration import calculate_temporal_decay
+            temporal_decay_weight = calculate_temporal_decay(
+                event_date=event_date,
+                reference_date=reference_date,
+                behavioral_timescale=behavioral_timescale,
+            )
 
         # 1. Resolve explicit metadata overrides (deterministic caller inputs)
         meta_dharma = cls._first_present(meta, "dharmopadha_risk", "dharmopadha_vulnerability")
@@ -1358,12 +1411,21 @@ class ChanakyaOpticsEvaluator:
             for x in (eff_dharma_in, eff_artha_in, eff_kama_in, eff_bhaya_in, eff_gupti_in, eff_decep_in, eff_rev_in)
         )
 
-        # 2. Textual Chanakya-Neeti behavioral risk cues (strictly bounded boosts)
-        txt_dharma_boost = 0.28 if any(w in txt for w in ["temple", "sacral", "sectarian", "moralizing", "hypocrisy", "caste"]) else 0.0
-        txt_artha_boost = 0.28 if any(w in txt for w in ["bribe", "bribery", "hawala", "kickback", "offshore", "shell", "oligarch", "tariff"]) else 0.0
-        txt_kama_boost = 0.28 if any(w in txt for w in ["honeytrap", "kompromat", "flatter", "vanity", "ego", "extravagant"]) else 0.0
-        txt_bhaya_boost = 0.28 if any(w in txt for w in ["coercion", "sanctions", "blackmail", "extortion", "threat", "ultimatum", "intimidation"]) else 0.0
-        txt_leak_penalty = 0.22 if any(w in txt for w in ["premature leak", "loose talk", "whistleblow", "broadcast intent", "public brag", "insider leak"]) else 0.0
+        # 2. Textual Chanakya-Neeti behavioral risk cues (strictly bounded + reflexivity dampened when uncorroborated)
+        raw_dharma_boost = 0.28 if any(w in txt for w in ["temple", "sacral", "sectarian", "moralizing", "hypocrisy", "caste"]) else 0.0
+        raw_artha_boost = 0.28 if any(w in txt for w in ["bribe", "bribery", "hawala", "kickback", "offshore", "shell", "oligarch", "tariff"]) else 0.0
+        raw_kama_boost = 0.28 if any(w in txt for w in ["honeytrap", "kompromat", "flatter", "vanity", "ego", "extravagant"]) else 0.0
+        raw_bhaya_boost = 0.28 if any(w in txt for w in ["coercion", "sanctions", "blackmail", "extortion", "threat", "ultimatum", "intimidation"]) else 0.0
+        raw_leak_penalty = 0.22 if any(w in txt for w in ["premature leak", "loose talk", "whistleblow", "broadcast intent", "public brag", "insider leak"]) else 0.0
+
+        media_reflexivity_attenuated = bool(independent_telemetry_present is False and not has_explicit_inputs and not is_fixture_mode)
+        reflexivity_mult = 0.50 if media_reflexivity_attenuated else 1.0
+        eff_mult = reflexivity_mult * temporal_decay_weight
+        txt_dharma_boost = round(raw_dharma_boost * eff_mult, 4)
+        txt_artha_boost = round(raw_artha_boost * eff_mult, 4)
+        txt_kama_boost = round(raw_kama_boost * eff_mult, 4)
+        txt_bhaya_boost = round(raw_bhaya_boost * eff_mult, 4)
+        txt_leak_penalty = round(raw_leak_penalty * eff_mult, 4)
         has_textual_trigger = (txt_dharma_boost + txt_artha_boost + txt_kama_boost + txt_bhaya_boost + txt_leak_penalty) > 0.0
 
         # 3. Determine Epistemic Grounding Tier & Attenuate Synthetic Defaults if Uncorroborated
@@ -1551,6 +1613,14 @@ class ChanakyaOpticsEvaluator:
             ),
             "chanakya_maxims_triggered": maxims,
             "optics_summary": optics_summary,
+            "cultural_framework_regime": eff_regime,
+            "cultural_regime_warnings": cultural_warnings,
+            "behavioral_timescale": str(behavioral_timescale or "MEDIUM_COLLECTIVE").upper(),
+            "temporal_decay_weight": temporal_decay_weight,
+            "media_reflexivity_attenuated": media_reflexivity_attenuated,
+            "reflexivity_multiplier": reflexivity_mult,
+            "source_provenance_tag": source_tag,
+            "canonical_owner": "ChanakyaOpticsEvaluator",
         }
 
     @classmethod
@@ -1917,6 +1987,7 @@ class StatisticalManipulationEvaluation(BaseModel):
     base_rate_arithmetic_fallacy_detected: bool = False
     tier2_macro_implausibility_detected: bool = False
     scale_jump_contradiction_detected: bool = False
+    llm_macro_oracle_hallucination_detected: bool = False
     legitimate_statutory_ceiling_detected: bool = False
     verdict: str = "BALANCED_STATISTICAL_REPORTING"
     rationale: str = ""
@@ -1999,8 +2070,20 @@ class StatisticalManipulationSieve:
         surplus_sovereigns = ("saudi arabia", "uae", "united arab emirates", "norway", "singapore", "switzerland", "सऊदी अरब")
         has_surplus_sovereign = any(s in text_lower for s in surplus_sovereigns)
         has_bailout_loan_claim = bool(re.search(r"\b(?:asked\s+india\s+for|seeking|begged\s+for|requested)\s+.*?\b(?:loan|bailout|करज|कर्ज|ऋण)\b|\b\$?\d+\s*(?:b|billion)\s+loan\b", text_lower))
-        has_primary_macro_cite = bool(re.search(r"\b(?:mea|rbi|treasury|imf|pib|gazette|ministry\s+of\s+finance)\b", text_lower))
+        macro_check_txt = re.sub(
+            r"\b(?:without|no|lacking|absent|missing|unverified\s+by)\s+(?:any\s+)?(?:mea|rbi|treasury|imf|world\s+bank|bis|pib|gazette|ministry\s+of\s+finance)\b",
+            " ",
+            text_lower,
+        )
+        has_primary_macro_cite = bool(re.search(r"\b(?:mea|rbi|treasury|imf|world\s+bank|bis|pib|gazette|ministry\s+of\s+finance)\b", macro_check_txt))
         has_tier2_macro_implaus = bool(has_surplus_sovereign and has_bailout_loan_claim and not has_primary_macro_cite)
+
+        # Queue Item 12.3: LLM / Macro Oracle Hallucination Guard (e.g. "Claude $93 trillion gap" without primary institutional backing)
+        has_llm_oracle = bool(re.search(r"\b(?:claude|chatgpt|gpt-?4|grok|ai\s+model|oracle|llm)\b", text_lower))
+        has_trillion_oracle_jump = bool(
+            re.search(r"(?:\$?\s*93\s*(?:t\b|trillion)|\$?\s*\d{2,3}\s*(?:t\b|trillion)\s*(?:gap|deficit|loss|crash|bubble))", text_lower)
+        )
+        has_llm_macro_oracle_halluc = bool((has_llm_oracle and (has_trillion_oracle_jump or "gap" in text_lower)) or re.search(r"\$?\s*93\s*(?:t\b|trillion)\s*(?:claude|gap)", text_lower)) and not has_primary_macro_cite
 
         denom_score = 0.85 if (is_suppressed_denom or has_base_rate_fallacy) else (0.45 if has_magnitude and not denom_hits and not has_constitutional_cap_context else 0.10)
         gross_distortion = 2.50 if (is_gross_without_net and is_suppressed_denom) else (2.10 if has_base_rate_fallacy else (1.75 if is_gross_without_net else 1.0))
@@ -2010,6 +2093,7 @@ class StatisticalManipulationSieve:
             or has_base_rate_fallacy
             or has_scale_jump
             or has_tier2_macro_implaus
+            or has_llm_macro_oracle_halluc
         )
 
         if has_base_rate_fallacy:
@@ -2018,6 +2102,13 @@ class StatisticalManipulationSieve:
             rationale = (
                 "Base-rate multiplication fallacy detected: linear subtraction (g% - r%) applied instead of "
                 "compounded invariant (1 - r) * (1 + g). Wait: (1 - 0.33) * (1 + 0.50) = 1.005 (~0.5% delta vs claimed +17%)."
+            )
+        elif has_llm_macro_oracle_halluc:
+            m_type = "LLM_MACRO_ORACLE_HALLUCINATION"
+            verdict = "[LLM_MACRO_ORACLE_HALLUCINATION]"
+            rationale = (
+                "Unverified LLM/oracle macro-economic extrapolation detected (e.g. multi-trillion-dollar AI estimate) "
+                "without primary IMF/World Bank/RBI/BEA national-accounts reconciliation."
             )
         elif has_tier2_macro_implaus:
             m_type = "TIER_2_MACRO_IMPLAUSIBILITY_UNCORROBORATED"
@@ -2073,6 +2164,7 @@ class StatisticalManipulationSieve:
             base_rate_arithmetic_fallacy_detected=has_base_rate_fallacy,
             tier2_macro_implausibility_detected=has_tier2_macro_implaus,
             scale_jump_contradiction_detected=has_scale_jump,
+            llm_macro_oracle_hallucination_detected=has_llm_macro_oracle_halluc,
             legitimate_statutory_ceiling_detected=has_constitutional_cap_context,
             verdict=verdict,
             rationale=rationale
@@ -3382,8 +3474,8 @@ class PersonaNarrator:
             )
         },
         "sai_deepak": {
-            "name": "Constitutional Decoloniality & Epigraphic Sovereignty Realist (J. Sai Deepak Tradition)",
-            "doctrinal_axis": "Civilizational Jurisprudence, Sacred Geography & Deconstruction of Colonial Institutional Lawfare",
+            "name": "Constitutional Decoloniality & Sacred-Fractal Jurisprudence Realist (J. Sai Deepak Tradition)",
+            "doctrinal_axis": "Veda vs. Shastra, Sacred Fractals, Rishi-over-Raja State Restraint, Truth & Reconciliation Tribunals & Migration Law",
             "lens_weights": {
                 "InstitutionalLawfareLens": 1.8,
                 "CivilizationalLens": 1.7,
@@ -3392,10 +3484,12 @@ class PersonaNarrator:
                 "PropagandaLens": 1.3
             },
             "conceptual_framing": (
-                "A rigorous decolonial legal and constitutional jurisprudence framework: statecraft and diplomacy must be audited "
-                "against civilizational permanence, epigraphic and inscriptional evidence, and the systematic dismantling of "
-                "asymmetrical statutory regimes (Waqf Act, Places of Worship Act, state temple expropriation). Rejects post-colonial "
-                "institutional mimicry and Western-dominated human rights lawfare designed to hollow out native sovereignty."
+                "A five-pillar Indic decolonial jurisprudence framework: (1) distinguishes Veda (basic foundational science) from Shastra "
+                "(applied civilizational engineering) across Sacred Fractals (Individual -> Family -> Society/Jana Pranali -> State as topsoil); "
+                "(2) rejects premature 'Vishwaguru' posturing until 140 Cr citizens hold modern education and ITI vocational dignity; "
+                "(3) enforces Rishi-over-Raja restraint shielding family and sacred autonomy from state expropriation while separating "
+                "legal Merits from Contempt; (4) advocates statutory Truth & Reconciliation Tribunals plus a standalone National Migration Law "
+                "& Immigration Task Force; and (5) guards against name-only identity inference or demographic report conflation."
             )
         },
         "sadhguru": {
@@ -3841,17 +3935,20 @@ class PersonaNarrator:
         elif key == "sai_deepak":
             srm = getattr(report, "strategic_resilience_matrix", None) or {}
             law_risk = float(srm.get("institutional_lawfare_ofac_risk") or 0.5)
+            demo_risk = float(srm.get("demographic_infiltration_risk") or 0.35)
             takeaway = (
-                f"{low_conf_prefix}Constitutional Decoloniality Audit of '{event_name}' (Confidence: {conf_pct:.1f}% | "
-                f"Institutional Lawfare Exposure: {law_risk:.2f} | ACH: {dom_hyp}): Through the lens of constitutional "
-                "decoloniality and civilizational jurisprudence, statecraft cannot be decoupled from historical memory and "
-                "sacred geography. Statutory frameworks must dismantle asymmetrical colonial legislation (Waqf/HR&CE/Places of Worship) "
-                "and anchor Bharat's sovereign legal standing in primary epigraphic evidence."
+                f"{low_conf_prefix}Constitutional Decoloniality & Sacred-Fractal Audit of '{event_name}' (Confidence: {conf_pct:.1f}% | "
+                f"Institutional Lawfare Exposure: {law_risk:.2f} | Demographic Pressure: {demo_risk:.2f} | ACH: {dom_hyp}): "
+                "Grounded in Veda (basic science) vs. Shastra (applied social engineering) and Sacred Fractals (Individual -> Family -> Society -> State as topsoil), "
+                "durable Bharatva rejects hollow 'Vishwaguru' slogans until 140 Cr citizens achieve ITI vocational dignity and domestic institutional capability. "
+                "Enforcing Rishi-over-Raja restraint keeps the executive out of family/puja sanctity while courts strictly separate statutory Merits from Contempt, "
+                "pairing epigraphic Truth & Reconciliation Tribunals with a standalone National Migration Law — and auditing every demographic claim "
+                "strictly against primary records rather than name-based assumptions or regional report conflation."
             )
             recommendations = [
-                f"Deconstruct colonial statutory and treaty traps identified in '{event_name}' (lawfare risk={law_risk:.2f}).",
-                "Anchor national legal standing in primary inscriptional, archaeological, and epigraphic historical evidence.",
-                "Resist transnational human rights lawfare mechanisms designed to weaponize domestic fault lines."
+                f"Separate statutory Merits from executive/contempt overreach in '{event_name}' (lawfare risk={law_risk:.2f}) and uphold Rishi-over-Raja institutional autonomy.",
+                "Prioritize domestic capability ('140 Cr education & ITI skill dignity') and Sacred Fractal cohesion over premature 'Vishwaguru' rhetoric.",
+                "Institutionalize Truth & Reconciliation Tribunals for sacred-geography disputes and enact a dedicated National Migration Law with verifiable census/archival rigor.",
             ]
 
         elif key == "sadhguru":
@@ -4928,8 +5025,22 @@ class SummitSynthesizer:
         summit_name: str = "",
         fixture_mode: bool = True,
         claims: Optional[List[Any]] = None,
+        financial_flows: Optional[List[Any]] = None,
     ) -> List[MemberCountryAudit]:
-        """Generates 4-dimensional country audits, augmenting templates dynamically when fixture_mode is False."""
+        """Generates 4-dimensional country audits, suppressing unverified dollar templates when fixture_mode is False."""
+        verified_flow_actors = set()
+        for ff in (financial_flows or []):
+            for attr in ("source_country", "target_country", "donor_country", "recipient_country", "country"):
+                val = str(getattr(ff, attr, "") if not isinstance(ff, dict) else ff.get(attr, "")).strip().lower()
+                if val:
+                    verified_flow_actors.add(val)
+
+        def _has_verified_cash(country: str, rel_claims: List[str]) -> bool:
+            c_low = country.lower()
+            if c_low in verified_flow_actors or any(c_low in va for va in verified_flow_actors):
+                return True
+            return any(bool(re.search(r"(?:\$\s*\d|\bbillion\b|\bescrow\b|\btranche\b)", rc, re.I)) for rc in rel_claims)
+
         def _dynamic_augment(base: MemberCountryAudit, country: str) -> MemberCountryAudit:
             if fixture_mode and not claims:
                 return base
@@ -4943,11 +5054,18 @@ class SummitSynthesizer:
             context_snippet = rel_claims[0][:160] if rel_claims else f"Evaluated dynamically under {event_label}."
             if fixture_mode:
                 return base
+            cash_ok = _has_verified_cash(country, rel_claims)
+            cash_yield = base.hard_cash_yield_usd if cash_ok else 0.0
+            geo_yield = (
+                base.geopolitical_yield
+                if cash_ok
+                else f"[INFERRED_BEHAVIORAL] {base.geopolitical_yield} (Zero verified binding CapEx escrow in prompt)"
+            )
             return MemberCountryAudit(
                 country_name=base.country_name,
                 public_domestic_narrative=f"[{event_label}] {context_snippet} | Baseline Posture: {base.public_domestic_narrative}",
-                geopolitical_yield=base.geopolitical_yield,
-                hard_cash_yield_usd=base.hard_cash_yield_usd,
+                geopolitical_yield=geo_yield,
+                hard_cash_yield_usd=cash_yield,
                 concessions_or_vulnerabilities=base.concessions_or_vulnerabilities,
                 strategic_autonomy_score=base.strategic_autonomy_score,
                 key_bilateral_postures=dict(base.key_bilateral_postures),
@@ -4972,11 +5090,21 @@ class SummitSynthesizer:
                 if matched and all(l.country_name != matched.country_name for l in ledgers):
                     ledgers.append(matched)
                 elif not matched:
+                    rel_c = [
+                        str(getattr(c, "asserted_fact", getattr(c, "assertion", ""))).strip()
+                        for c in (claims or [])
+                        if c_norm in str(getattr(c, "asserted_fact", getattr(c, "assertion", ""))).lower()
+                    ]
+                    unlisted_cash_ok = fixture_mode or _has_verified_cash(country, rel_c)
                     ledgers.append(MemberCountryAudit(
                         country_name=country,
                         public_domestic_narrative=f"[{summit_name or 'Strategic Audit'}] Domestic state media in {country} frames event through national sovereignty, economic security, and regional stability lenses.",
-                        geopolitical_yield=f"Bilateral strategic leverage and diplomatic posture consolidation for {country}.",
-                        hard_cash_yield_usd=1_000_000_000.0,
+                        geopolitical_yield=(
+                            f"Bilateral strategic leverage and diplomatic posture consolidation for {country}."
+                            if unlisted_cash_ok
+                            else f"[INFERRED_BEHAVIORAL] Bilateral strategic leverage and diplomatic posture for {country} (Zero verified CapEx escrow in prompt)."
+                        ),
+                        hard_cash_yield_usd=1_000_000_000.0 if unlisted_cash_ok else 0.0,
                         concessions_or_vulnerabilities="Exposure to regional friction, supply chain disruption, and external trade/sanctions pressures.",
                         strategic_autonomy_score=0.70,
                         key_bilateral_postures={"Multilateral": "Pragmatic sovereign hedging."}
@@ -5283,6 +5411,7 @@ class SummitSynthesizer:
             summit_name=getattr(summit, "summit_name", getattr(summit, "title", "")),
             fixture_mode=bool(fixture_mode and not is_verification_claim_query),
             claims=claims,
+            financial_flows=financial_flows,
         )
 
         # Tier 3: Kinesics Forensics (never inject hardcoded Modi-Xi/Russia corridor fixtures on verification audits)
@@ -6392,22 +6521,37 @@ class LaymanSynthesizer:
                 f"{len(country_ledgers or [])} country ledger(s) at {int(overall_confidence * 100)}% confidence."
             )
 
-        lead_claims = [
-            str(getattr(c, "asserted_fact", getattr(c, "assertion", ""))).strip()[:160]
-            for c in claims_list[:2]
-            if str(getattr(c, "asserted_fact", getattr(c, "assertion", ""))).strip()
-        ]
+        lead_claims = []
+        for c in claims_list:
+            ev_id = str(getattr(c, "evidence_id", getattr(c, "claim_id", "")) or "")
+            src_nm = str(getattr(c, "source_name", "") or "")
+            c_txt = str(getattr(c, "asserted_fact", getattr(c, "assertion", ""))).strip()
+            if not c_txt:
+                continue
+            # Gap #4 fix: never display raw user prompt questions under 'Key Grounded Facts'
+            is_raw_prompt_question = (
+                ev_id.startswith("PROMPT-")
+                or src_nm == "Primary User Prompt"
+                or c_txt.endswith("?")
+                or bool(re.search(r"(?i)\b(?:is it true|what think|what thank)\b", c_txt))
+            )
+            if is_raw_prompt_question:
+                continue
+            prov_badge = "[HARD_DATA]" if any(k in c_txt.lower() for k in ("$", "billion", "crore", "act", "section", "treaty", "rbi", "gdpr", "statute")) else "[INFERRED_BEHAVIORAL]"
+            lead_claims.append(f"{prov_badge} {c_txt[:150]}")
+            if len(lead_claims) >= 2:
+                break
         layman_takeaways = [
             f"Plain Verdict: Audited confidence for '{event_name}' is {int(overall_confidence * 100)}% (contradiction penalty {contradiction_penalty:.2f}).",
             (
-                f"Money Check: Only ${eff_b:.1f}B of ${nom_b:.1f}B announced pledges has concrete backing (discount {haircut:.1f}%)."
+                f"Money Check [HARD_DATA]: Only ${eff_b:.1f}B of ${nom_b:.1f}B announced pledges has concrete backing (discount {haircut:.1f}%)."
                 if nom_b > 0.0
-                else "Money Check: Zero binding multilateral capital escrow pledges were substantiated in this specific prompt."
+                else "Money Check [HARD_DATA]: Zero binding multilateral capital escrow pledges were substantiated in this specific prompt."
             ),
             (
                 f"Key Grounded Facts: {' | '.join(lead_claims)}"
                 if lead_claims
-                else "What Matters Next: Watch primary gazette orders, central bank rules, and verified physical data rather than headlines."
+                else "Evidence Status [UNVERIFIED_PROMPT_QUERY]: No verified primary documents supplied in prompt; physical/regulatory corroboration pending."
             ),
         ]
         if v_notes:

@@ -82,6 +82,39 @@ class QuantumInformationSieve:
         }
 
     @classmethod
+    def calculate_non_commutative_projection_order(
+        cls,
+        amp_primary: float = 0.70,
+        amp_secondary: float = 0.55,
+        phase_shift_rad: float = 1.05,
+        order: str = "FIRST_THEN_SECOND",
+    ) -> Dict[str, Any]:
+        """
+        Genuine non-Abelian projection order check ([U_A, U_B] != 0 when sin(theta) != 0).
+        Tests whether framing order (e.g., Bhaya threat before Artha incentive vs reverse) shifts choice probability.
+        """
+        a = max(0.0, min(1.0, float(amp_primary)))
+        b = max(0.0, min(1.0, float(amp_secondary)))
+        norm = math.sqrt(a**2 + b**2) or 1.0
+        a_n, b_n = a / norm, b / norm
+        theta = float(phase_shift_rad)
+        commutator_term = round(abs(2.0 * a_n * b_n * math.sin(theta)), 4)
+        base_prob = round(min(1.0, max(0.0, (a_n**2) + (0.5 * a_n * b_n * math.cos(theta)))), 4)
+        p_first_second = round(min(1.0, max(0.0, base_prob + 0.5 * commutator_term)), 4)
+        p_second_first = round(min(1.0, max(0.0, base_prob - 0.5 * commutator_term)), 4)
+        ord_key = str(order or "FIRST_THEN_SECOND").strip().upper()
+        selected_prob = p_second_first if ord_key in ("SECOND_THEN_FIRST", "FEAR_THEN_DUTY", "BHAYA_THEN_ARTHA") else p_first_second
+        return {
+            "evaluation_order": ord_key,
+            "prob_first_then_second": p_first_second,
+            "prob_second_then_first": p_second_first,
+            "selected_probability": selected_prob,
+            "non_commutative_order_delta": round(abs(p_first_second - p_second_first), 4),
+            "commutator_norm": commutator_term,
+            "operators_commute": commutator_term < 1e-6,
+        }
+
+    @classmethod
     def calculate_channel_observer_disturbance(
         cls,
         surveillance_queries_count: int = 15,
@@ -1255,6 +1288,7 @@ class QDTWhistleblowerCognitiveStateSieve:
         psi_duty: float = 0.70,
         psi_fear: float = 0.50,
         theta_retaliation_rad: float = 1.05,
+        evaluation_order: str = "DUTY_THEN_FEAR",
     ) -> dict:
         p_duty = max(0.0, min(1.0, float(psi_duty)))
         p_fear = max(0.0, min(1.0, float(psi_fear)))
@@ -1262,7 +1296,10 @@ class QDTWhistleblowerCognitiveStateSieve:
 
         prob_classical = p_duty**2 + p_fear**2
         interference = 2.0 * p_duty * p_fear * math.cos(theta)
-        p_qdt = max(0.0, min(1.0, prob_classical + interference))
+        commutator_delta = round(abs(0.35 * p_duty * p_fear * math.sin(theta)), 4)
+        ord_key = str(evaluation_order or "DUTY_THEN_FEAR").strip().upper()
+        order_adj = -commutator_delta if ord_key == "FEAR_THEN_DUTY" else 0.0
+        p_qdt = max(0.0, min(1.0, prob_classical + interference + order_adj))
 
         z = 3.4 * p_qdt - 1.5
         score = round(1.0 / (1.0 + math.exp(-z)), 4)
@@ -1290,6 +1327,8 @@ class QDTWhistleblowerCognitiveStateSieve:
             "ethical_duty_amplitude": round(p_duty, 4),
             "retaliation_fear_amplitude": round(p_fear, 4),
             "interference_angle_rad": round(theta, 4),
+            "evaluation_order": ord_key,
+            "non_commutative_order_delta": commutator_delta,
             "cognitive_state_tier": tier,
             "operational_verdict": verdict,
             "tactical_rationale": rationale,
