@@ -6283,6 +6283,7 @@ class SummitSynthesizer:
                 is_fixture_mode=bool(fixture_mode and not is_verification_claim_query),
                 negative_space_count=len(negative_space_synopsis) if negative_space_synopsis else 0,
                 overall_confidence=overall_confidence,
+                independent_telemetry_present=bool(financial_flows or kinesic_observations or evidence_items),
             )
             civilizational_inner_meaning["chanakya_optics"] = chanakya_optics_res["optics_summary"]
             arbitration_log.append(

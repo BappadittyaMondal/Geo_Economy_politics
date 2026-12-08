@@ -1,6 +1,6 @@
 # MASTER AUDIT PROTOCOL, RUNTIME RUNBOOK & QUEUE OPS
 
-- **Canonical Commit:** `ff76189`
+- **Canonical Commit:** `dac5446`
 
 
 ## Document: `MASTER_MULTI_DOMAIN_AUDIT_PROMPT.md`

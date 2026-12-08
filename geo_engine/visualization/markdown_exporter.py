@@ -200,9 +200,10 @@ class MarkdownExporter:
         ])
 
         for c in report.country_ledgers:
-            capex_val = f"${c.hard_cash_yield_usd/1e9:.1f}B"
+            prov_badge = "[HARD_DATA]" if c.hard_cash_yield_usd > 0 else "[INFERRED_BEHAVIORAL]"
+            capex_val = f"${c.hard_cash_yield_usd/1e9:.1f}B" if c.hard_cash_yield_usd > 0 else "$0.0B (Unverified)"
             autonomy_val = f"{c.strategic_autonomy_score*100:.0f}%"
-            lines.append(f"| **{c.country_name}** | {c.public_domestic_narrative} | {c.geopolitical_yield} | `{capex_val}` | {c.concessions_or_vulnerabilities} | `{autonomy_val}` |")
+            lines.append(f"| **{c.country_name}** | {c.public_domestic_narrative} | {prov_badge} {c.geopolitical_yield} | `{capex_val}` | {c.concessions_or_vulnerabilities} | `{autonomy_val}` |")
 
         lines.extend([
             "",
@@ -263,8 +264,12 @@ class MarkdownExporter:
                 f"| **Upadhā Integrity / Risk** | `{co.get('upadha_integrity_score', 0.0):.2f}` integrity / `{co.get('upadha_compromise_risk', 0.0):.2f}` risk (`{co.get('dominant_upadha_vector', 'N/A')}`) |",
                 f"| **Mantra-Gupti Secrecy** | `{co.get('mantra_gupti_index', 0.0):.2f}` (`{co.get('mantra_gupti_status', 'N/A')}`) |",
                 f"| **Mitra vs. Amitra Filter** | `{co.get('mitra_amitra_filter', 'N/A')}` |",
+                f"| **Cultural Decision Regime** | `{co.get('cultural_framework_regime', 'WESTPHALIAN_ELECTORAL')}` (`{co.get('source_provenance_tag', '[INFERRED_BEHAVIORAL]')}`) |",
+                f"| **Behavioral Clock & Reflexivity** | `{co.get('behavioral_timescale', 'MEDIUM_COLLECTIVE')}` (decay `w={co.get('temporal_decay_weight', 1.0)}`, reflexivity `{co.get('reflexivity_multiplier', 1.0)}x`) |",
                 "",
             ])
+            for warn in co.get("cultural_regime_warnings", []):
+                lines.append(f"- {warn}")
             for maxim in co.get("chanakya_maxims_triggered", []):
                 lines.append(f"- {maxim}")
             lines.append("")

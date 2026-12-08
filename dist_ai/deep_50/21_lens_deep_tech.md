@@ -93,28 +93,30 @@ class QuantumInformationSieve:
         order: str = "FIRST_THEN_SECOND",
     ) -> Dict[str, Any]:
         """
-        Genuine non-Abelian projection order check ([U_A, U_B] != 0 when sin(theta) != 0).
-        Tests whether framing order (e.g., Bhaya threat before Artha incentive vs reverse) shifts choice probability.
+        Genuine non-Abelian Born-Luders projection order check ([P_A, P_B] != 0 when sin(theta) != 0).
+        Probabilities stay strictly inside [0, 1] by Cauchy-Schwarz without clipping distortion.
         """
         a = max(0.0, min(1.0, float(amp_primary)))
         b = max(0.0, min(1.0, float(amp_secondary)))
         norm = math.sqrt(a**2 + b**2) or 1.0
         a_n, b_n = a / norm, b / norm
         theta = float(phase_shift_rad)
+        c_half = math.cos(theta / 2.0)
+        s_half = math.sin(theta / 2.0)
+        p_first_second = round((a_n**2) * (c_half**2), 4)
+        p_second_first = round((c_half**2) * ((a_n * c_half + b_n * s_half) ** 2), 4)
         commutator_term = round(abs(2.0 * a_n * b_n * math.sin(theta)), 4)
-        base_prob = round(min(1.0, max(0.0, (a_n**2) + (0.5 * a_n * b_n * math.cos(theta)))), 4)
-        p_first_second = round(min(1.0, max(0.0, base_prob + 0.5 * commutator_term)), 4)
-        p_second_first = round(min(1.0, max(0.0, base_prob - 0.5 * commutator_term)), 4)
         ord_key = str(order or "FIRST_THEN_SECOND").strip().upper()
         selected_prob = p_second_first if ord_key in ("SECOND_THEN_FIRST", "FEAR_THEN_DUTY", "BHAYA_THEN_ARTHA") else p_first_second
+        order_delta = round(abs(p_first_second - p_second_first), 4)
         return {
             "evaluation_order": ord_key,
             "prob_first_then_second": p_first_second,
             "prob_second_then_first": p_second_first,
             "selected_probability": selected_prob,
-            "non_commutative_order_delta": round(abs(p_first_second - p_second_first), 4),
+            "non_commutative_order_delta": order_delta,
             "commutator_norm": commutator_term,
-            "operators_commute": commutator_term < 1e-6,
+            "operators_commute": (abs(a_n * b_n * math.sin(theta)) < 1e-6) and (order_delta < 1e-6),
         }
 
     @classmethod
@@ -1299,10 +1301,13 @@ class QDTWhistleblowerCognitiveStateSieve:
 
         prob_classical = p_duty**2 + p_fear**2
         interference = 2.0 * p_duty * p_fear * math.cos(theta)
-        commutator_delta = round(abs(0.35 * p_duty * p_fear * math.sin(theta)), 4)
+        env_max = max(1.0, (p_duty + p_fear) ** 2)
+        p_df = max(0.0, min(1.0, (prob_classical + interference) / env_max))
+        raw_shift = abs(0.35 * p_duty * p_fear * math.sin(theta)) / env_max
+        p_fd = max(0.0, min(1.0, p_df - raw_shift))
         ord_key = str(evaluation_order or "DUTY_THEN_FEAR").strip().upper()
-        order_adj = -commutator_delta if ord_key == "FEAR_THEN_DUTY" else 0.0
-        p_qdt = max(0.0, min(1.0, prob_classical + interference + order_adj))
+        p_qdt = p_fd if ord_key == "FEAR_THEN_DUTY" else p_df
+        commutator_delta = round(abs(p_df - p_fd), 4)
 
         z = 3.4 * p_qdt - 1.5
         score = round(1.0 / (1.0 + math.exp(-z)), 4)

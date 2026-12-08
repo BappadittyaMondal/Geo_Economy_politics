@@ -1,6 +1,6 @@
 # CONSOLIDATED ALL-IN-ONE DEEP RESEARCH UNIVERSE SPECIFICATION
 
-- **Canonical Git Commit:** `ff76189`
+- **Canonical Git Commit:** `dac5446`
 - **Project Identity:** `Geo_Economy_politics`
 - **Version Lineage:** Project: `0.0.5` | Contract: `C2` | Architecture: `A3` | Registry: `R20`
 
@@ -16,7 +16,7 @@ This master document consolidates all 42 research universe specifications, 20 an
 
 <!-- BUNDLE_MANIFEST
 BUNDLE_NAME: Geo_Engine_Core_5 (Runtime Brain)
-CANONICAL_COMMIT: ff76189
+CANONICAL_COMMIT: dac5446
 PROJECT_VERSION: 0.0.5
 CONTRACT_VERSION: C2
 ARCHITECTURE_VERSION: A3
@@ -28,7 +28,7 @@ CERTIFICATION_STATUS: CERTIFIED_CANONICAL
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 00_CANONICAL_CONTRACT.md
-CANONICAL_COMMIT: ff76189
+CANONICAL_COMMIT: dac5446
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -137,7 +137,7 @@ Claims with `reliability_weight == 0.0` produce zero likelihood shift.
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 01_SYSTEM_ARCHITECTURE.md
-CANONICAL_COMMIT: ff76189
+CANONICAL_COMMIT: dac5446
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -242,7 +242,7 @@ Every analyzed event is classified into one of three temporal modes:
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 02_OBJECT_AND_DATA_CONTRACTS.md
-CANONICAL_COMMIT: ff76189
+CANONICAL_COMMIT: dac5446
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -387,7 +387,7 @@ Deterministic prospective calibrated forecast.
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 03_ENGINE_AND_LENS_REGISTRY.md
-CANONICAL_COMMIT: ff76189
+CANONICAL_COMMIT: dac5446
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -530,7 +530,7 @@ CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 04_RUNTIME_OPERATING_PROTOCOL.md
-CANONICAL_COMMIT: ff76189
+CANONICAL_COMMIT: dac5446
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -6090,6 +6090,9 @@ Live end-to-end execution across `7` CLI user tasks (`query`, `library --section
    - Synced SQLite `data/events.db` via `scripts/build_knowledge_library.py` (`DB_KB = 218` discourses), updated `scripts/build_canonical_bundles.py` with `48_master_prompt_and_ops_runbook.md` (`<= 50` Deep-50 files preserving `CONSOLIDATED_DEEP_50_ALL_IN_ONE.md`), added `tests/test_batch215_218_psych_upgrades.py`, cleared `UPGRADE_PLANING` / `UPGRADE_PLANING.md`, and verified `10/10` canonical gates and full `pytest` suite passing (`0` failures).
 4. **Final Micro-Audit & Git Closure Hardening (`2026-12-08 17:45 IST`):**
    - Updated `00_CANONICAL/01_CANONICAL_MANIFEST.yaml` (`file_count: 44` matching live `consolidate_50_files/`), wired live `calculate_temporal_decay(event_date, behavioral_timescale=...)` into `ChanakyaOpticsEvaluator.evaluate()`, exposed `qdt_order_non_commutativity` inside MCP `geo_quantum_evaluation` (`geo_engine/mcp/server.py`), verified `audit_media_batch()` mixed `UNVERIFIED_UNTRANSCRIBED` safety, re-verified `UPGRADE_PLANING` / `UPGRADE_PLANING.md` = `0` bytes, and pushed to GitHub (`main`).
+5. **Adversarial Quantum Non-Clipping & End-to-End Export Certification (`2026-12-08 18:02 IST`):**
+   - Replaced clipped linear shift inside `QuantumInformationSieve.calculate_non_commutative_projection_order()` with exact Born-Lüders projective normalization (`P(A->B) = a_n^2 cos^2(theta/2)` vs `P(B->A) = cos^2(theta/2) (a_n cos(theta/2) + b_n sin(theta/2))^2`) and added interference-envelope normalization (`env_max = max(1.0, (p_duty + p_fear)^2)`) in `QDTWhistleblowerCognitiveStateSieve.evaluate()`, proving exact equality `|P_df - P_fd| == non_commutative_order_delta` even at high amplitudes (`0.85, 0.70, 0.50 -> 0.9394 vs 0.8978, delta=0.0416`).
+   - Wired `independent_telemetry_present` from `SummitSynthesizer.synthesize_report()` into `ChanakyaOpticsEvaluator.evaluate()` and surfaced `cultural_framework_regime`, `[HARD_DATA]`/`[INFERRED_BEHAVIORAL]` provenance badges, behavioral clock decay weights, and `0.50x` reflexivity multipliers inside `MarkdownExporter._generate_summit_markdown()`.
 
 
 
@@ -12435,28 +12438,30 @@ class QuantumInformationSieve:
         order: str = "FIRST_THEN_SECOND",
     ) -> Dict[str, Any]:
         """
-        Genuine non-Abelian projection order check ([U_A, U_B] != 0 when sin(theta) != 0).
-        Tests whether framing order (e.g., Bhaya threat before Artha incentive vs reverse) shifts choice probability.
+        Genuine non-Abelian Born-Luders projection order check ([P_A, P_B] != 0 when sin(theta) != 0).
+        Probabilities stay strictly inside [0, 1] by Cauchy-Schwarz without clipping distortion.
         """
         a = max(0.0, min(1.0, float(amp_primary)))
         b = max(0.0, min(1.0, float(amp_secondary)))
         norm = math.sqrt(a**2 + b**2) or 1.0
         a_n, b_n = a / norm, b / norm
         theta = float(phase_shift_rad)
+        c_half = math.cos(theta / 2.0)
+        s_half = math.sin(theta / 2.0)
+        p_first_second = round((a_n**2) * (c_half**2), 4)
+        p_second_first = round((c_half**2) * ((a_n * c_half + b_n * s_half) ** 2), 4)
         commutator_term = round(abs(2.0 * a_n * b_n * math.sin(theta)), 4)
-        base_prob = round(min(1.0, max(0.0, (a_n**2) + (0.5 * a_n * b_n * math.cos(theta)))), 4)
-        p_first_second = round(min(1.0, max(0.0, base_prob + 0.5 * commutator_term)), 4)
-        p_second_first = round(min(1.0, max(0.0, base_prob - 0.5 * commutator_term)), 4)
         ord_key = str(order or "FIRST_THEN_SECOND").strip().upper()
         selected_prob = p_second_first if ord_key in ("SECOND_THEN_FIRST", "FEAR_THEN_DUTY", "BHAYA_THEN_ARTHA") else p_first_second
+        order_delta = round(abs(p_first_second - p_second_first), 4)
         return {
             "evaluation_order": ord_key,
             "prob_first_then_second": p_first_second,
             "prob_second_then_first": p_second_first,
             "selected_probability": selected_prob,
-            "non_commutative_order_delta": round(abs(p_first_second - p_second_first), 4),
+            "non_commutative_order_delta": order_delta,
             "commutator_norm": commutator_term,
-            "operators_commute": commutator_term < 1e-6,
+            "operators_commute": (abs(a_n * b_n * math.sin(theta)) < 1e-6) and (order_delta < 1e-6),
         }
 
     @classmethod
@@ -13641,10 +13646,13 @@ class QDTWhistleblowerCognitiveStateSieve:
 
         prob_classical = p_duty**2 + p_fear**2
         interference = 2.0 * p_duty * p_fear * math.cos(theta)
-        commutator_delta = round(abs(0.35 * p_duty * p_fear * math.sin(theta)), 4)
+        env_max = max(1.0, (p_duty + p_fear) ** 2)
+        p_df = max(0.0, min(1.0, (prob_classical + interference) / env_max))
+        raw_shift = abs(0.35 * p_duty * p_fear * math.sin(theta)) / env_max
+        p_fd = max(0.0, min(1.0, p_df - raw_shift))
         ord_key = str(evaluation_order or "DUTY_THEN_FEAR").strip().upper()
-        order_adj = -commutator_delta if ord_key == "FEAR_THEN_DUTY" else 0.0
-        p_qdt = max(0.0, min(1.0, prob_classical + interference + order_adj))
+        p_qdt = p_fd if ord_key == "FEAR_THEN_DUTY" else p_df
+        commutator_delta = round(abs(p_df - p_fd), 4)
 
         z = 3.4 * p_qdt - 1.5
         score = round(1.0 / (1.0 + math.exp(-z)), 4)
@@ -39694,6 +39702,7 @@ class SummitSynthesizer:
                 is_fixture_mode=bool(fixture_mode and not is_verification_claim_query),
                 negative_space_count=len(negative_space_synopsis) if negative_space_synopsis else 0,
                 overall_confidence=overall_confidence,
+                independent_telemetry_present=bool(financial_flows or kinesic_observations or evidence_items),
             )
             civilizational_inner_meaning["chanakya_optics"] = chanakya_optics_res["optics_summary"]
             arbitration_log.append(
@@ -58651,9 +58660,10 @@ class MarkdownExporter:
         ])
 
         for c in report.country_ledgers:
-            capex_val = f"${c.hard_cash_yield_usd/1e9:.1f}B"
+            prov_badge = "[HARD_DATA]" if c.hard_cash_yield_usd > 0 else "[INFERRED_BEHAVIORAL]"
+            capex_val = f"${c.hard_cash_yield_usd/1e9:.1f}B" if c.hard_cash_yield_usd > 0 else "$0.0B (Unverified)"
             autonomy_val = f"{c.strategic_autonomy_score*100:.0f}%"
-            lines.append(f"| **{c.country_name}** | {c.public_domestic_narrative} | {c.geopolitical_yield} | `{capex_val}` | {c.concessions_or_vulnerabilities} | `{autonomy_val}` |")
+            lines.append(f"| **{c.country_name}** | {c.public_domestic_narrative} | {prov_badge} {c.geopolitical_yield} | `{capex_val}` | {c.concessions_or_vulnerabilities} | `{autonomy_val}` |")
 
         lines.extend([
             "",
@@ -58714,8 +58724,12 @@ class MarkdownExporter:
                 f"| **Upadhā Integrity / Risk** | `{co.get('upadha_integrity_score', 0.0):.2f}` integrity / `{co.get('upadha_compromise_risk', 0.0):.2f}` risk (`{co.get('dominant_upadha_vector', 'N/A')}`) |",
                 f"| **Mantra-Gupti Secrecy** | `{co.get('mantra_gupti_index', 0.0):.2f}` (`{co.get('mantra_gupti_status', 'N/A')}`) |",
                 f"| **Mitra vs. Amitra Filter** | `{co.get('mitra_amitra_filter', 'N/A')}` |",
+                f"| **Cultural Decision Regime** | `{co.get('cultural_framework_regime', 'WESTPHALIAN_ELECTORAL')}` (`{co.get('source_provenance_tag', '[INFERRED_BEHAVIORAL]')}`) |",
+                f"| **Behavioral Clock & Reflexivity** | `{co.get('behavioral_timescale', 'MEDIUM_COLLECTIVE')}` (decay `w={co.get('temporal_decay_weight', 1.0)}`, reflexivity `{co.get('reflexivity_multiplier', 1.0)}x`) |",
                 "",
             ])
+            for warn in co.get("cultural_regime_warnings", []):
+                lines.append(f"- {warn}")
             for maxim in co.get("chanakya_maxims_triggered", []):
                 lines.append(f"- {maxim}")
             lines.append("")
@@ -61765,7 +61779,7 @@ class StrategicNewsRanker:
 
 # MASTER AUDIT PROTOCOL, RUNTIME RUNBOOK & QUEUE OPS
 
-- **Canonical Commit:** `ff76189`
+- **Canonical Commit:** `dac5446`
 
 
 ## Document: `MASTER_MULTI_DOMAIN_AUDIT_PROMPT.md`
@@ -61991,7 +62005,7 @@ Designed for sovereign policy analysis, strategic intelligence research, and hig
 # BUNDLE MANIFEST: DEEP 50 RESEARCH UNIVERSE
 
 - **Bundle Name:** Geo_Engine_Deep_50
-- **Canonical Git Commit:** `ff76189`
+- **Canonical Git Commit:** `dac5446`
 - **Project Version:** `0.0.5`
 - **Format:** 100% Pure Markdown (`.md`)
 - **Included Artifacts:** 41 files

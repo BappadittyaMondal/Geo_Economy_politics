@@ -227,6 +227,11 @@ def test_phase2_sai_deepak_telemetry_bridge_psych_and_quantum_qdt():
     qdt_df = QDTWhistleblowerCognitiveStateSieve.evaluate(0.62, 0.42, 1.15, evaluation_order="DUTY_THEN_FEAR")
     qdt_fd = QDTWhistleblowerCognitiveStateSieve.evaluate(0.62, 0.42, 1.15, evaluation_order="FEAR_THEN_DUTY")
     assert qdt_df["qdt_disclosure_probability"] > qdt_fd["qdt_disclosure_probability"]
+    # High-amplitude non-saturation guarantee: must not clip both to 1.0 when sin(theta) != 0
+    qdt_hi_df = QDTWhistleblowerCognitiveStateSieve.evaluate(0.85, 0.70, 0.5, evaluation_order="DUTY_THEN_FEAR")
+    qdt_hi_fd = QDTWhistleblowerCognitiveStateSieve.evaluate(0.85, 0.70, 0.5, evaluation_order="FEAR_THEN_DUTY")
+    assert round(abs(qdt_hi_df["qdt_disclosure_probability"] - qdt_hi_fd["qdt_disclosure_probability"]), 4) == qdt_hi_df["non_commutative_order_delta"] > 0.0
+    assert round(abs(nc["prob_first_then_second"] - nc["prob_second_then_first"]), 4) == nc["non_commutative_order_delta"] > 0.0
 
     # Psych #5 & #6: bidirectional macro_stress_context & single behavioral owner without mutating ACTOR_ROSTER
     base_india_tol = GameTheoreticEngine.ACTOR_ROSTER["India"].risk_tolerance
