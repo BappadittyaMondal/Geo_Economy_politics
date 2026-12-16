@@ -492,9 +492,14 @@ class PersonaNarrator:
                 if "brics" in event_name.lower()
                 else f"In '{event_name}' [{event_type_str}], "
             )
+            cash_summary_clause = (
+                f"headline announcements of ${nominal_b:.1f}B discount by {haircut}% to ${effective_b:.1f}B in hard effective CapEx deployment. "
+                if nominal_b > 0.0
+                else "zero binding CapEx or escrow pledges verified in prompt ($0.0B deployed); assessment prioritizes physical clearing velocity over stage rhetoric. "
+            )
             takeaway = (
-                f"{low_conf_prefix}Complex Adaptive Systems Audit of '{event_name}' (Confidence: {conf_pct:.1f}%): headline announcements of "
-                f"${nominal_b:.1f}B discount by {haircut}% to ${effective_b:.1f}B in hard effective CapEx deployment. "
+                f"{low_conf_prefix}Complex Adaptive Systems Audit of '{event_name}' (Confidence: {conf_pct:.1f}%): "
+                f"{cash_summary_clause}"
                 f"{bloc_note}verifiable sovereign leverage flows from bilateral local-currency clearing velocity, "
                 f"physical port/supply-chain logistics across the Indian Ocean rim, and non-fragile capital allocation "
                 f"(ACH Lead: {dom_hyp})."
@@ -552,10 +557,12 @@ class PersonaNarrator:
         elif key == "ankit_shah":
             hm = getattr(report, "hard_money_audit", None) or {}
             haircut = float(hm.get("aggregate_haircut_pct", 0.0) or 0.0)
+            nom_b = float(hm.get("total_nominal_announced_usd", 0.0) or 0.0) / 1e9
             eff_b = float(hm.get("total_effective_capex_usd", 0.0) or 0.0) / 1e9
+            capex_tag = f"Effective Hard CapEx: ${eff_b:.1f}B after {haircut:.1f}% haircut" if nom_b > 0.0 else "Zero Escrow Backed ($0.0B Verified CapEx)"
             takeaway = (
                 f"{low_conf_prefix}Geofinancial Balance-Sheet Audit of '{event_name}' (Confidence: {conf_pct:.1f}% | "
-                f"Effective Hard CapEx: ${eff_b:.1f}B after {haircut:.1f}% haircut): Through the lens of geofinancial and "
+                f"{capex_tag}): Through the lens of geofinancial and "
                 "balance-sheet warfare, unbacked paper promises fail against physical sovereign assets. True strategic autonomy "
                 "demands non-dollar bilateral clearing, physical gold bullion custody, and verifiable energy-mineral liquidity."
             )
@@ -1005,13 +1012,15 @@ class CivilizationalCouncil:
         reality_pct = tensor.get("reality_percentage", 20.0)
         propaganda_pct = tensor.get("propaganda_percentage", 80.0)
 
-        # Determine if topic is apocalyptic/millenarian vs. sovereign geopolitical/economic
+        # Determine if topic/context is apocalyptic/millenarian vs. sovereign geopolitical/economic
         apocalyptic_triggers = [
             "2032", "apocalypse", "malika", "doomsday", "nostradamus", "end of world",
             "kalki", "pralaya", "ww3", "world war 3", "shroud", "brain yoga", "midbrain",
-            "prophecy", "yuga collapse"
+            "prophecy", "yuga collapse", "[astrological_fear_monetization]",
+            "[physical_self_harm_hazard]", "[pseudoscience_synthetic_history_pivot]"
         ]
-        is_apocalyptic = any(k in topic_or_claim.lower() for k in apocalyptic_triggers)
+        probe_blob = f"{topic_or_claim} {context_notes or ''}".lower()
+        is_apocalyptic = any(k in probe_blob for k in apocalyptic_triggers)
 
         if not is_apocalyptic:
             # Sovereign Civilizational Statecraft & Rajdharma Perspectives

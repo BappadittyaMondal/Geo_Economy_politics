@@ -9,6 +9,7 @@ import json
 import os
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional
 
 from geo_engine.storage.event_store import EventStore
@@ -132,10 +133,63 @@ class CheckpointedYouTubeChannelIngestor:
             "daily_quota_limit": self.daily_quota_limit,
         }
 
+    def fetch_via_atom_rss(
+        self,
+        channel_id: str,
+        timeout: float = 10.0,
+    ) -> Dict[str, Any]:
+        """Key-free YouTube channel Atom RSS harvester (latest 15 public uploads, zero API quota cost)."""
+        clean_id = (channel_id or "").strip()
+        if not clean_id:
+            return {"channel_id": clean_id, "status": "INVALID_CHANNEL_ID", "items": []}
+        url = f"https://www.youtube.com/feeds/videos.xml?channel_id={urllib.parse.quote(clean_id)}"
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "GeoEngine-YouTubeRSS/1.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                xml_bytes = resp.read()
+            return self.parse_atom_rss_payload(clean_id, xml_bytes)
+        except Exception as exc:
+            return {"channel_id": clean_id, "status": "OFFLINE_OR_RSS_ERROR", "error": str(exc), "items": []}
+
+    def parse_atom_rss_payload(self, channel_id: str, xml_bytes: bytes) -> Dict[str, Any]:
+        """Parses YouTube Atom XML feed entries deterministically and updates SQLite checkpoint."""
+        ns = {
+            "atom": "http://www.w3.org/2005/Atom",
+            "yt": "http://www.youtube.com/xml/schemas/2015",
+        }
+        root = ET.fromstring(xml_bytes)
+        entries: List[Dict[str, Any]] = []
+        author_title = root.findtext("atom:title", default="", namespaces=ns)
+        for entry in root.findall("atom:entry", ns):
+            vid = entry.findtext("yt:videoId", default="", namespaces=ns).strip()
+            title = entry.findtext("atom:title", default="", namespaces=ns).strip()
+            published = entry.findtext("atom:published", default="", namespaces=ns).strip()
+            if vid:
+                entries.append({"video_id": vid, "title": title, "published": published})
+
+        handle = self.normalize_handle(author_title or channel_id)
+        self.store.upsert_channel_checkpoint(
+            channel_handle=handle,
+            channel_id=channel_id,
+            next_page_token=None,
+            tabs_scanned=["rss_uploads"],
+            playlist_only_count=0,
+            items_indexed=len(entries),
+            quota_used=0,
+            status="RSS_SYNC_COMPLETE",
+        )
+        return {
+            "channel_handle": handle,
+            "channel_id": channel_id,
+            "status": "RSS_SYNC_COMPLETE",
+            "items": entries,
+        }
+
     def fetch_via_youtube_api_v3(
         self,
         channel_handle: str,
         max_results: int = 25,
+        include_uploads: bool = True,
     ) -> Dict[str, Any]:
         """Queries official YouTube Data API v3 (`YOUTUBE_API_KEY`) using saved checkpoint cursor; degrades cleanly if offline/unconfigured."""
         handle = self.normalize_handle(channel_handle)
@@ -149,7 +203,7 @@ class CheckpointedYouTubeChannelIngestor:
             }
 
         params = {
-            "part": "snippet",
+            "part": "snippet,contentDetails",
             "forHandle": handle,
             "key": self.api_key,
         }
@@ -174,15 +228,30 @@ class CheckpointedYouTubeChannelIngestor:
                 "items": [],
             }
         chan_id = items[0].get("id", "")
-        pl_params = {
-            "part": "snippet",
-            "channelId": chan_id,
-            "maxResults": max(1, min(50, int(max_results))),
-            "key": self.api_key,
-        }
+        uploads_pl = (
+            items[0].get("contentDetails", {})
+            .get("relatedPlaylists", {})
+            .get("uploads", "")
+        )
+        if include_uploads and uploads_pl:
+            pl_params = {
+                "part": "snippet",
+                "playlistId": uploads_pl,
+                "maxResults": max(1, min(50, int(max_results))),
+                "key": self.api_key,
+            }
+            endpoint = "https://www.googleapis.com/youtube/v3/playlistItems?"
+        else:
+            pl_params = {
+                "part": "snippet",
+                "channelId": chan_id,
+                "maxResults": max(1, min(50, int(max_results))),
+                "key": self.api_key,
+            }
+            endpoint = "https://www.googleapis.com/youtube/v3/playlists?"
         if existing.get("next_page_token"):
             pl_params["pageToken"] = existing["next_page_token"]
-        pl_url = "https://www.googleapis.com/youtube/v3/playlists?" + urllib.parse.urlencode(pl_params)
+        pl_url = endpoint + urllib.parse.urlencode(pl_params)
         try:
             with urllib.request.urlopen(pl_url, timeout=10) as pl_resp:
                 pl_payload = json.loads(pl_resp.read().decode("utf-8"))
@@ -198,7 +267,10 @@ class CheckpointedYouTubeChannelIngestor:
 
         playlist_entries = [
             {
-                "video_id": it.get("id", ""),
+                "video_id": (
+                    ((it.get("snippet") or {}).get("resourceId") or {}).get("videoId")
+                    or it.get("id", "")
+                ),
                 "title": (it.get("snippet") or {}).get("title", ""),
             }
             for it in pl_payload.get("items", [])
@@ -208,7 +280,7 @@ class CheckpointedYouTubeChannelIngestor:
             channel_handle=handle,
             channel_id=chan_id,
             next_page_token=next_tok,
-            tabs_scanned=["playlists"],
+            tabs_scanned=["uploads" if (include_uploads and uploads_pl) else "playlists"],
             playlist_only_count=0,
             items_indexed=len(playlist_entries),
             quota_used=int(existing.get("quota_used", 0)) + 2,

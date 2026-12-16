@@ -1,0 +1,44 @@
+{
+  "CHAR_ACHARYA_CHANAKYA": {
+    "character_id": "CHAR_ACHARYA_CHANAKYA",
+    "name": "Acharya Chanakya",
+    "archetype": "CREATOR_STORY_CHARACTER",
+    "visual_descriptor": "sharp-eyed bearded ancient scholar in draped ochre shawl inside sandstone Patliputra chamber",
+    "faceless_representation": "dramatic backlit silhouette of sharp-eyed bearded ancient scholar in draped ochre shawl inside sandstone Patliputra chamber",
+    "consistency_seed": 231000,
+    "lighting_style": "cinematic chiaroscuro, high-contrast film grain",
+    "role": "Ancient Master Strategist",
+    "personality_voice_trait": "calm razor-sharp aphoristic tone",
+    "canonical_ref_image_path": null,
+    "series_id": "default",
+    "allow_facial_features": true
+  },
+  "CHAR_DR_KAVYA_RAO": {
+    "character_id": "CHAR_DR_KAVYA_RAO",
+    "name": "Dr. Kavya Rao",
+    "archetype": "CREATOR_STORY_CHARACTER",
+    "visual_descriptor": "sharp research host in slate jacket beside holographic telemetry projection",
+    "faceless_representation": "dramatic backlit silhouette of sharp research host in slate jacket beside holographic telemetry projection",
+    "consistency_seed": 974364,
+    "lighting_style": "cinematic chiaroscuro, high-contrast film grain",
+    "role": "Science Storyteller",
+    "personality_voice_trait": "curious warm engaging cadence",
+    "canonical_ref_image_path": null,
+    "series_id": "default",
+    "allow_facial_features": true
+  },
+  "CHAR_VIKRAM_ANALYST": {
+    "character_id": "CHAR_VIKRAM_ANALYST",
+    "name": "Vikram Analyst",
+    "archetype": "CREATOR_STORY_CHARACTER",
+    "visual_descriptor": "sharp documentary host in matte slate jacket under warm rim light holding evidence dossier",
+    "faceless_representation": "dramatic backlit silhouette of sharp documentary host in matte slate jacket under warm rim light holding evidence dossier",
+    "consistency_seed": 801599,
+    "lighting_style": "cinematic chiaroscuro, high-contrast film grain",
+    "role": "Investigative Host",
+    "personality_voice_trait": "articulate conversational storyteller",
+    "canonical_ref_image_path": "C:\\Users\\BAPPAD~1\\AppData\\Local\\Temp\\yt_cli_emnpnd2v\\stage4_assets\\characters\\ref_CHAR_VIKRAM_ANALYST.png",
+    "series_id": "default",
+    "allow_facial_features": true
+  }
+}

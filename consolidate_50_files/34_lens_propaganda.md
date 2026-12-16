@@ -42,8 +42,11 @@ class PropagandaLens:
             max(0.0, min(1.0, phi_pseudoscience))
         ]
         l_infinity = max(phi_vector)
+        l2_norm = math.sqrt(sum(p ** 2 for p in phi_vector) / float(len(phi_vector)))
+        active_axes = sum(1 for p in phi_vector if p > 0.15)
         exponent = max(-20.0, min(20.0, gamma * (l_infinity - theta)))
-        distortion_penalty = round(1.0 + math.exp(exponent), 3)
+        multi_axis_mult = (1.0 + 0.65 * l2_norm) if active_axes >= 2 else 1.0
+        distortion_penalty = round((1.0 + math.exp(exponent)) * multi_axis_mult, 3)
 
         effective_support = max(0.0, min(1.0, empirical_support))
         raw_reality = (effective_support * 2.0) / distortion_penalty

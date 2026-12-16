@@ -527,16 +527,33 @@ class DiscourseDecompositionEngine:
         disc_text = re.sub(r"(?i)\b(?:strike\s+(?:down|a\s+distinction|a\s+balance|out)|struck\s+down|(?:surgical|drone|air|missile|counter|precision|preemptive)[-\s]+strikes?)\b", " [NON_MOBILIZATION_STRIKE] ", disc_text)
         text_lower = norm_text.lower()
 
-        # Boundary-safe ASCII + Devanagari + Dynamic 1947–2051 Year matching
+        astro_res = EvidenceSanitizer.detect_astro_fear_and_self_harm(norm_text)
+        is_prophetic_doom = bool(
+            astro_res["astro_fear_monetization_detected"]
+            or astro_res["physical_self_harm_detected"]
+            or (
+                any(k in text_lower for k in ("भविष्यवाणी", "वर्ल्ड वॉर", "न्यूक्लियर अटैक", "महायुद्ध", "नक्शे से गायब", "nostradamus", "malika", "doomsday", "apocalypse", "world war 3"))
+                and not any(k in text_lower for k in ("netflix", "नेटफ्लिक्स", "bill", "बिल", "delimitation", "परिसीमन", "budget", "बजट", "statute", "act", "अधिनियम"))
+            )
+        )
+
+        # Boundary-safe ASCII + Devanagari + Bengali + Dynamic Year matching (prophetic future years excluded)
         found_facts = EvidenceSanitizer.match_keyword_tokens(norm_text, cls.FACTUAL_KEYWORDS)
+        if is_prophetic_doom:
+            found_facts = [
+                f for f in found_facts
+                if not (f.isdigit() and len(f) == 4 and int(f) > 2026)
+            ]
         found_facts.extend(EvidenceSanitizer.match_keyword_tokens(norm_text, EvidenceSanitizer.DEVANAGARI_FACTUAL_TERMS))
-        for yr in EvidenceSanitizer.extract_year_anchors(norm_text):
+        found_facts.extend(EvidenceSanitizer.match_keyword_tokens(norm_text, EvidenceSanitizer.BENGALI_FACTUAL_TERMS))
+        for yr in EvidenceSanitizer.extract_year_anchors(norm_text, exclude_prophetic_future=is_prophetic_doom, current_year=2026):
             if yr not in found_facts:
                 found_facts.append(yr)
         found_facts = list(dict.fromkeys(found_facts))
 
         found_ideology = EvidenceSanitizer.match_keyword_tokens(disc_text, cls.IDEOLOGICAL_KEYWORDS)
         found_ideology.extend(EvidenceSanitizer.match_keyword_tokens(disc_text, EvidenceSanitizer.DEVANAGARI_IDEOLOGICAL_TERMS))
+        found_ideology.extend(EvidenceSanitizer.match_keyword_tokens(disc_text, EvidenceSanitizer.BENGALI_IDEOLOGICAL_TERMS))
         found_ideology = list(dict.fromkeys(found_ideology))
 
         found_agenda = EvidenceSanitizer.match_keyword_tokens(disc_text, cls.AGENDA_KEYWORDS)
@@ -587,10 +604,20 @@ class DiscourseDecompositionEngine:
 
         omission_pen = round(min(1.0, len(omitted) * 0.25), 2)
 
-        # Dominant ideology
-        if any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("merit", "taxpayer", "savarna", "blunder")):
+        if is_prophetic_doom:
+            fact_ratio = min(fact_ratio, 0.28)
+            ideology_int = max(ideology_int, 0.55)
+
+        # Dominant ideology (astrology fear-funnel cannot masquerade as decolonial jurisprudence via bare 'मंदिर')
+        has_juris_context = any(
+            EvidenceSanitizer.contains_boundary_term(disc_text, w)
+            for w in ("decolonial", "places of worship", "स्वयंभू", "दीपथून", "hrce", "waqf", "अधिनियम")
+        )
+        if astro_res["astro_fear_monetization_detected"] or astro_res["physical_self_harm_detected"]:
+            dom_ideol = "APOCALYPTIC_FEAR_MONETIZATION"
+        elif any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("merit", "taxpayer", "savarna", "blunder")):
             dom_ideol = "TRADITIONALIST_MERITOCRACY"
-        elif any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("decolonial", "temple", "places of worship", "मंदिर", "स्वयंभू", "दीपथून")):
+        elif has_juris_context or (any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("temple", "मंदिर")) and not is_prophetic_doom):
             dom_ideol = "INDIC_DECOLONIAL_JURISPRUDENCE"
         elif any(EvidenceSanitizer.contains_boundary_term(disc_text, w, case_sensitive=(w == "STEM")) for w in ("STEM", "semi-conductor", "semiconductor", "avionics", "stem dilution", "stem education")):
             dom_ideol = "DEEP_TECH_NATIONALISM"
@@ -921,8 +948,9 @@ class AudioStreamConnector:
         full_text_clean = EvidenceSanitizer.normalize_bilingual_text(" ".join(combined_clean_parts))
         full_text = full_text_clean.lower()
 
-        # Queue Item 14.2: Spoken-content staleness mismatch on recycled re-uploads (e.g. 2026 upload speaking strictly 2018-2024 timeline)
+        # Queue Item 14.2 & 18.2: Per-window temporal splice detection + evergreen documentary exemption
         spoken_content_staleness_mismatch = False
+        mid_video_recycled_splice = False
         up_date_parsed = None
         if up_date_str:
             for fmt, slen in (("%Y-%m-%d", 10), ("%Y%m%d", 8)):
@@ -931,12 +959,38 @@ class AudioStreamConnector:
                     break
                 except Exception:
                     continue
+        is_historical_explainer = bool(
+            re.search(
+                r"(?i)\b(history|retrospective|documentary|archive|explained|timeline|honey.?trap|case study)\b|इतिहास|केस स्टडी|साल\s*201\d\s*से",
+                f"{fb_title} {raw_spoken_text[:400]}",
+            )
+        )
         if up_date_parsed is not None and not is_explicitly_archival and len(raw_spoken_text) >= 400:
             up_yr = up_date_parsed.year
-            if up_yr >= 2025 and str(up_yr) not in raw_spoken_text and str(up_yr - 1) not in raw_spoken_text:
+            if (not is_historical_explainer) and up_yr >= 2025 and str(up_yr) not in raw_spoken_text and str(up_yr - 1) not in raw_spoken_text:
                 span_matches = re.findall(r"(?:from\s+(?:19|20)\d{2}\s+to\s+|(?:19|20)\d{2}\s*(?:से|-)\s*)(20\d{2})", raw_spoken_text, re.I)
                 if any(int(y) <= up_yr - 2 for y in span_matches):
                     spoken_content_staleness_mismatch = True
+
+            # Queue 18.2: Per-5-minute segment splice check (fresh intro + unaltered >=2y-old spliced segment)
+            if transcript.segments and up_yr >= 2025:
+                buckets: Dict[int, List[str]] = {}
+                for seg in transcript.segments:
+                    b_idx = int(float(getattr(seg, "start", 0.0)) // 300.0)
+                    buckets.setdefault(b_idx, []).append(getattr(seg, "text", ""))
+                late_text = " ".join(" ".join(v) for k, v in buckets.items() if k >= 1)
+                early_text = " ".join(buckets.get(0, []))
+                stale_splice_cue = bool(
+                    re.search(r"(?i)(?:46\s*(?:इयर्स|years)\s*(?:हो\s*चुके|ago)|maussan|alien\s*mumm(?:y|ies)\s*2023)", late_text)
+                    or (
+                        str(up_yr) in early_text
+                        and re.search(rf"\b20(?:1\d|2[0-{min(9, (up_yr % 10) - 2)}])\b", late_text)
+                        and str(up_yr) not in late_text
+                        and not is_historical_explainer
+                    )
+                )
+                if stale_splice_cue:
+                    mid_video_recycled_splice = True
 
         # Queue Item 8: Clickbait Headline vs Spoken-Body Negation Check
         title_claim_triggers = ("seized", "closing", "hacked", "bankrupt", "collapsing", "banned", "arrested", "जब्त", "बंद", "हैक", "डूब")
@@ -949,6 +1003,8 @@ class AudioStreamConnector:
             media_integrity_flags.append("[ARCHIVAL_MEDIA_AGE_FLAG]")
         if spoken_content_staleness_mismatch:
             media_integrity_flags.append("[SPOKEN_CONTENT_STALENESS_MISMATCH]")
+        if mid_video_recycled_splice:
+            media_integrity_flags.append("[MID_VIDEO_RECYCLED_SPLICE]")
         if headline_body_contradiction:
             media_integrity_flags.append("[HEADLINE_BODY_CONTRADICTION_DETECTED]")
 
@@ -1008,6 +1064,11 @@ class AudioStreamConnector:
                 "archival_age_days": archival_age_days,
                 "is_archival_stale": is_archival_stale,
                 "spoken_content_staleness_mismatch": spoken_content_staleness_mismatch,
+                "mid_video_recycled_splice": mid_video_recycled_splice,
+                "headline_metric_omission": False,
+                "seo_tag_stuffing_detected": False,
+                "fabricated_macro_claim": False,
+                "asr_anomalies_detected": [],
                 "partial_asr_caption_drop": False,
                 "headline_entity_omission_detected": False,
                 "description_entity_omission_detected": False,
@@ -1068,6 +1129,18 @@ class AudioStreamConnector:
             media_integrity_flags.append("[STATUTORY_CEILING_VERIFIED_850]")
         if stat_eval.llm_macro_oracle_hallucination_detected:
             media_integrity_flags.append("[LLM_MACRO_ORACLE_HALLUCINATION]")
+        # Queue 17: Detect policy-economic scapegoating & Heavy Industries CPSE census inversion
+        policy_communal_scapegoat = bool(
+            re.search(r"(?:मुसलमानों\s*को|मुस्लिम\s*तुष्टीकरण).*(?:फ्री|भिखारी|दिवालिया|freebies)", full_text_clean, re.I)
+            or re.search(r"(?:भिखारी\s*हो\s*चुके|फ्री\s*दे\s*देकर).{0,60}मुसलमान", full_text_clean, re.I)
+        )
+        cpse_census_distortion = bool(
+            re.search(r"(?:21\s*में\s*से\s*20|20\s*(?:out\s*of|of)\s*21).{0,80}(?:बंद|लॉस|loss|closed|लिक्विडेशन)", full_text_clean, re.I)
+        )
+        if policy_communal_scapegoat:
+            media_integrity_flags.append("[POLICY_COMMUNAL_SCAPEGOAT_DETECTED]")
+        if cpse_census_distortion:
+            media_integrity_flags.append("[CPSE_TURNAROUND_CENSUS_DISTORTION]")
         if ent_priming_audit["entertainment_adversary_priming_detected"] and not ent_priming_audit["is_analytical_critique"]:
             media_integrity_flags.append("[ENTERTAINMENT_ADVERSARY_PRIMING_DETECTED]")
 
@@ -1106,6 +1179,64 @@ class AudioStreamConnector:
         if description_entity_omission:
             media_integrity_flags.append("[DESCRIPTION_ENTITY_OMISSION]")
 
+        # Queue 18.3: Dynamic hashtag / currency metric omission, SEO tag stuffing & sovereign macro sanity checks
+        headline_metric_omission = False
+        seo_tag_stuffing_detected = False
+        fabricated_macro_claim = False
+        if len(raw_spoken_text) >= 200 and not transcript.is_degraded and fb_title:
+            raw_sp_l = raw_spoken_text.lower()
+            hashtag_tokens = re.findall(r"#([a-zA-Z\u0900-\u097F]{3,24})", fb_title)
+            for ht in hashtag_tokens:
+                ht_l = ht.lower()
+                if ht_l not in raw_sp_l and not (ht_l == "rupee" and ("रुपया" in raw_sp_l or "रुपये" in raw_sp_l or "rupee" in raw_sp_l)):
+                    headline_metric_omission = True
+                    break
+            title_nums = re.findall(r"(\d+(?:\.\d+)?)\s*(?:लाख\s*cr|लाख\s*करोड़|lakh\s*cr)", fb_title, re.I)
+            for tn in title_nums:
+                if tn not in raw_sp_l:
+                    headline_metric_omission = True
+                    break
+            seo_tags = (metadata_fallback or {}).get("tags") or []
+            if isinstance(seo_tags, list) and len(seo_tags) >= 3:
+                absent_tags = [str(tg) for tg in seo_tags if str(tg).strip() and str(tg).lower() not in raw_sp_l]
+                if len(absent_tags) >= 3:
+                    seo_tag_stuffing_detected = True
+
+        # Date-scoped macro fabrication sanity anchors (Temporal Guardrail: valid for 2026 baseline cohorts only)
+        macro_year = up_date_parsed.year if up_date_parsed is not None else 2026
+        macro_fab_patterns: List[str] = [
+            r"(?i)23\s*(?:nations|countries|देश).{0,40}(?:exited|left|छोड़).{0,30}swift",
+            r"(?i)(?:15\s*(?:to|-|से)\s*20|20)\s*(?:asean|आसियान)\s*(?:countries|nations|देश)",
+        ]
+        if macro_year == 2026:
+            macro_fab_patterns.extend([
+                r"(?i)(?:dec\s*9|december\s*9|फेड|fomc).{0,40}\+?\s*50\s*bps",
+                r"(?i)(?:25|30)\s*\+?\s*(?:countries|देश).{0,30}upi\s*(?:live|operational)",
+            ])
+        if any(re.search(pat, full_text_clean) for pat in macro_fab_patterns):
+            fabricated_macro_claim = True
+
+        # Queue 18.4: Hindi hi:auto ASR weapon-name restoration & leading-digit drop guard + canonical repair text
+        asr_anomalies_detected: List[str] = []
+        repaired_spoken_text = raw_spoken_text
+        has_dual_missile_compare = bool(
+            re.search(r"(?:ब्रह्मोस.{0,20}ब्रह्मास्त्र|ब्रह्मास्त्र.{0,20}ब्रह्मोस|both\s+brahmos\s+and\s+brahmastra)", raw_spoken_text, re.I)
+        )
+        if not has_dual_missile_compare and re.search(r"(?i)\b(?:brahmastra|ब्रह्मास्त्र)\b", fb_title) and re.search(r"(?:ब्रह्मोस|brahmos)", raw_spoken_text, re.I):
+            asr_anomalies_detected.append("WEAPON_ASR_CONFUSION:ब्रह्मोस->ब्रह्मास्त्र")
+            repaired_spoken_text = re.sub(r"(?:ब्रह्मोस|brahmos)", "ब्रह्मास्त्र", repaired_spoken_text, flags=re.I)
+        if re.search(r"(?:2\s*लाख\s*8\s*हजार|अड़तीस\s*चार\s*सौ|चालीस\s*हजार|दो\s*हजार\s*एक\s*सौ\s*चार)", raw_spoken_text) and re.search(r"\b(?:28000|38400|400|104)\b", raw_spoken_text):
+            asr_anomalies_detected.append("HI_AUTO_LEADING_DIGIT_TRUNCATION")
+            repaired_spoken_text = re.sub(r"(2\s*लाख\s*8\s*हजार.{0,25})\b28000\b", r"\g<1>208000", repaired_spoken_text)
+            repaired_spoken_text = re.sub(r"(अड़तीस\s*चार\s*सौ.{0,25})\b38400\b", r"\g<1>384400", repaired_spoken_text)
+
+        if headline_metric_omission:
+            media_integrity_flags.append("[HEADLINE_METRIC_OMISSION]")
+        if seo_tag_stuffing_detected:
+            media_integrity_flags.append("[SEO_TAG_STUFFING]")
+        if fabricated_macro_claim:
+            media_integrity_flags.append("[FABRICATED_MACRO_CLAIM]")
+
         has_affiliate_funnel = bool(
             raw_fb_desc
             and re.search(r"(?i)(?:\?code=|delta\.exchange|angelone|angel-one|zerodha|upstox|binance\.com/register|ref=|promo\s*code|affiliate)", raw_fb_desc)
@@ -1136,6 +1267,10 @@ class AudioStreamConnector:
         )
         if has_new_age_pseudoscience:
             media_integrity_flags.append("[PSEUDOSCIENCE_SYNTHETIC_HISTORY_PIVOT]")
+
+        astro_fear_audit = EvidenceSanitizer.detect_astro_fear_and_self_harm(full_text_clean)
+        if astro_fear_audit["flags"]:
+            media_integrity_flags.extend(astro_fear_audit["flags"])
 
         # Cultural Grayzone Bilingual Audit (Queue Item 1 & 11)
         from ..lenses.civilizational import CulturalGrayzoneSieve, CulturalReligiousGrayzoneMicroSignalSieve
@@ -1501,6 +1636,11 @@ class AudioStreamConnector:
         if has_new_age_pseudoscience:
             empirical_support = min(empirical_support, 0.32)
             phi_pseudoscience = max(phi_pseudoscience, 0.74)
+        if astro_fear_audit["astro_fear_monetization_detected"] or astro_fear_audit["physical_self_harm_detected"]:
+            empirical_support = min(empirical_support, 0.22)
+            phi_pseudoscience = max(phi_pseudoscience, 0.85)
+            phi_theological = max(phi_theological, 0.55)
+            phi_ideological = max(phi_ideological, 0.50)
         vitriol_eval_cap = EvidenceSanitizer.detect_abusive_vitriol(full_text_clean)
         if vitriol_eval_cap.get("genocidal_dehumanization_detected"):
             empirical_support = min(empirical_support, 0.45)
@@ -1514,6 +1654,9 @@ class AudioStreamConnector:
         if quote_fab_audit.get("fabricated_quote_suspected"):
             empirical_support = min(empirical_support, 0.42)
             phi_pseudoscience = max(phi_pseudoscience, 0.45)
+        if policy_communal_scapegoat or cpse_census_distortion:
+            empirical_support = min(empirical_support, 0.72)
+            phi_ideological = max(phi_ideological, 0.55)
         if (
             stat_eval.base_rate_arithmetic_fallacy_detected
             or stat_eval.tier2_macro_implausibility_detected
@@ -1524,9 +1667,12 @@ class AudioStreamConnector:
         if stat_eval.llm_macro_oracle_hallucination_detected:
             empirical_support = min(empirical_support, 0.42)
             phi_pseudoscience = max(phi_pseudoscience, 0.55)
-        if is_archival_stale or spoken_content_staleness_mismatch:
+        if is_archival_stale or spoken_content_staleness_mismatch or mid_video_recycled_splice:
             empirical_support = min(empirical_support, 0.44)
             phi_ideological = max(phi_ideological, 0.35)
+        if fabricated_macro_claim or headline_metric_omission or seo_tag_stuffing_detected:
+            empirical_support = min(empirical_support, 0.44 if fabricated_macro_claim else 0.56)
+            phi_pseudoscience = max(phi_pseudoscience, 0.55 if fabricated_macro_claim else 0.36)
         if headline_body_contradiction:
             empirical_support = min(empirical_support, 0.55)
             phi_ideological = max(phi_ideological, 0.38)
@@ -1553,9 +1699,10 @@ class AudioStreamConnector:
             phi_pseudoscience=phi_pseudoscience
         )
 
-        # 5. Synthesize Civilizational Council Perspectives
+        # 5. Synthesize Civilizational Council Perspectives (forward title + integrity flags for dynamic switching)
+        council_topic = f"{fb_title or 'Media Stream Audit'} ({transcript.media_id})".strip()
         council_data = CivilizationalCouncil.evaluate(
-            topic_or_claim=f"Media Stream Audit ({transcript.media_id})",
+            topic_or_claim=council_topic,
             tensor_data=tensor,
             context_notes=(
                 f"Extraction: {transcript.extraction_method}, Language: {transcript.language}, "
@@ -1662,6 +1809,12 @@ class AudioStreamConnector:
             "archival_age_days": archival_age_days,
             "is_archival_stale": is_archival_stale,
             "spoken_content_staleness_mismatch": spoken_content_staleness_mismatch,
+            "mid_video_recycled_splice": mid_video_recycled_splice,
+            "headline_metric_omission": headline_metric_omission,
+            "seo_tag_stuffing_detected": seo_tag_stuffing_detected,
+            "fabricated_macro_claim": fabricated_macro_claim,
+            "asr_anomalies_detected": asr_anomalies_detected,
+            "repaired_spoken_text": repaired_spoken_text,
             "partial_asr_caption_drop": partial_asr_caption_drop,
             "headline_entity_omission_detected": headline_entity_omission,
             "description_entity_omission_detected": description_entity_omission,
@@ -3845,7 +3998,7 @@ def render_query_pipeline(prompt: str, persona: str = "neutral", export: Optiona
         communique_text=prompt,
         metadata={"raw_prompt": prompt},
     )
-    render_full_report(
+    report = render_full_report(
         query.target_summit,
         query.year,
         persona=persona,
@@ -3861,26 +4014,45 @@ def render_query_pipeline(prompt: str, persona: str = "neutral", export: Optiona
     if auto_learn:
         try:
             from geo_engine.verification.learner import AutonomousLearner
-            learner_res = AutonomousLearner().learn_from_text(
-                raw_text=prompt,
-                source_name="CLI Safe Quarantine Hook",
-                auto_promote=False,
-            )
-            console.print(
-                f"[dim][AUTO-QUARANTINE MEMORY] Session {learner_res['learning_session_id']} | "
-                f"Extracted: {learner_res['total_claims_extracted']} | Quarantined safely (auto_promote=False): "
-                f"{learner_res['retained_in_quarantine_count']}[/dim]"
-            )
+            prompt_ev_ids = {
+                ev.evidence_id
+                for ev in (evidence_items or [])
+                if getattr(ev, "source_type", "") == "PRIMARY_USER_PROMPT"
+            }
+            grounded_lines = [
+                c.asserted_fact
+                for c in (all_claims or [])
+                if getattr(c, "source_evidence_id", "") not in prompt_ev_ids
+                and not str(getattr(c, "asserted_fact", "")).strip().endswith("?")
+            ]
+            if grounded_lines:
+                learner = AutonomousLearner()
+                learner_res = learner.learn_from_text(
+                    raw_text=" ".join(grounded_lines[:6]),
+                    source_name="CLI Safe Quarantine Hook",
+                    auto_promote=False,
+                )
+                harm_res = learner.auto_harmonize_quarantine(min_corroboration_count=3)
+                console.print(
+                    f"[dim][AUTO-QUARANTINE MEMORY] Session {learner_res['learning_session_id']} | "
+                    f"Extracted: {learner_res['total_claims_extracted']} | Quarantined: "
+                    f"{learner_res['retained_in_quarantine_count']} | Harmonized: {harm_res.get('promoted_count', 0)}[/dim]"
+                )
         except Exception as exc:
             logger.warning("CLI auto-quarantine memory hook skipped: %s", exc)
 
 
 def render_forecast_ledger(status: Optional[str] = None, resolve_id: Optional[str] = None, outcome: Optional[int] = None):
-    """Displays and resolves persistent calibrated forecasts in SQLite ledger."""
+    """Displays and resolves persistent calibrated forecasts in SQLite ledger with Bayesian lens backpropagation."""
     store = EventStore()
     if resolve_id and outcome is not None:
-        brier = store.resolve_forecast(resolve_id, outcome)
-        console.print(f"[bold green][+][/bold green] Resolved forecast [cyan]{resolve_id}[/cyan] with outcome [yellow]{outcome}[/yellow]. Brier score: [bold green]{brier:.4f}[/bold green]")
+        bayes_res = ForecastingEngine.resolve_forecast_with_bayesian_update(resolve_id, outcome, store=store)
+        brier = bayes_res["brier_score"]
+        upd_cnt = len(bayes_res.get("updated_multipliers") or {})
+        console.print(
+            f"[bold green][+][/bold green] Resolved forecast [cyan]{resolve_id}[/cyan] with outcome [yellow]{outcome}[/yellow]. "
+            f"Brier score: [bold green]{brier:.4f}[/bold green] | Updated lens weights: [cyan]{upd_cnt}[/cyan]"
+        )
         return
 
     records = store.get_forecast_ledger(status=status)
@@ -4287,24 +4459,74 @@ def render_conversation_learning(text_or_path: Optional[str] = None, subject: Op
 def render_studio_production(
     prompt: str,
     mode: str = "faceless",
-    duration_minutes: int = 3,
+    duration_minutes: float = 3.0,
     aspect_ratio: str = "16:9",
     output_dir: Optional[str] = "studio_output",
     cinema: bool = False,
     render: bool = False,
+    pipeline: bool = False,
+    resolution: Optional[str] = None,
+    fps: int = 30,
+    channel_name: Optional[str] = None,
+    logo: Optional[str] = None,
+    language: Optional[str] = None,
+    max_exposition_sec: Optional[float] = None,
+    series_id: str = "default",
+    burn_subtitles: bool = True,
+    tts_backend: str = "auto",
 ) -> None:
-    """Renders autonomous video studio production package or scattered-notes cinema package."""
-    from .studio import AutonomousVideoStudio, VideoPresentationMode, AspectRatio
+    """Renders autonomous video studio production package, scattered-notes cinema, or 7-stage creator pipeline."""
+    from .studio import (
+        AutonomousVideoStudio,
+        VideoPresentationMode,
+        AspectRatio,
+        PipelineInputs,
+        AutonomousCreatorPipeline,
+    )
     import pathlib
-
-    pres_mode = VideoPresentationMode.WITH_FACE_AVATAR if mode == "avatar" else VideoPresentationMode.FACELESS_DOCUMENTARY
-    aspect = AspectRatio.PORTRAIT_9_16 if aspect_ratio == "9:16" else (AspectRatio.SQUARE_1_1 if aspect_ratio == "1:1" else AspectRatio.LANDSCAPE_16_9)
 
     # Check if prompt points to a file containing scattered text
     p = pathlib.Path(prompt)
     raw_content = prompt
     if p.exists() and p.is_file():
         raw_content = p.read_text(encoding="utf-8")
+
+    if pipeline:
+        console.print(Panel(
+            f"[bold cyan]AUTONOMOUS 7-STAGE YOUTUBE CREATOR PIPELINE[/bold cyan]\n"
+            f"[dim]Topic: {raw_content[:80]} | Length: {duration_minutes}m | Aspect: {aspect_ratio} | FPS: {fps}[/dim]",
+            border_style="cyan",
+        ))
+        out_res = AutonomousCreatorPipeline.run_pipeline(PipelineInputs(
+            topic=raw_content,
+            target_length_min=float(duration_minutes),
+            aspect_ratio=aspect_ratio,
+            resolution=resolution,
+            fps=int(fps),
+            channel_name=channel_name,
+            logo_path=logo,
+            language=language,
+            max_exposition_sec=max_exposition_sec,
+            burn_subtitles=burn_subtitles,
+            series_id=series_id,
+            tts_backend=tts_backend,
+            output_dir=output_dir,
+        ))
+        t_pipe = Table(title=f"7-Stage Production Summary ({out_res['job_id']})", border_style="green", box=box.ROUNDED)
+        t_pipe.add_column("Stage / Artifact", style="bold white", width=26)
+        t_pipe.add_column("Verified Outcome", style="cyan")
+        t_pipe.add_row("Overall Status", f"[bold green]{out_res['status']}[/bold green]")
+        t_pipe.add_row("Creative Angle (Stage 1)", out_res["stage1"]["creative_angle"][:140] + "...")
+        t_pipe.add_row("Scenes & Hook (Stage 2)", f"{len(out_res['stage2']['scenes'])} scenes | Hook={out_res['stage2']['scenes'][0]['estimated_duration_sec']}s")
+        t_pipe.add_row("Reorg & QDT (Stage 3)", f"{len(out_res['stage3']['revised_scenes'])} scenes | Entropy={out_res['stage3']['emotion_entropy_ratio']} | Chars={len(out_res['stage3']['character_sheet'])}")
+        t_pipe.add_row("Final Video (Stage 6)", f"[bold yellow]{out_res['final_video_path']}[/bold yellow] ({out_res['stage6']['total_duration_sec']}s)")
+        t_pipe.add_row("QA Pass (Stage 7)", f"Passed={out_res['stage7_qa']['passed']} | Repairs={len(out_res['changelog']['repairs'])} | Captions={out_res['stage7_qa']['caption_coverage']:.1%}")
+        t_pipe.add_row("Changelog", out_res["changelog_md_path"])
+        console.print(t_pipe)
+        return
+
+    pres_mode = VideoPresentationMode.WITH_FACE_AVATAR if mode == "avatar" else VideoPresentationMode.FACELESS_DOCUMENTARY
+    aspect = AspectRatio.PORTRAIT_9_16 if aspect_ratio == "9:16" else (AspectRatio.SQUARE_1_1 if aspect_ratio == "1:1" else AspectRatio.LANDSCAPE_16_9)
 
     if cinema:
         console.print(Panel(
@@ -4643,6 +4865,7 @@ def render_channel_audit(channel_handle: str, max_results: int = 25):
     """CLI handler for Phase 467/468 checkpointed YouTube channel & stylometry audit."""
     from geo_engine.ingestion import CheckpointedYouTubeChannelIngestor
     from geo_engine.verification import EvidentiaryTriangulator
+    from geo_engine.arbitration.synthesizer import audit_cross_video_batch_integrity
 
     ingestor = CheckpointedYouTubeChannelIngestor()
     api_res = ingestor.fetch_via_youtube_api_v3(channel_handle=channel_handle, max_results=max_results)
@@ -4651,10 +4874,27 @@ def render_channel_audit(channel_handle: str, max_results: int = 25):
         unlisted_playlist_drift=float(cp.get("playlist_only_count", 0)),
         tab_total=max(1.0, float(cp.get("items_indexed", 100))),
     )
+    batch_records = [
+        {
+            "media_id": str(v.get("media_id") or v.get("id") or ""),
+            "channel": channel_handle,
+            "title": str(v.get("title") or ""),
+            "spoken_text": str(v.get("spoken_text") or v.get("description") or ""),
+            "channel_host": str(v.get("channel_host") or v.get("host") or cp.get("primary_host") or ""),
+            "reality_score": v.get("reality_score"),
+            "guest": str(cp.get("guest") or ""),
+        }
+        for v in (api_res.get("videos") or api_res.get("items") or [])
+        if isinstance(v, dict)
+    ]
+    batch_audit = audit_cross_video_batch_integrity(batch_records) if batch_records else {"cross_batch_flags": []}
+    cross_flags = batch_audit.get("cross_batch_flags") or batch_audit.get("flags") or []
+
     console.print(Panel(
         f"[bold cyan]CHECKPOINTED CHANNEL & STYLOMETRY AUDIT (PHASE 467/468)[/bold cyan]\n"
         f"Handle: [bold yellow]{api_res.get('channel_handle')}[/bold yellow] | "
-        f"Status: [bold green]{api_res.get('status')}[/bold green]\n"
+        f"Status: [bold green]{api_res.get('status')}[/bold green] | "
+        f"Batch Coherence Flags ({len(cross_flags)}): [bold]{', '.join(cross_flags) if cross_flags else 'NONE'}[/bold]\n"
         f"Adjusted Source Credibility: [bold]{cred['adjusted_source_credibility']:.4f}[/bold] | "
         f"Tier: {cred['stylometry_audit']['creator_stylometry_tier']}",
         title="YouTube Channel Provenance Checkpoint",
@@ -4854,14 +5094,23 @@ def main():
     ingest_parser.add_argument("path", nargs="?", default="FORENSIC_AUDIT_INDIA_1991_2026.md", help="Path to forensic audit markdown file")
 
     # Command: studio
-    studio_parser = subparsers.add_parser("studio", help="Autonomous Sovereign Video Studio: Generate multilingual production packages")
+    studio_parser = subparsers.add_parser("studio", help="Autonomous Sovereign Video Studio: Generate multilingual production packages & MP4s")
     studio_parser.add_argument("prompt", help="Topic or prompt for video production")
     studio_parser.add_argument("--mode", choices=["faceless", "avatar"], default="faceless", help="Visual presentation mode")
-    studio_parser.add_argument("--duration", type=int, default=3, help="Duration in minutes (1 to 10)")
+    studio_parser.add_argument("--duration", type=float, default=3.0, help="Target video length in minutes (0.5 to 45)")
     studio_parser.add_argument("--aspect", choices=["16:9", "9:16", "1:1"], default="16:9", help="Video framing aspect ratio")
     studio_parser.add_argument("--output-dir", default="studio_output", help="Output directory for generated packages and scripts")
     studio_parser.add_argument("--cinema", action="store_true", help="Enable scattered-notes story distillation and character continuity cinema mode")
     studio_parser.add_argument("--render", action="store_true", help="Compile and render actual 1080p MP4 broadcast video locally with FFmpeg and Edge-TTS")
+    studio_parser.add_argument("--pipeline", action="store_true", help="Run full 7-stage autonomous YouTube creator pipeline (final_video.mp4 + changelog)")
+    studio_parser.add_argument("--resolution", default=None, help="Target video resolution e.g. 1920x1080, 1280x720, 1080x1920")
+    studio_parser.add_argument("--fps", type=int, default=30, help="Target frame rate (default: 30)")
+    studio_parser.add_argument("--channel-name", default=None, help="Optional channel name for intro/outro & corner branding")
+    studio_parser.add_argument("--logo", default=None, help="Optional PNG logo file path for channel branding")
+    studio_parser.add_argument("--language", choices=["en", "hi", "bn", "sa"], default=None, help="Optional language override (otherwise inferred)")
+    studio_parser.add_argument("--max-exposition-sec", type=float, default=None, help="Max exposition duration before beat split")
+    studio_parser.add_argument("--series-id", default="default", help="Series identifier for persistent character reuse")
+    studio_parser.add_argument("--no-burn-subs", action="store_true", help="Mux soft toggleable subtitles instead of burning ASS captions")
 
     # Command: mcp
     mcp_parser = subparsers.add_parser("mcp", help="Run Model Context Protocol (MCP) JSON-RPC 2.0 stdio server")
@@ -4914,11 +5163,20 @@ def main():
             render_studio_production(
                 prompt=args.prompt,
                 mode=getattr(args, "mode", "faceless"),
-                duration_minutes=getattr(args, "duration", 3),
+                duration_minutes=getattr(args, "duration", 3.0),
                 aspect_ratio=getattr(args, "aspect", "16:9"),
                 output_dir=getattr(args, "output_dir", "studio_output"),
                 cinema=getattr(args, "cinema", False),
                 render=getattr(args, "render", False),
+                pipeline=getattr(args, "pipeline", False),
+                resolution=getattr(args, "resolution", None),
+                fps=getattr(args, "fps", 30),
+                channel_name=getattr(args, "channel_name", None),
+                logo=getattr(args, "logo", None),
+                language=getattr(args, "language", None),
+                max_exposition_sec=getattr(args, "max_exposition_sec", None),
+                series_id=getattr(args, "series_id", "default"),
+                burn_subtitles=not getattr(args, "no_burn_subs", False),
             )
         elif args.command == "dashboard":
             summit_title = getattr(args, "summit", "BRICS 2026 Summit")

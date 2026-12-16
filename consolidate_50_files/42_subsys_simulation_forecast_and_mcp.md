@@ -1653,6 +1653,7 @@ Observed, Inferred, Scenario, and Calibrated Forecast with statistical verificat
 """
 
 import math
+import re
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field
@@ -2436,22 +2437,35 @@ class ForecastingEngine:
         cls,
         forecast_id: str,
         actual_outcome: int,
-        contributing_lenses: Optional[List[str]] = None
+        contributing_lenses: Optional[List[str]] = None,
+        store: Optional[Any] = None,
+        db_path: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
         Resolves a forecast, calculates Brier score, and backpropagates error
         to update persistent epistemic reliability multipliers for contributing lenses.
         """
         from ..storage.event_store import EventStore
-        store = EventStore()
-        brier = store.resolve_forecast(forecast_id, actual_outcome)
+        target_store = store or (EventStore(db_path=db_path) if db_path else EventStore())
+        brier = target_store.resolve_forecast(forecast_id, actual_outcome)
 
         updated_multipliers = {}
-        target_lenses = contributing_lenses or [
-            "GeoEconomistLens", "GeopoliticalLens", "DeepTechLens", "CashFlowLens"
-        ]
+        if contributing_lenses:
+            target_lenses = contributing_lenses
+        else:
+            rel_map = target_store.get_lens_reliability_multipliers() or {}
+            fc_rows = target_store.get_forecast_ledger() if hasattr(target_store, "get_forecast_ledger") else []
+            fc_rec = next((r for r in fc_rows if r.get("forecast_id") == forecast_id), None)
+            hyp_low = str((fc_rec or {}).get("hypothesis") or (fc_rec or {}).get("target_hypothesis") or "").lower()
+            matched = [
+                lname for lname in rel_map.keys()
+                if any(tok in hyp_low for tok in re.findall(r"[a-z]{4,}", lname.lower()) if tok != "lens")
+            ]
+            target_lenses = matched or [
+                "GeoEconomistLens", "GeopoliticalLens", "DeepTechLens", "CashFlowLens"
+            ]
         for lname in target_lenses:
-            mult = store.update_lens_reliability(lname, brier)
+            mult = target_store.update_lens_reliability(lname, brier)
             updated_multipliers[lname] = mult
 
         return {

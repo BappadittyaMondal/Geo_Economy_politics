@@ -29,12 +29,22 @@ from .character_continuity import (
     CharacterAnchor,
     EnvironmentAnchor,
     CharacterContinuityEngine,
+    CharacterBibleStore,
 )
 from .story_distiller import (
     DistilledStoryArc,
     StoryDistiller,
 )
 from .frame_renderer import LocalFrameRenderer
+from .visual_factory import (
+    VideoStyleBible,
+    Stage4VisualFactory,
+)
+from .creator_pipeline import (
+    EMOTION_VOCABULARY,
+    PipelineInputs,
+    AutonomousCreatorPipeline,
+)
 
 __all__ = [
     "VideoLanguage",
@@ -55,7 +65,13 @@ __all__ = [
     "CharacterAnchor",
     "EnvironmentAnchor",
     "CharacterContinuityEngine",
+    "CharacterBibleStore",
     "DistilledStoryArc",
     "StoryDistiller",
     "LocalFrameRenderer",
+    "VideoStyleBible",
+    "Stage4VisualFactory",
+    "EMOTION_VOCABULARY",
+    "PipelineInputs",
+    "AutonomousCreatorPipeline",
 ]

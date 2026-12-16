@@ -657,10 +657,13 @@ class AutonomousLearner:
             raw_text=raw_text, source_identifier=source_name
         )
 
-        # 2. Extract atomic claims (strip wrapper delimiters so tags are not extracted as claims)
+        # 2. Extract atomic claims (strip wrapper delimiters & filter pure interrogative user questions)
         import re
         unwrapped_text = re.sub(r"</?UNTRUSTED_EXTERNAL_EVIDENCE[^>]*>", "", clean_text).strip()
-        claims: List[AtomicClaim] = self.extractor.extract_claims(unwrapped_text)
+        claims: List[AtomicClaim] = [
+            c for c in self.extractor.extract_claims(unwrapped_text)
+            if not str(getattr(c, "raw_statement", "")).strip().endswith("?")
+        ]
 
         quarantined_count = 0
         promoted_count = 0
@@ -1125,22 +1128,48 @@ class EvidenceSanitizer:
         "मनुस्मृति", "शरिया", "रजाकर", "गद्दार", "दल्ला", "हलाल", "पागलखाने",
         "क्रिप्टो क्रिश्चियन", "वोट चोरी", "देशद्रोही", "गोडसे",
         "हरा कॉकरोच", "हरे कॉकरोच", "हरे कॉकरोचों", "कॉकरोच आंदोलन",
+        "वर्ल्ड वॉर", "न्यूक्लियर अटैक", "महायुद्ध", "मोदी भक्त",
+        "मुसलमानों को", "फ्री दे देकर", "भिखारी हो चुके",
+    )
+
+    BENGALI_FACTUAL_TERMS: Tuple[str, ...] = (
+        "বিনিয়োগ", "আয়", "বাজেট", "মুদ্রাস্ফীতি", "জিডিপি", "ব্যাংক",
+        "শেয়ার", "মিউচুয়াল ফান্ড", "বীমা", "জরুরি তহবিল", "ইএমআই", "কোটি", "লক্ষ",
+    )
+
+    BENGALI_IDEOLOGICAL_TERMS: Tuple[str, ...] = (
+        "দালাল", "গদ্দার", "দেশদ্রোহী", "ভুয়া", "গুজব",
     )
 
     ABUSIVE_VITRIOL_TERMS: Tuple[str, ...] = (
         "दल्ला", "गंदगी", "राहुल गंदगी", "पिद्दी डॉग", "जर्मन शेफर्ड",
         "हलाल से पैदा", "पागलखाने", "कुत्ता", "कुत्ते", "सुअर", "सूअर", "गधे",
         "हरामी", "कठमुल्ला", "वायरस", "इंसेक्ट", "गंदी कौम", "पैदा ही ना होने दो",
-        "लिंग काट", "फांसी दे दो", "कॉकरोचों", "कॉकरोच हैं", "कॉकरोच की",
+        "लिंग काट", "फांसी दे दो", "कॉकरोच", "कॉकरोचों", "कॉकरोच हैं", "कॉकरोच की",
+        "पागल कुत्तों", "हजार कुत्ते", "शुअर",
         "जूता मारना", "जूता मारना चाहिए", "रांड", "चूतिया",
+        "হারামি", "কুত্তা", "শুয়োর",
         "gandagi", "piddi dog", "german shepherd", "god sent godse", "dalla", "dalal",
     )
 
-    GENOCIDAL_DEHUMANIZATION_TERMS: Tuple[str, ...] = (
+    # Explicit genocidal/dehumanizing slurs that apply unconditionally vs bare animal nouns
+    # (which require human/community target co-occurrence to avoid NASA/biology false positives)
+    UNCONDITIONAL_GENOCIDAL_TERMS: Tuple[str, ...] = (
         "गंदी कौम", "पैदा ही ना होने दो", "लिंग काट", "फांसी दे दो",
-        "वायरस", "इंसेक्ट", "सूअर", "सुअर", "कुत्ते", "कुत्ता", "गधे",
-        "कॉकरोचों", "कॉकरोच हैं", "कॉकरोच की",
+        "कॉकरोच", "कॉकरोचों", "कॉकरोच हैं", "कॉकरोच की",
     )
+    CONTEXTUAL_ANIMAL_DEHUMANIZERS: Tuple[str, ...] = (
+        "वायरस", "इंसेक्ट", "सूअर", "सुअर", "कुत्ते", "कुत्ता", "गधे", "शुअर",
+    )
+    HUMAN_TARGET_CONTEXT_TERMS: Tuple[str, ...] = (
+        "कौम", "लोग", "मुसलमान", "हिंदू", "पाकिस्तानी", "भारतीय", "कम्युनिस्ट", "आदमी", "इंसान",
+        "जनता", "नेता", "पार्टी", "फांसी", "मां", "बहन", "पैदा", "मार", "पागल",
+    )
+    SCIENCE_DOMAIN_WHITELIST: Tuple[str, ...] = (
+        "golden record", "गोल्डन रिकॉर्ड", "voyager", "वॉयेजर", "nasa", "नासा", "एनिमल्स",
+        "कंप्यूटर वायरस", "antivirus", "antibiotic", "biology", "ecology",
+    )
+    GENOCIDAL_DEHUMANIZATION_TERMS: Tuple[str, ...] = UNCONDITIONAL_GENOCIDAL_TERMS + CONTEXTUAL_ANIMAL_DEHUMANIZERS
 
     PUBLISHED_BOOK_TITLE_WHITELIST: Tuple[str, ...] = (
         "the world of fatwas: shariah in action",
@@ -1200,8 +1229,8 @@ class EvidenceSanitizer:
             return False
         is_cs = (norm_term in cls._CASE_SENSITIVE_ACRONYMS) if case_sensitive is None else bool(case_sensitive)
         flags = 0 if is_cs else re.IGNORECASE
-        # Use Unicode Devanagari + word boundary guards so matras and ASCII words never bleed across boundaries
-        pat = rf"(?<![A-Za-z0-9_\u0900-\u097f]){re.escape(norm_term)}(?![A-Za-z0-9_\u0900-\u097f])"
+        # Use Unicode Devanagari + Bengali + word boundary guards so matras and ASCII words never bleed across boundaries
+        pat = rf"(?<![A-Za-z0-9_\u0900-\u097f\u0980-\u09ff]){re.escape(norm_term)}(?![A-Za-z0-9_\u0900-\u097f\u0980-\u09ff])"
         return bool(re.search(pat, norm_text, flags=flags))
 
     @classmethod
@@ -1219,17 +1248,65 @@ class EvidenceSanitizer:
         return matched
 
     @classmethod
-    def extract_year_anchors(cls, text: str) -> List[str]:
-        """Extracts 4-digit historical and forward policy/statutory year anchors (1947–2051)."""
+    def extract_year_anchors(
+        cls,
+        text: str,
+        exclude_prophetic_future: bool = False,
+        current_year: int = 2026,
+    ) -> List[str]:
+        """Extracts 4-digit historical and forward policy/statutory year anchors (1947–2051).
+
+        When ``exclude_prophetic_future`` is True, years > ``current_year`` are excluded
+        from empirical factuality anchors so apocalyptic forecasts do not inflate fact_ratio.
+        """
         if not text:
             return []
         norm = cls.normalize_bilingual_text(text)
         years = re.findall(r"(?<![A-Za-z0-9_])(19\d{2}|20(?:[0-4]\d|5[01]))(?![A-Za-z0-9_])", norm)
         seen: List[str] = []
         for y in years:
+            if exclude_prophetic_future and int(y) > current_year:
+                continue
             if y not in seen:
                 seen.append(y)
         return seen
+
+    @classmethod
+    def detect_astro_fear_and_self_harm(cls, text: str) -> Dict[str, Any]:
+        """Queue Item 16: Detects physical self-harm lures and astrological apocalyptic fear funnels."""
+        norm = cls.normalize_bilingual_text(text or "")
+        if not norm:
+            return {
+                "physical_self_harm_detected": False,
+                "astro_fear_monetization_detected": False,
+                "flags": [],
+            }
+        low = norm.lower()
+        self_harm = bool(re.search(r"(?:कील.{0,24}(?:चुभा|ठोंक|गाड़)|prick\s+(?:a\s+)?nail)", low))
+        has_phone_lead = bool(re.search(r"(?<!\d)(?:\+91[\s-]?)?[6-9]\d{9}(?!\d)", low))
+        apoc_cues = (
+            "वर्ल्ड वॉर", "न्यूक्लियर अटैक", "महायुद्ध", "नक्शे से गायब", "बैंक स्कीम",
+            "bank scam", "-64%", "64% crash", "डर का ही खेल", "डराओ", "भविष्यवाणी", "कुंडली",
+            "world war 3", "nuked", "market crash"
+        )
+        cue_hits = sum(1 for c in apoc_cues if c in low)
+        fear_monetization = bool(
+            ("डर का ही खेल" in low)
+            or ("डराओ और पैसा कमाओ" in low)
+            or (has_phone_lead and cue_hits >= 1)
+            or (cue_hits >= 3 and ("कुंडली" in low or "भविष्यवाणी" in low or "astro" in low))
+        )
+        flags: List[str] = []
+        if self_harm:
+            flags.append("[PHYSICAL_SELF_HARM_HAZARD]")
+        if fear_monetization:
+            flags.append("[ASTROLOGICAL_FEAR_MONETIZATION]")
+        return {
+            "physical_self_harm_detected": self_harm,
+            "astro_fear_monetization_detected": fear_monetization,
+            "has_phone_lead": has_phone_lead,
+            "flags": flags,
+        }
 
     @classmethod
     def strip_published_book_titles(cls, text: str) -> str:
@@ -1253,7 +1330,7 @@ class EvidenceSanitizer:
             r"(?i)[A-Za-z0-9._-]+@(?:ok(?:icici|sbi|axis|hdfcbank)|ybl|paytm|ibl|axl|upi)\b",
             r"(?i)(?:subscribe|follow\s+us|join\s+telegram|instagram|facebook|twitter|whatsapp|upi(?:\s*id)?|gpay|google\s*pay|phonepe|paytm|bhim|razorpay|patreon|buy\s+merch)\s*[:\-]?\s*\S*(?:\s+\S+)?",
             r"(?m)(?:^|\s)\d{1,2}:\d{2}(?::\d{2})?\s*[-–—]?\s*[^\n]+",
-            r"(?:#[A-Za-z0-9_\u0900-\u097f]+(?:\s+|$)){2,}",
+            r"(?:#[A-Za-z0-9_\u0900-\u097f\u0980-\u09ff]+(?:\s+|$)){2,}",
         ]
         for pat in boilerplate_patterns:
             text = re.sub(pat, " ", text)
@@ -1308,14 +1385,41 @@ class EvidenceSanitizer:
 
     @classmethod
     def detect_abusive_vitriol(cls, text: str) -> Dict[str, Any]:
-        """Computes normalized abusive ad-hominem vitriol density across Devanagari & Hinglish."""
+        """Computes normalized abusive ad-hominem vitriol density with Queue 18.1 contextual dehumanization."""
         norm = cls.normalize_bilingual_text(text)
         if not norm:
             return {"abusive_vitriol_density": 0.0, "matched_terms": [], "genocidal_dehumanization_detected": False}
         norm_for_vitriol = re.sub(r"कॉकरोच\s+जनता\s+पार्टी", " ", norm)
-        matched = cls.match_keyword_tokens(norm_for_vitriol, cls.ABUSIVE_VITRIOL_TERMS)
-        genocidal_hits = cls.match_keyword_tokens(norm_for_vitriol, cls.GENOCIDAL_DEHUMANIZATION_TERMS)
-        # Queue 15.1: Group-erasure & caste-mock compound detection (e.g., "30 करोड़ पाकिस्तानी... पैदा ही ना होने दो")
+        is_science_context = any(cls.contains_boundary_term(norm_for_vitriol, w) for w in cls.SCIENCE_DOMAIN_WHITELIST)
+        # Exempt quoted analytical rebuttals condemning an opponent's metaphor without shielding explicit extermination calls
+        is_quoted_rebuttal = bool(
+            re.search(r"(?:ने\s+कहा\s+कि|कहना\s+गलत\s+है|निंदा\s+करते\s+हैं|condemn(?:ed|s)?\s+(?:calling|using)|quoted?\s+as\s+saying)", norm_for_vitriol, re.I)
+        )
+        hard_extermination = ("गंदी कौम", "पैदा ही ना होने दो", "लिंग काट", "फांसी दे दो")
+        uncond_hits = cls.match_keyword_tokens(
+            norm_for_vitriol,
+            hard_extermination if is_quoted_rebuttal else cls.UNCONDITIONAL_GENOCIDAL_TERMS,
+        )
+        contextual_animal_hits = cls.match_keyword_tokens(norm_for_vitriol, cls.CONTEXTUAL_ANIMAL_DEHUMANIZERS)
+
+        validated_animal_hits: List[str] = []
+        if contextual_animal_hits and not is_science_context and not is_quoted_rebuttal:
+            tokens = norm_for_vitriol.lower().split()
+            target_set = set(cls.HUMAN_TARGET_CONTEXT_TERMS)
+            for idx, tok in enumerate(tokens):
+                clean_tok = tok.strip(".,!?;:\"'।()[]{}")
+                if any(a == clean_tok or a in clean_tok for a in contextual_animal_hits):
+                    window = tokens[max(0, idx - 10):min(len(tokens), idx + 11)]
+                    if any(any(t in w for t in target_set) for w in window):
+                        validated_animal_hits.append(clean_tok)
+
+        matched = [
+            m for m in cls.match_keyword_tokens(norm_for_vitriol, cls.ABUSIVE_VITRIOL_TERMS)
+            if (m not in cls.CONTEXTUAL_ANIMAL_DEHUMANIZERS) or any(m in vh for vh in validated_animal_hits)
+        ]
+        genocidal_hits = list(dict.fromkeys(uncond_hits + validated_animal_hits))
+
+        # Queue 15.1: Group-erasure & caste-mock compound detection
         if re.search(r"(?i)(?:\d+\s*करोड़\s*पाकिस्तानी|पाकिस्तानियों\s*को|हर\s*पाकिस्तानी).{0,60}(?:फांसी|मार\s*दो|नष्ट|खत्म)", norm_for_vitriol):
             if "GROUP_ELIMINATION_RHETORIC" not in matched:
                 matched.append("GROUP_ELIMINATION_RHETORIC")

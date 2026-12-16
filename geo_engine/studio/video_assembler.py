@@ -81,6 +81,53 @@ class RenderJobManifest:
 class VideoAssembler:
     """Orchestrates asset concatenation, motion graphics, and audio multiplexing."""
 
+    @staticmethod
+    def get_ffmpeg_exe() -> str:
+        """Resolve bundled imageio_ffmpeg binary or fall back to PATH ffmpeg."""
+        try:
+            import imageio_ffmpeg
+            return imageio_ffmpeg.get_ffmpeg_exe()
+        except Exception:
+            return "ffmpeg"
+
+    @classmethod
+    def probe_media_info(cls, media_path: str) -> Dict[str, Any]:
+        """Inspect media stream metadata via ffmpeg -i stderr (no ffprobe dependency)."""
+        import os
+        import re
+        import subprocess
+
+        info: Dict[str, Any] = {
+            "exists": os.path.exists(media_path),
+            "duration_sec": 0.0,
+            "width": 0,
+            "height": 0,
+            "fps": 0.0,
+            "has_video": False,
+            "has_audio": False,
+        }
+        if not info["exists"]:
+            return info
+
+        ffmpeg_exe = cls.get_ffmpeg_exe()
+        res = subprocess.run([ffmpeg_exe, "-i", media_path], capture_output=True, text=True)
+        stderr = res.stderr or ""
+        dm = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", stderr)
+        if dm:
+            info["duration_sec"] = round(
+                int(dm.group(1)) * 3600 + int(dm.group(2)) * 60 + float(dm.group(3)), 3
+            )
+        vm = re.search(r"Stream #.*Video:.*?,\s*(\d{3,4})x(\d{3,4})(?:[\s,\[].*?(\d+(?:\.\d+)?)\s*fps)?", stderr)
+        if vm:
+            info["has_video"] = True
+            info["width"] = int(vm.group(1))
+            info["height"] = int(vm.group(2))
+            if vm.group(3):
+                info["fps"] = float(vm.group(3))
+        if re.search(r"Stream #.*Audio:", stderr):
+            info["has_audio"] = True
+        return info
+
     @classmethod
     def build_render_manifest(
         cls,
@@ -292,12 +339,21 @@ class VideoAssembler:
         os.makedirs(clips_dir, exist_ok=True)
 
         # Locate FFmpeg binary
-        ffmpeg_exe = "ffmpeg"
-        try:
-            import imageio_ffmpeg
-            ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
-        except Exception:
-            pass
+        ffmpeg_exe = cls.get_ffmpeg_exe()
+        render_w = int(getattr(manifest.spec, "resolution_width", 1920) or 1920)
+        render_h = int(getattr(manifest.spec, "resolution_height", 1080) or 1080)
+        render_fps = int(getattr(manifest.spec, "fps", 30) or 30)
+
+        # Ensure subtitle SRT files exist prior to muxing if enable_subtitles is requested
+        for l_code, srt_content in (manifest.subtitles_by_language or {}).items():
+            srt_path = os.path.join(output_dir, f"subtitles_{l_code}.srt")
+            if not os.path.exists(srt_path):
+                with open(srt_path, "w", encoding="utf-8") as sf:
+                    sf.write(srt_content)
+
+        # Resolve VoiceProfile accurately for primary narration track
+        lang_enum = next((l for l in script_package.supported_languages if l.value == voice_language), VideoLanguage.ENGLISH)
+        primary_vp = MultilingualVoiceSynthesizer.get_voice_profile(lang_enum, "MALE")
 
         clip_paths = []
         scenes = script_package.scenes
@@ -316,19 +372,24 @@ class VideoAssembler:
                 out_path=slide_path,
                 topic=script_package.topic,
                 aspect_ratio=aspect,
+                resolution=f"{render_w}x{render_h}",
             )
 
-            # 2. Synthesize Audio for this scene
+            # 2. Synthesize Audio for this scene using exact VoiceProfile
             spoken_line = scene.spoken_text.get(voice_language, "") or scene.spoken_text.get("en", "")
             duration_sec = max(3.0, round(scene.timestamp_end_sec - scene.timestamp_start_sec, 2))
-            
+
             audio_ready = False
             if spoken_line:
                 try:
                     import edge_tts
                     async def _gen_speech():
-                        voice = "en-IN-PrabhatNeural" if voice_language == "en" else "hi-IN-MadhurNeural"
-                        comm = edge_tts.Communicate(spoken_line, voice)
+                        comm = edge_tts.Communicate(
+                            spoken_line,
+                            primary_vp.voice_id,
+                            rate=primary_vp.rate,
+                            pitch=primary_vp.pitch,
+                        )
                         await comm.save(audio_path)
                     asyncio.run(_gen_speech())
                     if os.path.exists(audio_path) and os.path.getsize(audio_path) > 100:
@@ -337,7 +398,7 @@ class VideoAssembler:
                     audio_ready = False
 
             if not audio_ready:
-                # Fallback to local audio synthesis via FFmpeg anullsrc
+                # Fallback to local audio synthesis via FFmpeg anullsrc (legacy offline mode)
                 fallback_cmd = [
                     ffmpeg_exe, "-y",
                     "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
@@ -354,40 +415,39 @@ class VideoAssembler:
                     ]
                     subprocess.run(fallback_cmd_alt, capture_output=True)
 
-            # 3. Stitch Slide and Audio into Scene Clip with Dynamic Ken Burns Motion
+            # 3. Stitch Slide and Audio into Scene Clip with Aspect-Aware Ken Burns Motion
             cam = scene.camera_motion.lower()
-            fps = 30
-            num_frames = max(30, int(duration_sec * fps))
+            fps = render_fps
+            num_frames = max(fps, int(duration_sec * fps))
 
-            # Select Ken Burns zoompan profile
             if "push" in cam or "zoom" in cam:
                 vf_filter = (
                     f"zoompan=z='min(zoom+0.0008,1.15)':d={num_frames}:"
-                    f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps={fps}"
+                    f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={render_w}x{render_h}:fps={fps}"
                 )
             elif "tilt" in cam or "up" in cam:
                 vf_filter = (
                     f"zoompan=z=1.12:d={num_frames}:"
-                    f"x='iw/2-(iw/zoom/2)':y='(1-on/{num_frames})*(ih-ih/zoom)':s=1920x1080:fps={fps}"
+                    f"x='iw/2-(iw/zoom/2)':y='(1-on/{num_frames})*(ih-ih/zoom)':s={render_w}x{render_h}:fps={fps}"
                 )
             elif "pan" in cam or "right" in cam:
                 vf_filter = (
                     f"zoompan=z=1.12:d={num_frames}:"
-                    f"x='(on/{num_frames})*(iw-iw/zoom)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps={fps}"
+                    f"x='(on/{num_frames})*(iw-iw/zoom)':y='ih/2-(ih/zoom/2)':s={render_w}x{render_h}:fps={fps}"
                 )
             else:
                 vf_filter = (
                     f"zoompan=z='min(zoom+0.0005,1.10)':d={num_frames}:"
-                    f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps={fps}"
+                    f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={render_w}x{render_h}:fps={fps}"
                 )
 
             clip_cmd = [
                 ffmpeg_exe, "-y",
-                "-loop", "1",
                 "-i", slide_path,
                 "-i", audio_path,
                 "-vf", vf_filter,
                 "-c:v", "libx264",
+                "-preset", "veryfast",
                 "-c:a", "aac",
                 "-b:a", "192k",
                 "-pix_fmt", "yuv420p",
@@ -446,11 +506,14 @@ class VideoAssembler:
                 raw_speech_path = os.path.join(output_dir, f"raw_speech_{l_code}.mp3")
                 try:
                     import edge_tts
+                    vp = MultilingualVoiceSynthesizer.get_voice_profile(lang, "MALE")
                     async def _gen_full():
-                        voice = "en-IN-PrabhatNeural" if l_code == "en" else "hi-IN-MadhurNeural"
-                        if l_code == "bn":
-                            voice = "bn-IN-BashkarNeural"
-                        comm = edge_tts.Communicate(full_text, voice)
+                        comm = edge_tts.Communicate(
+                            full_text,
+                            vp.voice_id,
+                            rate=vp.rate,
+                            pitch=vp.pitch,
+                        )
                         await comm.save(raw_speech_path)
                     asyncio.run(_gen_full())
                 except Exception:
@@ -498,6 +561,426 @@ class VideoAssembler:
             "ambient_soundscape_mixed": os.path.exists(ambient_path),
         }
 
+    @staticmethod
+    def synthesize_layered_underscore_wav(
+        duration_sec: float,
+        out_wav: str,
+        sfx_events: Optional[List[Dict[str, Any]]] = None,
+        sample_rate: int = 44100,
+    ) -> str:
+        """Synthesize multi-harmonic underscore pad plus beat-timed SFX hits cleanly offline."""
+        from .acoustic_mastering import AcousticMasteringEngine
+        if sfx_events or float(duration_sec) >= 2.0:
+            return AcousticMasteringEngine.synthesize_mood_adaptive_bgm(
+                duration_sec=duration_sec,
+                out_wav=out_wav,
+                sfx_events=sfx_events,
+                sample_rate=sample_rate,
+            )
+
+        dur = max(1.0, float(duration_sec))
+        n = int(dur * sample_rate)
+        t = np.linspace(0.0, dur, n, endpoint=False)
+        lfo = 0.55 + 0.45 * np.sin(2.0 * np.pi * 0.14 * t)
+        pad = (
+            0.38 * np.sin(2.0 * np.pi * 65.41 * t)
+            + 0.25 * np.sin(2.0 * np.pi * 98.00 * t)
+            + 0.18 * np.sin(2.0 * np.pi * 155.56 * t) * lfo
+            + 0.12 * np.sin(2.0 * np.pi * 233.08 * t) * lfo
+        ) * 0.18
+
+        fade_n = min(n // 4, int(0.8 * sample_rate))
+        if fade_n > 0:
+            pad[:fade_n] *= np.linspace(0.0, 1.0, fade_n)
+            pad[-fade_n:] *= np.linspace(1.0, 0.0, fade_n)
+
+        for ev in (sfx_events or []):
+            t0 = max(0.0, min(dur - 0.1, float(ev.get("time_sec", 0.0))))
+            emo = str(ev.get("emotion_tag", "curiosity")).lower()
+            idx0 = int(t0 * sample_rate)
+            sfx_d = 0.45
+            m = min(n - idx0, int(sfx_d * sample_rate))
+            if m <= 10:
+                continue
+            ts = np.linspace(0.0, sfx_d, m, endpoint=False)
+            decay = np.exp(-ts * 7.5)
+            if emo in ("tension", "triumph"):
+                hit = (0.75 * np.sin(2.0 * np.pi * 55.0 * ts * np.exp(-ts * 1.2)) + 0.25 * np.sin(2.0 * np.pi * 440.0 * ts)) * decay * 0.42
+            elif emo in ("awe", "relief"):
+                hit = (0.5 * np.sin(2.0 * np.pi * 523.25 * ts) + 0.5 * np.sin(2.0 * np.pi * 783.99 * ts)) * decay * 0.28
+            else:
+                hit = np.sin(2.0 * np.pi * (320.0 + 260.0 * ts) * ts) * decay * 0.24
+            pad[idx0:idx0 + m] += hit
+
+        pcm = np.clip(pad * 32767.0, -32767, 32767).astype(np.int16)
+        stereo = np.column_stack([pcm, pcm]).flatten()
+        os.makedirs(os.path.dirname(os.path.abspath(out_wav)), exist_ok=True)
+        with wave.open(out_wav, "wb") as wf:
+            wf.setnchannels(2)
+            wf.setsampwidth(2)
+            wf.setframerate(sample_rate)
+            wf.writeframes(stereo.tobytes())
+        return out_wav
+
+    @classmethod
+    def render_single_scene_clip(
+        cls,
+        *,
+        image_path: str,
+        audio_path: str,
+        out_clip_path: str,
+        duration_sec: float,
+        width: int,
+        height: int,
+        fps: int,
+        camera_motion: str = "slow_push_in",
+        emotion_tag: str = "curiosity",
+        is_first_scene: bool = False,
+        is_last_scene: bool = False,
+    ) -> str:
+        """
+        Render one scene clip cleanly matched to its exact audio duration, target resolution/fps,
+        and pacing-matched transition (hard cuts for tension/humor/curiosity/triumph, smooth fades for reflective beats).
+        """
+        import os
+        import subprocess
+
+        ffmpeg_exe = cls.get_ffmpeg_exe()
+        dur = max(0.5, float(duration_sec))
+        num_frames = max(fps, int(round(dur * fps)))
+        cam = (camera_motion or "slow_push_in").lower()
+
+        emo = (emotion_tag or "curiosity").lower()
+        zoom_step = 0.0011 if emo in ("tension", "curiosity", "humor", "triumph") else 0.0006
+        if "pan" in cam or "right" in cam:
+            motion = (
+                f"zoompan=z=1.10:d={num_frames}:"
+                f"x='(on/{num_frames})*(iw-iw/zoom)':y='ih/2-(ih/zoom/2)':s={width}x{height}:fps={fps}"
+            )
+        elif "tilt" in cam or "up" in cam:
+            motion = (
+                f"zoompan=z=1.10:d={num_frames}:"
+                f"x='iw/2-(iw/zoom/2)':y='(1-on/{num_frames})*(ih-ih/zoom)':s={width}x{height}:fps={fps}"
+            )
+        elif "static" in cam:
+            motion = f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},fps={fps}"
+        elif "relief" in emo or "awe" in emo:
+            # Gentle pull-back reveal contrast on reflective scenes vs punch-in on intense beats
+            motion = (
+                f"zoompan=z='if(eq(on,1),1.14,max(zoom-{zoom_step},1.01))':d={num_frames}:"
+                f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={width}x{height}:fps={fps}"
+            )
+        else:
+            motion = (
+                f"zoompan=z='min(zoom+{zoom_step},1.16)':d={num_frames}:"
+                f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={width}x{height}:fps={fps}"
+            )
+
+        filters = [motion, "setsar=1"]
+        if emo in ("sadness", "relief", "awe") and dur >= 1.5:
+            if not is_first_scene:
+                filters.append("fade=t=in:st=0:d=0.35")
+            if not is_last_scene:
+                st_out = max(0.5, round(dur - 0.35, 3))
+                filters.append(f"fade=t=out:st={st_out}:d=0.35")
+        elif emo in ("curiosity", "tension", "humor", "triumph") and dur >= 1.5 and not is_first_scene and "static" not in cam:
+            # Crisp 120ms dark slate snap-in on hard pattern-interrupt cuts for viewer attention reset
+            filters.append("fade=t=in:st=0:d=0.12:c=0x0E1624")
+
+        vf_str = ",".join(filters)
+        os.makedirs(os.path.dirname(os.path.abspath(out_clip_path)), exist_ok=True)
+        # Single-frame zoompan needs NO -loop 1 (4x-6x faster); static motion uses low-rate loop
+        input_flags = (
+            ["-framerate", "2", "-loop", "1", "-t", f"{dur:.3f}", "-i", image_path]
+            if "static" in cam
+            else ["-i", image_path]
+        )
+        cmd = [
+            ffmpeg_exe, "-y",
+            *input_flags,
+            "-i", audio_path,
+            "-vf", vf_str,
+            "-c:v", "libx264",
+            "-preset", "veryfast",
+            "-crf", "21",
+            "-pix_fmt", "yuv420p",
+            "-r", str(fps),
+            "-c:a", "aac",
+            "-ar", "44100",
+            "-ac", "2",
+            "-b:a", "192k",
+            "-t", f"{dur:.3f}",
+            out_clip_path,
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True)
+        if res.returncode != 0 or not os.path.exists(out_clip_path):
+            raise RuntimeError(f"Scene clip render failed for {out_clip_path}: {res.stderr[-350:]}")
+        return out_clip_path
+
+    @classmethod
+    def assemble_final_mp4(
+        cls,
+        *,
+        scene_plan: List[Dict[str, Any]],
+        timing_entries: List[Dict[str, Any]],
+        output_dir: str,
+        width: int = 1920,
+        height: int = 1080,
+        fps: int = 30,
+        language_code: str = "en",
+        channel_name: Optional[str] = None,
+        logo_path: Optional[str] = None,
+        burn_subtitles: bool = True,
+        topic: str = "Documentary Production",
+        dirty_scenes: Optional[List[int]] = None,
+    ) -> Dict[str, Any]:
+        """
+        Stage 6 Editing & Assembly:
+        Compiles scene clips + optional channel intro/outro branding + emotion-matched transitions +
+        SFX & sidechain-ducked BGM + Indic-safe ASS/SRT captions -> final_video.mp4.
+        """
+        import json
+        import os
+        import pathlib
+        import subprocess
+        from .frame_renderer import LocalFrameRenderer
+
+        if not scene_plan or len(scene_plan) != len(timing_entries):
+            raise ValueError("scene_plan and timing_entries must be non-empty and equal length")
+
+        ffmpeg_exe = cls.get_ffmpeg_exe()
+        os.makedirs(output_dir, exist_ok=True)
+        clips_dir = os.path.join(output_dir, "stage6_clips")
+        os.makedirs(clips_dir, exist_ok=True)
+
+        clip_paths: List[str] = []
+        intro_offset_sec = 0.0
+        final_timing_entries: List[Dict[str, Any]] = []
+        sfx_events: List[Dict[str, Any]] = []
+
+        if channel_name or (logo_path and os.path.exists(logo_path)):
+            intro_png = os.path.join(clips_dir, "brand_intro.png")
+            intro_wav = os.path.join(clips_dir, "brand_intro.wav")
+            intro_mp4 = os.path.join(clips_dir, "clip_000_intro.mp4")
+            if dirty_scenes is None or not os.path.exists(intro_mp4):
+                LocalFrameRenderer.render_branded_card(
+                    out_path=intro_png,
+                    channel_name=channel_name or "CREATOR STUDIO",
+                    headline=topic[:58],
+                    subline="Original Research & Storytelling",
+                    aspect_ratio=f"{width}:{height}",
+                    resolution=f"{width}x{height}",
+                    logo_path=logo_path,
+                    is_outro=False,
+                )
+                # Keep intro audio silent so master mood-adaptive BGM swells cleanly without double-mixing
+                from .acoustic_mastering import AcousticMasteringEngine
+                AcousticMasteringEngine.build_continuous_speech_master([], intro_wav, intro_silence_sec=2.5)
+                cls.render_single_scene_clip(
+                    image_path=intro_png,
+                    audio_path=intro_wav,
+                    out_clip_path=intro_mp4,
+                    duration_sec=2.5,
+                    width=width,
+                    height=height,
+                    fps=fps,
+                    camera_motion="static",
+                    emotion_tag="awe",
+                    is_first_scene=True,
+                    is_last_scene=False,
+                )
+            clip_paths.append(intro_mp4)
+            intro_offset_sec = cls.probe_media_info(intro_mp4)["duration_sec"]
+
+        cursor_t = intro_offset_sec
+        dirty_set = set(dirty_scenes) if dirty_scenes is not None else None
+        reused_clips: List[int] = []
+        rendered_clips: List[int] = []
+        for idx, (sc_meta, t_entry) in enumerate(zip(scene_plan, timing_entries)):
+            sc_num = int(sc_meta.get("scene_number", idx + 1))
+            emo = str(sc_meta.get("emotion_tag", t_entry.get("emotion_tag", "curiosity"))).lower()
+            clip_mp4 = os.path.join(clips_dir, f"clip_{sc_num:03d}.mp4")
+            dur = float(t_entry["duration_sec"])
+            should_render = (dirty_set is None) or (sc_num in dirty_set) or (not os.path.exists(clip_mp4))
+            if should_render:
+                cls.render_single_scene_clip(
+                    image_path=sc_meta["image_path"],
+                    audio_path=t_entry["normalized_wav_path"],
+                    out_clip_path=clip_mp4,
+                    duration_sec=dur,
+                    width=width,
+                    height=height,
+                    fps=fps,
+                    camera_motion=str(sc_meta.get("camera_motion", "slow_push_in")),
+                    emotion_tag=emo,
+                    is_first_scene=(idx == 0 and intro_offset_sec == 0.0),
+                    is_last_scene=(idx == len(scene_plan) - 1 and not (channel_name or logo_path)),
+                )
+                rendered_clips.append(sc_num)
+            else:
+                reused_clips.append(sc_num)
+            clip_paths.append(clip_mp4)
+            real_clip_dur = cls.probe_media_info(clip_mp4)["duration_sec"] or dur
+
+            updated_entry = dict(t_entry)
+            updated_entry["start_sec"] = round(cursor_t, 3)
+            updated_entry["end_sec"] = round(cursor_t + real_clip_dur, 3)
+            updated_entry["transition_type"] = "fade" if emo in ("sadness", "relief", "awe") else "hard_cut"
+            updated_entry["clip_path"] = clip_mp4
+            final_timing_entries.append(updated_entry)
+
+            sfx_events.append({"time_sec": round(cursor_t, 3), "emotion_tag": emo})
+            cursor_t += real_clip_dur
+
+        outro_dur_sec = 0.0
+        if channel_name or (logo_path and os.path.exists(logo_path)):
+            outro_png = os.path.join(clips_dir, "brand_outro.png")
+            outro_wav = os.path.join(clips_dir, "brand_outro.wav")
+            outro_mp4 = os.path.join(clips_dir, "clip_999_outro.mp4")
+            if dirty_scenes is None or not os.path.exists(outro_mp4):
+                LocalFrameRenderer.render_branded_card(
+                    out_path=outro_png,
+                    channel_name=channel_name or "CREATOR STUDIO",
+                    headline="Subscribe & Share Your Verdict",
+                    subline=topic[:58],
+                    aspect_ratio=f"{width}:{height}",
+                    resolution=f"{width}x{height}",
+                    logo_path=logo_path,
+                    is_outro=True,
+                )
+                from .acoustic_mastering import AcousticMasteringEngine
+                AcousticMasteringEngine.build_continuous_speech_master([], outro_wav, intro_silence_sec=2.5)
+                cls.render_single_scene_clip(
+                    image_path=outro_png,
+                    audio_path=outro_wav,
+                    out_clip_path=outro_mp4,
+                    duration_sec=2.5,
+                    width=width,
+                    height=height,
+                    fps=fps,
+                    camera_motion="static",
+                    emotion_tag="relief",
+                    is_first_scene=False,
+                    is_last_scene=True,
+                )
+            clip_paths.append(outro_mp4)
+            outro_dur_sec = cls.probe_media_info(outro_mp4)["duration_sec"] or 2.5
+            cursor_t += outro_dur_sec
+
+        concat_list = os.path.join(clips_dir, "concat_stage6.txt")
+        with open(concat_list, "w", encoding="utf-8") as cf:
+            for cp in clip_paths:
+                cf.write(f"file '{pathlib.Path(cp).resolve().as_posix()}'\n")
+
+        raw_concat_mp4 = os.path.join(clips_dir, "stage6_concat_raw.mp4")
+        res_cat = subprocess.run([
+            ffmpeg_exe, "-y", "-f", "concat", "-safe", "0", "-i", concat_list,
+            "-c", "copy", raw_concat_mp4,
+        ], capture_output=True, text=True)
+        if res_cat.returncode != 0 or not os.path.exists(raw_concat_mp4):
+            raise RuntimeError(f"Stage 6 concat failed: {res_cat.stderr[-350:]}")
+
+        total_dur = cls.probe_media_info(raw_concat_mp4)["duration_sec"] or cursor_t
+
+        from .acoustic_mastering import AcousticMasteringEngine
+        speech_master_wav = os.path.join(clips_dir, "stage6_speech_master.wav")
+        AcousticMasteringEngine.build_continuous_speech_master(
+            [(t["normalized_wav_path"], float(t["end_sec"]) - float(t["start_sec"])) for t in final_timing_entries],
+            out_wav=speech_master_wav,
+            intro_silence_sec=intro_offset_sec,
+            outro_silence_sec=outro_dur_sec,
+        )
+        bgm_wav = os.path.join(clips_dir, "stage6_bgm_sfx.wav")
+        AcousticMasteringEngine.synthesize_mood_adaptive_bgm(
+            total_dur,
+            bgm_wav,
+            timeline_segments=final_timing_entries,
+            sfx_events=sfx_events,
+        )
+
+        cues = MultilingualVoiceSynthesizer.build_word_chunked_cues(final_timing_entries, words_per_cue=6)
+        srt_path = os.path.join(output_dir, f"captions_{language_code}.srt")
+        ass_path = os.path.join(output_dir, f"captions_{language_code}.ass")
+        timing_map_path = os.path.join(output_dir, "audio_timing_map.json")
+        with open(srt_path, "w", encoding="utf-8") as f:
+            f.write(MultilingualVoiceSynthesizer.export_srt_content(cues))
+        with open(ass_path, "w", encoding="utf-8") as f:
+            f.write(MultilingualVoiceSynthesizer.export_ass_content(cues, width=width, height=height))
+        with open(timing_map_path, "w", encoding="utf-8") as f:
+            json.dump({
+                "language": language_code,
+                "intro_offset_sec": intro_offset_sec,
+                "total_duration_sec": round(total_dur, 3),
+                "scenes": final_timing_entries,
+            }, f, indent=2, ensure_ascii=False)
+
+        final_video_path = os.path.join(output_dir, "final_video.mp4")
+        # Mux continuous PCM speech master [1:a] + emotion-adaptive BGM [2:a] cleanly (eliminates AAC clip concat drift)
+        audio_fc = (
+            "[2:a]volume=0.32[bgm];"
+            "[bgm][1:a]sidechaincompress=threshold=0.02:ratio=6:attack=40:release=350[ducked];"
+            "[1:a][ducked]amix=inputs=2:duration=first:normalize=0,"
+            "loudnorm=I=-14:TP=-1.0:LRA=11[aout]"
+        )
+
+        if burn_subtitles and cues:
+            ass_rel = pathlib.Path(ass_path).name
+            cmd_final = [
+                ffmpeg_exe, "-y",
+                "-i", raw_concat_mp4,
+                "-i", speech_master_wav,
+                "-i", bgm_wav,
+                "-filter_complex", f"[0:v]ass={ass_rel}[vout];{audio_fc}",
+                "-map", "[vout]",
+                "-map", "[aout]",
+                "-c:v", "libx264",
+                "-preset", "veryfast",
+                "-crf", "20",
+                "-pix_fmt", "yuv420p",
+                "-c:a", "aac",
+                "-b:a", "192k",
+                "-shortest",
+                final_video_path,
+            ]
+            res_fin = subprocess.run(cmd_final, cwd=output_dir, capture_output=True, text=True)
+        else:
+            cmd_final = [
+                ffmpeg_exe, "-y",
+                "-i", raw_concat_mp4,
+                "-i", speech_master_wav,
+                "-i", bgm_wav,
+                "-i", srt_path,
+                "-filter_complex", audio_fc,
+                "-map", "0:v",
+                "-map", "[aout]",
+                "-map", "3:s",
+                "-c:v", "copy",
+                "-c:a", "aac",
+                "-b:a", "192k",
+                "-c:s", "mov_text",
+                "-metadata:s:s:0", f"language={language_code}",
+                "-shortest",
+                final_video_path,
+            ]
+            res_fin = subprocess.run(cmd_final, cwd=output_dir, capture_output=True, text=True)
+
+        if res_fin.returncode != 0 or not os.path.exists(final_video_path):
+            raise RuntimeError(f"Stage 6 final master build failed: {res_fin.stderr[-400:]}")
+
+        return {
+            "final_video_path": final_video_path,
+            "raw_concat_mp4": raw_concat_mp4,
+            "srt_path": srt_path,
+            "ass_path": ass_path,
+            "timing_map_path": timing_map_path,
+            "timing_entries": final_timing_entries,
+            "intro_offset_sec": intro_offset_sec,
+            "total_duration_sec": cls.probe_media_info(final_video_path)["duration_sec"] or total_dur,
+            "clip_paths": clip_paths,
+            "rendered_clips": rendered_clips,
+            "reused_clips": reused_clips,
+        }
+
 
 class AutonomousVideoStudio:
     """
@@ -533,7 +1016,10 @@ class AutonomousVideoStudio:
         )
 
         # Step 2: Render Spec Calibration
-        width, height = (1920, 1080) if aspect_ratio == AspectRatio.LANDSCAPE_16_9 else (1080, 1920)
+        from .frame_renderer import LocalFrameRenderer
+        width, height = LocalFrameRenderer.parse_resolution(
+            aspect_ratio.value if hasattr(aspect_ratio, "value") else str(aspect_ratio)
+        )
         spec = VideoRenderSpec(
             aspect_ratio=aspect_ratio,
             resolution_width=width,
@@ -611,7 +1097,10 @@ class AutonomousVideoStudio:
 
         script_package = story_arc.script_package
 
-        width, height = (1920, 1080) if aspect_ratio == AspectRatio.LANDSCAPE_16_9 else (1080, 1920)
+        from .frame_renderer import LocalFrameRenderer
+        width, height = LocalFrameRenderer.parse_resolution(
+            aspect_ratio.value if hasattr(aspect_ratio, "value") else str(aspect_ratio)
+        )
         spec = VideoRenderSpec(
             aspect_ratio=aspect_ratio,
             resolution_width=width,

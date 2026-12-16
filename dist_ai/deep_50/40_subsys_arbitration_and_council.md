@@ -3842,9 +3842,14 @@ class PersonaNarrator:
                 if "brics" in event_name.lower()
                 else f"In '{event_name}' [{event_type_str}], "
             )
+            cash_summary_clause = (
+                f"headline announcements of ${nominal_b:.1f}B discount by {haircut}% to ${effective_b:.1f}B in hard effective CapEx deployment. "
+                if nominal_b > 0.0
+                else "zero binding CapEx or escrow pledges verified in prompt ($0.0B deployed); assessment prioritizes physical clearing velocity over stage rhetoric. "
+            )
             takeaway = (
-                f"{low_conf_prefix}Complex Adaptive Systems Audit of '{event_name}' (Confidence: {conf_pct:.1f}%): headline announcements of "
-                f"${nominal_b:.1f}B discount by {haircut}% to ${effective_b:.1f}B in hard effective CapEx deployment. "
+                f"{low_conf_prefix}Complex Adaptive Systems Audit of '{event_name}' (Confidence: {conf_pct:.1f}%): "
+                f"{cash_summary_clause}"
                 f"{bloc_note}verifiable sovereign leverage flows from bilateral local-currency clearing velocity, "
                 f"physical port/supply-chain logistics across the Indian Ocean rim, and non-fragile capital allocation "
                 f"(ACH Lead: {dom_hyp})."
@@ -3902,10 +3907,12 @@ class PersonaNarrator:
         elif key == "ankit_shah":
             hm = getattr(report, "hard_money_audit", None) or {}
             haircut = float(hm.get("aggregate_haircut_pct", 0.0) or 0.0)
+            nom_b = float(hm.get("total_nominal_announced_usd", 0.0) or 0.0) / 1e9
             eff_b = float(hm.get("total_effective_capex_usd", 0.0) or 0.0) / 1e9
+            capex_tag = f"Effective Hard CapEx: ${eff_b:.1f}B after {haircut:.1f}% haircut" if nom_b > 0.0 else "Zero Escrow Backed ($0.0B Verified CapEx)"
             takeaway = (
                 f"{low_conf_prefix}Geofinancial Balance-Sheet Audit of '{event_name}' (Confidence: {conf_pct:.1f}% | "
-                f"Effective Hard CapEx: ${eff_b:.1f}B after {haircut:.1f}% haircut): Through the lens of geofinancial and "
+                f"{capex_tag}): Through the lens of geofinancial and "
                 "balance-sheet warfare, unbacked paper promises fail against physical sovereign assets. True strategic autonomy "
                 "demands non-dollar bilateral clearing, physical gold bullion custody, and verifiable energy-mineral liquidity."
             )
@@ -4355,13 +4362,15 @@ class CivilizationalCouncil:
         reality_pct = tensor.get("reality_percentage", 20.0)
         propaganda_pct = tensor.get("propaganda_percentage", 80.0)
 
-        # Determine if topic is apocalyptic/millenarian vs. sovereign geopolitical/economic
+        # Determine if topic/context is apocalyptic/millenarian vs. sovereign geopolitical/economic
         apocalyptic_triggers = [
             "2032", "apocalypse", "malika", "doomsday", "nostradamus", "end of world",
             "kalki", "pralaya", "ww3", "world war 3", "shroud", "brain yoga", "midbrain",
-            "prophecy", "yuga collapse"
+            "prophecy", "yuga collapse", "[astrological_fear_monetization]",
+            "[physical_self_harm_hazard]", "[pseudoscience_synthetic_history_pivot]"
         ]
-        is_apocalyptic = any(k in topic_or_claim.lower() for k in apocalyptic_triggers)
+        probe_blob = f"{topic_or_claim} {context_notes or ''}".lower()
+        is_apocalyptic = any(k in probe_blob for k in apocalyptic_triggers)
 
         if not is_apocalyptic:
             # Sovereign Civilizational Statecraft & Rajdharma Perspectives
@@ -5026,8 +5035,10 @@ class SummitSynthesizer:
         fixture_mode: bool = True,
         claims: Optional[List[Any]] = None,
         financial_flows: Optional[List[Any]] = None,
+        is_verification_query: bool = False,
+        event_type: str = "SUMMIT",
     ) -> List[MemberCountryAudit]:
-        """Generates 4-dimensional country audits, suppressing unverified dollar templates when fixture_mode is False."""
+        """Generates 4-dimensional country audits, isolating verification rumors from BRICS summit baselines."""
         verified_flow_actors = set()
         for ff in (financial_flows or []):
             for attr in ("source_country", "target_country", "donor_country", "recipient_country", "country"):
@@ -5054,7 +5065,29 @@ class SummitSynthesizer:
             context_snippet = rel_claims[0][:160] if rel_claims else f"Evaluated dynamically under {event_label}."
             if fixture_mode:
                 return base
+            is_non_summit_ctx = (
+                is_verification_query
+                or "verification" in event_label.lower()
+                or str(event_type).upper() in ("STRATEGIC_EVENT", "CIVILIZATIONAL_CRISIS", "HYBRID_WARFARE")
+            ) and not any(k in event_label.lower() for k in ("brics", "g20", "g-20", "sco", "quad", "summit"))
             cash_ok = _has_verified_cash(country, rel_claims)
+            if is_non_summit_ctx:
+                return MemberCountryAudit(
+                    country_name=base.country_name,
+                    public_domestic_narrative=(
+                        f"[{event_label}] {context_snippet} | Bilateral / Institutional Audit Posture: "
+                        f"{country} narrative awaits primary documentary & audiovisual provenance verification."
+                    ),
+                    geopolitical_yield=(
+                        f"Bilateral perception and soft-power optics audit for {country} under provisional verification gate."
+                        if not cash_ok
+                        else base.geopolitical_yield
+                    ),
+                    hard_cash_yield_usd=base.hard_cash_yield_usd if cash_ok else 0.0,
+                    concessions_or_vulnerabilities=f"Domestic & bilateral optical sensitivity around uncorroborated '{event_label}' claims.",
+                    strategic_autonomy_score=base.strategic_autonomy_score,
+                    key_bilateral_postures={"Verification Scope": f"Primary source authentication required for {country} attribution."},
+                )
             cash_yield = base.hard_cash_yield_usd if cash_ok else 0.0
             geo_yield = (
                 base.geopolitical_yield
@@ -5234,6 +5267,7 @@ class SummitSynthesizer:
         prioritized_lenses: Optional[List[str]] = None,
         verify_claims: bool = True,
         learn_from_session: bool = False,
+        persist_encounter: bool = True,
     ) -> SummitAnalysisReport:
         """
         Executes the end-to-end synthesis pipeline across all 5 tiers.
@@ -5249,6 +5283,7 @@ class SummitSynthesizer:
         fv_misleading = False
         fv_unverifiable = False
         fv_verified = False
+        unverifiable_cnt = 0
         is_verification_claim_query = False
         if verify_claims:
             try:
@@ -5412,6 +5447,8 @@ class SummitSynthesizer:
             fixture_mode=bool(fixture_mode and not is_verification_claim_query),
             claims=claims,
             financial_flows=financial_flows,
+            is_verification_query=is_verification_claim_query,
+            event_type=str(getattr(summit, "event_type", "SUMMIT")),
         )
 
         # Tier 3: Kinesics Forensics (never inject hardcoded Modi-Xi/Russia corridor fixtures on verification audits)
@@ -6104,11 +6141,22 @@ class SummitSynthesizer:
             k: (0.0 if v is None else v) for k, v in strategic_resilience_matrix.items()
         }
 
-        # Add explicit Tier 1 physical log entries to arbitration_log
-        if food_eval and food_eval.primary_epistemic_tier == EpistemicTier.TIER_1_PHYSICAL:
-            arbitration_log.append(f"[ARBITRATION_T1_PHYSICAL] Food Security Lens verified grain buffer ratio {strategic_resilience_matrix['strategic_grain_buffer_ratio']:.2f}x statutory norm; fertilizer import exposure audited.")
-        if military_eval and military_eval.primary_epistemic_tier == EpistemicTier.TIER_1_PHYSICAL:
-            arbitration_log.append(f"[ARBITRATION_T1_PHYSICAL] Military Readiness Lens verified WWR ammunition depth at {strategic_resilience_matrix['wwr_ammunition_reserve_days']:.1f} days; two-front deterrence posture validated.")
+        # Add explicit Tier 1 physical log entries when fixture mode or domain-relevant prompt/event
+        ev_ctx_low = (
+            str(getattr(summit, "title", ""))
+            + " " + str(getattr(summit, "summit_name", ""))
+            + " " + str((getattr(summit, "metadata", None) or {}).get("raw_prompt", ""))
+        ).lower()
+        if fixture_mode or (not is_verification_claim_query and (
+            event_type_val in ("SUMMIT", "BORDER_MILITARY") or any(w in ev_ctx_low for w in ("food", "grain", "fertilizer", "agro", "crop", "wheat", "famine"))
+        )):
+            if food_eval and food_eval.primary_epistemic_tier == EpistemicTier.TIER_1_PHYSICAL:
+                arbitration_log.append(f"[ARBITRATION_T1_PHYSICAL] Food Security Lens verified grain buffer ratio {strategic_resilience_matrix['strategic_grain_buffer_ratio']:.2f}x statutory norm; fertilizer import exposure audited.")
+        if fixture_mode or (not is_verification_claim_query and (
+            event_type_val in ("SUMMIT", "BORDER_MILITARY", "BORDER_SECURITY") or any(w in ev_ctx_low for w in ("military", "defense", "defence", "border", "war", "missil", "army", "navy"))
+        )):
+            if military_eval and military_eval.primary_epistemic_tier == EpistemicTier.TIER_1_PHYSICAL:
+                arbitration_log.append(f"[ARBITRATION_T1_PHYSICAL] Military Readiness Lens verified WWR ammunition depth at {strategic_resilience_matrix['wwr_ammunition_reserve_days']:.1f} days; two-front deterrence posture validated.")
 
         # Apply Inter-Lens Dynamic Coupling & Contradiction Analysis
         lens_evals, contradiction_penalty = cls.apply_inter_lens_coupling(
@@ -6157,6 +6205,14 @@ class SummitSynthesizer:
         elif geo_disambiguated and is_verification_claim_query:
             overall_confidence = min(overall_confidence, 0.35)
             arbitration_log.append("[EPISTEMIC_DOWNGRADE] Natural-hazard/geological disambiguator blocked uncorroborated kinetic attribution; overall confidence capped <= 0.35.")
+        elif (
+            not fixture_mode
+            and float(hard_money_audit.get("total_nominal_announced_usd", 0.0) or 0.0) <= 0.0
+            and not kinesic_observations
+            and (mode == TemporalMode.PROSPECTIVE_SCENARIO or unverifiable_cnt > 0)
+        ):
+            overall_confidence = min(overall_confidence, 0.55)
+            arbitration_log.append("[EPISTEMIC_DOWNGRADE] Missing Tier-2 financial & Tier-4 kinesic evidence under prospective/unverified prompt; confidence bounded <= 0.55.")
 
         # Read prior longitudinal encounters BEFORE writing the current one (closes longitudinal memory loop)
         enc_id = None
@@ -6177,38 +6233,39 @@ class SummitSynthesizer:
                 anomalies.append(f"Contradiction penalty: {contradiction_penalty:.2f}")
             if ach_report and ach_report.is_epistemically_contested:
                 anomalies.append("ACH Contested causal hypotheses")
-            enc_id = es.record_diagnostic_encounter(
-                entity_or_subject=entity_name,
-                query_text=query_repr,
-                primary_epistemic_tier="TIER_1_PHYSICAL",
-                confidence=overall_confidence,
-                reality_ratio=round(1.0 - contradiction_penalty, 2),
-                propaganda_ratio=round(contradiction_penalty, 2),
-                anomalies_detected=anomalies,
-                session_id=getattr(summit, "event_id", "summit_synthesis")
-            )
-            arbitration_log.append(f"[LONGITUDINAL_ENCOUNTER] Registered diagnostic encounter {enc_id} in EventStore.")
-
-            # Queue Item 14: Register calibrated forecast card when learning/forecast persistence active
-            if learn_from_session or (getattr(summit, "metadata", {}) or {}).get("register_forecast_card", False):
-                from ..forecasting.calibration import ForecastingEngine
-                import hashlib
-                f_id = f"FC-{hashlib.sha256(entity_name.encode('utf-8')).hexdigest()[:10].upper()}"
-                base_r = 0.50 if getattr(summit, "event_type", "SUMMIT") == "SUMMIT" else 0.35
-                pt_p = max(0.10, min(0.90, round(0.5 * overall_confidence + 0.5 * base_r, 4)))
-                card = ForecastingEngine.build_calibrated_forecast_card(
-                    forecast_id=f_id,
-                    hypothesis=f"{entity_name} delivers verifiable physical/statutory execution within horizon",
-                    reference_class=f"{getattr(summit, 'event_type', 'SUMMIT')}_EXECUTION_BASELINE",
-                    base_rate=base_r,
-                    point_p=pt_p,
-                    interval_low=max(0.05, round(pt_p - 0.15, 4)),
-                    interval_high=min(0.95, round(pt_p + 0.15, 4)),
-                    resolution_date=f"{getattr(summit, 'year', 2026) + 1}-03-31",
-                    falsification_trigger="No gazette notification or escrow-backed disbursement verified by resolution date",
+            if persist_encounter:
+                enc_id = es.record_diagnostic_encounter(
+                    entity_or_subject=entity_name,
+                    query_text=query_repr,
+                    primary_epistemic_tier="TIER_1_PHYSICAL",
+                    confidence=overall_confidence,
+                    reality_ratio=round(1.0 - contradiction_penalty, 2),
+                    propaganda_ratio=round(contradiction_penalty, 2),
+                    anomalies_detected=anomalies,
+                    session_id=getattr(summit, "event_id", "summit_synthesis")
                 )
-                ForecastingEngine.register_forecast_card(es, card, event_name=entity_name)
-                arbitration_log.append(f"[FORECAST_LEDGER] Registered CalibratedForecastCard {f_id} (p={pt_p:.2f}, base={base_r:.2f}).")
+                arbitration_log.append(f"[LONGITUDINAL_ENCOUNTER] Registered diagnostic encounter {enc_id} in EventStore.")
+
+                # Queue Item 14: Register calibrated forecast card when learning/forecast persistence active
+                if learn_from_session or (getattr(summit, "metadata", {}) or {}).get("register_forecast_card", False):
+                    from ..forecasting.calibration import ForecastingEngine
+                    import hashlib
+                    f_id = f"FC-{hashlib.sha256(entity_name.encode('utf-8')).hexdigest()[:10].upper()}"
+                    base_r = 0.50 if getattr(summit, "event_type", "SUMMIT") == "SUMMIT" else 0.35
+                    pt_p = max(0.10, min(0.90, round(0.5 * overall_confidence + 0.5 * base_r, 4)))
+                    card = ForecastingEngine.build_calibrated_forecast_card(
+                        forecast_id=f_id,
+                        hypothesis=f"{entity_name} delivers verifiable physical/statutory execution within horizon",
+                        reference_class=f"{getattr(summit, 'event_type', 'SUMMIT')}_EXECUTION_BASELINE",
+                        base_rate=base_r,
+                        point_p=pt_p,
+                        interval_low=max(0.05, round(pt_p - 0.15, 4)),
+                        interval_high=min(0.95, round(pt_p + 0.15, 4)),
+                        resolution_date=f"{getattr(summit, 'year', 2026) + 1}-03-31",
+                        falsification_trigger="No gazette notification or escrow-backed disbursement verified by resolution date",
+                    )
+                    ForecastingEngine.register_forecast_card(es, card, event_name=entity_name)
+                    arbitration_log.append(f"[FORECAST_LEDGER] Registered CalibratedForecastCard {f_id} (p={pt_p:.2f}, base={base_r:.2f}).")
         except Exception as exc:
             logger.debug("Longitudinal encounter registration skipped: %s", exc)
 
@@ -6531,10 +6588,10 @@ class LaymanSynthesizer:
                 continue
             # Gap #4 fix: never display raw user prompt questions under 'Key Grounded Facts'
             is_raw_prompt_question = (
-                ev_id.startswith("PROMPT-")
-                or src_nm == "Primary User Prompt"
+                "PROMPT-" in ev_id.upper()
+                or src_nm in ("Primary User Prompt", "StrategicPromptInquiry")
                 or c_txt.endswith("?")
-                or bool(re.search(r"(?i)\b(?:is it true|what think|what thank)\b", c_txt))
+                or bool(re.search(r"(?i)\b(?:is it true|what think|what thank|all member|one by one|all aspect)\b", c_txt))
             )
             if is_raw_prompt_question:
                 continue
@@ -6773,6 +6830,61 @@ class BlackSwanDisruptionSieve:
             "tactical_rationale": rationale,
             "is_black_swan_vulnerable": score >= 0.70,
         }
+
+
+def audit_cross_video_batch_integrity(
+    audits: List[Dict[str, Any]],
+    fetch_parliamentary_context: bool = False,
+) -> Dict[str, Any]:
+    """Queue 18.5 & Sansad wiring: cross-check unnotified scheme contradictions, host variance, and gender mismatches."""
+    flags: List[str] = []
+    scheme_amounts: List[str] = []
+    host_scores: Dict[str, List[float]] = {}
+    gender_mismatches: List[str] = []
+
+    for a in audits:
+        title = str(a.get("title") or "")
+        spoken = str(a.get("spoken_text") or "")
+        host = str(a.get("channel_host") or "")
+        score = a.get("reality_score")
+        if host and isinstance(score, (int, float)):
+            host_scores.setdefault(host, []).append(float(score))
+        for m in re.findall(r"(?:10k|15k|₹\s*\d+(?:[.,]\d+)?[kKmM]?|10000|15000|\d+\s*(?:हजार|लाख))", f"{title} {spoken}"):
+            norm_amt = m.lower().replace(" ", "").replace("10k", "10000").replace("15k", "15000")
+            scheme_amounts.append(norm_amt)
+        # Scope female guest morphology audit to avoid false positives when male anchors introduce guests
+        is_host_intro_dialogue = bool(
+            re.search(r"(?:जी\s*से\s*पूछ|जी\s*के\s*साथ|हमारे\s*साथ\s*हैं|welcoming|interviewing)", spoken, re.I)
+        )
+        if (
+            not is_host_intro_dialogue
+            and re.search(r"\b(?:shamika|priya|ananya|sunita|meera|kavita)\b", title, re.I)
+            and re.search(r"(?:कह रहा हूं|कोशिश करूंगा|बता रहा हूं)", spoken)
+        ):
+            gender_mismatches.append(str(a.get("media_id") or title))
+
+    if len(set(scheme_amounts)) >= 2:
+        flags.append("[CONTESTED_UNNOTIFIED_SCHEME_SPLIT]")
+    for h, vals in host_scores.items():
+        if len(vals) >= 2 and (max(vals) - min(vals)) >= 20.0:
+            flags.append(f"[HOST_VARIANCE_ALERT:{h}]")
+    if gender_mismatches:
+        flags.append("[GUEST_GENDER_MORPHOLOGY_MISMATCH]")
+
+    parliamentary_signals: List[str] = []
+    if fetch_parliamentary_context:
+        try:
+            from ..ingestion.sovereign_rss import SovereignRSSClient
+            items = SovereignRSSClient().fetch_sansad_committee_reports(max_items=5)
+            parliamentary_signals = [it.raw_text for it in items]
+        except Exception:
+            parliamentary_signals = []
+
+    return {
+        "cross_batch_flags": flags,
+        "gender_mismatches": gender_mismatches,
+        "parliamentary_signals_count": len(parliamentary_signals),
+    }
 
 ```
 

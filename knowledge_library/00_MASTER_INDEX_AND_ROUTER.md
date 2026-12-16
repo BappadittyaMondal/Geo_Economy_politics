@@ -1,6 +1,6 @@
 # BSKM: MASTER EPISTEMIC INDEX & ROUTING MATRIX
-> Central Navigational Compass for the 222 Multi-Domain Video Intelligence Dossiers.
-> Total Indexed Dossiers: 222 | Domain Files: 6
+> Central Navigational Compass for the 226 Multi-Domain Video Intelligence Dossiers.
+> Total Indexed Dossiers: 226 | Domain Files: 6
 
 ## 1. Domain Dossier Inventory
 
@@ -10,8 +10,8 @@
 | [`02_INVISIBLE_CASH_FLOW_AND_GEO_ECONOMICS.md`](02_INVISIBLE_CASH_FLOW_AND_GEO_ECONOMICS.md) | Invisible Cash Flow, Shadow Banking, Bullion & Geo-Economic Realism | 55 sections |
 | [`03_GEOPOLITICAL_REALPOLITIK_AND_DEFENSE.md`](03_GEOPOLITICAL_REALPOLITIK_AND_DEFENSE.md) | Geopolitical Realpolitik, Border Defense, Multipolar Balance & ORBAT | 52 sections |
 | [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) | Hybrid Warfare, Deep State Subversion, Honeytraps & Mobocracy | 37 sections |
-| [`05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md`](05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md) | Deep-Tech Sovereignty, Compute, Semiconductors & Critical Minerals | 8 sections |
-| [`06_COGNITIVE_WARFARE_AND_LAWFARE.md`](06_COGNITIVE_WARFARE_AND_LAWFARE.md) | Cognitive Warfare, Media Deconstruction, Edutainment & Institutional Lawfare | 32 sections |
+| [`05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md`](05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md) | Deep-Tech Sovereignty, Compute, Semiconductors & Critical Minerals | 11 sections |
+| [`06_COGNITIVE_WARFARE_AND_LAWFARE.md`](06_COGNITIVE_WARFARE_AND_LAWFARE.md) | Cognitive Warfare, Media Deconstruction, Edutainment & Institutional Lawfare | 33 sections |
 
 ## 2. Complete Chronological Video & Section Registry
 
@@ -239,3 +239,7 @@
 | Section 217: Main Board Council Calibration — Advocate J. Sai Deepak (`7`-Video Primary Profile, `331,411` Chars, `2026-12-07 16:20 IST`) | `N/A` | [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) |
 | Section 217.5: Errata & Micro-Verification Re-Check of Section 217 (`J. Sai Deepak — 7 Videos`) | `N/A` | [`04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md`](04_HYBRID_WARFARE_AND_COVERT_SUBVERSION.md) |
 | Section 218: Multi-Domain, Quantum, DNA/RNA & Council of 24 Forensic Audit — 41 URLs -> 38 Unique IDs (`35` New `[33 YTT_OK + 2 MISSING]` + `3` KB Cross-Refs) (`2026-12-08 00:45 IST`) | `N/A` | [`05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md`](05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md) |
+| Section 219: Multi-Domain, Quantum, DNA/RNA & Council of 24 Forensic Audit — 9 URLs -> 8 Unique IDs (`7` New `[kj6DfB0JUBc, FtT-aDXVF0U, 3_tOZaiNtQU, 3lz4gRQzT34, YLkw1FcEdmo, RD3qR35NCAI, uz3zUl1BG0I]` + `1` KB Cross-Ref `[Cx7qQl09RrQ]`) (`2026-12-08 19:20 IST`) | `N/A` | [`05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md`](05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md) |
+| Section 220: Multi-Domain, Quantum, DNA/RNA & Live Engine Audit — Sansad eLibrary Parliamentary Oversight vs Media Noise (`JAbQhbb24f0`), Capital Utility Allocation (`34MMkQfIztA`) & Primary DSpace Repository Analysis (`2026-12-08 20:30 IST`) | `JAbQhbb24f0` | [`05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md`](05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md) |
+| Section 220.5: Post-Audit Re-Check of Prior Batches (`Section 218` Vatican Erratum + `Section 220` Dec 8–10 Live Progression) (`2026-12-11 00:35 IST`) | `N/A` | [`06_COGNITIVE_WARFARE_AND_LAWFARE.md`](06_COGNITIVE_WARFARE_AND_LAWFARE.md) |
+| Section 221: Multi-Domain, Quantum, DNA/RNA & Council of 24 Forensic Audit — 15 URLs -> 14 Unique Brand-New IDs (`1` Prompt Dup `donTJdjq04I` w/ `&t=626s`, `0` Prior KB Hits) (`2026-12-11 00:35 IST`) | `donTJdjq04I` | [`05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md`](05_DEEP_TECH_AND_DIGITAL_SOVEREIGNTY.md) |

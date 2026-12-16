@@ -4,15 +4,17 @@ Ensures visual consistency across scenes by locking visual tokens, seeds,
 and lighting archetypes for recurring characters and settings.
 """
 
-from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from dataclasses import dataclass, field, asdict
+from typing import Any, Dict, List, Optional
+import json
+import os
 import re
 import hashlib
 
 
 @dataclass
 class CharacterAnchor:
-    """Immutable visual anchor for a recurring character."""
+    """Immutable visual and vocal anchor for a recurring character across scenes and series."""
     character_id: str
     name: str
     archetype: str
@@ -20,13 +22,43 @@ class CharacterAnchor:
     faceless_representation: str
     consistency_seed: int
     lighting_style: str = "cinematic chiaroscuro, 8k resolution, volumetric lighting"
+    role: str = "RECURRING_SUBJECT"
+    personality_voice_trait: str = "measured analytical tone"
+    canonical_ref_image_path: Optional[str] = None
+    series_id: str = "default"
+    allow_facial_features: bool = False
 
-    def get_prompt_fragment(self) -> str:
+    def get_prompt_fragment(self, faceless: Optional[bool] = None) -> str:
         """Return the locked visual prompt fragment for image/video generation."""
+        use_faceless = (not self.allow_facial_features) if faceless is None else bool(faceless)
+        rep = self.faceless_representation if use_faceless else (
+            f"expressive portrait keeping identical costume/hair/build, voice vibe: {self.personality_voice_trait}"
+        )
+        ref_note = f", ref_sheet={os.path.basename(self.canonical_ref_image_path)}" if self.canonical_ref_image_path else ""
         return (
             f"[{self.character_id}: {self.visual_descriptor}, "
-            f"representation: {self.faceless_representation}, "
-            f"style: {self.lighting_style}, seed: {self.consistency_seed}]"
+            f"role: {self.role}, representation: {rep}, "
+            f"style: {self.lighting_style}, seed: {self.consistency_seed}{ref_note}]"
+        )
+
+    def to_dict(self) -> Dict[str, Any]:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> "CharacterAnchor":
+        return cls(
+            character_id=str(data["character_id"]),
+            name=str(data["name"]),
+            archetype=str(data.get("archetype", "CUSTOM")),
+            visual_descriptor=str(data.get("visual_descriptor") or data.get("physical_description") or ""),
+            faceless_representation=str(data.get("faceless_representation", "dramatic backlit silhouette")),
+            consistency_seed=int(data.get("consistency_seed", 424242)),
+            lighting_style=str(data.get("lighting_style", "cinematic chiaroscuro, 8k resolution, volumetric lighting")),
+            role=str(data.get("role", "RECURRING_SUBJECT")),
+            personality_voice_trait=str(data.get("personality_voice_trait", "measured analytical tone")),
+            canonical_ref_image_path=data.get("canonical_ref_image_path"),
+            series_id=str(data.get("series_id", "default")),
+            allow_facial_features=bool(data.get("allow_facial_features", False)),
         )
 
 
@@ -185,10 +217,19 @@ class CharacterContinuityEngine:
         self.environments[env_id] = anchor
         return anchor
 
-    def lock_scene_prompt(self, base_prompt: str, char_names: List[str], env_name: Optional[str] = None) -> str:
+    def lock_scene_prompt(
+        self,
+        base_prompt: str,
+        char_names: List[str],
+        env_name: Optional[str] = None,
+        aspect_ratio: str = "16:9",
+        style_bible: Optional[str] = None,
+        faceless: Optional[bool] = None,
+        emotion_tag: Optional[str] = None,
+    ) -> str:
         """
         Assemble a consistent visual prompt injecting locked character and environment tags.
-        Guarantees that diffusion and video generation models maintain continuity.
+        Supports dynamic aspect ratios (16:9, 9:16, 1:1) and portrait vs faceless continuity.
         """
         tokens = []
         if env_name:
@@ -197,9 +238,182 @@ class CharacterContinuityEngine:
 
         for cname in char_names:
             char = self.register_or_derive_character(cname)
-            tokens.append(char.get_prompt_fragment())
+            tokens.append(char.get_prompt_fragment(faceless=faceless))
 
+        clean_aspect = (aspect_ratio or "16:9").strip()
+        style_suffix = style_bible or "photorealistic, documentary grading"
+        mood_clause = f", emotional atmosphere: {emotion_tag}" if emotion_tag else ""
         continuity_header = " | ".join(tokens)
         if continuity_header:
-            return f"{continuity_header} | Cinematic 4K scene: {base_prompt}, 16:9 aspect ratio, photorealistic, documentary grading."
-        return f"Cinematic 4K scene: {base_prompt}, 16:9 aspect ratio, photorealistic, documentary grading."
+            return (
+                f"{continuity_header} | Cinematic 4K scene: {base_prompt}, "
+                f"{clean_aspect} aspect ratio, {style_suffix}{mood_clause}."
+            )
+        return (
+            f"Cinematic 4K scene: {base_prompt}, {clean_aspect} aspect ratio, "
+            f"{style_suffix}{mood_clause}."
+        )
+
+
+class CharacterBibleStore:
+    """
+    Persistent cross-video / series Character Reference Store.
+    Synchronizes character visual descriptions, voice traits, seeds, and reference sheet paths
+    across JSON, Markdown reference doc, and isolated EventStore SQLite tables.
+    """
+
+    DEFAULT_DIR = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+        "data",
+    )
+
+    def __init__(
+        self,
+        json_path: Optional[str] = None,
+        markdown_path: Optional[str] = None,
+        db_path: Optional[str] = None,
+        sync_sqlite: bool = True,
+    ):
+        self.json_path = json_path or os.path.join(self.DEFAULT_DIR, "character_bible.json")
+        self.markdown_path = markdown_path or os.path.join(self.DEFAULT_DIR, "CHARACTER_REFERENCE_BIBLE.md")
+        self.db_path = db_path
+        self.sync_sqlite = sync_sqlite
+        os.makedirs(os.path.dirname(os.path.abspath(self.json_path)), exist_ok=True)
+        os.makedirs(os.path.dirname(os.path.abspath(self.markdown_path)), exist_ok=True)
+
+    def load_all(self) -> Dict[str, CharacterAnchor]:
+        """Load persisted character anchors from JSON (merged with SQLite if enabled)."""
+        chars: Dict[str, CharacterAnchor] = {}
+        if os.path.exists(self.json_path):
+            try:
+                with open(self.json_path, "r", encoding="utf-8") as f:
+                    raw = json.load(f)
+                if isinstance(raw, dict):
+                    for cid, payload in raw.items():
+                        if isinstance(payload, dict):
+                            chars[cid] = CharacterAnchor.from_dict(payload)
+            except Exception:
+                pass
+        if self.sync_sqlite:
+            try:
+                from geo_engine.storage.event_store import EventStore
+                store = EventStore(db_path=self.db_path)
+                for row in store.list_creator_characters(limit=500):
+                    cid = row["character_id"]
+                    if cid not in chars:
+                        chars[cid] = CharacterAnchor.from_dict({
+                            **row,
+                            "visual_descriptor": row.get("physical_description", ""),
+                            "faceless_representation": row.get("metadata", {}).get(
+                                "faceless_representation", "dramatic backlit silhouette"
+                            ),
+                            "lighting_style": row.get("style_token") or "cinematic chiaroscuro, 8k resolution",
+                            "allow_facial_features": row.get("metadata", {}).get("allow_facial_features", True),
+                        })
+            except Exception:
+                pass
+        return chars
+
+    def upsert_character(
+        self,
+        name: str,
+        role: str,
+        physical_description: str,
+        personality_voice_trait: str,
+        *,
+        series_id: str = "default",
+        lighting_style: str = "cinematic chiaroscuro, high-contrast film grain",
+        canonical_ref_image_path: Optional[str] = None,
+        allow_facial_features: bool = True,
+        archetype: str = "CREATOR_STORY_CHARACTER",
+    ) -> CharacterAnchor:
+        """Retrieve existing series character if already defined, or create and persist a locked anchor."""
+        slug = re.sub(r"[^a-zA-Z0-9]+", "_", name.strip().lower()).strip("_") or "character"
+        series_slug = re.sub(r"[^a-zA-Z0-9]+", "_", (series_id or "default").strip().lower()).strip("_")
+        # Include series scope when non-default so series keep separate continuities while reusing inside the series
+        char_id = (
+            f"CHAR_{slug.upper()[:18]}"
+            if series_slug in ("", "default")
+            else f"CHAR_{series_slug[:6].upper()}_{slug.upper()[:14]}"
+        )
+        existing = self.load_all()
+        if char_id in existing:
+            cur = existing[char_id]
+            updated = False
+            if canonical_ref_image_path and not cur.canonical_ref_image_path:
+                cur.canonical_ref_image_path = canonical_ref_image_path
+                updated = True
+            if role and cur.role == "RECURRING_SUBJECT":
+                cur.role = role
+                updated = True
+            if updated:
+                existing[char_id] = cur
+                self.save_all(existing)
+            return cur
+
+        seed = int(hashlib.sha256(f"{series_slug}:{name.strip().lower()}".encode("utf-8")).hexdigest()[:8], 16) % 1000000
+        anchor = CharacterAnchor(
+            character_id=char_id,
+            name=name.strip(),
+            archetype=archetype,
+            visual_descriptor=physical_description.strip(),
+            faceless_representation=f"dramatic backlit silhouette of {physical_description.strip()}",
+            consistency_seed=seed,
+            lighting_style=lighting_style,
+            role=role.strip() or "RECURRING_SUBJECT",
+            personality_voice_trait=personality_voice_trait.strip() or "measured analytical tone",
+            canonical_ref_image_path=canonical_ref_image_path,
+            series_id=series_id or "default",
+            allow_facial_features=allow_facial_features,
+        )
+        existing[char_id] = anchor
+        self.save_all(existing)
+        return anchor
+
+    def save_all(self, chars: Dict[str, CharacterAnchor]) -> None:
+        """Atomically persist character bible to JSON, Markdown doc, and isolated SQLite table."""
+        payload = {cid: c.to_dict() for cid, c in sorted(chars.items())}
+        with open(self.json_path, "w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=2, ensure_ascii=False)
+
+        md_lines = [
+            "# Persistent Character Reference Bible",
+            "",
+            "Canonical visual & vocal character specifications preserved for cross-stage & multi-episode series continuity.",
+            "",
+            "| Character ID | Name | Series | Role | Seed | Physical Visual Description | Personality / Voice Trait | Ref Sheet |",
+            "| :--- | :--- | :--- | :--- | :---: | :--- | :--- | :--- |",
+        ]
+        for cid, c in sorted(chars.items()):
+            desc = c.visual_descriptor.replace("|", "\\|")
+            trait = c.personality_voice_trait.replace("|", "\\|")
+            ref_name = os.path.basename(c.canonical_ref_image_path) if c.canonical_ref_image_path else "pending"
+            md_lines.append(
+                f"| `{cid}` | {c.name} | `{c.series_id}` | {c.role} | `{c.consistency_seed}` | {desc} | {trait} | `{ref_name}` |"
+            )
+        with open(self.markdown_path, "w", encoding="utf-8") as f:
+            f.write("\n".join(md_lines) + "\n")
+
+        if self.sync_sqlite:
+            try:
+                from geo_engine.storage.event_store import EventStore
+                store = EventStore(db_path=self.db_path)
+                for cid, c in chars.items():
+                    store.upsert_creator_character({
+                        "character_id": cid,
+                        "name": c.name,
+                        "role": c.role,
+                        "physical_description": c.visual_descriptor,
+                        "personality_voice_trait": c.personality_voice_trait,
+                        "archetype": c.archetype,
+                        "style_token": c.lighting_style,
+                        "consistency_seed": c.consistency_seed,
+                        "canonical_ref_image_path": c.canonical_ref_image_path,
+                        "series_id": c.series_id,
+                        "metadata": {
+                            "faceless_representation": c.faceless_representation,
+                            "allow_facial_features": c.allow_facial_features,
+                        },
+                    })
+            except Exception:
+                pass

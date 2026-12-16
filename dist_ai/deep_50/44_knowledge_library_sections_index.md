@@ -1,7 +1,7 @@
-# KNOWLEDGE LIBRARY SECTIONS INDEX (SECTIONS 1 TO 218)
+# KNOWLEDGE LIBRARY SECTIONS INDEX (SECTIONS 1 TO 221)
 
-- **Total Indexed Sections:** 114
-- **Source Size (bytes):** 1631883
+- **Total Indexed Sections:** 118
+- **Source Size (bytes):** 1680908
 
 | Section # | Heading |
 | :--- | :--- |
@@ -119,3 +119,7 @@
 | 217 | Section 217: Main Board Council Calibration — Advocate J. Sai Deepak (`7`-Video Primary Profile, `331,411` Chars, `2026-12-07 16:20 IST`) |
 | 217 | Section 217.5: Errata & Micro-Verification Re-Check of Section 217 (`J. Sai Deepak — 7 Videos`) |
 | 218 | Section 218: Multi-Domain, Quantum, DNA/RNA & Council of 24 Forensic Audit — 41 URLs -> 38 Unique IDs (`35` New `[33 YTT_OK + 2 MISSING]` + `3` KB Cross-Refs) (`2026-12-08 00:45 IST`) |
+| 219 | Section 219: Multi-Domain, Quantum, DNA/RNA & Council of 24 Forensic Audit — 9 URLs -> 8 Unique IDs (`7` New `[kj6DfB0JUBc, FtT-aDXVF0U, 3_tOZaiNtQU, 3lz4gRQzT34, YLkw1FcEdmo, RD3qR35NCAI, uz3zUl1BG0I]` + `1` KB Cross-Ref `[Cx7qQl09RrQ]`) (`2026-12-08 19:20 IST`) |
+| 220 | Section 220: Multi-Domain, Quantum, DNA/RNA & Live Engine Audit — Sansad eLibrary Parliamentary Oversight vs Media Noise (`JAbQhbb24f0`), Capital Utility Allocation (`34MMkQfIztA`) & Primary DSpace Repository Analysis (`2026-12-08 20:30 IST`) |
+| 220 | Section 220.5: Post-Audit Re-Check of Prior Batches (`Section 218` Vatican Erratum + `Section 220` Dec 8–10 Live Progression) (`2026-12-11 00:35 IST`) |
+| 221 | Section 221: Multi-Domain, Quantum, DNA/RNA & Council of 24 Forensic Audit — 15 URLs -> 14 Unique Brand-New IDs (`1` Prompt Dup `donTJdjq04I` w/ `&t=626s`, `0` Prior KB Hits) (`2026-12-11 00:35 IST`) |

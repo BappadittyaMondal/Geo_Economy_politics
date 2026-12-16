@@ -66,6 +66,7 @@ class StoryDistiller:
         presentation_mode: VideoPresentationMode = VideoPresentationMode.FACELESS_DOCUMENTARY,
         primary_language: VideoLanguage = VideoLanguage.ENGLISH,
         target_duration_minutes: Optional[int] = None,
+        persist_to_event_store: bool = True,
     ) -> DistilledStoryArc:
         """
         Deconstructs scattered raw text and synthesizes a full screenplay.
@@ -118,25 +119,26 @@ class StoryDistiller:
                     )
                     distilled_claims.append(synthetic_claim)
 
-            # Atomically persist all distilled claims to the EventStore
-            db = EventStore()
-            for c in distilled_claims:
-                tier_name = c.epistemic_tier.name if hasattr(c.epistemic_tier, "name") else str(c.epistemic_tier)
-                status_val = c.verification_status.value if hasattr(c.verification_status, "value") else str(c.verification_status)
-                action_val = c.recommended_action.value if hasattr(c.recommended_action, "value") else str(c.recommended_action)
-                db.record_distilled_claim({
-                    "claim_id": c.claim_id,
-                    "source_speaker": getattr(c, "source_speaker", None),
-                    "raw_statement": c.raw_statement,
-                    "proposition": c.proposition,
-                    "epistemic_tier": tier_name,
-                    "verification_status": status_val,
-                    "confidence": float(c.confidence),
-                    "statutory_citation": getattr(c, "statutory_citation", None),
-                    "fiscal_metric": getattr(c, "fiscal_metric", None),
-                    "causal_relation": getattr(c, "causal_relation", None),
-                    "recommended_action": action_val,
-                })
+            # Atomically persist all distilled claims to the EventStore ONLY when opted in
+            if persist_to_event_store:
+                db = EventStore()
+                for c in distilled_claims:
+                    tier_name = c.epistemic_tier.name if hasattr(c.epistemic_tier, "name") else str(c.epistemic_tier)
+                    status_val = c.verification_status.value if hasattr(c.verification_status, "value") else str(c.verification_status)
+                    action_val = c.recommended_action.value if hasattr(c.recommended_action, "value") else str(c.recommended_action)
+                    db.record_distilled_claim({
+                        "claim_id": c.claim_id,
+                        "source_speaker": getattr(c, "source_speaker", None),
+                        "raw_statement": c.raw_statement,
+                        "proposition": c.proposition,
+                        "epistemic_tier": tier_name,
+                        "verification_status": status_val,
+                        "confidence": float(c.confidence),
+                        "statutory_citation": getattr(c, "statutory_citation", None),
+                        "fiscal_metric": getattr(c, "fiscal_metric", None),
+                        "causal_relation": getattr(c, "causal_relation", None),
+                        "recommended_action": action_val,
+                    })
         except Exception:
             pass
 

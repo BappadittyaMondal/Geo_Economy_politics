@@ -119,6 +119,56 @@ def serialize_sqlite_to_markdown() -> str:
         except Exception:
             pass
 
+        # 4. Knowledge Discourses (compact registry across Sections 1-225)
+        try:
+            cursor.execute("SELECT section_number, title, domain_category, key_thesis FROM knowledge_discourses ORDER BY section_number ASC LIMIT 225")
+            discourses = cursor.fetchall()
+            if discourses:
+                lines.append("\n## Sovereign Knowledge Discourses Index\n")
+                lines.append("| Sec | Domain | Title | Key Thesis |")
+                lines.append("| :--- | :--- | :--- | :--- |")
+                for d in discourses:
+                    sec = d["section_number"]
+                    dom = (d["domain_category"] or "GENERAL").replace("|", "\\|")[:24]
+                    title = (d["title"] or "").replace("|", "\\|")[:55]
+                    thesis = (d["key_thesis"] or "").replace("|", "\\|").replace("\n", " ")[:95]
+                    lines.append(f"| {sec} | {dom} | {title} | {thesis} |")
+        except Exception:
+            pass
+
+        # 5. Forecast Ledger (Latest Brier-tracked Predictions)
+        try:
+            cursor.execute("SELECT forecast_id, target_date, event_name, predicted_probability, status FROM forecast_ledger ORDER BY target_date DESC LIMIT 60")
+            forecasts = cursor.fetchall()
+            if forecasts:
+                lines.append("\n## Bayesian Forecast Ledger\n")
+                lines.append("| Forecast ID | Target Date | Event | Prob | Status |")
+                lines.append("| :--- | :--- | :--- | :--- | :--- |")
+                for fc in forecasts:
+                    fid = str(fc["forecast_id"] or "")[:18]
+                    tdate = str(fc["target_date"] or "")[:12]
+                    ename = str(fc["event_name"] or "").replace("|", "\\|")[:60]
+                    prob = f"{float(fc['predicted_probability']):.2f}" if fc["predicted_probability"] is not None else "N/A"
+                    stat = str(fc["status"] or "OPEN")[:16]
+                    lines.append(f"| {fid} | {tdate} | {ename} | {prob} | {stat} |")
+        except Exception:
+            pass
+
+        # 6. Lens Epistemic Reliability Weights
+        try:
+            cursor.execute("SELECT lens_name, reliability_multiplier FROM lens_epistemic_reliability ORDER BY lens_name ASC")
+            rels = cursor.fetchall()
+            if rels:
+                lines.append("\n## Lens Epistemic Reliability Multipliers\n")
+                lines.append("| Lens | Reliability Multiplier |")
+                lines.append("| :--- | :--- |")
+                for r in rels:
+                    lname = str(r["lens_name"] or "").replace("|", "\\|")
+                    rmult = f"{float(r['reliability_multiplier']):.4f}" if r["reliability_multiplier"] is not None else "1.0000"
+                    lines.append(f"| {lname} | {rmult} |")
+        except Exception:
+            pass
+
         conn.close()
     except Exception as e:
         lines.append(f"\n*Error reading SQLite database: {e}*")
@@ -297,6 +347,23 @@ def build_deep_50_bundle(commit_hash: str) -> List[str]:
             f.write(f"# KNOWLEDGE LIBRARY RECENT DOCTRINES (SECTIONS {start_recent}-{max_sec})\n\n{recent_slice}")
         emitted.append(dst_rec)
 
+        # Condensed digest of Sections 1..(start_recent - 1) inside 50-file ceiling
+        if start_recent > 1:
+            hist_slice = kl_text[:sec_recent_m.start()] if sec_recent_m else ""
+            hist_lines = [f"# KNOWLEDGE LIBRARY CONDENSED ARCHIVE (SECTIONS 1-{start_recent - 1})\n"]
+            for sec_block in re.split(r"(?=^##\s+Section\s+\d+\b)", hist_slice, flags=re.MULTILINE):
+                sec_block = sec_block.strip()
+                if not sec_block.startswith("## Section"):
+                    continue
+                b_lines = sec_block.splitlines()
+                heading = b_lines[0].strip()
+                body_text = " ".join(ln.strip() for ln in b_lines[1:] if ln.strip())[:240]
+                hist_lines.append(f"- **{heading.replace('## ', '')}**: {body_text}")
+            dst_hist = os.path.join(DEEP_50_DIR, f"49_knowledge_library_condensed_1_to_{start_recent - 1}.md")
+            with open(dst_hist, "w", encoding="utf-8") as f:
+                f.write("\n".join(hist_lines) + "\n")
+            emitted.append(dst_hist)
+
     # 4c. Compile Master Prompt & Active Queue / Operational Runbook Digest (slot 48 <= 50)
     ops_parts = [f"# MASTER AUDIT PROTOCOL, RUNTIME RUNBOOK & QUEUE OPS\n\n- **Canonical Commit:** `{commit_hash}`\n"]
     for rel_op in ("MASTER_MULTI_DOMAIN_AUDIT_PROMPT.md", "UPGRADE_PLANING", "README.md"):
@@ -452,6 +519,19 @@ def verify_anti_drift_gates() -> bool:
         lens_count = len(re.findall(r"\|\s*L\d{2}\s*\|", content))
         if lens_count != 20:
             errors.append(f"Gate 2 Failed: Registry lens count is {lens_count}, expected 20.")
+        try:
+            if REPO_ROOT not in sys.path:
+                sys.path.insert(0, REPO_ROOT)
+            import geo_engine.lenses as _lenses_pkg
+            lenses_dir = os.path.join(REPO_ROOT, "geo_engine", "lenses")
+            runtime_modules = [f for f in os.listdir(lenses_dir) if f.endswith(".py") and not f.startswith("__")]
+            if len(runtime_modules) != 20 or len(getattr(_lenses_pkg, "__all__", [])) < 20:
+                errors.append(
+                    f"Gate 2 Failed: Runtime lens module count is {len(runtime_modules)} "
+                    f"(__all__={len(getattr(_lenses_pkg, '__all__', []))}), expected 20 modules."
+                )
+        except Exception as exc:
+            errors.append(f"Gate 2 Failed: Unable to verify runtime lens module parity ({exc}).")
     else:
         errors.append("Gate 2 Failed: ENGINE_AND_LENS_REGISTRY.md does not exist.")
 

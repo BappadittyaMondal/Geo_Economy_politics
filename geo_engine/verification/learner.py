@@ -57,10 +57,13 @@ class AutonomousLearner:
             raw_text=raw_text, source_identifier=source_name
         )
 
-        # 2. Extract atomic claims (strip wrapper delimiters so tags are not extracted as claims)
+        # 2. Extract atomic claims (strip wrapper delimiters & filter pure interrogative user questions)
         import re
         unwrapped_text = re.sub(r"</?UNTRUSTED_EXTERNAL_EVIDENCE[^>]*>", "", clean_text).strip()
-        claims: List[AtomicClaim] = self.extractor.extract_claims(unwrapped_text)
+        claims: List[AtomicClaim] = [
+            c for c in self.extractor.extract_claims(unwrapped_text)
+            if not str(getattr(c, "raw_statement", "")).strip().endswith("?")
+        ]
 
         quarantined_count = 0
         promoted_count = 0

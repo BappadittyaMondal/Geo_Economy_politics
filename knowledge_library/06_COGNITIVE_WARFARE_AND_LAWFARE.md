@@ -1,6 +1,6 @@
 # BSKM DOMAIN DOSSIER: COGNITIVE WARFARE, MEDIA DECONSTRUCTION, EDUTAINMENT & INSTITUTIONAL LAWFARE
 > Canonical Sub-Dossier of the Bharat-Centric Sovereign Knowledge Matrix.
-> Source: `knowledge_library/06_COGNITIVE_WARFARE_AND_LAWFARE.md` | Sections: 32
+> Source: `knowledge_library/06_COGNITIVE_WARFARE_AND_LAWFARE.md` | Sections: 33
 
 ---
 
@@ -1697,6 +1697,24 @@ A rigorous secondary audit of `Section 215` caught `4` micro-gaps requiring tran
 2. **`Mumbai BMC` (`Jan 2026`) vs `KMC / GBA` + `ASSOCHAM 93%` (`lbHhWaeKcTM` — Shamik Moitra):** Live civic checks confirm Mumbai **BMC (`Jan 2026`) DID elect BJP Mayor Ritu Tawde** via Mahayuti majority (refuting a loose blanket `"none flipped"` summary on BMC specifically, while **Kolkata KMC** and **Bengaluru BBMP/GBA** had NOT flipped); simultaneously, the oft-cited **ASSOCHAM `"93% unemployable"`** stat originally measured **non-IIM B-school MBAs**, not every undergraduate stream.
 3. **`UAE UK Scholarship Ban & Scott Bessent BVI Warning` (`e1qP1Yeu3hw` — Sattology):** Two underlying `2026` headlines WERE real: (**a**) UAE (`Jan 2026`) dropped UK universities from federal government scholarships over campus *Muslim Brotherhood* radicalization concerns, and (**b**) US Treasury Secretary **Scott Bessent** publicly warned Iran over assets routed through **British Virgin Islands (`BVI`)** trust firms — proving *Sattology* mutates **real `2026` headlines into fabricated conspiracy conclusions** (`"BVI banks already seized"`, `"MI6 chief saying UK belongs to Islam"`).
 4. **`Ladakh Dec 2026` Turnout & Seat Split (`W9XG6BAE11Y` vs `brvlUIS8HVw`):** Verified turnout was **`71.85%`** (not `75%` rounded on air), yielding **INC `50`, Indep `23`, BJP `20` (winning Zanskar but just `1` Leh seat), JKNC `4`, `3` Kargil vacant**.
+
+---
+
+---
+
+## Section 220.5: Post-Audit Re-Check of Prior Batches (`Section 218` Vatican Erratum + `Section 220` Dec 8–10 Live Progression) (`2026-12-11 00:35 IST`)
+
+1. **`Section 218` Critical Vatican `24,000` Erratum (`_RJYrhd06ro` Correction):**
+   - **Prior Claim Audited:** `Section 218` stated Dr. Ankit Shah erred by calling `>24,000` Vatican abuse complaints *"in 2025 alone"*, assuming it was a multi-decade cumulative figure.
+   - **Live Primary Correction (`EWTN / Detroit Catholic / Exaudi`):** **Sister Tiziana Merletti** (Secretary, Dicastery for Institutes of Consecrated Life and Societies of Apostolic Life) explicitly reported at the 3rd Annual Report of the Pontifical Commission for the Protection of Minors press conference that her dicastery handled **`~24,000` complaints/files worldwide in `2025`**.
+   - **Precise Truth:** The **`24,000` in `2025` annual count is REAL**; however, Shah distorted its *category* by collapsing broad canonical complaints (`abuse of power, spiritual abuse, abuse of conscience, toxic relationships` inside religious orders — distinct from minor sex-abuse cases routed to DDF) entirely into *"sexual abuse"*.
+2. **Post-`Section 218–220` Live Dec `9–10, 2026` Status Confirmations:**
+   - **Constitutional (`132nd Amendment`):** Advanced to **`13` state assembly ratifications** by Dec `9–10` (`1` short of the `14/28` Article `368(2)` half-states threshold; Kerala rejected).
+   - **PM `4`-Nation `8`-Day Tour:** Confirmed departing Delhi **Dec `10, 2026`** -> Prague `Dec 10–11` (first Indian PM bilateral since `1993` split) -> Ottawa `Dec 11–12` (`PM Mark Carney`) -> Miami G20 `Dec 14–15` -> Brussels `Dec 16–17` (`EU-India FTA`), vindicating `Section 218`'s correction of Shah's `"9 days"` wording.
+   - **Bitcoin `Oct 2025` ATH Benchmark:** Confirmed at **`~$126,200`** (`Oct 6, 2025`).
+3. **`Section 220` (`2026-12-08 20:30 IST`) Gaps & Engine State:**
+   - **Packaging & Index Gap:** `2026-12-08_2045IST_MULTI_DOMAIN_QUANTUM_AUDIT_SANSAD_KUSHAL_SECTION220.md` (`3,366` bytes) was never compiled to `.pdf` or indexed in `reports/README.md`, and `Section 219` (`2026-12-08 19:20 IST`) lacked a `reports/` index entry.
+   - **Implemented vs. Remaining Bugs:** Earlier `Queue 16–17` fixes (`Sansad DSpace`, `key-free YouTube`, `Hindi prophecy/scapegoat`) were implemented in `Sections 156–159`, **yet running Batch `221` against this exact Dec `10` codebase immediately surfaced `5` new `Queue Item 18` bugs** (`singular कॉकरोच bypass`, `NASA इंसेक्ट 17.2% false collapse`, `mid-video 2023 splice miss`, `macro FOMC/SWIFT/ASEAN 100% bypass`, `Hindi ASR digit drops`).
 
 ---
 

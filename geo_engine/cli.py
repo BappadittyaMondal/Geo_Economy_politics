@@ -743,7 +743,7 @@ def render_query_pipeline(prompt: str, persona: str = "neutral", export: Optiona
         communique_text=prompt,
         metadata={"raw_prompt": prompt},
     )
-    render_full_report(
+    report = render_full_report(
         query.target_summit,
         query.year,
         persona=persona,
@@ -759,26 +759,45 @@ def render_query_pipeline(prompt: str, persona: str = "neutral", export: Optiona
     if auto_learn:
         try:
             from geo_engine.verification.learner import AutonomousLearner
-            learner_res = AutonomousLearner().learn_from_text(
-                raw_text=prompt,
-                source_name="CLI Safe Quarantine Hook",
-                auto_promote=False,
-            )
-            console.print(
-                f"[dim][AUTO-QUARANTINE MEMORY] Session {learner_res['learning_session_id']} | "
-                f"Extracted: {learner_res['total_claims_extracted']} | Quarantined safely (auto_promote=False): "
-                f"{learner_res['retained_in_quarantine_count']}[/dim]"
-            )
+            prompt_ev_ids = {
+                ev.evidence_id
+                for ev in (evidence_items or [])
+                if getattr(ev, "source_type", "") == "PRIMARY_USER_PROMPT"
+            }
+            grounded_lines = [
+                c.asserted_fact
+                for c in (all_claims or [])
+                if getattr(c, "source_evidence_id", "") not in prompt_ev_ids
+                and not str(getattr(c, "asserted_fact", "")).strip().endswith("?")
+            ]
+            if grounded_lines:
+                learner = AutonomousLearner()
+                learner_res = learner.learn_from_text(
+                    raw_text=" ".join(grounded_lines[:6]),
+                    source_name="CLI Safe Quarantine Hook",
+                    auto_promote=False,
+                )
+                harm_res = learner.auto_harmonize_quarantine(min_corroboration_count=3)
+                console.print(
+                    f"[dim][AUTO-QUARANTINE MEMORY] Session {learner_res['learning_session_id']} | "
+                    f"Extracted: {learner_res['total_claims_extracted']} | Quarantined: "
+                    f"{learner_res['retained_in_quarantine_count']} | Harmonized: {harm_res.get('promoted_count', 0)}[/dim]"
+                )
         except Exception as exc:
             logger.warning("CLI auto-quarantine memory hook skipped: %s", exc)
 
 
 def render_forecast_ledger(status: Optional[str] = None, resolve_id: Optional[str] = None, outcome: Optional[int] = None):
-    """Displays and resolves persistent calibrated forecasts in SQLite ledger."""
+    """Displays and resolves persistent calibrated forecasts in SQLite ledger with Bayesian lens backpropagation."""
     store = EventStore()
     if resolve_id and outcome is not None:
-        brier = store.resolve_forecast(resolve_id, outcome)
-        console.print(f"[bold green][+][/bold green] Resolved forecast [cyan]{resolve_id}[/cyan] with outcome [yellow]{outcome}[/yellow]. Brier score: [bold green]{brier:.4f}[/bold green]")
+        bayes_res = ForecastingEngine.resolve_forecast_with_bayesian_update(resolve_id, outcome, store=store)
+        brier = bayes_res["brier_score"]
+        upd_cnt = len(bayes_res.get("updated_multipliers") or {})
+        console.print(
+            f"[bold green][+][/bold green] Resolved forecast [cyan]{resolve_id}[/cyan] with outcome [yellow]{outcome}[/yellow]. "
+            f"Brier score: [bold green]{brier:.4f}[/bold green] | Updated lens weights: [cyan]{upd_cnt}[/cyan]"
+        )
         return
 
     records = store.get_forecast_ledger(status=status)
@@ -1185,24 +1204,74 @@ def render_conversation_learning(text_or_path: Optional[str] = None, subject: Op
 def render_studio_production(
     prompt: str,
     mode: str = "faceless",
-    duration_minutes: int = 3,
+    duration_minutes: float = 3.0,
     aspect_ratio: str = "16:9",
     output_dir: Optional[str] = "studio_output",
     cinema: bool = False,
     render: bool = False,
+    pipeline: bool = False,
+    resolution: Optional[str] = None,
+    fps: int = 30,
+    channel_name: Optional[str] = None,
+    logo: Optional[str] = None,
+    language: Optional[str] = None,
+    max_exposition_sec: Optional[float] = None,
+    series_id: str = "default",
+    burn_subtitles: bool = True,
+    tts_backend: str = "auto",
 ) -> None:
-    """Renders autonomous video studio production package or scattered-notes cinema package."""
-    from .studio import AutonomousVideoStudio, VideoPresentationMode, AspectRatio
+    """Renders autonomous video studio production package, scattered-notes cinema, or 7-stage creator pipeline."""
+    from .studio import (
+        AutonomousVideoStudio,
+        VideoPresentationMode,
+        AspectRatio,
+        PipelineInputs,
+        AutonomousCreatorPipeline,
+    )
     import pathlib
-
-    pres_mode = VideoPresentationMode.WITH_FACE_AVATAR if mode == "avatar" else VideoPresentationMode.FACELESS_DOCUMENTARY
-    aspect = AspectRatio.PORTRAIT_9_16 if aspect_ratio == "9:16" else (AspectRatio.SQUARE_1_1 if aspect_ratio == "1:1" else AspectRatio.LANDSCAPE_16_9)
 
     # Check if prompt points to a file containing scattered text
     p = pathlib.Path(prompt)
     raw_content = prompt
     if p.exists() and p.is_file():
         raw_content = p.read_text(encoding="utf-8")
+
+    if pipeline:
+        console.print(Panel(
+            f"[bold cyan]AUTONOMOUS 7-STAGE YOUTUBE CREATOR PIPELINE[/bold cyan]\n"
+            f"[dim]Topic: {raw_content[:80]} | Length: {duration_minutes}m | Aspect: {aspect_ratio} | FPS: {fps}[/dim]",
+            border_style="cyan",
+        ))
+        out_res = AutonomousCreatorPipeline.run_pipeline(PipelineInputs(
+            topic=raw_content,
+            target_length_min=float(duration_minutes),
+            aspect_ratio=aspect_ratio,
+            resolution=resolution,
+            fps=int(fps),
+            channel_name=channel_name,
+            logo_path=logo,
+            language=language,
+            max_exposition_sec=max_exposition_sec,
+            burn_subtitles=burn_subtitles,
+            series_id=series_id,
+            tts_backend=tts_backend,
+            output_dir=output_dir,
+        ))
+        t_pipe = Table(title=f"7-Stage Production Summary ({out_res['job_id']})", border_style="green", box=box.ROUNDED)
+        t_pipe.add_column("Stage / Artifact", style="bold white", width=26)
+        t_pipe.add_column("Verified Outcome", style="cyan")
+        t_pipe.add_row("Overall Status", f"[bold green]{out_res['status']}[/bold green]")
+        t_pipe.add_row("Creative Angle (Stage 1)", out_res["stage1"]["creative_angle"][:140] + "...")
+        t_pipe.add_row("Scenes & Hook (Stage 2)", f"{len(out_res['stage2']['scenes'])} scenes | Hook={out_res['stage2']['scenes'][0]['estimated_duration_sec']}s")
+        t_pipe.add_row("Reorg & QDT (Stage 3)", f"{len(out_res['stage3']['revised_scenes'])} scenes | Entropy={out_res['stage3']['emotion_entropy_ratio']} | Chars={len(out_res['stage3']['character_sheet'])}")
+        t_pipe.add_row("Final Video (Stage 6)", f"[bold yellow]{out_res['final_video_path']}[/bold yellow] ({out_res['stage6']['total_duration_sec']}s)")
+        t_pipe.add_row("QA Pass (Stage 7)", f"Passed={out_res['stage7_qa']['passed']} | Repairs={len(out_res['changelog']['repairs'])} | Captions={out_res['stage7_qa']['caption_coverage']:.1%}")
+        t_pipe.add_row("Changelog", out_res["changelog_md_path"])
+        console.print(t_pipe)
+        return
+
+    pres_mode = VideoPresentationMode.WITH_FACE_AVATAR if mode == "avatar" else VideoPresentationMode.FACELESS_DOCUMENTARY
+    aspect = AspectRatio.PORTRAIT_9_16 if aspect_ratio == "9:16" else (AspectRatio.SQUARE_1_1 if aspect_ratio == "1:1" else AspectRatio.LANDSCAPE_16_9)
 
     if cinema:
         console.print(Panel(
@@ -1541,6 +1610,7 @@ def render_channel_audit(channel_handle: str, max_results: int = 25):
     """CLI handler for Phase 467/468 checkpointed YouTube channel & stylometry audit."""
     from geo_engine.ingestion import CheckpointedYouTubeChannelIngestor
     from geo_engine.verification import EvidentiaryTriangulator
+    from geo_engine.arbitration.synthesizer import audit_cross_video_batch_integrity
 
     ingestor = CheckpointedYouTubeChannelIngestor()
     api_res = ingestor.fetch_via_youtube_api_v3(channel_handle=channel_handle, max_results=max_results)
@@ -1549,10 +1619,27 @@ def render_channel_audit(channel_handle: str, max_results: int = 25):
         unlisted_playlist_drift=float(cp.get("playlist_only_count", 0)),
         tab_total=max(1.0, float(cp.get("items_indexed", 100))),
     )
+    batch_records = [
+        {
+            "media_id": str(v.get("media_id") or v.get("id") or ""),
+            "channel": channel_handle,
+            "title": str(v.get("title") or ""),
+            "spoken_text": str(v.get("spoken_text") or v.get("description") or ""),
+            "channel_host": str(v.get("channel_host") or v.get("host") or cp.get("primary_host") or ""),
+            "reality_score": v.get("reality_score"),
+            "guest": str(cp.get("guest") or ""),
+        }
+        for v in (api_res.get("videos") or api_res.get("items") or [])
+        if isinstance(v, dict)
+    ]
+    batch_audit = audit_cross_video_batch_integrity(batch_records) if batch_records else {"cross_batch_flags": []}
+    cross_flags = batch_audit.get("cross_batch_flags") or batch_audit.get("flags") or []
+
     console.print(Panel(
         f"[bold cyan]CHECKPOINTED CHANNEL & STYLOMETRY AUDIT (PHASE 467/468)[/bold cyan]\n"
         f"Handle: [bold yellow]{api_res.get('channel_handle')}[/bold yellow] | "
-        f"Status: [bold green]{api_res.get('status')}[/bold green]\n"
+        f"Status: [bold green]{api_res.get('status')}[/bold green] | "
+        f"Batch Coherence Flags ({len(cross_flags)}): [bold]{', '.join(cross_flags) if cross_flags else 'NONE'}[/bold]\n"
         f"Adjusted Source Credibility: [bold]{cred['adjusted_source_credibility']:.4f}[/bold] | "
         f"Tier: {cred['stylometry_audit']['creator_stylometry_tier']}",
         title="YouTube Channel Provenance Checkpoint",
@@ -1752,14 +1839,23 @@ def main():
     ingest_parser.add_argument("path", nargs="?", default="FORENSIC_AUDIT_INDIA_1991_2026.md", help="Path to forensic audit markdown file")
 
     # Command: studio
-    studio_parser = subparsers.add_parser("studio", help="Autonomous Sovereign Video Studio: Generate multilingual production packages")
+    studio_parser = subparsers.add_parser("studio", help="Autonomous Sovereign Video Studio: Generate multilingual production packages & MP4s")
     studio_parser.add_argument("prompt", help="Topic or prompt for video production")
     studio_parser.add_argument("--mode", choices=["faceless", "avatar"], default="faceless", help="Visual presentation mode")
-    studio_parser.add_argument("--duration", type=int, default=3, help="Duration in minutes (1 to 10)")
+    studio_parser.add_argument("--duration", type=float, default=3.0, help="Target video length in minutes (0.5 to 45)")
     studio_parser.add_argument("--aspect", choices=["16:9", "9:16", "1:1"], default="16:9", help="Video framing aspect ratio")
     studio_parser.add_argument("--output-dir", default="studio_output", help="Output directory for generated packages and scripts")
     studio_parser.add_argument("--cinema", action="store_true", help="Enable scattered-notes story distillation and character continuity cinema mode")
     studio_parser.add_argument("--render", action="store_true", help="Compile and render actual 1080p MP4 broadcast video locally with FFmpeg and Edge-TTS")
+    studio_parser.add_argument("--pipeline", action="store_true", help="Run full 7-stage autonomous YouTube creator pipeline (final_video.mp4 + changelog)")
+    studio_parser.add_argument("--resolution", default=None, help="Target video resolution e.g. 1920x1080, 1280x720, 1080x1920")
+    studio_parser.add_argument("--fps", type=int, default=30, help="Target frame rate (default: 30)")
+    studio_parser.add_argument("--channel-name", default=None, help="Optional channel name for intro/outro & corner branding")
+    studio_parser.add_argument("--logo", default=None, help="Optional PNG logo file path for channel branding")
+    studio_parser.add_argument("--language", choices=["en", "hi", "bn", "sa"], default=None, help="Optional language override (otherwise inferred)")
+    studio_parser.add_argument("--max-exposition-sec", type=float, default=None, help="Max exposition duration before beat split")
+    studio_parser.add_argument("--series-id", default="default", help="Series identifier for persistent character reuse")
+    studio_parser.add_argument("--no-burn-subs", action="store_true", help="Mux soft toggleable subtitles instead of burning ASS captions")
 
     # Command: mcp
     mcp_parser = subparsers.add_parser("mcp", help="Run Model Context Protocol (MCP) JSON-RPC 2.0 stdio server")
@@ -1812,11 +1908,20 @@ def main():
             render_studio_production(
                 prompt=args.prompt,
                 mode=getattr(args, "mode", "faceless"),
-                duration_minutes=getattr(args, "duration", 3),
+                duration_minutes=getattr(args, "duration", 3.0),
                 aspect_ratio=getattr(args, "aspect", "16:9"),
                 output_dir=getattr(args, "output_dir", "studio_output"),
                 cinema=getattr(args, "cinema", False),
                 render=getattr(args, "render", False),
+                pipeline=getattr(args, "pipeline", False),
+                resolution=getattr(args, "resolution", None),
+                fps=getattr(args, "fps", 30),
+                channel_name=getattr(args, "channel_name", None),
+                logo=getattr(args, "logo", None),
+                language=getattr(args, "language", None),
+                max_exposition_sec=getattr(args, "max_exposition_sec", None),
+                series_id=getattr(args, "series_id", "default"),
+                burn_subtitles=not getattr(args, "no_burn_subs", False),
             )
         elif args.command == "dashboard":
             summit_title = getattr(args, "summit", "BRICS 2026 Summit")

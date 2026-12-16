@@ -194,6 +194,40 @@ class EventStore:
                 updated_at TEXT NOT NULL
             )
             """,
+            """
+            CREATE TABLE IF NOT EXISTS creator_character_bible (
+                character_id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                role TEXT DEFAULT 'RECURRING_SUBJECT',
+                physical_description TEXT NOT NULL,
+                personality_voice_trait TEXT DEFAULT 'measured analytical tone',
+                archetype TEXT DEFAULT 'CUSTOM',
+                style_token TEXT DEFAULT '',
+                consistency_seed INTEGER NOT NULL,
+                canonical_ref_image_path TEXT,
+                voice_profile_json TEXT DEFAULT '{}',
+                series_id TEXT DEFAULT 'default',
+                metadata_json TEXT DEFAULT '{}',
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS creator_pipeline_jobs (
+                job_id TEXT PRIMARY KEY,
+                topic TEXT NOT NULL,
+                series_id TEXT DEFAULT 'default',
+                aspect_ratio TEXT DEFAULT '16:9',
+                resolution TEXT DEFAULT '1920x1080',
+                fps INTEGER DEFAULT 30,
+                status TEXT NOT NULL,
+                stage_reached INTEGER DEFAULT 0,
+                final_video_path TEXT,
+                changelog_json TEXT DEFAULT '{}',
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+            """,
         ):
             cursor.execute(ddl)
 
@@ -3725,6 +3759,205 @@ class EventStore:
                 "status": row[7],
                 "updated_at": row[8],
             }
+
+    # --- Isolated Autonomous YouTube Creator Pipeline Persistence (never pollutes epistemic claims) ---
+
+    def upsert_creator_character(self, char_data: Dict[str, Any]) -> bool:
+        """Upserts a recurring creator character into isolated creator_character_bible storage."""
+        import json
+        from datetime import datetime, timezone
+
+        now_iso = datetime.now(timezone.utc).isoformat()
+        with self.transaction_scope() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                INSERT INTO creator_character_bible (
+                    character_id, name, role, physical_description, personality_voice_trait,
+                    archetype, style_token, consistency_seed, canonical_ref_image_path,
+                    voice_profile_json, series_id, metadata_json, created_at, updated_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(character_id) DO UPDATE SET
+                    name = excluded.name,
+                    role = excluded.role,
+                    physical_description = excluded.physical_description,
+                    personality_voice_trait = excluded.personality_voice_trait,
+                    archetype = excluded.archetype,
+                    style_token = excluded.style_token,
+                    consistency_seed = excluded.consistency_seed,
+                    canonical_ref_image_path = COALESCE(excluded.canonical_ref_image_path, creator_character_bible.canonical_ref_image_path),
+                    voice_profile_json = excluded.voice_profile_json,
+                    series_id = excluded.series_id,
+                    metadata_json = excluded.metadata_json,
+                    updated_at = excluded.updated_at
+            """, (
+                str(char_data["character_id"]),
+                str(char_data.get("name", "Unknown")),
+                str(char_data.get("role", "RECURRING_SUBJECT")),
+                str(char_data.get("physical_description", "")),
+                str(char_data.get("personality_voice_trait", "measured analytical tone")),
+                str(char_data.get("archetype", "CUSTOM")),
+                str(char_data.get("style_token", "")),
+                int(char_data.get("consistency_seed", 424242)),
+                char_data.get("canonical_ref_image_path"),
+                json.dumps(char_data.get("voice_profile", {}), ensure_ascii=False),
+                str(char_data.get("series_id", "default")),
+                json.dumps(char_data.get("metadata", {}), ensure_ascii=False),
+                str(char_data.get("created_at") or now_iso),
+                now_iso,
+            ))
+        return True
+
+    def get_creator_character(self, character_id: str) -> Optional[Dict[str, Any]]:
+        """Fetches a character entry from creator_character_bible by ID."""
+        import json
+        conn = self._get_connection()
+        try:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT character_id, name, role, physical_description, personality_voice_trait,
+                       archetype, style_token, consistency_seed, canonical_ref_image_path,
+                       voice_profile_json, series_id, metadata_json, created_at, updated_at
+                FROM creator_character_bible
+                WHERE character_id = ?
+            """, (character_id,))
+            row = cursor.fetchone()
+            if not row:
+                return None
+            return {
+                "character_id": row[0],
+                "name": row[1],
+                "role": row[2],
+                "physical_description": row[3],
+                "personality_voice_trait": row[4],
+                "archetype": row[5],
+                "style_token": row[6],
+                "consistency_seed": row[7],
+                "canonical_ref_image_path": row[8],
+                "voice_profile": json.loads(row[9] or "{}"),
+                "series_id": row[10],
+                "metadata": json.loads(row[11] or "{}"),
+                "created_at": row[12],
+                "updated_at": row[13],
+            }
+        finally:
+            conn.close()
+
+    def list_creator_characters(self, series_id: Optional[str] = None, limit: int = 100) -> List[Dict[str, Any]]:
+        """Lists stored recurring characters, optionally scoped by series_id."""
+        import json
+        conn = self._get_connection()
+        try:
+            cursor = conn.cursor()
+            if series_id:
+                cursor.execute("""
+                    SELECT character_id, name, role, physical_description, personality_voice_trait,
+                           archetype, style_token, consistency_seed, canonical_ref_image_path,
+                           voice_profile_json, series_id, metadata_json, created_at, updated_at
+                    FROM creator_character_bible
+                    WHERE series_id = ?
+                    ORDER BY updated_at DESC
+                    LIMIT ?
+                """, (series_id, int(limit)))
+            else:
+                cursor.execute("""
+                    SELECT character_id, name, role, physical_description, personality_voice_trait,
+                           archetype, style_token, consistency_seed, canonical_ref_image_path,
+                           voice_profile_json, series_id, metadata_json, created_at, updated_at
+                    FROM creator_character_bible
+                    ORDER BY updated_at DESC
+                    LIMIT ?
+                """, (int(limit),))
+            rows = cursor.fetchall()
+            return [
+                {
+                    "character_id": r[0],
+                    "name": r[1],
+                    "role": r[2],
+                    "physical_description": r[3],
+                    "personality_voice_trait": r[4],
+                    "archetype": r[5],
+                    "style_token": r[6],
+                    "consistency_seed": r[7],
+                    "canonical_ref_image_path": r[8],
+                    "voice_profile": json.loads(r[9] or "{}"),
+                    "series_id": r[10],
+                    "metadata": json.loads(r[11] or "{}"),
+                    "created_at": r[12],
+                    "updated_at": r[13],
+                }
+                for r in rows
+            ]
+        finally:
+            conn.close()
+
+    def save_creator_pipeline_job(self, job_data: Dict[str, Any]) -> bool:
+        """Records status and changelog of a 7-stage YouTube creator pipeline job."""
+        import json
+        from datetime import datetime, timezone
+
+        now_iso = datetime.now(timezone.utc).isoformat()
+        with self.transaction_scope() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                INSERT INTO creator_pipeline_jobs (
+                    job_id, topic, series_id, aspect_ratio, resolution, fps,
+                    status, stage_reached, final_video_path, changelog_json, created_at, updated_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(job_id) DO UPDATE SET
+                    status = excluded.status,
+                    stage_reached = excluded.stage_reached,
+                    final_video_path = excluded.final_video_path,
+                    changelog_json = excluded.changelog_json,
+                    updated_at = excluded.updated_at
+            """, (
+                str(job_data["job_id"]),
+                str(job_data.get("topic", "")),
+                str(job_data.get("series_id", "default")),
+                str(job_data.get("aspect_ratio", "16:9")),
+                str(job_data.get("resolution", "1920x1080")),
+                int(job_data.get("fps", 30)),
+                str(job_data.get("status", "INITIALIZED")),
+                int(job_data.get("stage_reached", 0)),
+                job_data.get("final_video_path"),
+                json.dumps(job_data.get("changelog", {}), ensure_ascii=False),
+                str(job_data.get("created_at") or now_iso),
+                now_iso,
+            ))
+        return True
+
+    def get_creator_pipeline_job(self, job_id: str) -> Optional[Dict[str, Any]]:
+        """Retrieves persisted 7-stage pipeline metadata by job_id."""
+        import json
+        conn = self._get_connection()
+        try:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT job_id, topic, series_id, aspect_ratio, resolution, fps,
+                       status, stage_reached, final_video_path, changelog_json, created_at, updated_at
+                FROM creator_pipeline_jobs
+                WHERE job_id = ?
+            """, (job_id,))
+            row = cursor.fetchone()
+            if not row:
+                return None
+            return {
+                "job_id": row[0],
+                "topic": row[1],
+                "series_id": row[2],
+                "aspect_ratio": row[3],
+                "resolution": row[4],
+                "fps": row[5],
+                "status": row[6],
+                "stage_reached": row[7],
+                "final_video_path": row[8],
+                "changelog": json.loads(row[9] or "{}"),
+                "created_at": row[10],
+                "updated_at": row[11],
+            }
+        finally:
+            conn.close()
 
 
 

@@ -213,6 +213,40 @@ class EventStore:
                 updated_at TEXT NOT NULL
             )
             """,
+            """
+            CREATE TABLE IF NOT EXISTS creator_character_bible (
+                character_id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                role TEXT DEFAULT 'RECURRING_SUBJECT',
+                physical_description TEXT NOT NULL,
+                personality_voice_trait TEXT DEFAULT 'measured analytical tone',
+                archetype TEXT DEFAULT 'CUSTOM',
+                style_token TEXT DEFAULT '',
+                consistency_seed INTEGER NOT NULL,
+                canonical_ref_image_path TEXT,
+                voice_profile_json TEXT DEFAULT '{}',
+                series_id TEXT DEFAULT 'default',
+                metadata_json TEXT DEFAULT '{}',
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS creator_pipeline_jobs (
+                job_id TEXT PRIMARY KEY,
+                topic TEXT NOT NULL,
+                series_id TEXT DEFAULT 'default',
+                aspect_ratio TEXT DEFAULT '16:9',
+                resolution TEXT DEFAULT '1920x1080',
+                fps INTEGER DEFAULT 30,
+                status TEXT NOT NULL,
+                stage_reached INTEGER DEFAULT 0,
+                final_video_path TEXT,
+                changelog_json TEXT DEFAULT '{}',
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+            """,
         ):
             cursor.execute(ddl)
 
@@ -3745,6 +3779,205 @@ class EventStore:
                 "updated_at": row[8],
             }
 
+    # --- Isolated Autonomous YouTube Creator Pipeline Persistence (never pollutes epistemic claims) ---
+
+    def upsert_creator_character(self, char_data: Dict[str, Any]) -> bool:
+        """Upserts a recurring creator character into isolated creator_character_bible storage."""
+        import json
+        from datetime import datetime, timezone
+
+        now_iso = datetime.now(timezone.utc).isoformat()
+        with self.transaction_scope() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                INSERT INTO creator_character_bible (
+                    character_id, name, role, physical_description, personality_voice_trait,
+                    archetype, style_token, consistency_seed, canonical_ref_image_path,
+                    voice_profile_json, series_id, metadata_json, created_at, updated_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(character_id) DO UPDATE SET
+                    name = excluded.name,
+                    role = excluded.role,
+                    physical_description = excluded.physical_description,
+                    personality_voice_trait = excluded.personality_voice_trait,
+                    archetype = excluded.archetype,
+                    style_token = excluded.style_token,
+                    consistency_seed = excluded.consistency_seed,
+                    canonical_ref_image_path = COALESCE(excluded.canonical_ref_image_path, creator_character_bible.canonical_ref_image_path),
+                    voice_profile_json = excluded.voice_profile_json,
+                    series_id = excluded.series_id,
+                    metadata_json = excluded.metadata_json,
+                    updated_at = excluded.updated_at
+            """, (
+                str(char_data["character_id"]),
+                str(char_data.get("name", "Unknown")),
+                str(char_data.get("role", "RECURRING_SUBJECT")),
+                str(char_data.get("physical_description", "")),
+                str(char_data.get("personality_voice_trait", "measured analytical tone")),
+                str(char_data.get("archetype", "CUSTOM")),
+                str(char_data.get("style_token", "")),
+                int(char_data.get("consistency_seed", 424242)),
+                char_data.get("canonical_ref_image_path"),
+                json.dumps(char_data.get("voice_profile", {}), ensure_ascii=False),
+                str(char_data.get("series_id", "default")),
+                json.dumps(char_data.get("metadata", {}), ensure_ascii=False),
+                str(char_data.get("created_at") or now_iso),
+                now_iso,
+            ))
+        return True
+
+    def get_creator_character(self, character_id: str) -> Optional[Dict[str, Any]]:
+        """Fetches a character entry from creator_character_bible by ID."""
+        import json
+        conn = self._get_connection()
+        try:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT character_id, name, role, physical_description, personality_voice_trait,
+                       archetype, style_token, consistency_seed, canonical_ref_image_path,
+                       voice_profile_json, series_id, metadata_json, created_at, updated_at
+                FROM creator_character_bible
+                WHERE character_id = ?
+            """, (character_id,))
+            row = cursor.fetchone()
+            if not row:
+                return None
+            return {
+                "character_id": row[0],
+                "name": row[1],
+                "role": row[2],
+                "physical_description": row[3],
+                "personality_voice_trait": row[4],
+                "archetype": row[5],
+                "style_token": row[6],
+                "consistency_seed": row[7],
+                "canonical_ref_image_path": row[8],
+                "voice_profile": json.loads(row[9] or "{}"),
+                "series_id": row[10],
+                "metadata": json.loads(row[11] or "{}"),
+                "created_at": row[12],
+                "updated_at": row[13],
+            }
+        finally:
+            conn.close()
+
+    def list_creator_characters(self, series_id: Optional[str] = None, limit: int = 100) -> List[Dict[str, Any]]:
+        """Lists stored recurring characters, optionally scoped by series_id."""
+        import json
+        conn = self._get_connection()
+        try:
+            cursor = conn.cursor()
+            if series_id:
+                cursor.execute("""
+                    SELECT character_id, name, role, physical_description, personality_voice_trait,
+                           archetype, style_token, consistency_seed, canonical_ref_image_path,
+                           voice_profile_json, series_id, metadata_json, created_at, updated_at
+                    FROM creator_character_bible
+                    WHERE series_id = ?
+                    ORDER BY updated_at DESC
+                    LIMIT ?
+                """, (series_id, int(limit)))
+            else:
+                cursor.execute("""
+                    SELECT character_id, name, role, physical_description, personality_voice_trait,
+                           archetype, style_token, consistency_seed, canonical_ref_image_path,
+                           voice_profile_json, series_id, metadata_json, created_at, updated_at
+                    FROM creator_character_bible
+                    ORDER BY updated_at DESC
+                    LIMIT ?
+                """, (int(limit),))
+            rows = cursor.fetchall()
+            return [
+                {
+                    "character_id": r[0],
+                    "name": r[1],
+                    "role": r[2],
+                    "physical_description": r[3],
+                    "personality_voice_trait": r[4],
+                    "archetype": r[5],
+                    "style_token": r[6],
+                    "consistency_seed": r[7],
+                    "canonical_ref_image_path": r[8],
+                    "voice_profile": json.loads(r[9] or "{}"),
+                    "series_id": r[10],
+                    "metadata": json.loads(r[11] or "{}"),
+                    "created_at": r[12],
+                    "updated_at": r[13],
+                }
+                for r in rows
+            ]
+        finally:
+            conn.close()
+
+    def save_creator_pipeline_job(self, job_data: Dict[str, Any]) -> bool:
+        """Records status and changelog of a 7-stage YouTube creator pipeline job."""
+        import json
+        from datetime import datetime, timezone
+
+        now_iso = datetime.now(timezone.utc).isoformat()
+        with self.transaction_scope() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                INSERT INTO creator_pipeline_jobs (
+                    job_id, topic, series_id, aspect_ratio, resolution, fps,
+                    status, stage_reached, final_video_path, changelog_json, created_at, updated_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(job_id) DO UPDATE SET
+                    status = excluded.status,
+                    stage_reached = excluded.stage_reached,
+                    final_video_path = excluded.final_video_path,
+                    changelog_json = excluded.changelog_json,
+                    updated_at = excluded.updated_at
+            """, (
+                str(job_data["job_id"]),
+                str(job_data.get("topic", "")),
+                str(job_data.get("series_id", "default")),
+                str(job_data.get("aspect_ratio", "16:9")),
+                str(job_data.get("resolution", "1920x1080")),
+                int(job_data.get("fps", 30)),
+                str(job_data.get("status", "INITIALIZED")),
+                int(job_data.get("stage_reached", 0)),
+                job_data.get("final_video_path"),
+                json.dumps(job_data.get("changelog", {}), ensure_ascii=False),
+                str(job_data.get("created_at") or now_iso),
+                now_iso,
+            ))
+        return True
+
+    def get_creator_pipeline_job(self, job_id: str) -> Optional[Dict[str, Any]]:
+        """Retrieves persisted 7-stage pipeline metadata by job_id."""
+        import json
+        conn = self._get_connection()
+        try:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT job_id, topic, series_id, aspect_ratio, resolution, fps,
+                       status, stage_reached, final_video_path, changelog_json, created_at, updated_at
+                FROM creator_pipeline_jobs
+                WHERE job_id = ?
+            """, (job_id,))
+            row = cursor.fetchone()
+            if not row:
+                return None
+            return {
+                "job_id": row[0],
+                "topic": row[1],
+                "series_id": row[2],
+                "aspect_ratio": row[3],
+                "resolution": row[4],
+                "fps": row[5],
+                "status": row[6],
+                "stage_reached": row[7],
+                "final_video_path": row[8],
+                "changelog": json.loads(row[9] or "{}"),
+                "created_at": row[10],
+                "updated_at": row[11],
+            }
+        finally:
+            conn.close()
+
 
 
 
@@ -4644,15 +4877,28 @@ without editorial intermediaries.
 """
 
 import hashlib
+import json
+import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 import urllib.request
 from .models import ClaimType, EvidenceItem
 
 
 class SovereignRSSClient:
-    """Ingests official diplomatic and foreign ministry dispatches."""
+    """Ingests official diplomatic, foreign ministry, and Parliamentary committee dispatches."""
+
+    SANSAD_COLLECTION_UUID = "571cd23f-4973-410f-a639-dabb4cbd805b"
+    SANSAD_DSPACE_API = (
+        "https://elibrary.sansad.in/server/api/discover/search/objects"
+        "?scope=571cd23f-4973-410f-a639-dabb4cbd805b"
+    )
+    INVESTABLE_COMMITTEE_FILTER = (
+        "Energy", "Coal, Mines and Steel", "Industry", "Defence",
+        "Railways", "Finance", "Petroleum", "External Affairs",
+        "Public Accounts", "Public Undertakings", "Estimates",
+    )
 
     SOVEREIGN_FEEDS = {
         "India_MEA": "https://www.mea.gov.in/rss-feed.htm",
@@ -4746,6 +4992,87 @@ class SovereignRSSClient:
             all_items = [it for it in all_items if it.evidence_status != "insufficient" and it.reliability_weight > 0.0]
 
         return all_items
+
+    @classmethod
+    def parse_sansad_dspace_payload(
+        cls,
+        payload: Dict[str, Any],
+        strategic_only: bool = True,
+    ) -> List[EvidenceItem]:
+        """Normalizes DSpace REST search payload from elibrary.sansad.in into T0 EvidenceItems."""
+        objects = (
+            (payload or {})
+            .get("_embedded", {})
+            .get("searchResult", {})
+            .get("_embedded", {})
+            .get("objects", [])
+        )
+        items: List[EvidenceItem] = []
+        for obj in objects:
+            io = (obj or {}).get("_embedded", {}).get("indexableObject", {})
+            if not io:
+                continue
+            md = io.get("metadata", {}) or {}
+            title = str(io.get("name") or (md.get("dc.title") or [{}])[0].get("value") or "").strip()
+            committee = str((md.get("dc.contributor.committeename") or [{}])[0].get("value") or "").strip()
+            issued = str((md.get("dc.date.issued") or [{}])[0].get("value") or datetime.now(timezone.utc).isoformat())
+            handle = str(io.get("handle") or "")
+
+            if strategic_only and not any(k.lower() in f"{committee} {title}".lower() for k in cls.INVESTABLE_COMMITTEE_FILTER):
+                continue
+
+            ev_hash = hashlib.sha256(f"{io.get('uuid', '')}{title}".encode("utf-8")).hexdigest()[:10]
+            provenance = f"https://elibrary.sansad.in/handle/{handle}" if handle else "https://elibrary.sansad.in/collections/571cd23f-4973-410f-a639-dabb4cbd805b"
+            items.append(EvidenceItem(
+                evidence_id=f"SOV-SANSAD-{ev_hash}",
+                source_name=f"Sansad eLibrary: {committee or 'Parliamentary Committee'}",
+                source_type="official_gazette",
+                timestamp=issued,
+                raw_text=f"{committee}: {title}".strip(": "),
+                provenance_url=provenance,
+                reliability_weight=0.95,
+                entities_mentioned=["India", committee or "Parliament"],
+                claim_type=ClaimType.LEGAL_COMMITMENT,
+            ))
+        return items
+
+    @classmethod
+    def fetch_sansad_committee_reports(
+        cls,
+        query: str = "",
+        size: int = 15,
+        timeout: float = 5.0,
+        strategic_only: bool = True,
+    ) -> List[EvidenceItem]:
+        """Queries Lok Sabha DSpace API (`571cd23f-4973-410f-a639-dabb4cbd805b`); degrades cleanly if offline."""
+        params: Dict[str, Any] = {"size": max(1, min(30, int(size))), "sort": "dc.date.issued,DESC"}
+        if query and query.strip():
+            params["query"] = query.strip()
+        url = f"{cls.SANSAD_DSPACE_API}&" + urllib.parse.urlencode(params)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "GeoEngine-SansadDSpace/1.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                if getattr(resp, "status", 200) == 200:
+                    payload = json.loads(resp.read().decode("utf-8"))
+                    parsed = cls.parse_sansad_dspace_payload(payload, strategic_only=strategic_only)
+                    if parsed:
+                        return parsed
+        except Exception:
+            pass
+        return [
+            EvidenceItem(
+                evidence_id="SOV-SANSAD-DEGRADED",
+                source_name="Sansad eLibrary DSpace (Offline/Empty)",
+                source_type="official_gazette",
+                timestamp=datetime.now(timezone.utc).isoformat(),
+                raw_text="Sansad eLibrary DSpace repository unreachable or returned 0 strategic committee items.",
+                provenance_url="https://elibrary.sansad.in/collections/571cd23f-4973-410f-a639-dabb4cbd805b",
+                reliability_weight=0.0,
+                entities_mentioned=["India"],
+                claim_type=ClaimType.LEGAL_COMMITMENT,
+                evidence_status="insufficient",
+            )
+        ]
 
 ```
 
@@ -5015,6 +5342,7 @@ import json
 import os
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional
 
 from geo_engine.storage.event_store import EventStore
@@ -5138,10 +5466,63 @@ class CheckpointedYouTubeChannelIngestor:
             "daily_quota_limit": self.daily_quota_limit,
         }
 
+    def fetch_via_atom_rss(
+        self,
+        channel_id: str,
+        timeout: float = 10.0,
+    ) -> Dict[str, Any]:
+        """Key-free YouTube channel Atom RSS harvester (latest 15 public uploads, zero API quota cost)."""
+        clean_id = (channel_id or "").strip()
+        if not clean_id:
+            return {"channel_id": clean_id, "status": "INVALID_CHANNEL_ID", "items": []}
+        url = f"https://www.youtube.com/feeds/videos.xml?channel_id={urllib.parse.quote(clean_id)}"
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "GeoEngine-YouTubeRSS/1.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                xml_bytes = resp.read()
+            return self.parse_atom_rss_payload(clean_id, xml_bytes)
+        except Exception as exc:
+            return {"channel_id": clean_id, "status": "OFFLINE_OR_RSS_ERROR", "error": str(exc), "items": []}
+
+    def parse_atom_rss_payload(self, channel_id: str, xml_bytes: bytes) -> Dict[str, Any]:
+        """Parses YouTube Atom XML feed entries deterministically and updates SQLite checkpoint."""
+        ns = {
+            "atom": "http://www.w3.org/2005/Atom",
+            "yt": "http://www.youtube.com/xml/schemas/2015",
+        }
+        root = ET.fromstring(xml_bytes)
+        entries: List[Dict[str, Any]] = []
+        author_title = root.findtext("atom:title", default="", namespaces=ns)
+        for entry in root.findall("atom:entry", ns):
+            vid = entry.findtext("yt:videoId", default="", namespaces=ns).strip()
+            title = entry.findtext("atom:title", default="", namespaces=ns).strip()
+            published = entry.findtext("atom:published", default="", namespaces=ns).strip()
+            if vid:
+                entries.append({"video_id": vid, "title": title, "published": published})
+
+        handle = self.normalize_handle(author_title or channel_id)
+        self.store.upsert_channel_checkpoint(
+            channel_handle=handle,
+            channel_id=channel_id,
+            next_page_token=None,
+            tabs_scanned=["rss_uploads"],
+            playlist_only_count=0,
+            items_indexed=len(entries),
+            quota_used=0,
+            status="RSS_SYNC_COMPLETE",
+        )
+        return {
+            "channel_handle": handle,
+            "channel_id": channel_id,
+            "status": "RSS_SYNC_COMPLETE",
+            "items": entries,
+        }
+
     def fetch_via_youtube_api_v3(
         self,
         channel_handle: str,
         max_results: int = 25,
+        include_uploads: bool = True,
     ) -> Dict[str, Any]:
         """Queries official YouTube Data API v3 (`YOUTUBE_API_KEY`) using saved checkpoint cursor; degrades cleanly if offline/unconfigured."""
         handle = self.normalize_handle(channel_handle)
@@ -5155,7 +5536,7 @@ class CheckpointedYouTubeChannelIngestor:
             }
 
         params = {
-            "part": "snippet",
+            "part": "snippet,contentDetails",
             "forHandle": handle,
             "key": self.api_key,
         }
@@ -5180,15 +5561,30 @@ class CheckpointedYouTubeChannelIngestor:
                 "items": [],
             }
         chan_id = items[0].get("id", "")
-        pl_params = {
-            "part": "snippet",
-            "channelId": chan_id,
-            "maxResults": max(1, min(50, int(max_results))),
-            "key": self.api_key,
-        }
+        uploads_pl = (
+            items[0].get("contentDetails", {})
+            .get("relatedPlaylists", {})
+            .get("uploads", "")
+        )
+        if include_uploads and uploads_pl:
+            pl_params = {
+                "part": "snippet",
+                "playlistId": uploads_pl,
+                "maxResults": max(1, min(50, int(max_results))),
+                "key": self.api_key,
+            }
+            endpoint = "https://www.googleapis.com/youtube/v3/playlistItems?"
+        else:
+            pl_params = {
+                "part": "snippet",
+                "channelId": chan_id,
+                "maxResults": max(1, min(50, int(max_results))),
+                "key": self.api_key,
+            }
+            endpoint = "https://www.googleapis.com/youtube/v3/playlists?"
         if existing.get("next_page_token"):
             pl_params["pageToken"] = existing["next_page_token"]
-        pl_url = "https://www.googleapis.com/youtube/v3/playlists?" + urllib.parse.urlencode(pl_params)
+        pl_url = endpoint + urllib.parse.urlencode(pl_params)
         try:
             with urllib.request.urlopen(pl_url, timeout=10) as pl_resp:
                 pl_payload = json.loads(pl_resp.read().decode("utf-8"))
@@ -5204,7 +5600,10 @@ class CheckpointedYouTubeChannelIngestor:
 
         playlist_entries = [
             {
-                "video_id": it.get("id", ""),
+                "video_id": (
+                    ((it.get("snippet") or {}).get("resourceId") or {}).get("videoId")
+                    or it.get("id", "")
+                ),
                 "title": (it.get("snippet") or {}).get("title", ""),
             }
             for it in pl_payload.get("items", [])
@@ -5214,7 +5613,7 @@ class CheckpointedYouTubeChannelIngestor:
             channel_handle=handle,
             channel_id=chan_id,
             next_page_token=next_tok,
-            tabs_scanned=["playlists"],
+            tabs_scanned=["uploads" if (include_uploads and uploads_pl) else "playlists"],
             playlist_only_count=0,
             items_indexed=len(playlist_entries),
             quota_used=int(existing.get("quota_used", 0)) + 2,

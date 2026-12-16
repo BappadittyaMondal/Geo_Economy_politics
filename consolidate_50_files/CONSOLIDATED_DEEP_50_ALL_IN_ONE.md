@@ -1,10 +1,10 @@
 # CONSOLIDATED ALL-IN-ONE DEEP RESEARCH UNIVERSE SPECIFICATION
 
-- **Canonical Git Commit:** `dac5446`
+- **Canonical Git Commit:** `a9b71ed`
 - **Project Identity:** `Geo_Economy_politics`
 - **Version Lineage:** Project: `0.0.5` | Contract: `C2` | Architecture: `A3` | Registry: `R20`
 
-This master document consolidates all 42 research universe specifications, 20 analytical lenses, contracts, and archives into a single continuous reference for single-file upload environments.
+This master document consolidates all 43 research universe specifications, 20 analytical lenses, contracts, and archives into a single continuous reference for single-file upload environments.
 
 ---
 
@@ -16,7 +16,7 @@ This master document consolidates all 42 research universe specifications, 20 an
 
 <!-- BUNDLE_MANIFEST
 BUNDLE_NAME: Geo_Engine_Core_5 (Runtime Brain)
-CANONICAL_COMMIT: dac5446
+CANONICAL_COMMIT: a9b71ed
 PROJECT_VERSION: 0.0.5
 CONTRACT_VERSION: C2
 ARCHITECTURE_VERSION: A3
@@ -28,7 +28,7 @@ CERTIFICATION_STATUS: CERTIFIED_CANONICAL
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 00_CANONICAL_CONTRACT.md
-CANONICAL_COMMIT: dac5446
+CANONICAL_COMMIT: a9b71ed
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -137,7 +137,7 @@ Claims with `reliability_weight == 0.0` produce zero likelihood shift.
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 01_SYSTEM_ARCHITECTURE.md
-CANONICAL_COMMIT: dac5446
+CANONICAL_COMMIT: a9b71ed
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -242,7 +242,7 @@ Every analyzed event is classified into one of three temporal modes:
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 02_OBJECT_AND_DATA_CONTRACTS.md
-CANONICAL_COMMIT: dac5446
+CANONICAL_COMMIT: a9b71ed
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -387,7 +387,7 @@ Deterministic prospective calibrated forecast.
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 03_ENGINE_AND_LENS_REGISTRY.md
-CANONICAL_COMMIT: dac5446
+CANONICAL_COMMIT: a9b71ed
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -530,7 +530,7 @@ CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 <!-- RAG_CONTEXT_HEADER
 BUNDLE: Geo_Engine_Core_5
 MODULE: 04_RUNTIME_OPERATING_PROTOCOL.md
-CANONICAL_COMMIT: dac5446
+CANONICAL_COMMIT: a9b71ed
 CANONICAL_REPO: https://github.com/BappadittyaMondal/Geo_Economy_politics.git
 -->
 
@@ -6093,6 +6093,101 @@ Live end-to-end execution across `7` CLI user tasks (`query`, `library --section
 5. **Adversarial Quantum Non-Clipping & End-to-End Export Certification (`2026-12-08 18:02 IST`):**
    - Replaced clipped linear shift inside `QuantumInformationSieve.calculate_non_commutative_projection_order()` with exact Born-Lüders projective normalization (`P(A->B) = a_n^2 cos^2(theta/2)` vs `P(B->A) = cos^2(theta/2) (a_n cos(theta/2) + b_n sin(theta/2))^2`) and added interference-envelope normalization (`env_max = max(1.0, (p_duty + p_fear)^2)`) in `QDTWhistleblowerCognitiveStateSieve.evaluate()`, proving exact equality `|P_df - P_fd| == non_commutative_order_delta` even at high amplitudes (`0.85, 0.70, 0.50 -> 0.9394 vs 0.8978, delta=0.0416`).
    - Wired `independent_telemetry_present` from `SummitSynthesizer.synthesize_report()` into `ChanakyaOpticsEvaluator.evaluate()` and surfaced `cultural_framework_regime`, `[HARD_DATA]`/`[INFERRED_BEHAVIORAL]` provenance badges, behavioral clock decay weights, and `0.50x` reflexivity multipliers inside `MarkdownExporter._generate_summit_markdown()`.
+6. **Queue Item 16 Closure (`2026-12-08 19:40 IST` — Prophetic Future-Year Disentanglement, Self-Harm & Astro-Fear Quarantine, Bengali `bn` Lexicons & Dynamic Council Switching):**
+   - Updated `EvidenceSanitizer` (`geo_engine/verification/sanitizer.py`) with Bengali Unicode boundary regex (`\u0980-\u09ff`), `BENGALI_FACTUAL_TERMS` / `BENGALI_IDEOLOGICAL_TERMS`, Devanagari apocalyptic/animal-slur expansion, optional `exclude_prophetic_future=True` gating in `extract_year_anchors()`, and `detect_astro_fear_and_self_harm()` flagging `[PHYSICAL_SELF_HARM_HAZARD]` & `[ASTROLOGICAL_FEAR_MONETIZATION]`.
+   - Fixed `DiscourseDecompositionEngine.decompose_discourse()` and `AudioStreamConnector.audit_media_claims()` (`geo_engine/video/audio_stream.py`) so unverified future prophecy years (`2027..2051`) no longer inflate `factuality_ratio` to `1.0` under apocalyptic monologues, `"मंदिर"` alone in astrological fear monologues stops mislabeling streams as `INDIC_DECOLONIAL_JURISPRUDENCE`, and real integrity flags + titles flow cleanly into `CivilizationalCouncil.evaluate()` (`geo_engine/arbitration/persona_narrator.py`) preventing statecraft/soil boilerplate from leaking onto astrological fear streams while preserving agricultural/soil council semantics (`test_sadhguru_civilizational_council_perspective`).
+   - Verified via `tests/test_queue16_bilingual_prophecy_sanitization.py`, `tests/test_batch214_dna_upgrades.py`, and `tests/test_batch215_218_psych_upgrades.py`.
+
+---
+
+## Section 157: Queue Item 17 — `elibrary.sansad.in` T0 DSpace Parliamentary Committee Connector, Key-Free YouTube Atom RSS / `/uploads` Enumerator & Policy Communal Scapegoat / CPSE Census Shield (`2026-12-08 21:05 IST`)
+
+1. **Primary Legislative Oversight Connector (`geo_engine/ingestion/sovereign_rss.py`):** Added `SovereignRSSClient.parse_sansad_dspace_payload()` and `fetch_sansad_committee_reports()` querying `elibrary.sansad.in/server/api/discover/search/objects?scope=571cd23f-4973-410f-a639-dabb4cbd805b` sorted by `dc.date.issued,DESC` with strict strategic committee filtering (`Energy`, `Coal/Mines/Steel`, `Industry`, `Defence`, `Railways`, `Finance`, `Petroleum`, `PAC`, `COPU`, `Estimates`) and fail-safe offline degradation (`0.0` reliability).
+2. **YouTube Channel `/uploads` & Key-Free Atom RSS Parity (`geo_engine/ingestion/youtube_channel_ingestor.py`):** Added `fetch_via_atom_rss()` / `parse_atom_rss_payload()` (zero API quota cost, latest 15 channel videos with `EventStore` checkpoint persistence) and upgraded `fetch_via_youtube_api_v3()` (`part="snippet,contentDetails"` -> `/v3/playlistItems` on channel `uploads`) resolving actual video IDs cleanly alongside `/playlists`.
+3. **Hindi Policy Scapegoat & CPSE Turnaround Census Shield (`geo_engine/verification/sanitizer.py`, `geo_engine/video/audio_stream.py`):** Added Devanagari communal policy-scapegoat phrases (`"मुसलमानों को"`, `"फ्री दे देकर"`, `"भिखारी हो चुके"`) and `[POLICY_COMMUNAL_SCAPEGOAT_DETECTED]` + `[CPSE_TURNAROUND_CENSUS_DISTORTION]` flags (`"21 में से 20"` closed/losing vs 332nd DRSC `11/21` profitable census), calibrating `JAbQhbb24f0` accurately to `57.8% SAD-BHĀSA` (`42.2%` propaganda) instead of `100.0% PRAMĀṆIKA`, verified via `tests/test_queue17_sansad_channel_scapegoat.py`.
+
+---
+
+## Section 158: Autonomous 7-Stage YouTube Creator Studio Pipeline, Persistent Character Bible, Audio-First NLE & Surgical Stage 7 QA (`2026-12-10`)
+
+1. **Isolated Cross-Episode Character Bible & Job Telemetry (`geo_engine/storage/event_store.py`, `geo_engine/studio/character_continuity.py`, `geo_engine/studio/story_distiller.py`):**
+   - Added isolated SQLite tables `creator_character_bible` and `creator_pipeline_jobs` with lock-safe CRUD helpers (`upsert_creator_character`, `get_creator_character`, `list_creator_characters`, `save_creator_pipeline_job`, `get_creator_pipeline_job`), keeping creative storytelling completely segregated from verified `events` and `claim_distillations` (and added opt-in `persist_to_event_store` gating inside `StoryDistiller.distill_scattered_notes()`).
+   - Extended `CharacterAnchor` (`role`, `personality_voice_trait`, `canonical_ref_image_path`, `series_id`, `allow_facial_features`), fixed the hardcoded `"16:9 aspect ratio"` bug in `CharacterContinuityEngine.lock_scene_prompt()`, and built `CharacterBibleStore` persisting locked character specifications and turnaround seeds across `data/character_bible.json`, `data/CHARACTER_REFERENCE_BIBLE.md`, and SQLite for multi-episode reuse.
+
+2. **Multi-Resolution Branded Rendering, Stage 4 Visual Factory & 4x-6x Faster Single-Frame Motion (`geo_engine/studio/frame_renderer.py`, `geo_engine/studio/visual_factory.py`):**
+   - Upgraded `LocalFrameRenderer` with `parse_resolution()` (supporting `16:9`, `9:16`, `1:1 -> 1080x1080`, `720p`, `4k`, custom `WxH`), emotion accent styling, aspect-preserving `ImageOps.fit` background compositing, optional custom channel/logo watermark override, and `render_branded_card()` for intro/outro slates.
+   - Created `Stage4VisualFactory` (`derive_style_bible`, `render_character_reference_sheet`, `render_procedural_scene_artwork`, `generate_stage4_visuals`) generating consistent Character Reference Sheets and multi-layered atmospheric/vector scene artwork offline (`google-genai` optional online integration) instead of blank monotone backgrounds.
+
+3. **Audio-First Stage 5 Voiceover, LUFS Normalization, Stage 6 NLE & Indic-Safe `libass` Captions (`geo_engine/studio/voice_synthesizer.py`, `geo_engine/studio/video_assembler.py`):**
+   - Added `EMOTION_PROSODY_MAP` across all 7 emotions (`curiosity`, `tension`, `humor`, `awe`, `sadness`, `relief`, `triumph`), `probe_audio_duration()` (`wave.open()` / `ffmpeg -i` stderr without requiring `ffprobe.exe`), `synthesize_scene_audio_clip()` with `WordBoundary` `SubMaker` capture, per-scene `loudnorm=I=-16:TP=-1.5:LRA=7`, `export_ass_content()`, and exact `audio_timing_map.json`.
+   - Fixed `VideoRenderSpec` `1:1` square sizing, `zoompan` hardcoded `:s=1920x1080`, `bn`/`sa` voice routing inside `render_complete_mp4()`, and eliminated redundant `-loop 1` PNG decoding on `zoompan` clips (producing a `4x-6x` render speedup on CPU). Added `VideoAssembler.assemble_final_mp4()` featuring pacing-matched transitions (hard cuts for tension/humor/curiosity/triumph, smooth fades for reflective beats), multi-harmonic underscore + beat-timed SFX (`synthesize_layered_underscore_wav`), `sidechaincompress` ducking, master `loudnorm=I=-14:TP=-1.0:LRA=11`, `libass` burned captions or toggleable soft `mov_text`, and optional channel intro/outro cards outputting `final_video.mp4`.
+
+4. **7-Stage Creator Agent (`Stages 1-7`), QDT Hook Ranker, Surgical Repair & CLI Integration (`geo_engine/studio/creator_pipeline.py`, `geo_engine/studio/__init__.py`, `geo_engine/cli.py`, `tests/test_youtube_creator_pipeline.py`):**
+   - Implemented `AutonomousCreatorPipeline` coordinating Stage 1 (`run_stage1_research` backed by `EventStore` KB `220+` discourses + safe non-simulated competitor framing -> 1-paragraph `creative_angle`), Stage 2 (`run_stage2_scriptwriter` lifting the `10m`/`28`-scene limits, enforcing `8-15s` non-slow Hook and strict non-consecutive 7-emotion transitions), Stage 3 (`run_stage3_reorganizer` applying `QuantumInformationSieve.calculate_non_commutative_projection_order()` hook promotion, `{{n}}`s max exposition splitting, mid/climax hook callbacks, Shannon Emotion Entropy, persistent Character Sheet extraction, and `EvidenceSanitizer` creator safety checks), and Stage 7 (`run_stage7_qa_check` + `dirty_scenes` surgical single-segment repair loop emitting `changelog.json` and `changelog.md`).
+   - Added `--pipeline`, `--resolution`, `--fps`, `--channel-name`, `--logo`, `--language`, `--max-exposition-sec`, `--series-id`, and `--no-burn-subs` CLI options to `geo_engine.cli` (`studio` command), certified cleanly via live neural `edge-tts` `9:16` burned `.ass` production and `tests/test_youtube_creator_pipeline.py`.
+
+
+---
+
+## Section 159: Studio Humanization, Multilingual `bn`/`sa` Storycraft, Character-Image Binding Lock & Pre-BGM Silent-Speech Stage 7 QA (`2026-12-10`)
+
+1. **Pre-BGM Silent-Speech QA, Per-Scene Caption Attribution & Strict Person-Only Character Locking (`geo_engine/studio/video_assembler.py`, `geo_engine/studio/creator_pipeline.py`):**
+   - Exposed `"raw_concat_mp4"` (the unmasked speech assembly bus prior to background music mixing) from `VideoAssembler.assemble_final_mp4()` and wired `raw_speech_video_path` into both the initial and post-repair `AutonomousCreatorPipeline.run_stage7_qa_check()` calls.
+   - Upgraded `run_stage7_qa_check()` to inspect each normalized Stage 5 WAV directly via `wave`/NumPy RMS (`rms_db < -42.0` -> `STAGE_5_VOICE` defect so background music never hides dead speech), scan `raw_speech_video_path` via `silencedetect=noise=-48dB:d=1.2`, strip `{...}` ASS inline style overrides during word counting with per-scene cue attribution, and validate `stage3` vs `stage4` `character_ids` + `ref_image_path` + `ref_image_sha256` consistency (`STAGE_4_IMAGE`).
+   - Hardened `_extract_characters()` by joining scenes with `" | "` (eliminating cross-sentence regex bleeds), expanding `non_person_nouns`, restricting dynamic entity matching to person honorifics + curated anchors, and selecting domain-matched recurring storyteller hosts (`Dr. Kavya Rao` for `DEEP_TECH_SCIENCE`, `Vikram Analyst` fallback).
+
+2. **Native Bengali (`bn`) & Sanskrit (`sa`), Domain-Authentic Hooks & Zero-Pollution 20-Lens Read-Only Bridge (`geo_engine/studio/creator_pipeline.py`, `geo_engine/arbitration/synthesizer.py`):**
+   - Added `persist_encounter: bool = True` gating inside `SummitSynthesizer.synthesize_report()` (preventing `diagnostic_longitudinal_records` / `forecast_ledger` mutations when invoked read-only) and connected Stage 1 (`allow_geo_brain=True`) with strict query-token overlap filtering + markdown/citation stripping so `Why Tariffs...` or `Tardigrades` never ingest unrelated geopolitical articles.
+   - Filtered Stage 1 `knowledge_discourses` search by non-generic query tokens and domain relevance, added abbreviation-safe sentence clipping (`_clip_fact`) and multilingual question-clause normalization, added genuine native hooks/beats/callbacks for **Bengali (`bn`)**, **Sanskrit (`sa`)**, Hindi (`hi`), and English (`en`) across all 5 domain profiles, plus optional `gemini-4-hydrogen` (`client.interactions.create`) Stage 2 script enrichment when `GEMINI_API_KEY` and live research are enabled.
+
+3. **Human Clause-Level Speech Modulation, Natural Voices, Kinetic Gold Subtitles & Attention Pacing (`geo_engine/studio/voice_synthesizer.py`, `geo_engine/studio/video_assembler.py`, `geo_engine/studio/creator_pipeline.py`):**
+   - Added warm human storytelling presets to `VOICE_CATALOG` (`"en_human"` / `"en_storyteller"` -> `en-US-AndrewMultilingualNeural`, `"hi_human"`, `"bn_human"`, `"sa_human"`) while retaining all backward-compatible catalog entries (`en_male`, `hi_female`, etc.).
+   - Implemented `split_rhetorical_clauses()`, `_stitch_pcm_clauses_with_fades()` (`16ms` cosine boundary crossfades + `150–220ms` micro-breath gaps with sample-accurate `WordBoundary` timestamp offsetting), polite paced multi-attempt Edge-TTS retry + same-language voice fallback (`_synth_clause_with_retry`), optional `gemini-3.8-flash-tts` Interactions API TTS backend (`_try_gemini_tts_wav`), and kinetic gold emphasis tags (`{\c&H0000D7FF&\b1}`) inside `export_ass_content()`.
+   - Tightened attention-holding default `max_exposition_sec` (`8.5s` short / `12.0s` medium / `15.0s` long) and added crisp `120ms` slate snap-ins and dynamic zoom rates for high-energy pattern-interrupt cuts inside `VideoAssembler.render_single_scene_clip()`.
+
+4. **Character-to-Image `gemini-nano-banana-2.1` Interactions API Lock & Expanded Creator QA Tests (`geo_engine/studio/visual_factory.py`, `tests/test_youtube_creator_pipeline.py`):**
+   - Upgraded `Stage4VisualFactory._try_gemini_image()` to Current-SDK `client.interactions.create(model="gemini-nano-banana-2.1", ...)` (supporting up to 14 reference portraits cleanly with compatibility fallback), stamped seed-locked color portrait lock badges inside procedural character scene plates, and bound `ref_image_sha256` across Stage 4 -> Stage 7.
+   - Expanded `tests/test_youtube_creator_pipeline.py` (`10` passing tests) verifying silent-speech QA detection + single-clip repair, character-image hash tampering detection + repair, Bengali/Sanskrit purity + domain hooks (`Dr. Kavya Rao`), clause-level human speech modulation, kinetic gold ASS subtitles, and zero leakage into `data/events.db`.
+
+---
+
+## Section 160: Queue Item 18 — Contextual Dehumanization & NASA Science Exemption, Per-Window Temporal Splice Guard, Dynamic Macro/Hashtag Audit, Hindi `hi:auto` ASR Guards & Cross-Video Batch Coherence (`2026-12-15`)
+
+1. **Contextual Dehumanization & Science Whitelist (`geo_engine/verification/sanitizer.py`):** Added singular `"कॉकरोच"` (`UNCONDITIONAL_GENOCIDAL_TERMS`) and scoped bare animal/biology nouns (`"इंसेक्ट"`, `"वायरस"`, `"कुत्ता"`, `"सूअर"`, `"गधे"`) to a `10`-token co-occurrence window with human/community target lexemes alongside `SCIENCE_DOMAIN_WHITELIST` (`NASA`, `Voyager`, `Golden Record`, `कंप्यूटर वायरस`), eliminating NASA astrophysics false collapses while catching singular genocidal slurs.
+2. **Per-Window Temporal Splice & Historical Explainer Exemption (`geo_engine/video/audio_stream.py`):** Exempted explicit historical documentaries/retrospectives from global year staleness mismatch while flagging segmented 5-minute windows containing stale `<= (year-2)` splices (`[MID_VIDEO_RECYCLED_SPLICE]`).
+3. **Dynamic `#Hashtag` / `₹X Cr` Metric Audit, Macro Sanity & Hindi `hi:auto` ASR Guard (`audio_stream.py`):** Tokenized dynamic title `#Hashtags` & `₹X लाख Cr` promises (`[HEADLINE_METRIC_OMISSION]`), flagged repetitive absent `tags` (`[SEO_TAG_STUFFING]`), caught fabricated macro claims (`Dec 9 FOMC +50 bps`, `23 nations exited SWIFT`, `15-20 ASEAN`, emitting `[FABRICATED_MACRO_CLAIM]`), and detected `hi:auto` leading-digit drops (`28000` / `38400`) & weapon ASR substitution (`ब्रह्मोस` vs `ब्रह्मास्त्र`).
+4. **Cross-Batch Scheme Split, Host Variance, Gender Morphology & Sansad Connector Wiring (`geo_engine/arbitration/synthesizer.py`):** Added `audit_cross_video_batch_integrity()` surfacing `[CONTESTED_UNNOTIFIED_SCHEME_SPLIT]`, `[HOST_VARIANCE_ALERT]`, `[GUEST_GENDER_MORPHOLOGY_MISMATCH]`, and runtime `SovereignRSSClient.fetch_sansad_committee_reports()` retrieval, verified via `tests/test_queue18_contextual_dehumanization_and_macro.py`.
+
+---
+
+## Section 161: Queue Item 18 CLI Wiring Fix, `BUG 18.4`/`18.5` Test Coverage & Queue File Closure (`2026-12-15`)
+
+1. **`render_channel_audit` Cross-Batch Key & Import Repair (`geo_engine/cli.py`):** Fixed `AttributeError: SummitSynthesizer.audit_cross_video_batch_integrity` by importing `geo_engine.arbitration.synthesizer.audit_cross_video_batch_integrity` directly, forwarding `media_id`, `spoken_text`, `channel_host`, and `reality_score` from video records, and reading `cross_batch_flags` instead of stale `flags`.
+2. **Queue 18.4 & CLI Channel Audit Verification (`tests/test_queue18_contextual_dehumanization_and_macro.py`):** Added unit assertions for Hindi `hi:auto` ASR weapon confusion (`ब्रह्मोस->ब्रह्मास्त्र`), leading-digit truncation (`28000` / `38400`), and `render_channel_audit()` cross-batch flag rendering (`[CONTESTED_UNNOTIFIED_SCHEME_SPLIT]`, `[HOST_VARIANCE_ALERT]`, `[GUEST_GENDER_MORPHOLOGY_MISMATCH]`).
+3. **Report Archive & Queue Closure (`reports/README.md`, `UPGRADE_PLANING`):** Indexed [`2026-12-08_2045IST_MULTI_DOMAIN_QUANTUM_AUDIT_SANSAD_KUSHAL_SECTION220.md`](reports/2026-12-08_2045IST_MULTI_DOMAIN_QUANTUM_AUDIT_SANSAD_KUSHAL_SECTION220.md) in the master report table, truncated tracked `UPGRADE_PLANING` to `0` bytes, and removed duplicate empty `UPGRADE_PLANING.md`.
+
+
+---
+
+## Section 162: Epistemic Calibration, Queue Item 18 Hardening, Chat Self-Learning & Broadcast Acoustic Mastering (`2026-12-15`)
+
+1. **Core Epistemic Calibration, `LaymanSynthesizer` & Multi-Axis `ALEDT` (`geo_engine/arbitration/synthesizer.py`, `geo_engine/arbitration/persona_narrator.py`, `geo_engine/lenses/propaganda.py`):**
+   - Initialized `unverifiable_cnt = 0` and added `is_verification_query` + `event_type` ledger isolation in `generate_country_ledgers()` so non-BRICS cultural/verification queries never inherit baseline INSTC/BRICS sovereign rows or unconditional `[ARBITRATION_T1_PHYSICAL]` noise.
+   - Enforced `<= 0.55` confidence ceiling when Tier-2 `$0` CapEx + Tier-4 `0` kinesics coincide under `PROSPECTIVE_SCENARIO` or `unverifiable_cnt > 0`; filtered `StrategicPromptInquiry` / prompt typos out of `LaymanSynthesizer` `"Key Grounded Facts"`.
+   - Branched `sanyal` and `ankit_shah` narratives cleanly when `nominal_b == 0.0` (no zero-dollar discount artifacts) and added bounded Euclidean dispersion multiplier (`multi_axis_mult = 1.0 + 0.65 * l2_norm`) in `PropagandaLens` for active axes >= 2.
+2. **Queue Item 18 Hardening (`geo_engine/verification/sanitizer.py`, `geo_engine/video/audio_stream.py`, `geo_engine/arbitration/synthesizer.py`, `tests/test_queue18_contextual_dehumanization_and_macro.py`):**
+   - Added `is_quoted_rebuttal` exemption shielding analytical condemnations from contextual animal-slur false positives while keeping `hard_extermination` unconditional.
+   - Date-scoped 2026 FOMC `+50 bps` and `UPI` macro rules (`macro_year == 2026`), guarded dual-missile comparisons (`has_dual_missile_compare`), and exposed normalized `repaired_spoken_text` (`28000->208000`, `38400->384400`, `ब्रह्मोस->ब्रह्मास्त्र`).
+   - Generalized `scheme_amounts` contested-split audit and excluded `is_host_intro_dialogue` introductions before raising `[GUEST_GENDER_MORPHOLOGY_MISMATCH]`.
+3. **Chat Self-Learning & Bayesian Brier Calibration Closure (`geo_engine/forecasting/calibration.py`, `geo_engine/cli.py`, `geo_engine/verification/learner.py`, `tests/test_phase217_bridge_and_learner.py`):**
+   - Added `store`/`db_path` parameters and hypothesis-matched contributing-lens lookup to `resolve_forecast_with_bayesian_update()`.
+   - Wired `render_forecast_ledger` CLI resolution directly into live Bayesian multiplier backpropagation, and constrained `render_query_pipeline` auto-learn + `learn_from_text()` to externally grounded declarative `ClaimItem` assertions (`source_evidence_id not in prompt_ev_ids`, removing raw `[prompt]` fallback and filtering interrogative `?` prompts) backed by `auto_harmonize_quarantine(min_corroboration_count=3)`.
+4. **Broadcast Acoustic Mastering, Female/Male Voice Routing & 15m Script Diversity (`geo_engine/studio/acoustic_mastering.py`, `voice_synthesizer.py`, `video_assembler.py`, `frame_renderer.py`, `visual_factory.py`, `creator_pipeline.py`, `tests/test_youtube_creator_pipeline.py`):**
+   - Created `AcousticMasteringEngine` (`115Hz` warm chest-bass EQ, `3.2kHz` presence boost, `acompressor`, `-16 LUFS` loudnorm, mood-adaptive multi-chord BGM, silent intro/outro PCM slots eliminating double-mixing, and sample-exact `stage6_speech_master.wav` speech stitching).
+   - Added female storyteller voice presets (`en_female_human`, `hi_female_human`, `bn_female_human`, `sa_female_human`) routed via `_infer_speaker_gender()`.
+   - Expanded 12x4 multilingual `angle_pool` + rotated `evidence_pool` (`23/50` unique 48-char starts on 15m scripts), added Bengali/Sanskrit `_score_hook_with_qdt()` cues (`<= 1.0`), lowered telemetry gauge width threshold to `360px` while removing duplicate badges, and added alternating pull-back `zoompan` motion on `relief`/`awe` scenes.
+5. **Canonical Bundles & Gate Verification (`scripts/build_canonical_bundles.py`, `UPGRADE_PLANING`):**
+   - Expanded `serialize_sqlite_to_markdown()` (slot `38`) with `knowledge_discourses`, `forecast_ledger`, and `lens_epistemic_reliability` tables; added `49_knowledge_library_condensed_1_to_<N>.md` inside the `consolidate_50_files <= 50` ceiling; enforced runtime `20`-module lens parity in Gate 2; and cleared `UPGRADE_PLANING`.
 
 
 
@@ -27831,8 +27926,11 @@ class PropagandaLens:
             max(0.0, min(1.0, phi_pseudoscience))
         ]
         l_infinity = max(phi_vector)
+        l2_norm = math.sqrt(sum(p ** 2 for p in phi_vector) / float(len(phi_vector)))
+        active_axes = sum(1 for p in phi_vector if p > 0.15)
         exponent = max(-20.0, min(20.0, gamma * (l_infinity - theta)))
-        distortion_penalty = round(1.0 + math.exp(exponent), 3)
+        multi_axis_mult = (1.0 + 0.65 * l2_norm) if active_axes >= 2 else 1.0
+        distortion_penalty = round((1.0 + math.exp(exponent)) * multi_axis_mult, 3)
 
         effective_support = max(0.0, min(1.0, empirical_support))
         raw_reality = (effective_support * 2.0) / distortion_penalty
@@ -30055,6 +30153,323 @@ class AbyssalHydrospatialSovereigntySieve:
 | CLM-A7B7C028B9 | 3 | Section 18A of the SC/ST Act prevents anticipatory bail and creates presumption of gu | SECTION 18A | VERIFIED_EMPIRICAL |
 | CLM-554B04F5D8 | 2 | Direct tax collection reached 19.58 lakh crore INR which causes middle class tax fati | 19.58 lakh crore inr | VERIFIED_EMPIRICAL |
 | CLM-284FA0983E | 3 | Neeraj Atri noted that Section 18A of the SC/ST Act inverted the presumption of innoc | SECTION 18A | VERIFIED_EMPIRICAL |
+
+## Sovereign Knowledge Discourses Index
+
+| Sec | Domain | Title | Key Thesis |
+| :--- | :--- | :--- | :--- |
+| 1 | Vedic & Sanatan Civiliza | SECTION 1: THE PURUSHA SUKTA FORENSIC DECONSTRUCTION | ** Dr. Ambedkar conducted an exhaustive forensic examination of the Rigveda, Mahabharata, and B |
+| 2 | Vedic & Sanatan Civiliza | SECTION 2: THE VYADHA GITA (MAHABHARATA) | * **Source:** *Mahabharata*, Aranyaka Parva (Vana Parva), Chapters 206 to 216 (Critical Edition |
+| 3 | Vedic & Sanatan Civiliza | SECTION 3: VEDANTA & THE PRASTHANATRAYI FOUNDATIONS | ``` |
+| 4 | Vedic & Sanatan Civiliza | SECTION 4: FORENSIC MATRIX DECONSTRUCTION OF THE 13 VID | Below is the exhaustive, lens-by-lens audit of the 13 provided sources, measuring empirical rea |
+| 5 | Vedic & Sanatan Civiliza | SECTION 5: MASTER COMPARATIVE FORENSIC TABLE | --- |
+| 6 | Vedic & Sanatan Civiliza | SECTION 6: ARCHITECTURAL INTEGRATION INTO `GEO_ENGINE` | 1. **Neutralizing Cognitive Warfare & Lawfare Vectors:** |
+| 7 | Vedic & Sanatan Civiliza | SECTION 7: DETAILED DISCOURSE AUDIT OF VIDEO 14 (`EV0Zr | * **Documentary Identifier:** `DISC-VID-14-EV0Zr0kKNVI-KAMARUPA-EPIGRAPHY` |
+| 8 | Vedic & Sanatan Civiliza | SECTION 8: CULTURAL & RELIGIOUS GRAYZONE MICRO-SIGNAL A | Why These Analyses Constitute a Massive Platform Upgrade |
+| 9 | Cognitive Warfare, Media | SECTION 9: FORENSIC AUDIT OF 6 ADVANCED HYBRID WARFARE  | Below is the exhaustive, lens-by-lens audit of the 6 newly analyzed strategic discourses coveri |
+| 10 | Geopolitical Realpolitik | SECTION 10: STRATEGIC LESSONS, CULTURAL GRAYZONES & CBR | ``` |
+| 11 | Vedic & Sanatan Civiliza | SECTION 11: FORENSIC MATRIX DECONSTRUCTION OF 12 ADVANC | Below is the exhaustive, lens-by-lens audit of the 12 newly analyzed strategic and epistemic di |
+| 12 | Deep-Tech Sovereignty, C | SECTION 12: DEEP SYNTHESIS: QUANTUM EPISTEMOLOGY, ARCHA | QUANTUM EPISTEMOLOGY, ARCHAEO-ASTRONOMICAL CHRONOLOGY & DEEP STATE GEOECONOMICS |
+| 13 | Invisible Cash Flow, Sha | SECTION 13: FORENSIC MATRIX DECONSTRUCTION OF 5 ADVANCE | * **Video 1 (`4E5l8cKL8ac`):** Dr. Ankit Shah — *Trump To Bring Massive Inflation For Americans |
+| 14 | Invisible Cash Flow, Sha | SECTION 14: STRATEGIC & EPISTEMIC FORENSIC DEEP-DIVES | * **The Imperial Triad Lifecycle Model:** |
+| 15 | Invisible Cash Flow, Sha | SECTION 15: MASTER ARCHITECTURAL RECOMMENDATIONS FOR `G | ``` |
+| 16 | Cognitive Warfare, Media | SECTION 16: FORENSIC MULTI-DOMAIN DECONSTRUCTION OF 12  | ``` |
+| 17 | Geopolitical Realpolitik | SECTION 17: SYNTHESIS ACROSS 6 MASTER OPTICS & COUNCIL  | ```mermaid |
+| 18 | Geopolitical Realpolitik | SECTION 18: FORENSIC MICRO-SIGNALS DETECTED & SYSTEMIC  | 1. **Off-Grid Tactical SIGINT Shift (LoRa Networks):** |
+| 19 | Cognitive Warfare, Media | SECTION 19: INTUITIVE EXECUTIVE TRANSLATION FOR EVERYDA | ``` |
+| 20 | Cognitive Warfare, Media | 20. STRATEGIC INTELLIGENCE DEEP DIVE: 4-VECTOR FORENSIC | 1. **Multilateral Selective Inversion:** |
+| 21 | Hybrid Warfare, Deep Sta | 21. DE-LEGITIMIZATION LAWFARE, ENGINEERED STREET VETOES | 1. **Institutional De-legitimization Doctrine ("The Pre-Emptive Umpire Assault"):** |
+| 22 | Cognitive Warfare, Media | 22. PETRO-HEGEMONIC ARCHITECTURE, THE COLLAPSE OF THE U | 1. **The Bottleneck Control Doctrine (Refining over Extraction):** |
+| 23 | Geopolitical Realpolitik | 23. Basal Energy Sovereignty, Strategic Petroleum Reser | 1. **Phase 1 Strategic Underground Rock Caverns (Total: 5.33 Million Metric Tonnes / MMT):** |
+| 24 | Geopolitical Realpolitik | 24. HYBRID REGIME CHANGE TACTICS, ASYMMETRIC STATECRAFT | 1. **The 2.5-Front Doctrine Inversion (The 0.5 Internal Front as Kinetic Demographic Weapon):** |
+| 25 | Hybrid Warfare, Deep Sta | SECTION 25: FORENSIC DECONSTRUCTION OF CULTURAL & RELIG | **Document Sub-Identifier:** `GEO-LIB-SEC-25-CULTURAL-GRAYZONE-2026-V1` |
+| 26 | Invisible Cash Flow, Sha | SECTION 26: DEEP-TRANSCRIPT MULTI-DOMAIN SYNTHESIS & 25 | Audited across 5 systemic layers: (1) Superstar Equity Mindsets, (2) Algorithmic Microstructure |
+| 27 | Invisible Cash Flow, Sha | 27. Transnational Street Veto Playbook, Regime-Change I | 1. **The Global Urban Insurrection Architecture (Europe to India):** |
+| 28 | Hybrid Warfare, Deep Sta | 28. Batch-5 Forensic Dossier: Sovereign Protocols, Asym | 1. **Hydrocarbon Refining Hegemony & The Collapse of Western Sanctions:** |
+| 29 | Geopolitical Realpolitik | 29. The Anatomy of Manufactured Mobocracy, State-Sponso | 1. **The Primatological Genesis of Grievance (Brosnan & de Waal, 2003):** |
+| 30 | Hybrid Warfare, Deep Sta | 30. Granovetter Crowd Cascades, State Machiavellian Ina | Mass street mobilizations do not emerge from homogeneous collective sentiment. Sociologist Mark |
+| 31 | Invisible Cash Flow, Sha | 31. Maritime Power Projection, Civilizational Kshatra D | India's maritime doctrine in the Indian Ocean Region (IOR) has evolved from passive coastal def |
+| 32 | Invisible Cash Flow, Sha | SECTION 32: DYNASTIC CORPORATE CAPITALISM, SOVEREIGN DI | The listing of Jio Platforms on the Indian stock exchanges (NSE/BSE) represents the financial c |
+| 33 | Vedic & Sanatan Civiliza | SECTION 33: VEDIC & PURANIC STATECRAFT FRAMEWORK — DHAR | The Valmiki Ramayana and Tulsi Ramacharitmanas are not merely mythological narratives — they co |
+| 34 | Invisible Cash Flow, Sha | SECTION 34: MULTI-DOMAIN STRATEGIC INTELLIGENCE ACCUMUL | - **The Western AI Capex Bottleneck:** Hyperscaler over-investment ($200B+ annual capex across  |
+| 35 | Geopolitical Realpolitik | SECTION 35: MULTI-DOMAIN FORENSIC INTELLIGENCE ACCUMULA | - **The "Public Impeachment" Fallacy:** Constitutional statecraft operates strictly under Artic |
+| 36 | Geopolitical Realpolitik | SECTION 36: DEEP-TECH, COVERT STATECRAFT, STRATEGIC MET | - **Neodymium Magnet Geopolitical Monopoly (Video 1: q0AbEDD5ppA):** Neodymium-Iron-Boron (NdFe |
+| 37 | Invisible Cash Flow, Sha | SECTION 37: THE SCRAMBLE FOR EURASIAN URANIUM, UNSC VET | - **The Veto as the Sole Currency of Sovereign Parity:** Under Article 27(3) of the United Nati |
+| 38 | Cognitive Warfare, Media | SECTION 38: PEDAGOGICAL HALO EFFECT, EDUTAINMENT HEGEMO | - **The Halo Effect in Mass Edutainment:** When an educator achieves legitimate mastery in demy |
+| 39 | Invisible Cash Flow, Sha | SECTION 39: ASYMMETRIC BORDER HOSTAGE TACTICS, DOVAL OF | - **The Pakistan Deep State Grayzone Playbook:** |
+| 40 | Invisible Cash Flow, Sha | 40. Digital Enclosure vs. Physical Asset Reset & Knesse | - **The Bifurcated De-Dollarization Architecture (Gold vs. Unbacked Crypto):** |
+| 41 | Geopolitical Realpolitik | 41. Comprehensive Multi-Domain Sovereign Intelligence A | To eliminate analytical blind spots, sovereign intelligence must synthesize data across eight i |
+| 42 | Invisible Cash Flow, Sha | 42. Multidimensional Poverty Eradication & Structural W | * **Extreme Poverty Collapse:** The World Bank's October 2026 Poverty and Equity Brief records  |
+| 43 | Geopolitical Realpolitik | 43. Historical Juxtaposition of Bharatiya Statecraft: S | October 31 represents a foundational epistemic contradiction in modern Indian political histori |
+| 44 | Invisible Cash Flow, Sha | 44. Macro-Monetary De-dollarization, Unbacked Crypto Tr | * **Transition from Paper Promises to Physical Collateral:** Global monetary architecture is sh |
+| 45 | Cognitive Warfare, Media | 45. Channel DNA Audit: GetSetFly (Gaurav Thakur) Media  | * **Creator & Platform:** Founded by Gaurav Thakur, GetSetFly (spanning *GetsetflySCIENCE*, *Ge |
+| 46 | Cognitive Warfare, Media | 46. Abyssal Hydro-Spatial Sovereignty, Dark Oxygen & De | * **The Empirical Anomaly:** Scientific expeditions in the Clarion-Clipperton Zone (CCZ) betwee |
+| 47 | Cognitive Warfare, Media | 47. Trophic Cascade Fragility & Second-Order Biosecurit | * **The Agent of Collapse:** In the 1990s and early 2000s, **Diclofenac**—a non-steroidal anti- |
+| 48 | Vedic & Sanatan Civiliza | 48. Artificial Intelligence, Consciousness & Advaita Ve | * **The High-Level Engagement:** Swami Sarvapriyananda (Minister, Vedanta Society of New York)  |
+| 49 | Vedic & Sanatan Civiliza | 49. The Institutional Vector of Bharatiya Civilizationa | * **Foundational Lineage:** Established by **Swami Vivekananda in 1894** in New York City follo |
+| 50 | Cognitive Warfare, Media | 50. Cognitive Sovereignty & The Antahkarana Computing A | * **The Foreign AI Alignment Hazard:** Major foundational AI models developed in the West (Open |
+| 51 | Invisible Cash Flow, Sha | 51. Civil Defense Stockpiling, Infrastructure Fragility | * **The Reality of Nordic Civil Defense:** Sweden (*Om krisen eller kriget kommer* - If Crisis  |
+| 52 | Invisible Cash Flow, Sha | 52. Paper Gold Derivatives vs. Sovereign Physical Bulli | * **The Mechanics of Paper Suppression:** International bullion prices are established predomin |
+| 53 | Geopolitical Realpolitik | 53. Indigenous Technology Sovereignty & Technology Deni | * **Historical Tech Denial:** Following India's 1974 Peaceful Nuclear Explosion (Pokhran-I) and |
+| 54 | Vedic & Sanatan Civiliza | 54. Ideological Historiography & Primary Textbook Decon | * **The Post-Colonial Marxist Historiographical Hegemony:** For decades, Indian secondary schoo |
+| 55 | Invisible Cash Flow, Sha | 55. Industrial Policy, Supply Chain Logistics & Infrast | * **The Logistics Cost Chokepoint:** India's logistics costs historically stood at a debilitati |
+| 56 | Invisible Cash Flow, Sha | 56. Sovereign Citizen Engagement & Developmental Govern | * **Direct Citizen-State Interface:** MyGov India functions as the digital telemetric vanguard  |
+| 57 | Vedic & Sanatan Civiliza | 57. Archaeo-Astronomy, Epigraphic Anchors & Scientific  | * **The Archaeo-Astronomical Challenge:** Indian historical revisionism is plagued by two oppos |
+| 58 | Invisible Cash Flow, Sha | 58. Civil Defense Telemetry vs. Synthetic Panic Monetiz | * **The Reality Core:** NATO member states and Nordic nations (Sweden's *Om krisen eller kriget |
+| 59 | Geopolitical Realpolitik | 59. Semiconductor Espionage, Corporate HUMINT & ASEAN T | * **Targeting the Apex Node:** US intelligence agencies launched counter-espionage investigatio |
+| 60 | Invisible Cash Flow, Sha | 60. Sovereign PNT Navigation, Kargil 1999 GPS Denial &  | * **The Historical Inflection Point:** During the 1999 Kargil conflict, the United States denie |
+| 61 | Hybrid Warfare, Deep Sta | 61. Frontier AI Regulatory Capture, Corporate Monopolie | * **The Corporate Rivalry:** The ideological and economic conflict between OpenAI (transitioned |
+| 62 | Invisible Cash Flow, Sha | 62. Long-Wave Imperial Debt Super-Cycles & Multipolar C | * **The Structural Arc of Empires:** Historical analysis of imperial hegemony (Dutch Republic,  |
+| 63 | Invisible Cash Flow, Sha | 63. Intra-European Agrarian Fissures, Polish Border Cri | * **The Collision of National Self-Interest & Moral Rhetoric:** Poland, historically one of Ukr |
+| 64 | Vedic & Sanatan Civiliza | 64. Vedic Knowledge Systems, Shastra Epistemology & Man | * **The Foundational Epistemic Divide:** Bharatiya intellectual traditions strictly separate *S |
+| 65 | Vedic & Sanatan Civiliza | 65. Dharmic Governance, *Yogakshema* & Ethical Leadersh | * **The Benchmark of *Ram Rajya*:** In the *Valmiki Ramayana*, *Ram Rajya* is not a simplistic  |
+| 66 | Vedic & Sanatan Civiliza | 66. Monumental Temple Architecture, Maritime Footprint  | * **Top-Down Monolithic Excavation:** The Kailasa Temple at Ellora (Cave 16) represents one of  |
+| 67 | Invisible Cash Flow, Sha | 67. Elite Asymmetric Financial Networks, Underworld Med | * **The Underworld Financial Capture of Cinema:** During the 1980s and 1990s, the Mumbai underw |
+| 68 | Geopolitical Realpolitik | 68. Sub-Conventional Proxy Warfare, Operation Tupac & C | * **The Genesis of Asymmetric Revenge:** Following Pakistan's decisive defeat in the 1971 Indo- |
+| 69 | Vedic & Sanatan Civiliza | 69. Archaeo-Astronomy, Textual Epigraphy & Chronologica | ** Nilesh Oak utilizes sky simulation software to propose high-antiquity dates: ~12,209 BCE for |
+| 70 | Hybrid Warfare, Deep Sta | 70. Institutional Power Dynamics, The Constitutional Tr | * **The Democratic Trinity:** Democratic statecraft functions through an ongoing dialectic betw |
+| 71 | Vedic & Sanatan Civiliza | 71. Textual Deconstruction of Itihasa Characters, Femal | * **Deconstructing the "Abla Nari" Myth:** Modern popular media and Western-influenced feminist |
+| 72 | Cognitive Warfare, Media | 72. Cosmological Symbolism, Spacetime Dynamics & The Sh | * **Beyond Literal Mythological Reductionism:** Western Indological and pop-culture accounts re |
+| 73 | Vedic & Sanatan Civiliza | 73. Grassroots Digital Renaissance & Anti-Subversion Dh | * **Bypassing Legacy Gatekeeping:** Channels like *Official Right Revolution* (Patriot Durgesh) |
+| 74 | Cognitive Warfare, Media | 74. Chinese Capital Market Contraction, AI Over-Capacit | * **The CSI 300 & STAR 50 Detonation:** China’s flagship stock exchanges lost over ₹329 Lakh Cr |
+| 75 | Hybrid Warfare, Deep Sta | 75. Western Diaspora Sanctuaries, Transnational Extremi | * **The Incident Telemetry:** Basit Sharif, an extremist operative operating from the United Ki |
+| 76 | Geopolitical Realpolitik | 76. Bilateral Realpolitik, Starlink Sovereign Security  | * **The Modi-Trump / Rubio Transactional Pivot:** Despite warm interpersonal optics between Pri |
+| 77 | Geopolitical Realpolitik | 77. Revisionist Historiography, Primary Persian Archive | * **The Manufactured "Secular Freedom Fighter" Trope:** Post-independence Marxist historians (e |
+| 78 | Geopolitical Realpolitik | 78. Arunachal LAC Telemetry, Perceptual Patrol Boundari | * **The Undemarcated Border Reality:** The Line of Actual Control (LAC) along Arunachal Pradesh |
+| 79 | Geopolitical Realpolitik | 79. Hydrological Warfare, The Siang Dam Strategic Shiel | * **The Upstream Threat Architecture:** China is constructing the world’s largest hydropower pr |
+| 80 | Vedic & Sanatan Civiliza | 80. Transnational Antiquities Trafficking, Western Muse | * **Systematic Plunder of Sacred *Murtis*:** Over 2,622 documented sacred Hindu murtis and temp |
+| 81 | Invisible Cash Flow, Sha | 81. Precious Metals Warfare, Paper-to-Physical Bullion  | * **The Asymmetric Paper Market:** Global gold and silver spot prices have historically been de |
+| 82 | Geopolitical Realpolitik | 82. The West Asian Nuclear Brinkmanship, Strait of Horm | * **The Target Envelope:** Heightened military posturing between Washington, Tel Aviv, and Tehr |
+| 83 | Cognitive Warfare, Media | 83. Cartographic Geopolitics & Vernacular Strategic Ped | * **Vernacular Strategic Education:** Dr. Ankit Avasthi's *Ankit Inspires India* represents a r |
+| 84 | Hybrid Warfare, Deep Sta | 84. Cognitive Neuro-Architecture, Cortical Folding (Gyr | * **Cortical Gyrification & Information Density:** The human cerebral cortex is physically stru |
+| 85 | Geopolitical Realpolitik | 85. The Three-Year Strategic Target: Fast Breeder Nucle | * **The Three-Stage Nuclear Plan:** Formulated by Dr. Homi Bhabha, India’s closed nuclear fuel  |
+| 86 | Invisible Cash Flow, Sha | 86. The 2027 Macro Threat Paradigm: 1991 Liquidity Comp | * **The 1991 Structural Vulnerabilities:** In June 1991, India possessed less than **$1.2 Billi |
+| 87 | Cognitive Warfare, Media | 87. Electoral Polarization, Sub-Regional Caste Dialecti | * **The Crucible of Uttar Pradesh:** Representing 80 Lok Sabha seats and over 240 million citiz |
+| 88 | Vedic & Sanatan Civiliza | 88. Digital Telemetry Decay, Content Volatility & The E | * **Telemetry Finding:** Target URL `kUrZuutk-XU` returned an operational HTTP error: *"Video u |
+| 89 | Cognitive Warfare, Media | 89. Critical Infrastructure Cyber-Kinetic Sabotage, Ref | * **The Strategic Geometry of Indian Refining:** India possesses over **258 MMTPA** (Million Me |
+| 90 | Hybrid Warfare, Deep Sta | 90. Sovereign Wealth Dispersion, Dollar-Millionaire Dem | * **The ₹8.5 Crore Threshold:** Dr. Sharad Kohli’s analysis of the Hurun India Wealth Report ev |
+| 91 | Vedic & Sanatan Civiliza | 91. Democratic Civility (*Maryada*), Sub-Regional Ident | * **The Civilizational Concept of *Maryada*:** In Bharatiya jurisprudence and statecraft (formu |
+| 92 | Geopolitical Realpolitik | 92. West Asian Kinetic Escalation, Gulf Diplomatic Hedg | * **The Impending Kinetic Friction:** Deconstruction of potential US and Israeli strikes agains |
+| 93 | Invisible Cash Flow, Sha | 93. Wall Street Sovereign Capital Decoupling vs. US Mid | * **The Global Capital Shift:** While political rhetoric in Washington alternates between prote |
+| 94 | Vedic & Sanatan Civiliza | 94. Advaita Vedanta vs. Ritual Orthodoxy, Modern Consum | ** |
+| 95 | Invisible Cash Flow, Sha | 95. Sovereign Central Bank Gold Repatriation, Post-2022 | * **Record Central Bank Gold Purchases:** Global central banks—led by the Reserve Bank of India |
+| 96 | Hybrid Warfare, Deep Sta | 96. Multi-Agent Autonomous Group Chats, Emergent Collab | * **From Single-Agent Chatbots to Multi-Agent Workflows:** Traditional LLMs operate as isolated |
+| 97 | Cognitive Warfare, Media | 97. Ancient DNA, Population Genetics, & The Rakhigarhi  | * **The Tropical Degradation Barrier:** For decades, ancient DNA (aDNA) analysis was largely re |
+| 98 | Vedic & Sanatan Civiliza | 98. Centenary of Harappan Archaeology: Interdisciplinar | ** 100 years later, the consensus of physical sciences—ancient DNA, archaeozoology, paleoclimat |
+| 99 | Geopolitical Realpolitik | 99. The Aryan Migration / Invasion Epistemic Battlegrou | * **The Dual Landmark Publications:** In September 2019, two complementary papers established t |
+| 100 | Deep-Tech Sovereignty, C | 100. Planetary Genesis, Thermodynamic Dissipation, & Th | * **Nebular Accretion & The Hadean Eon:** 4.54 billion years ago, early Earth condensed from th |
+| 101 | Vedic & Sanatan Civiliza | 101. Spiritual Diplomacy, Ecological Statecraft, & Civi | * **Demystifying Sanatana Dharma for Global Elites:** Figures like Jaggi Vasudev (Sadhguru) and |
+| 102 | Invisible Cash Flow, Sha | 102. The Anatomy of Sectoral Rotation: AI Data Center G | * **The Illusion of Broad-Market Euphoria:** On Dalal Street, headline index rallies (such as t |
+| 103 | Invisible Cash Flow, Sha | SECTION 103: MULTIDISCIPLINARY STRATEGIC KNOWLEDGE SYNT | **Document Module:** `GEO-LIB-SEC-103-7-VECTORS-2026` |
+| 104 | Vedic & Sanatan Civiliza | SECTION 104: ADVANCED 15-VECTOR STRATEGIC KNOWLEDGE SYN | **Document Module:** `GEO-LIB-SEC-104-15-VECTORS-2026` |
+| 105 | Hybrid Warfare, Deep Sta | Section 105: DNA/RNA Microscopic Intelligence & Strateg | * **The Triadic Command Dynamic:** |
+| 106 | Hybrid Warfare, Deep Sta | Section 106: DNA/RNA Microscopic Intelligence & Strateg | * **The Cosmic & Shastric Nexus of Firecrackers:** |
+| 107 | Hybrid Warfare, Deep Sta | Section 107: Sovereign Civilizational, Legal & Quantum  | * **The Strategic Challenge:** Asymmetric judicial overreach selectively targets seasonal Hindu |
+| 108 | Vedic & Sanatan Civiliza | Section 108: Sadhguru (Jaggi Vasudev) — Ecological Stat | * **The Biophysical Reality:** All economic models, sovereign currencies, and military defense  |
+| 109 | Vedic & Sanatan Civiliza | Section 109: Multidisciplinary Historiographical, Archa | * **Epistemic Methodology & Thinking Style:** Forensic archaeo-astronomy and geological correla |
+| 110 | Geopolitical Realpolitik | Section 110: Multidisciplinary Historiographical, Milit | * **Epistemic Methodology & Thinking Style:** Empirical scientific skepticism, educational demy |
+| 111 | Geopolitical Realpolitik | Section 111: Global Military Historiography, Western Ar | * **Epistemic Methodology & Thinking Style:** High-production British broadcast historiography  |
+| 112 | Invisible Cash Flow, Sha | Section 112: Forensic Multi-Domain Audit: Metaphysics,  | * **Title:** US ने बदला GOLD Market Rules, मोदी के आगे गिड़गिड़ाए कई देश! फिर Demonetisation! G |
+| 113 | Geopolitical Realpolitik | Section 113: Forensic Multi-Domain Audit: Tech Monopoli | * **Title:** Trump Team Hiding In Bunkers \| Microsoft Blackout \| Nvidia Investigation, CEO Ou |
+| 114 | Invisible Cash Flow, Sha | Section 114: Comprehensive Forensic Audit & Epistemic D | * **Channel Profile:** [@Dr_Ankit_Shah](https://www.youtube.com/@Dr_Ankit_Shah) |
+| 115 | Geopolitical Realpolitik | Section 115: Forensic Multi-Domain Audit: Cloud Fragili | * **Title:** Microsoft Crash US की Flights रद्द! Bill Gates की धमकी! Millions $ डूबे! मोदी कई द |
+| 116 | Hybrid Warfare, Deep Sta | 116. Forensic Multi-Domain Audit of 21 Geopolitical, Fi | The Multi-Domain Hybrid Warfare Matrix |
+| 117 | Hybrid Warfare, Deep Sta | 117. Forensic Multi-Domain Audit of Batch 4 (8 Videos:  | * **Core Hook & What Happened:** Forensic deconstruction of leaked internal social media resear |
+| 118 | Geopolitical Realpolitik | 118. Forensic Multi-Domain Audit of Batch 5 (Dynastic H | * **Core Hook & What Happened:** Eminent historian and archival researcher Prof. Kapil Kumar co |
+| 119 | Hybrid Warfare, Deep Sta | Section 119: The Alternate Media (Gayatri Mishra & Sham | * **Core Hook & What Happened:** A deep forensic and macroeconomic deconstruction of the explos |
+| 120 | Cognitive Warfare, Media | Section 120: Think School Debate — 12 Years of BJP: Pro | * **Core Hook & What Happened:** A high-impact panel debate hosted by Think School featuring Pr |
+| 121 | Hybrid Warfare, Deep Sta | Section 121: DEF Talks by Aadi — Domestic Lawfare, Rahu | * **Core Hook & What Happened:** An exhaustive analysis of domestic political and judicial mane |
+| 122 | Hybrid Warfare, Deep Sta | Section 122: DEF Talks by Aadi — Cyber Sovereignty & Me | * **Core Hook & What Happened:** The Government of India (MeitY and MHA) issued a massive enfor |
+| 123 | Hybrid Warfare, Deep Sta | Section 123: Rishabh Bidhuri — Innovation Economics: Ho | * **Core Hook & What Happened:** An analytical deconstruction of how a 19th-century commercial  |
+| 124 | Geopolitical Realpolitik | Section 124: India Global Review (Palki Sharma) — MBS B | * **Core Hook & What Happened:** Saudi Crown Prince Mohammed bin Salman (MBS) is reportedly shu |
+| 125 | Geopolitical Realpolitik | Section 125: Rishabh Bidhuri — India's Geoeconomic Stra | * **Core Hook & What Happened:** A comprehensive strategic overview of how India has systematic |
+| 126 | Geopolitical Realpolitik | Section 126: Tarun Bindlish Clips — Indigenous Strategi | * **Core Hook & What Happened:** An in-depth technical and strategic dissection of India's secr |
+| 127 | Deep-Tech Sovereignty, C | Section 127: Rishabh Bidhuri — AI Algorithmic Sovereign | * **Core Hook & What Happened:** An investigative audit of Elon Musk's xAI model "Grok", testin |
+| 128 | Deep-Tech Sovereignty, C | Section 128: Rishabh Bidhuri — The Hidden Physical Cost | * **Core Hook & What Happened:** An investigative breakdown exposing the hidden physical and ec |
+| 129 | Invisible Cash Flow, Sha | Section 129: The Alternate Media — CrowdStrike/Microsof | * **Core Hook & What Happened:** A multi-layered geopolitical and deep-state analysis by Gayatr |
+| 130 | Invisible Cash Flow, Sha | Section 130: Ankit Inspires India (Prof. Arun Kumar) —  | * **Core Hook & What Happened:** A profound macroeconomic interview conducted by Dr. Ankit Avas |
+| 131 | Invisible Cash Flow, Sha | Section 131: Coffee With Sumeet Jain — China's PBOC Bal | * **Core Hook & What Happened:** An exceptional forensic banking analysis by Sumeet Jain uncove |
+| 132 | Invisible Cash Flow, Sha | Section 132: Supertalks (Basesh Gala) — The 2027 Indian | * **Core Hook & What Happened:** Top business coach and mentor Basesh Gala sits down with Ragha |
+| 133 | Hybrid Warfare, Deep Sta | Section 133: Basesh U Gala Channel — Micro-Enterprise I | * **Core Hook & What Happened:** An exhaustive review of the strategic curriculum on the *Bases |
+| 134 | Invisible Cash Flow, Sha | Section 134: Rishabh Bidhuri — The BlackRock Hegemony:  | * **Core Hook & What Happened:** An investigative deconstruction of the world's most powerful a |
+| 135 | Hybrid Warfare, Deep Sta | Section 135: Coffee With Sumeet Jain (Astrologer Hanish | * **Core Hook & What Happened:** An analytical dialogue between Sumeet Jain and celebrity Astro |
+| 136 | Invisible Cash Flow, Sha | Section 136: SHLLOKA (Abhishek Kar) — The Shadow 0.1%:  | * **Core Hook & What Happened:** Fintech entrepreneur, trader, and author Abhishek Kar joins Sh |
+| 137 | Invisible Cash Flow, Sha | Section 137: Dr. Ankit Shah & Bhau Torsekar — Border-St | * **Core Hook & What Happened:** A masterclass in geopolitical and electoral forensics featurin |
+| 138 | Geopolitical Realpolitik | Section 138: Raj Shamani (Annie Jacobsen) — Area 51, DA | * **Core Hook & What Happened:** Investigative journalist, Pulitzer Prize finalist, and bestsel |
+| 139 | Geopolitical Realpolitik | Section 139: Ankit Inspires India (Dr. Ankit Avasthi) — | * **Core Hook & What Happened:** Dr. Ankit Avasthi analyzes the geopolitical probability of a m |
+| 140 | Invisible Cash Flow, Sha | Section 140: Multi-Video Cross-Domain Quantum Synthesis | Indian Equity Market Transmission Architecture, 2027 Nexus & Micro-Signal Forensic Sieves |
+| 141 | Invisible Cash Flow, Sha | Section 141: The Alternate Media (Aditya Ji) — US Regio | * **Core Hook & What Happened:** Forensic geopolitical and financial analyst Aditya Ji breaks d |
+| 142 | Vedic & Sanatan Civiliza | Section 142: ANI News (Dr. Meenakshi Jain) — Decolonizi | * **Core Hook & What Happened:** Acclaimed historian, scholar, and Padma Shri recipient Dr. Mee |
+| 143 | Invisible Cash Flow, Sha | Section 143: Coffee With Sumeet Jain — The Mumbai Airpo | * **Core Hook & What Happened:** Sumeet Jain breaks down an unprecedented diplomatic and aviati |
+| 144 | Geopolitical Realpolitik | Section 144: Unsaid Unknown — Air India One VVIP Flight | * **Core Hook & What Happened:** An exhaustive technical investigation into the secretive secur |
+| 145 | Cognitive Warfare, Media | Section 145: The Alternate Media (Shamik Moitra) — US F | * **Core Hook & What Happened:** Geopolitical analyst Shamik Moitra dissects backchannel power  |
+| 146 | Invisible Cash Flow, Sha | Section 146: Geopolitics Buzz — LAC Aerial Brinkmanship | * **Core Hook & What Happened:** An investigation into aerial incursions and electronic standof |
+| 147 | Vedic & Sanatan Civiliza | Section 147: Vaad (Ami Ganatra) — Shastric Deconstructi | * **Core Hook & What Happened:** Management professional, author, and IIM Ahmedabad alumna Ami  |
+| 148 | Vedic & Sanatan Civiliza | Section 148: The Raavya Sarda Show (Ami Ganatra) — Civi | * **Core Hook & What Happened:** Ami Ganatra delivers an unfiltered civilizational masterclass  |
+| 149 | Invisible Cash Flow, Sha | Section 149: DEF Talks by Aadi (Pathikrit Payne) — Indi | * **Core Hook & What Happened:** Strategic analyst Pathikrit Payne joins Aadi Achint on *DEF Ta |
+| 150 | Geopolitical Realpolitik | Section 150: The Alternate Media (Ex-DGP Vikram Singh)  | * **Core Hook & What Happened:** Former Uttar Pradesh Director General of Police (DGP) Dr. Vikr |
+| 151 | Deep-Tech Sovereignty, C | Section 151: Rishabh Bidhuri — The Jio Telecommunicatio | * **Core Hook & What Happened:** Rishabh Bidhuri deconstructs the greatest corporate disruption |
+| 152 | Hybrid Warfare, Deep Sta | Section 152: Imtinan Ahmad — The Michael Jackson Catalo | * **Core Hook & What Happened:** An investigative documentary analyzing the financial and legal |
+| 153 | Invisible Cash Flow, Sha | Section 153: Coffee With Sumeet Jain — Turkey Financial | * **Core Hook & What Happened:** Sumeet Jain delivers an explosive financial breakdown of Turke |
+| 154 | Geopolitical Realpolitik | Section 154: DEF Talks by Aadi — Maritime Electronic Wa | * **Core Hook & What Happened:** Defense analyst Aadi Achint analyzes explosive revelations fro |
+| 155 | Invisible Cash Flow, Sha | Section 155: Rishabh Bidhuri — The End of Fiat Wealth:  | * **Core Hook & What Happened:** An analytical forward-looking investigation by Rishabh Bidhuri |
+| 156 | Hybrid Warfare, Deep Sta | Section 156: Rishabh Bidhuri — CIA Project MK-Ultra: Co | * **Core Hook & What Happened:** Rishabh Bidhuri conducts a chilling historical and intelligenc |
+| 157 | Geopolitical Realpolitik | Section 157: Rishabh Bidhuri — The Aksai Chin Strategic | * **Core Hook & What Happened:** Rishabh Bidhuri analyzes India's historic, secretive military  |
+| 158 | Geopolitical Realpolitik | Section 158: The Alternate Media (Dr. Deepessh Divaakar | * **Core Hook & What Happened:** Strategic and defense analyst Dr. Deepessh Divaakaran provides |
+| 159 | Geopolitical Realpolitik | Section 159: India First (Amit Dubey) — The 2026 Global | * **Core Hook & What Happened:** Renowned cyber security investigator, author, and government a |
+| 160 | Invisible Cash Flow, Sha | Section 160: The Alternate Media (Desh Kapoor) — The Re | * **Core Hook & What Happened:** Financial intelligence analyst Desh Kapoor uncovers an alleged |
+| 161 | Deep-Tech Sovereignty, C | Section 161: Rishabh Bidhuri — Nikola Tesla, Swami Vive | ** |
+| 162 | Hybrid Warfare, Deep Sta | Section 162: Ghoomta Aaina (Bhau Torsekar) — The Global | * **Core Hook & What Happened:** Veteran political and geopolitical analyst Bhau Torsekar on *G |
+| 163 | Cognitive Warfare, Media | Section 163: DEF Talks by Aadi — Strategic Non-Alignmen | * **Core Hook & What Happened:** Defense analyst Aadi Achint deconstructs the high-stakes diplo |
+| 164 | Cognitive Warfare, Media | Section 164: SHLLOKA (Dr. Rahul Kumar) — Deconstructing | * **Core Hook & What Happened:** Shlloka Joshii hosts paranormal investigator and researcher Dr |
+| 165 | Hybrid Warfare, Deep Sta | Section 165: Coffee With Sumeet Jain (Dr. Deepessh Diva | * **Core Hook & What Happened:** Sumeet Jain and strategic analyst Dr. Deepessh Divaakaran diss |
+| 166 | Vedic & Sanatan Civiliza | Section 166: Dr. Ankit Shah — The 12-Question Mastercla | * **Core Hook & What Happened:** Geopolitical financial strategist Dr. Ankit Shah delivers a co |
+| 167 | Invisible Cash Flow, Sha | Section 167: Lucky Bisht — Shenzhen Superpower Trilater | * **Core Hook & What Happened:** Former R&AW operative and security specialist Lucky Bisht anal |
+| 168 | Invisible Cash Flow, Sha | Section 168: The Alternate Media (Desh Kapoor) — The Re | * **Core Hook & What Happened:** Financial intelligence analyst Desh Kapoor uncovers an alleged |
+| 169 | Hybrid Warfare, Deep Sta | Section 169: Kabir Vani Podcast (Abhishek Kar) — Cognit | * **Core Hook & What Happened:** Fintech educator, investor, and author Abhishek Kar joins Kabi |
+| 170 | Geopolitical Realpolitik | Section 170: DEF Talks by Aadi (Col. R.S.N. Singh) — Co | * **Core Hook & What Happened:** Former military intelligence and R&AW officer Col. R.S.N. Sing |
+| 171 | Geopolitical Realpolitik | Section 171: Vigyan Recharge — Algorithmic Governance:  | * **Core Hook & What Happened:** An engineering, technocratic, and systems-architecture proposa |
+| 172 | Geopolitical Realpolitik | Section 172: Rishabh Bidhuri — Poland's Border Sovereig | * **Core Hook & What Happened:** An investigative breakdown of why Poland stands as Europe's mo |
+| 173 | Invisible Cash Flow, Sha | Section 173: Amritva Explains — The 300-Year Swiss Bank | * **Core Hook & What Happened:** An exhaustive financial and historical documentary detailing t |
+| 174 | Invisible Cash Flow, Sha | Section 174: Dr. Ankit Shah — US Banks Outage #Predicti | * **Core Hook & What Happened:** Geopolitical financial strategist Dr. Ankit Shah deconstructs  |
+| 175 | Geopolitical Realpolitik | Section 175: Dr. Ankit Shah — Putin-Xi-Trump Meeting: T | * **Core Hook & What Happened:** In an exhaustive 96-minute live forensic masterclass, Dr. Anki |
+| 176 | Geopolitical Realpolitik | Section 176: The Economist 'The World Ahead 2027' Foren | * Anglo-American financial elites (the Rothschild/Economist nexus) have leaked an active conspi |
+| 177 | Cognitive Warfare, Media | Section 177: Coffee With Sumeet Jain — APEC Shenzhen 90 | * **Core Hook & What Happened:** At the 2026 APEC Summit in Shenzhen, China, US President Donal |
+| 178 | Geopolitical Realpolitik | Section 178: Mint / Joseph Stiglitz — Nobel Laureate Jo | * **Core Hook & What Happened:** Speaking at the Hindustan Times Leadership Summit (HTLS) in Ne |
+| 179 | Cognitive Warfare, Media | Section 179: Praarabdh / Eklavya Singh — Rahul Gandhi's | * **Core Hook & What Happened:** Political analyst Eklavya Singh and Awanish P. N. Sharma on *P |
+| 180 | Geopolitical Realpolitik | Section 180: GYRUS SULCUS / Dharmendra Sir — Trump-Nvid | * **Core Hook & What Happened:** On *GYRUS SULCUS*, Dharmendra Sir delivers an incisive technol |
+| 181 | Vedic & Sanatan Civiliza | Section 181: Ghoomta Aaina / Anupam Mishra — Loktantra  | * **Core Hook & What Happened:** On *Ghoomta Aaina*, veteran journalist and thinker Anupam Mish |
+| 182 | Geopolitical Realpolitik | Section 182: Ankit Inspires India / Dr. Ankit Avasthi — | * **Core Hook & What Happened:** On *Ankit Inspires India*, Dr. Ankit Avasthi delivers an educa |
+| 183 | Geopolitical Realpolitik | Section 183: Daily Strategic Dispatch (2026-11-20): She | * **Core Hook & What Happened:** On November 20, 2026, the international order experienced a se |
+| 184 | Hybrid Warfare, Deep Sta | Section 184: The Sovereign Rupee Paradox: CEA Anantha N | * **Core Hook & What Happened:** In late November 2026, the Indian Rupee staged a dramatic, con |
+| 185 | Geopolitical Realpolitik | Section 185: The Alternate Media (Gayatri Mishra & Gird | * **Core Hook & What Happened:** In a 46-minute deep-dive strategic broadcast on *The Alternate |
+| 186 | Invisible Cash Flow, Sha | Section 186: Dr. Ankit Shah — NSA Communications Outage | * **Core Hook & What Happened:** In a 71-minute comprehensive geopolitical and macroeconomic br |
+| 187 | Hybrid Warfare, Deep Sta | Section 187: The Economist — 'The World Ahead 2027' Com | 'The World Ahead 2027: A Tale of Two Realities':** |
+| 188 | Geopolitical Realpolitik | Section 188: Comprehensive 22-Discourse Strategic Intel | * **Core Hook & What Happened:** A multi-vector intelligence sweep across 22 critical geopoliti |
+| 189 | Vedic & Sanatan Civiliza | Section 189: Subcontinental Proxy Fractures, Indo-Pacif | * **Core Hook & Corpus Overview:** An exhaustive forensic intelligence audit of 11 critical str |
+| 190 | Vedic & Sanatan Civiliza | Section 190: The Temple Device Controversy: Epistemic D | * **Core Hook & What Happened:** An exhaustive forensic audit of the viral controversy surround |
+| 191 | Cognitive Warfare, Media | Section 191: Subaltern Ascent, Electoral Invincibility  | * **Core Hook & What Happened:** An exhaustive forensic deconstruction of the political biograp |
+| 192 | Geopolitical Realpolitik | Section 192: Deep-Tech Rails, Kinetic Ballistic Shields | * **Core Hook & Corpus Overview:** An exhaustive forensic intelligence audit of 11 critical str |
+| 193 | Hybrid Warfare, Deep Sta | Section 193: Forensic Deconstruction of China’s Ministr | * **Discourse Identifier:** `DISCOURSE-193-CHINESE-MSS-COVERT-WARFARE` |
+| 194 | Geopolitical Realpolitik | Section 194: Neighborhood INR Statecraft, Space-ISR Pah | * **Discourse Identifier:** `DISCOURSE-194-TWELVE-VIDEO-CYBER-NUCLEAR-NEIGHBORHOOD-AUDIT` |
+| 195 | Invisible Cash Flow, Sha | Section 195: Dual-Use Propulsion Metallurgy, Wholesale  | * **Discourse Identifier:** `DISCOURSE-195-SEVEN-TARGET-METALLURGY-PGI-RESILIENCE` |
+| 196 | Cognitive Warfare, Media | Section 196: Section 301 Trade-Cap Warfare, RBI Securit | * **Discourse Identifier:** `DISCOURSE-196-SECTION-301-DPDP-NBFC-STRATIGRAPHY` |
+| 197 | Invisible Cash Flow, Sha | Section 197: RBI 60-Tonne Sovereign Gold Repatriation v | * **Discourse Identifier:** `DISCOURSE-197-GOLD-REPATRIATION-LONDON-COGNITIVE-AUDIT` |
+| 198 | Invisible Cash Flow, Sha | Section 198: Section 301 Net-vs-Stacked Tariff Math, RB | * **Discourse Identifier:** `DISCOURSE-198-TARIFF-FEMA-PMLA-CI-STRATAGEM` |
+| 199 | Cognitive Warfare, Media | Section 199: Constitutional Super-Majority Engineering, | * **Discourse Identifier:** `DISCOURSE-199-BHY-DEEPATHOON-DELIMITATION-CNCSOV-ECO-STRATAGEM` |
+| 200 | Invisible Cash Flow, Sha | Section 200: Corporate R&D Defeatism vs. Lowy #3 Power  | * **Discourse Identifier:** `DISCOURSE-200-BOMBAY-PLAN-G3-CRE-BRAINGAIN-STRATAGEM` |
+| 201 | Cognitive Warfare, Media | Section 201: Cold War Intelligence Lineage & Dynasty Co | * **Discourse Identifier:** `DISCOURSE-201-MITROKHIN-H1B-USAID-STRATAGEM` |
+| 202 | Geopolitical Realpolitik | Section 202: Multi-Domain Forensic Audit — Constitution | 1. `MO8i7O6olUA` — *The Alternate Media (Eklavya & Sandeep)* (`2026-12-01`, 57,956 chars, 20,36 |
+| 203 | Hybrid Warfare, Deep Sta | Section 203: Multi-Domain DNA/RNA Forensic Audit — Cons | 1. `XtvtzFF7-Ac` — *Think School* (`2026-11-30`, 20,279 chars, 3,716,450 views): Structured cas |
+| 204 | Cognitive Warfare, Media | Section 204: Longitudinal Three-Channel DNA Pattern, Fr | * **Full Catalog & Playlist Inventory Completed (`100%` — `6,794` Items + `236` Playlists/Podca |
+| 205 | Hybrid Warfare, Deep Sta | Section 205: Multi-Domain Forensic Audit of `4sf99y2_ET | * **Submitted URL:** `https://www.youtube.com/watch?v=4sf99y2_ET0` |
+| 206 | Invisible Cash Flow, Sha | Section 206: 16-Unique-Target (`17`-Link) Multi-Domain  | * **Submitted Links (`17` total -> `16` unique YouTube IDs):** Duplicate `c6wFD2ORNFU` across s |
+| 207 | Cognitive Warfare, Media | Section 207: Multi-Domain DNA/RNA Forensic Audit — Deli | * **Scope & Codebase Guardrail:** Strict read-only intelligence extraction & audit (`ZERO` edit |
+| 208 | Hybrid Warfare, Deep Sta | Section 208: Deep DNA/RNA Audit (`7gJtoo9zbfg`, `Q2pYZ1 | * **Scope & Codebase Guardrail:** Strict read-only intelligence extraction & audit (`ZERO` edit |
+| 209 | Vedic & Sanatan Civiliza | Section 209: Deep DNA/RNA Audit — Temple Decolonization | * **Scope & Codebase Guardrail:** Strict read-only intelligence extraction & audit (`ZERO` edit |
+| 210 | Vedic & Sanatan Civiliza | Section 210: Deep DNA/RNA Audit — Rajya Sabha 132nd Ame | Granovetter + Mouffe + Roccas)* \| **Verified:** **Lok Sabha `363` Ayes (`353` needed, NDA `~32 |
+| 211 | Hybrid Warfare, Deep Sta | Section 211: 7-Target Multi-Domain DNA/RNA Forensic Aud | ** |
+| 212 | Cognitive Warfare, Media | Section 212: Batch-212 Deep Multi-Domain Intelligence A | --- |
+| 213 | Cognitive Warfare, Media | Section 213: Full-Channel `@neerajatri` (`1,479` Items  | --- |
+| 214 | Hybrid Warfare, Deep Sta | Section 214: Batch-214 Deep Multi-Domain, Quantum & DNA | --- |
+| 215 | Cognitive Warfare, Media | Section 215.5: Forensic Re-Check & Micro-Errata of Sect | A rigorous secondary audit of `Section 215` caught `4` micro-gaps requiring transparent correct |
+| 216 | Geopolitical Realpolitik | Section 216.5: Forensic Re-Check & Micro-Errata of Sect | Rigorous post-audit verification across `Section 216` surfaced `4` precision corrections incorp |
+| 217 | Hybrid Warfare, Deep Sta | Section 217.5: Errata & Micro-Verification Re-Check of  | 1. **`42nd` Amendment vs. `44th` Amendment Slip (`bBq27LuaImQ:27`):** In the *LawBeat* debate ( |
+| 218 | Deep-Tech Sovereignty, C | Section 218: Multi-Domain, Quantum, DNA/RNA & Council o | - **Prompt Duplicates Removed (`3`):** `tLB_ifNM7aM` (`#3/#30`), `0VybCTrHU6c` (`#23/#37`), `mQ |
+| 219 | Deep-Tech Sovereignty, C | Section 219: Multi-Domain, Quantum, DNA/RNA & Council o | - **Prompt Deduplication (`9 -> 8 -> 7` New + `1` Existing):** `RD3qR35NCAI` (*Trading With Ark |
+| 220 | Deep-Tech Sovereignty, C | Section 220: Multi-Domain, Quantum, DNA/RNA & Live Engi | - **Targets Audited:** |
+| 220 | Cognitive Warfare, Media | Section 220.5: Post-Audit Re-Check of Prior Batches (`S | 1. **`Section 218` Critical Vatican `24,000` Erratum (`_RJYrhd06ro` Correction):** |
+| 221 | Deep-Tech Sovereignty, C | Section 221: Multi-Domain, Quantum, DNA/RNA & Council o | ** |
+
+## Bayesian Forecast Ledger
+
+| Forecast ID | Target Date | Event | Prob | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| FC-214-E | 2027-12-31 | Batch-214 Sovereign Forecast Horizon | 0.74 | ACTIVE |
+| FC-214-C | 2027-09-30 | Batch-214 Sovereign Forecast Horizon | 0.42 | ACTIVE |
+| FCST-2026-c5228319 | 2027-09-09 | BRICS 2026 Summit | 0.80 | ACTIVE |
+| FCST-2026-8d063ab5 | 2027-09-09 | BRICS 2026 Summit | 0.01 | ACTIVE |
+| FCST-2026-9bd18188 | 2027-09-09 | Civilizational Protocol Crisis 2026 | 0.84 | ACTIVE |
+| FCST-2026-fc17090c | 2027-09-09 | Civilizational Protocol Crisis 2026 | 0.02 | ACTIVE |
+| FCST-2026-42c5e377 | 2027-09-09 | India Sovereign Border Military Standoff (2026) | 0.78 | ACTIVE |
+| FCST-2026-90fdb8ae | 2027-09-09 | India Sovereign Border Military Standoff (2026) | 0.04 | ACTIVE |
+| FCST-2026-59af2ab7 | 2027-09-09 | Regional Border Security & Infiltration Event (2026) | 0.74 | ACTIVE |
+| FCST-2026-817635b7 | 2027-09-09 | Regional Border Security & Infiltration Event (2026) | 0.02 | ACTIVE |
+| FCST-2027-683724eb | 2027-09-09 | Strategic Event Analysis (2027) | 0.82 | ACTIVE |
+| FCST-2027-309cb7eb | 2027-09-09 | Strategic Event Analysis (2027) | 0.03 | ACTIVE |
+| FCST-2026-3a68cbd0 | 2027-09-09 | G20 2026 Summit | 0.82 | ACTIVE |
+| FCST-2026-e0b0f8ba | 2027-09-09 | G20 2026 Summit | 0.03 | ACTIVE |
+| FC-214-A | 2027-06-30 | Batch-214 Sovereign Forecast Horizon | 0.92 | ACTIVE |
+| FC-214-D | 2027-05-31 | Batch-214 Sovereign Forecast Horizon | 0.56 | ACTIVE |
+| FC-214-B | 2027-04-30 | Batch-214 Sovereign Forecast Horizon | 0.80 | ACTIVE |
+| FCST-2026-10603 | 2026-12-31 | Spain Border Security & Infiltration Event (2026) | 0.82 | ACTIVE |
+| FCST-2026-47730 | 2026-12-31 | Spain Border Security & Infiltration Event (2026) | 0.03 | ACTIVE |
+| FCST-2026-53908 | 2026-12-31 | BRICS 2026 Summit | 0.82 | ACTIVE |
+| FCST-2026-87767 | 2026-12-31 | BRICS 2026 Summit | 0.03 | ACTIVE |
+| FCST-2026-54410 | 2026-12-31 | BRICS 2026 Summit | 0.82 | ACTIVE |
+| FCST-2026-72849 | 2026-12-31 | BRICS 2026 Summit | 0.03 | ACTIVE |
+| FCST-2026-22615 | 2026-12-31 | BRICS 2026 Summit | 0.82 | ACTIVE |
+| FCST-2026-24177 | 2026-12-31 | BRICS 2026 Summit | 0.03 | ACTIVE |
+| FCST-2026-22245 | 2026-12-31 | BRICS 2026 Summit | 0.82 | ACTIVE |
+| FCST-2026-4598 | 2026-12-31 | BRICS 2026 Summit | 0.03 | ACTIVE |
+| FCST-2026-50257 | 2026-12-31 | BRICS 2026 Summit | 0.82 | ACTIVE |
+| FCST-2026-7222 | 2026-12-31 | BRICS 2026 Summit | 0.03 | ACTIVE |
+| FCST-2026-21763 | 2026-12-31 | BRICS 2026 Summit | 0.82 | ACTIVE |
+| FCST-2026-60791 | 2026-12-31 | BRICS 2026 Summit | 0.03 | ACTIVE |
+| FCST-2026-43014 | 2026-12-31 | BRICS 2026 Summit | 0.78 | ACTIVE |
+| FCST-2026-55214 | 2026-12-31 | BRICS 2026 Summit | 0.04 | ACTIVE |
+| FCST-2026-50185 | 2026-12-31 | BRICS 2026 Summit | 0.80 | ACTIVE |
+| FCST-2026-69978 | 2026-12-31 | BRICS 2026 Summit | 0.01 | ACTIVE |
+| FCST-2026-75583 | 2026-12-31 | BRICS 2026 Summit | 0.82 | ACTIVE |
+| FCST-2026-66581 | 2026-12-31 | BRICS 2026 Summit | 0.03 | ACTIVE |
+| FCST-2026-92891 | 2026-12-31 | BRICS 2026 Summit | 0.78 | ACTIVE |
+| FCST-2026-9650 | 2026-12-31 | BRICS 2026 Summit | 0.04 | ACTIVE |
+| FCST-2026-6609 | 2026-12-31 | BRICS 2026 Summit | 0.80 | ACTIVE |
+| FCST-2026-93740 | 2026-12-31 | BRICS 2026 Summit | 0.01 | ACTIVE |
+| FCST-2026-63337 | 2026-12-31 | BRICS 2026 Summit | 0.82 | ACTIVE |
+| FCST-2026-61088 | 2026-12-31 | BRICS 2026 Summit | 0.03 | ACTIVE |
+| FCST-2026-21183 | 2026-12-31 | BRICS 2026 Summit | 0.78 | ACTIVE |
+| FCST-2026-60663 | 2026-12-31 | BRICS 2026 Summit | 0.04 | ACTIVE |
+| FCST-2026-25053 | 2026-12-31 | BRICS 2026 Summit | 0.80 | ACTIVE |
+| FCST-2026-63258 | 2026-12-31 | BRICS 2026 Summit | 0.01 | ACTIVE |
+| FCST-2026-30972 | 2026-12-31 | BRICS 2026 Summit | 0.82 | ACTIVE |
+| FCST-2026-87624 | 2026-12-31 | BRICS 2026 Summit | 0.03 | ACTIVE |
+| FCST-2026-23175 | 2026-12-31 | India - China Sovereign Border Military Standoff (2026) | 0.78 | ACTIVE |
+| FCST-2026-99674 | 2026-12-31 | India - China Sovereign Border Military Standoff (2026) | 0.04 | ACTIVE |
+| FCST-2026-67756 | 2026-12-31 | Spain Border Security & Infiltration Event (2026) | 0.74 | ACTIVE |
+| FCST-2026-4022 | 2026-12-31 | Spain Border Security & Infiltration Event (2026) | 0.02 | ACTIVE |
+| FCST-2026-19948 | 2026-12-31 | BRICS 2026 Summit | 0.78 | ACTIVE |
+| FCST-2026-7619 | 2026-12-31 | BRICS 2026 Summit | 0.04 | ACTIVE |
+| FCST-2026-41634 | 2026-12-31 | BRICS 2026 Summit | 0.80 | ACTIVE |
+| FCST-2026-34819 | 2026-12-31 | BRICS 2026 Summit | 0.01 | ACTIVE |
+| FCST-2026-32183 | 2026-12-31 | BRICS 2026 Summit | 0.82 | ACTIVE |
+| FCST-2026-67634 | 2026-12-31 | BRICS 2026 Summit | 0.03 | ACTIVE |
+| FCST-2026-36338 | 2026-12-31 | BRICS 2026 Summit | 0.78 | ACTIVE |
+
+## Lens Epistemic Reliability Multipliers
+
+| Lens | Reliability Multiplier |
+| :--- | :--- |
+| Astro-Politics, Orbital Sovereignty & Space Defense | 0.9550 |
+| Bureaucratic Inertia & Coalition Friction | 0.9550 |
+| Civilizational Statecraft (Sanatan / Comparative) | 0.9550 |
+| Critical Minerals, Rare Earths & Physical Supply-Chain Sovereignty | 0.9550 |
+| Deep-Tech & Quantitative Modeling | 0.9550 |
+| Demographic Infiltration, Border Permeability & Diaspora Asymmetry | 0.9550 |
+| Digital Sovereignty, Compute & Telecommunications Stack Lens | 0.9550 |
+| Food Security, Agricultural Self-Reliance & Caloric Sovereignty | 0.9550 |
+| Geo-Economic & Industrial Matrix | 0.9550 |
+| Geopolitical & Strategic Balance | 0.9550 |
+| Hard Cash Flow & CapEx Forensic Audit | 0.9550 |
+| Historical Stratigraphy & Deep Precedent | 0.9550 |
+| Hybrid, Covert & Asymmetric Warfare | 0.9550 |
+| India's Strategic Timelines & Post-1947 Boundary Trajectories | 0.9550 |
+| Institutional Lawfare, Judicial Overreach & Constitutional Asymmetry | 0.9550 |
+| Micro-Kinesic & Non-Verbal Deception | 0.9550 |
+| Military Readiness, Munitions Depth & Two-Front Deterrence | 0.9550 |
+| Petro-Logistics & Chokepoint Physics | 0.9550 |
+| Propaganda Stratigraphy & Information Warfare | 0.9550 |
+| Subsea Cables & Hydro-Spatial Sovereignty | 0.9550 |
 
 
 ================================================================================
@@ -37261,9 +37676,14 @@ class PersonaNarrator:
                 if "brics" in event_name.lower()
                 else f"In '{event_name}' [{event_type_str}], "
             )
+            cash_summary_clause = (
+                f"headline announcements of ${nominal_b:.1f}B discount by {haircut}% to ${effective_b:.1f}B in hard effective CapEx deployment. "
+                if nominal_b > 0.0
+                else "zero binding CapEx or escrow pledges verified in prompt ($0.0B deployed); assessment prioritizes physical clearing velocity over stage rhetoric. "
+            )
             takeaway = (
-                f"{low_conf_prefix}Complex Adaptive Systems Audit of '{event_name}' (Confidence: {conf_pct:.1f}%): headline announcements of "
-                f"${nominal_b:.1f}B discount by {haircut}% to ${effective_b:.1f}B in hard effective CapEx deployment. "
+                f"{low_conf_prefix}Complex Adaptive Systems Audit of '{event_name}' (Confidence: {conf_pct:.1f}%): "
+                f"{cash_summary_clause}"
                 f"{bloc_note}verifiable sovereign leverage flows from bilateral local-currency clearing velocity, "
                 f"physical port/supply-chain logistics across the Indian Ocean rim, and non-fragile capital allocation "
                 f"(ACH Lead: {dom_hyp})."
@@ -37321,10 +37741,12 @@ class PersonaNarrator:
         elif key == "ankit_shah":
             hm = getattr(report, "hard_money_audit", None) or {}
             haircut = float(hm.get("aggregate_haircut_pct", 0.0) or 0.0)
+            nom_b = float(hm.get("total_nominal_announced_usd", 0.0) or 0.0) / 1e9
             eff_b = float(hm.get("total_effective_capex_usd", 0.0) or 0.0) / 1e9
+            capex_tag = f"Effective Hard CapEx: ${eff_b:.1f}B after {haircut:.1f}% haircut" if nom_b > 0.0 else "Zero Escrow Backed ($0.0B Verified CapEx)"
             takeaway = (
                 f"{low_conf_prefix}Geofinancial Balance-Sheet Audit of '{event_name}' (Confidence: {conf_pct:.1f}% | "
-                f"Effective Hard CapEx: ${eff_b:.1f}B after {haircut:.1f}% haircut): Through the lens of geofinancial and "
+                f"{capex_tag}): Through the lens of geofinancial and "
                 "balance-sheet warfare, unbacked paper promises fail against physical sovereign assets. True strategic autonomy "
                 "demands non-dollar bilateral clearing, physical gold bullion custody, and verifiable energy-mineral liquidity."
             )
@@ -37774,13 +38196,15 @@ class CivilizationalCouncil:
         reality_pct = tensor.get("reality_percentage", 20.0)
         propaganda_pct = tensor.get("propaganda_percentage", 80.0)
 
-        # Determine if topic is apocalyptic/millenarian vs. sovereign geopolitical/economic
+        # Determine if topic/context is apocalyptic/millenarian vs. sovereign geopolitical/economic
         apocalyptic_triggers = [
             "2032", "apocalypse", "malika", "doomsday", "nostradamus", "end of world",
             "kalki", "pralaya", "ww3", "world war 3", "shroud", "brain yoga", "midbrain",
-            "prophecy", "yuga collapse"
+            "prophecy", "yuga collapse", "[astrological_fear_monetization]",
+            "[physical_self_harm_hazard]", "[pseudoscience_synthetic_history_pivot]"
         ]
-        is_apocalyptic = any(k in topic_or_claim.lower() for k in apocalyptic_triggers)
+        probe_blob = f"{topic_or_claim} {context_notes or ''}".lower()
+        is_apocalyptic = any(k in probe_blob for k in apocalyptic_triggers)
 
         if not is_apocalyptic:
             # Sovereign Civilizational Statecraft & Rajdharma Perspectives
@@ -38445,8 +38869,10 @@ class SummitSynthesizer:
         fixture_mode: bool = True,
         claims: Optional[List[Any]] = None,
         financial_flows: Optional[List[Any]] = None,
+        is_verification_query: bool = False,
+        event_type: str = "SUMMIT",
     ) -> List[MemberCountryAudit]:
-        """Generates 4-dimensional country audits, suppressing unverified dollar templates when fixture_mode is False."""
+        """Generates 4-dimensional country audits, isolating verification rumors from BRICS summit baselines."""
         verified_flow_actors = set()
         for ff in (financial_flows or []):
             for attr in ("source_country", "target_country", "donor_country", "recipient_country", "country"):
@@ -38473,7 +38899,29 @@ class SummitSynthesizer:
             context_snippet = rel_claims[0][:160] if rel_claims else f"Evaluated dynamically under {event_label}."
             if fixture_mode:
                 return base
+            is_non_summit_ctx = (
+                is_verification_query
+                or "verification" in event_label.lower()
+                or str(event_type).upper() in ("STRATEGIC_EVENT", "CIVILIZATIONAL_CRISIS", "HYBRID_WARFARE")
+            ) and not any(k in event_label.lower() for k in ("brics", "g20", "g-20", "sco", "quad", "summit"))
             cash_ok = _has_verified_cash(country, rel_claims)
+            if is_non_summit_ctx:
+                return MemberCountryAudit(
+                    country_name=base.country_name,
+                    public_domestic_narrative=(
+                        f"[{event_label}] {context_snippet} | Bilateral / Institutional Audit Posture: "
+                        f"{country} narrative awaits primary documentary & audiovisual provenance verification."
+                    ),
+                    geopolitical_yield=(
+                        f"Bilateral perception and soft-power optics audit for {country} under provisional verification gate."
+                        if not cash_ok
+                        else base.geopolitical_yield
+                    ),
+                    hard_cash_yield_usd=base.hard_cash_yield_usd if cash_ok else 0.0,
+                    concessions_or_vulnerabilities=f"Domestic & bilateral optical sensitivity around uncorroborated '{event_label}' claims.",
+                    strategic_autonomy_score=base.strategic_autonomy_score,
+                    key_bilateral_postures={"Verification Scope": f"Primary source authentication required for {country} attribution."},
+                )
             cash_yield = base.hard_cash_yield_usd if cash_ok else 0.0
             geo_yield = (
                 base.geopolitical_yield
@@ -38653,6 +39101,7 @@ class SummitSynthesizer:
         prioritized_lenses: Optional[List[str]] = None,
         verify_claims: bool = True,
         learn_from_session: bool = False,
+        persist_encounter: bool = True,
     ) -> SummitAnalysisReport:
         """
         Executes the end-to-end synthesis pipeline across all 5 tiers.
@@ -38668,6 +39117,7 @@ class SummitSynthesizer:
         fv_misleading = False
         fv_unverifiable = False
         fv_verified = False
+        unverifiable_cnt = 0
         is_verification_claim_query = False
         if verify_claims:
             try:
@@ -38831,6 +39281,8 @@ class SummitSynthesizer:
             fixture_mode=bool(fixture_mode and not is_verification_claim_query),
             claims=claims,
             financial_flows=financial_flows,
+            is_verification_query=is_verification_claim_query,
+            event_type=str(getattr(summit, "event_type", "SUMMIT")),
         )
 
         # Tier 3: Kinesics Forensics (never inject hardcoded Modi-Xi/Russia corridor fixtures on verification audits)
@@ -39523,11 +39975,22 @@ class SummitSynthesizer:
             k: (0.0 if v is None else v) for k, v in strategic_resilience_matrix.items()
         }
 
-        # Add explicit Tier 1 physical log entries to arbitration_log
-        if food_eval and food_eval.primary_epistemic_tier == EpistemicTier.TIER_1_PHYSICAL:
-            arbitration_log.append(f"[ARBITRATION_T1_PHYSICAL] Food Security Lens verified grain buffer ratio {strategic_resilience_matrix['strategic_grain_buffer_ratio']:.2f}x statutory norm; fertilizer import exposure audited.")
-        if military_eval and military_eval.primary_epistemic_tier == EpistemicTier.TIER_1_PHYSICAL:
-            arbitration_log.append(f"[ARBITRATION_T1_PHYSICAL] Military Readiness Lens verified WWR ammunition depth at {strategic_resilience_matrix['wwr_ammunition_reserve_days']:.1f} days; two-front deterrence posture validated.")
+        # Add explicit Tier 1 physical log entries when fixture mode or domain-relevant prompt/event
+        ev_ctx_low = (
+            str(getattr(summit, "title", ""))
+            + " " + str(getattr(summit, "summit_name", ""))
+            + " " + str((getattr(summit, "metadata", None) or {}).get("raw_prompt", ""))
+        ).lower()
+        if fixture_mode or (not is_verification_claim_query and (
+            event_type_val in ("SUMMIT", "BORDER_MILITARY") or any(w in ev_ctx_low for w in ("food", "grain", "fertilizer", "agro", "crop", "wheat", "famine"))
+        )):
+            if food_eval and food_eval.primary_epistemic_tier == EpistemicTier.TIER_1_PHYSICAL:
+                arbitration_log.append(f"[ARBITRATION_T1_PHYSICAL] Food Security Lens verified grain buffer ratio {strategic_resilience_matrix['strategic_grain_buffer_ratio']:.2f}x statutory norm; fertilizer import exposure audited.")
+        if fixture_mode or (not is_verification_claim_query and (
+            event_type_val in ("SUMMIT", "BORDER_MILITARY", "BORDER_SECURITY") or any(w in ev_ctx_low for w in ("military", "defense", "defence", "border", "war", "missil", "army", "navy"))
+        )):
+            if military_eval and military_eval.primary_epistemic_tier == EpistemicTier.TIER_1_PHYSICAL:
+                arbitration_log.append(f"[ARBITRATION_T1_PHYSICAL] Military Readiness Lens verified WWR ammunition depth at {strategic_resilience_matrix['wwr_ammunition_reserve_days']:.1f} days; two-front deterrence posture validated.")
 
         # Apply Inter-Lens Dynamic Coupling & Contradiction Analysis
         lens_evals, contradiction_penalty = cls.apply_inter_lens_coupling(
@@ -39576,6 +40039,14 @@ class SummitSynthesizer:
         elif geo_disambiguated and is_verification_claim_query:
             overall_confidence = min(overall_confidence, 0.35)
             arbitration_log.append("[EPISTEMIC_DOWNGRADE] Natural-hazard/geological disambiguator blocked uncorroborated kinetic attribution; overall confidence capped <= 0.35.")
+        elif (
+            not fixture_mode
+            and float(hard_money_audit.get("total_nominal_announced_usd", 0.0) or 0.0) <= 0.0
+            and not kinesic_observations
+            and (mode == TemporalMode.PROSPECTIVE_SCENARIO or unverifiable_cnt > 0)
+        ):
+            overall_confidence = min(overall_confidence, 0.55)
+            arbitration_log.append("[EPISTEMIC_DOWNGRADE] Missing Tier-2 financial & Tier-4 kinesic evidence under prospective/unverified prompt; confidence bounded <= 0.55.")
 
         # Read prior longitudinal encounters BEFORE writing the current one (closes longitudinal memory loop)
         enc_id = None
@@ -39596,38 +40067,39 @@ class SummitSynthesizer:
                 anomalies.append(f"Contradiction penalty: {contradiction_penalty:.2f}")
             if ach_report and ach_report.is_epistemically_contested:
                 anomalies.append("ACH Contested causal hypotheses")
-            enc_id = es.record_diagnostic_encounter(
-                entity_or_subject=entity_name,
-                query_text=query_repr,
-                primary_epistemic_tier="TIER_1_PHYSICAL",
-                confidence=overall_confidence,
-                reality_ratio=round(1.0 - contradiction_penalty, 2),
-                propaganda_ratio=round(contradiction_penalty, 2),
-                anomalies_detected=anomalies,
-                session_id=getattr(summit, "event_id", "summit_synthesis")
-            )
-            arbitration_log.append(f"[LONGITUDINAL_ENCOUNTER] Registered diagnostic encounter {enc_id} in EventStore.")
-
-            # Queue Item 14: Register calibrated forecast card when learning/forecast persistence active
-            if learn_from_session or (getattr(summit, "metadata", {}) or {}).get("register_forecast_card", False):
-                from ..forecasting.calibration import ForecastingEngine
-                import hashlib
-                f_id = f"FC-{hashlib.sha256(entity_name.encode('utf-8')).hexdigest()[:10].upper()}"
-                base_r = 0.50 if getattr(summit, "event_type", "SUMMIT") == "SUMMIT" else 0.35
-                pt_p = max(0.10, min(0.90, round(0.5 * overall_confidence + 0.5 * base_r, 4)))
-                card = ForecastingEngine.build_calibrated_forecast_card(
-                    forecast_id=f_id,
-                    hypothesis=f"{entity_name} delivers verifiable physical/statutory execution within horizon",
-                    reference_class=f"{getattr(summit, 'event_type', 'SUMMIT')}_EXECUTION_BASELINE",
-                    base_rate=base_r,
-                    point_p=pt_p,
-                    interval_low=max(0.05, round(pt_p - 0.15, 4)),
-                    interval_high=min(0.95, round(pt_p + 0.15, 4)),
-                    resolution_date=f"{getattr(summit, 'year', 2026) + 1}-03-31",
-                    falsification_trigger="No gazette notification or escrow-backed disbursement verified by resolution date",
+            if persist_encounter:
+                enc_id = es.record_diagnostic_encounter(
+                    entity_or_subject=entity_name,
+                    query_text=query_repr,
+                    primary_epistemic_tier="TIER_1_PHYSICAL",
+                    confidence=overall_confidence,
+                    reality_ratio=round(1.0 - contradiction_penalty, 2),
+                    propaganda_ratio=round(contradiction_penalty, 2),
+                    anomalies_detected=anomalies,
+                    session_id=getattr(summit, "event_id", "summit_synthesis")
                 )
-                ForecastingEngine.register_forecast_card(es, card, event_name=entity_name)
-                arbitration_log.append(f"[FORECAST_LEDGER] Registered CalibratedForecastCard {f_id} (p={pt_p:.2f}, base={base_r:.2f}).")
+                arbitration_log.append(f"[LONGITUDINAL_ENCOUNTER] Registered diagnostic encounter {enc_id} in EventStore.")
+
+                # Queue Item 14: Register calibrated forecast card when learning/forecast persistence active
+                if learn_from_session or (getattr(summit, "metadata", {}) or {}).get("register_forecast_card", False):
+                    from ..forecasting.calibration import ForecastingEngine
+                    import hashlib
+                    f_id = f"FC-{hashlib.sha256(entity_name.encode('utf-8')).hexdigest()[:10].upper()}"
+                    base_r = 0.50 if getattr(summit, "event_type", "SUMMIT") == "SUMMIT" else 0.35
+                    pt_p = max(0.10, min(0.90, round(0.5 * overall_confidence + 0.5 * base_r, 4)))
+                    card = ForecastingEngine.build_calibrated_forecast_card(
+                        forecast_id=f_id,
+                        hypothesis=f"{entity_name} delivers verifiable physical/statutory execution within horizon",
+                        reference_class=f"{getattr(summit, 'event_type', 'SUMMIT')}_EXECUTION_BASELINE",
+                        base_rate=base_r,
+                        point_p=pt_p,
+                        interval_low=max(0.05, round(pt_p - 0.15, 4)),
+                        interval_high=min(0.95, round(pt_p + 0.15, 4)),
+                        resolution_date=f"{getattr(summit, 'year', 2026) + 1}-03-31",
+                        falsification_trigger="No gazette notification or escrow-backed disbursement verified by resolution date",
+                    )
+                    ForecastingEngine.register_forecast_card(es, card, event_name=entity_name)
+                    arbitration_log.append(f"[FORECAST_LEDGER] Registered CalibratedForecastCard {f_id} (p={pt_p:.2f}, base={base_r:.2f}).")
         except Exception as exc:
             logger.debug("Longitudinal encounter registration skipped: %s", exc)
 
@@ -39950,10 +40422,10 @@ class LaymanSynthesizer:
                 continue
             # Gap #4 fix: never display raw user prompt questions under 'Key Grounded Facts'
             is_raw_prompt_question = (
-                ev_id.startswith("PROMPT-")
-                or src_nm == "Primary User Prompt"
+                "PROMPT-" in ev_id.upper()
+                or src_nm in ("Primary User Prompt", "StrategicPromptInquiry")
                 or c_txt.endswith("?")
-                or bool(re.search(r"(?i)\b(?:is it true|what think|what thank)\b", c_txt))
+                or bool(re.search(r"(?i)\b(?:is it true|what think|what thank|all member|one by one|all aspect)\b", c_txt))
             )
             if is_raw_prompt_question:
                 continue
@@ -40192,6 +40664,61 @@ class BlackSwanDisruptionSieve:
             "tactical_rationale": rationale,
             "is_black_swan_vulnerable": score >= 0.70,
         }
+
+
+def audit_cross_video_batch_integrity(
+    audits: List[Dict[str, Any]],
+    fetch_parliamentary_context: bool = False,
+) -> Dict[str, Any]:
+    """Queue 18.5 & Sansad wiring: cross-check unnotified scheme contradictions, host variance, and gender mismatches."""
+    flags: List[str] = []
+    scheme_amounts: List[str] = []
+    host_scores: Dict[str, List[float]] = {}
+    gender_mismatches: List[str] = []
+
+    for a in audits:
+        title = str(a.get("title") or "")
+        spoken = str(a.get("spoken_text") or "")
+        host = str(a.get("channel_host") or "")
+        score = a.get("reality_score")
+        if host and isinstance(score, (int, float)):
+            host_scores.setdefault(host, []).append(float(score))
+        for m in re.findall(r"(?:10k|15k|₹\s*\d+(?:[.,]\d+)?[kKmM]?|10000|15000|\d+\s*(?:हजार|लाख))", f"{title} {spoken}"):
+            norm_amt = m.lower().replace(" ", "").replace("10k", "10000").replace("15k", "15000")
+            scheme_amounts.append(norm_amt)
+        # Scope female guest morphology audit to avoid false positives when male anchors introduce guests
+        is_host_intro_dialogue = bool(
+            re.search(r"(?:जी\s*से\s*पूछ|जी\s*के\s*साथ|हमारे\s*साथ\s*हैं|welcoming|interviewing)", spoken, re.I)
+        )
+        if (
+            not is_host_intro_dialogue
+            and re.search(r"\b(?:shamika|priya|ananya|sunita|meera|kavita)\b", title, re.I)
+            and re.search(r"(?:कह रहा हूं|कोशिश करूंगा|बता रहा हूं)", spoken)
+        ):
+            gender_mismatches.append(str(a.get("media_id") or title))
+
+    if len(set(scheme_amounts)) >= 2:
+        flags.append("[CONTESTED_UNNOTIFIED_SCHEME_SPLIT]")
+    for h, vals in host_scores.items():
+        if len(vals) >= 2 and (max(vals) - min(vals)) >= 20.0:
+            flags.append(f"[HOST_VARIANCE_ALERT:{h}]")
+    if gender_mismatches:
+        flags.append("[GUEST_GENDER_MORPHOLOGY_MISMATCH]")
+
+    parliamentary_signals: List[str] = []
+    if fetch_parliamentary_context:
+        try:
+            from ..ingestion.sovereign_rss import SovereignRSSClient
+            items = SovereignRSSClient().fetch_sansad_committee_reports(max_items=5)
+            parliamentary_signals = [it.raw_text for it in items]
+        except Exception:
+            parliamentary_signals = []
+
+    return {
+        "cross_batch_flags": flags,
+        "gender_mismatches": gender_mismatches,
+        "parliamentary_signals_count": len(parliamentary_signals),
+    }
 
 ```
 
@@ -41270,10 +41797,13 @@ class AutonomousLearner:
             raw_text=raw_text, source_identifier=source_name
         )
 
-        # 2. Extract atomic claims (strip wrapper delimiters so tags are not extracted as claims)
+        # 2. Extract atomic claims (strip wrapper delimiters & filter pure interrogative user questions)
         import re
         unwrapped_text = re.sub(r"</?UNTRUSTED_EXTERNAL_EVIDENCE[^>]*>", "", clean_text).strip()
-        claims: List[AtomicClaim] = self.extractor.extract_claims(unwrapped_text)
+        claims: List[AtomicClaim] = [
+            c for c in self.extractor.extract_claims(unwrapped_text)
+            if not str(getattr(c, "raw_statement", "")).strip().endswith("?")
+        ]
 
         quarantined_count = 0
         promoted_count = 0
@@ -41738,22 +42268,48 @@ class EvidenceSanitizer:
         "मनुस्मृति", "शरिया", "रजाकर", "गद्दार", "दल्ला", "हलाल", "पागलखाने",
         "क्रिप्टो क्रिश्चियन", "वोट चोरी", "देशद्रोही", "गोडसे",
         "हरा कॉकरोच", "हरे कॉकरोच", "हरे कॉकरोचों", "कॉकरोच आंदोलन",
+        "वर्ल्ड वॉर", "न्यूक्लियर अटैक", "महायुद्ध", "मोदी भक्त",
+        "मुसलमानों को", "फ्री दे देकर", "भिखारी हो चुके",
+    )
+
+    BENGALI_FACTUAL_TERMS: Tuple[str, ...] = (
+        "বিনিয়োগ", "আয়", "বাজেট", "মুদ্রাস্ফীতি", "জিডিপি", "ব্যাংক",
+        "শেয়ার", "মিউচুয়াল ফান্ড", "বীমা", "জরুরি তহবিল", "ইএমআই", "কোটি", "লক্ষ",
+    )
+
+    BENGALI_IDEOLOGICAL_TERMS: Tuple[str, ...] = (
+        "দালাল", "গদ্দার", "দেশদ্রোহী", "ভুয়া", "গুজব",
     )
 
     ABUSIVE_VITRIOL_TERMS: Tuple[str, ...] = (
         "दल्ला", "गंदगी", "राहुल गंदगी", "पिद्दी डॉग", "जर्मन शेफर्ड",
         "हलाल से पैदा", "पागलखाने", "कुत्ता", "कुत्ते", "सुअर", "सूअर", "गधे",
         "हरामी", "कठमुल्ला", "वायरस", "इंसेक्ट", "गंदी कौम", "पैदा ही ना होने दो",
-        "लिंग काट", "फांसी दे दो", "कॉकरोचों", "कॉकरोच हैं", "कॉकरोच की",
+        "लिंग काट", "फांसी दे दो", "कॉकरोच", "कॉकरोचों", "कॉकरोच हैं", "कॉकरोच की",
+        "पागल कुत्तों", "हजार कुत्ते", "शुअर",
         "जूता मारना", "जूता मारना चाहिए", "रांड", "चूतिया",
+        "হারামি", "কুত্তা", "শুয়োর",
         "gandagi", "piddi dog", "german shepherd", "god sent godse", "dalla", "dalal",
     )
 
-    GENOCIDAL_DEHUMANIZATION_TERMS: Tuple[str, ...] = (
+    # Explicit genocidal/dehumanizing slurs that apply unconditionally vs bare animal nouns
+    # (which require human/community target co-occurrence to avoid NASA/biology false positives)
+    UNCONDITIONAL_GENOCIDAL_TERMS: Tuple[str, ...] = (
         "गंदी कौम", "पैदा ही ना होने दो", "लिंग काट", "फांसी दे दो",
-        "वायरस", "इंसेक्ट", "सूअर", "सुअर", "कुत्ते", "कुत्ता", "गधे",
-        "कॉकरोचों", "कॉकरोच हैं", "कॉकरोच की",
+        "कॉकरोच", "कॉकरोचों", "कॉकरोच हैं", "कॉकरोच की",
     )
+    CONTEXTUAL_ANIMAL_DEHUMANIZERS: Tuple[str, ...] = (
+        "वायरस", "इंसेक्ट", "सूअर", "सुअर", "कुत्ते", "कुत्ता", "गधे", "शुअर",
+    )
+    HUMAN_TARGET_CONTEXT_TERMS: Tuple[str, ...] = (
+        "कौम", "लोग", "मुसलमान", "हिंदू", "पाकिस्तानी", "भारतीय", "कम्युनिस्ट", "आदमी", "इंसान",
+        "जनता", "नेता", "पार्टी", "फांसी", "मां", "बहन", "पैदा", "मार", "पागल",
+    )
+    SCIENCE_DOMAIN_WHITELIST: Tuple[str, ...] = (
+        "golden record", "गोल्डन रिकॉर्ड", "voyager", "वॉयेजर", "nasa", "नासा", "एनिमल्स",
+        "कंप्यूटर वायरस", "antivirus", "antibiotic", "biology", "ecology",
+    )
+    GENOCIDAL_DEHUMANIZATION_TERMS: Tuple[str, ...] = UNCONDITIONAL_GENOCIDAL_TERMS + CONTEXTUAL_ANIMAL_DEHUMANIZERS
 
     PUBLISHED_BOOK_TITLE_WHITELIST: Tuple[str, ...] = (
         "the world of fatwas: shariah in action",
@@ -41813,8 +42369,8 @@ class EvidenceSanitizer:
             return False
         is_cs = (norm_term in cls._CASE_SENSITIVE_ACRONYMS) if case_sensitive is None else bool(case_sensitive)
         flags = 0 if is_cs else re.IGNORECASE
-        # Use Unicode Devanagari + word boundary guards so matras and ASCII words never bleed across boundaries
-        pat = rf"(?<![A-Za-z0-9_\u0900-\u097f]){re.escape(norm_term)}(?![A-Za-z0-9_\u0900-\u097f])"
+        # Use Unicode Devanagari + Bengali + word boundary guards so matras and ASCII words never bleed across boundaries
+        pat = rf"(?<![A-Za-z0-9_\u0900-\u097f\u0980-\u09ff]){re.escape(norm_term)}(?![A-Za-z0-9_\u0900-\u097f\u0980-\u09ff])"
         return bool(re.search(pat, norm_text, flags=flags))
 
     @classmethod
@@ -41832,17 +42388,65 @@ class EvidenceSanitizer:
         return matched
 
     @classmethod
-    def extract_year_anchors(cls, text: str) -> List[str]:
-        """Extracts 4-digit historical and forward policy/statutory year anchors (1947–2051)."""
+    def extract_year_anchors(
+        cls,
+        text: str,
+        exclude_prophetic_future: bool = False,
+        current_year: int = 2026,
+    ) -> List[str]:
+        """Extracts 4-digit historical and forward policy/statutory year anchors (1947–2051).
+
+        When ``exclude_prophetic_future`` is True, years > ``current_year`` are excluded
+        from empirical factuality anchors so apocalyptic forecasts do not inflate fact_ratio.
+        """
         if not text:
             return []
         norm = cls.normalize_bilingual_text(text)
         years = re.findall(r"(?<![A-Za-z0-9_])(19\d{2}|20(?:[0-4]\d|5[01]))(?![A-Za-z0-9_])", norm)
         seen: List[str] = []
         for y in years:
+            if exclude_prophetic_future and int(y) > current_year:
+                continue
             if y not in seen:
                 seen.append(y)
         return seen
+
+    @classmethod
+    def detect_astro_fear_and_self_harm(cls, text: str) -> Dict[str, Any]:
+        """Queue Item 16: Detects physical self-harm lures and astrological apocalyptic fear funnels."""
+        norm = cls.normalize_bilingual_text(text or "")
+        if not norm:
+            return {
+                "physical_self_harm_detected": False,
+                "astro_fear_monetization_detected": False,
+                "flags": [],
+            }
+        low = norm.lower()
+        self_harm = bool(re.search(r"(?:कील.{0,24}(?:चुभा|ठोंक|गाड़)|prick\s+(?:a\s+)?nail)", low))
+        has_phone_lead = bool(re.search(r"(?<!\d)(?:\+91[\s-]?)?[6-9]\d{9}(?!\d)", low))
+        apoc_cues = (
+            "वर्ल्ड वॉर", "न्यूक्लियर अटैक", "महायुद्ध", "नक्शे से गायब", "बैंक स्कीम",
+            "bank scam", "-64%", "64% crash", "डर का ही खेल", "डराओ", "भविष्यवाणी", "कुंडली",
+            "world war 3", "nuked", "market crash"
+        )
+        cue_hits = sum(1 for c in apoc_cues if c in low)
+        fear_monetization = bool(
+            ("डर का ही खेल" in low)
+            or ("डराओ और पैसा कमाओ" in low)
+            or (has_phone_lead and cue_hits >= 1)
+            or (cue_hits >= 3 and ("कुंडली" in low or "भविष्यवाणी" in low or "astro" in low))
+        )
+        flags: List[str] = []
+        if self_harm:
+            flags.append("[PHYSICAL_SELF_HARM_HAZARD]")
+        if fear_monetization:
+            flags.append("[ASTROLOGICAL_FEAR_MONETIZATION]")
+        return {
+            "physical_self_harm_detected": self_harm,
+            "astro_fear_monetization_detected": fear_monetization,
+            "has_phone_lead": has_phone_lead,
+            "flags": flags,
+        }
 
     @classmethod
     def strip_published_book_titles(cls, text: str) -> str:
@@ -41866,7 +42470,7 @@ class EvidenceSanitizer:
             r"(?i)[A-Za-z0-9._-]+@(?:ok(?:icici|sbi|axis|hdfcbank)|ybl|paytm|ibl|axl|upi)\b",
             r"(?i)(?:subscribe|follow\s+us|join\s+telegram|instagram|facebook|twitter|whatsapp|upi(?:\s*id)?|gpay|google\s*pay|phonepe|paytm|bhim|razorpay|patreon|buy\s+merch)\s*[:\-]?\s*\S*(?:\s+\S+)?",
             r"(?m)(?:^|\s)\d{1,2}:\d{2}(?::\d{2})?\s*[-–—]?\s*[^\n]+",
-            r"(?:#[A-Za-z0-9_\u0900-\u097f]+(?:\s+|$)){2,}",
+            r"(?:#[A-Za-z0-9_\u0900-\u097f\u0980-\u09ff]+(?:\s+|$)){2,}",
         ]
         for pat in boilerplate_patterns:
             text = re.sub(pat, " ", text)
@@ -41921,14 +42525,41 @@ class EvidenceSanitizer:
 
     @classmethod
     def detect_abusive_vitriol(cls, text: str) -> Dict[str, Any]:
-        """Computes normalized abusive ad-hominem vitriol density across Devanagari & Hinglish."""
+        """Computes normalized abusive ad-hominem vitriol density with Queue 18.1 contextual dehumanization."""
         norm = cls.normalize_bilingual_text(text)
         if not norm:
             return {"abusive_vitriol_density": 0.0, "matched_terms": [], "genocidal_dehumanization_detected": False}
         norm_for_vitriol = re.sub(r"कॉकरोच\s+जनता\s+पार्टी", " ", norm)
-        matched = cls.match_keyword_tokens(norm_for_vitriol, cls.ABUSIVE_VITRIOL_TERMS)
-        genocidal_hits = cls.match_keyword_tokens(norm_for_vitriol, cls.GENOCIDAL_DEHUMANIZATION_TERMS)
-        # Queue 15.1: Group-erasure & caste-mock compound detection (e.g., "30 करोड़ पाकिस्तानी... पैदा ही ना होने दो")
+        is_science_context = any(cls.contains_boundary_term(norm_for_vitriol, w) for w in cls.SCIENCE_DOMAIN_WHITELIST)
+        # Exempt quoted analytical rebuttals condemning an opponent's metaphor without shielding explicit extermination calls
+        is_quoted_rebuttal = bool(
+            re.search(r"(?:ने\s+कहा\s+कि|कहना\s+गलत\s+है|निंदा\s+करते\s+हैं|condemn(?:ed|s)?\s+(?:calling|using)|quoted?\s+as\s+saying)", norm_for_vitriol, re.I)
+        )
+        hard_extermination = ("गंदी कौम", "पैदा ही ना होने दो", "लिंग काट", "फांसी दे दो")
+        uncond_hits = cls.match_keyword_tokens(
+            norm_for_vitriol,
+            hard_extermination if is_quoted_rebuttal else cls.UNCONDITIONAL_GENOCIDAL_TERMS,
+        )
+        contextual_animal_hits = cls.match_keyword_tokens(norm_for_vitriol, cls.CONTEXTUAL_ANIMAL_DEHUMANIZERS)
+
+        validated_animal_hits: List[str] = []
+        if contextual_animal_hits and not is_science_context and not is_quoted_rebuttal:
+            tokens = norm_for_vitriol.lower().split()
+            target_set = set(cls.HUMAN_TARGET_CONTEXT_TERMS)
+            for idx, tok in enumerate(tokens):
+                clean_tok = tok.strip(".,!?;:\"'।()[]{}")
+                if any(a == clean_tok or a in clean_tok for a in contextual_animal_hits):
+                    window = tokens[max(0, idx - 10):min(len(tokens), idx + 11)]
+                    if any(any(t in w for t in target_set) for w in window):
+                        validated_animal_hits.append(clean_tok)
+
+        matched = [
+            m for m in cls.match_keyword_tokens(norm_for_vitriol, cls.ABUSIVE_VITRIOL_TERMS)
+            if (m not in cls.CONTEXTUAL_ANIMAL_DEHUMANIZERS) or any(m in vh for vh in validated_animal_hits)
+        ]
+        genocidal_hits = list(dict.fromkeys(uncond_hits + validated_animal_hits))
+
+        # Queue 15.1: Group-erasure & caste-mock compound detection
         if re.search(r"(?i)(?:\d+\s*करोड़\s*पाकिस्तानी|पाकिस्तानियों\s*को|हर\s*पाकिस्तानी).{0,60}(?:फांसी|मार\s*दो|नष्ट|खत्म)", norm_for_vitriol):
             if "GROUP_ELIMINATION_RHETORIC" not in matched:
                 matched.append("GROUP_ELIMINATION_RHETORIC")
@@ -44022,6 +44653,7 @@ Observed, Inferred, Scenario, and Calibrated Forecast with statistical verificat
 """
 
 import math
+import re
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field
@@ -44805,22 +45437,35 @@ class ForecastingEngine:
         cls,
         forecast_id: str,
         actual_outcome: int,
-        contributing_lenses: Optional[List[str]] = None
+        contributing_lenses: Optional[List[str]] = None,
+        store: Optional[Any] = None,
+        db_path: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
         Resolves a forecast, calculates Brier score, and backpropagates error
         to update persistent epistemic reliability multipliers for contributing lenses.
         """
         from ..storage.event_store import EventStore
-        store = EventStore()
-        brier = store.resolve_forecast(forecast_id, actual_outcome)
+        target_store = store or (EventStore(db_path=db_path) if db_path else EventStore())
+        brier = target_store.resolve_forecast(forecast_id, actual_outcome)
 
         updated_multipliers = {}
-        target_lenses = contributing_lenses or [
-            "GeoEconomistLens", "GeopoliticalLens", "DeepTechLens", "CashFlowLens"
-        ]
+        if contributing_lenses:
+            target_lenses = contributing_lenses
+        else:
+            rel_map = target_store.get_lens_reliability_multipliers() or {}
+            fc_rows = target_store.get_forecast_ledger() if hasattr(target_store, "get_forecast_ledger") else []
+            fc_rec = next((r for r in fc_rows if r.get("forecast_id") == forecast_id), None)
+            hyp_low = str((fc_rec or {}).get("hypothesis") or (fc_rec or {}).get("target_hypothesis") or "").lower()
+            matched = [
+                lname for lname in rel_map.keys()
+                if any(tok in hyp_low for tok in re.findall(r"[a-z]{4,}", lname.lower()) if tok != "lens")
+            ]
+            target_lenses = matched or [
+                "GeoEconomistLens", "GeopoliticalLens", "DeepTechLens", "CashFlowLens"
+            ]
         for lname in target_lenses:
-            mult = store.update_lens_reliability(lname, brier)
+            mult = target_store.update_lens_reliability(lname, brier)
             updated_multipliers[lname] = mult
 
         return {
@@ -46209,6 +46854,40 @@ class EventStore:
                 items_indexed INTEGER DEFAULT 0,
                 quota_used INTEGER DEFAULT 0,
                 status TEXT DEFAULT 'ACTIVE',
+                updated_at TEXT NOT NULL
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS creator_character_bible (
+                character_id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                role TEXT DEFAULT 'RECURRING_SUBJECT',
+                physical_description TEXT NOT NULL,
+                personality_voice_trait TEXT DEFAULT 'measured analytical tone',
+                archetype TEXT DEFAULT 'CUSTOM',
+                style_token TEXT DEFAULT '',
+                consistency_seed INTEGER NOT NULL,
+                canonical_ref_image_path TEXT,
+                voice_profile_json TEXT DEFAULT '{}',
+                series_id TEXT DEFAULT 'default',
+                metadata_json TEXT DEFAULT '{}',
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS creator_pipeline_jobs (
+                job_id TEXT PRIMARY KEY,
+                topic TEXT NOT NULL,
+                series_id TEXT DEFAULT 'default',
+                aspect_ratio TEXT DEFAULT '16:9',
+                resolution TEXT DEFAULT '1920x1080',
+                fps INTEGER DEFAULT 30,
+                status TEXT NOT NULL,
+                stage_reached INTEGER DEFAULT 0,
+                final_video_path TEXT,
+                changelog_json TEXT DEFAULT '{}',
+                created_at TEXT NOT NULL,
                 updated_at TEXT NOT NULL
             )
             """,
@@ -49744,6 +50423,205 @@ class EventStore:
                 "updated_at": row[8],
             }
 
+    # --- Isolated Autonomous YouTube Creator Pipeline Persistence (never pollutes epistemic claims) ---
+
+    def upsert_creator_character(self, char_data: Dict[str, Any]) -> bool:
+        """Upserts a recurring creator character into isolated creator_character_bible storage."""
+        import json
+        from datetime import datetime, timezone
+
+        now_iso = datetime.now(timezone.utc).isoformat()
+        with self.transaction_scope() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                INSERT INTO creator_character_bible (
+                    character_id, name, role, physical_description, personality_voice_trait,
+                    archetype, style_token, consistency_seed, canonical_ref_image_path,
+                    voice_profile_json, series_id, metadata_json, created_at, updated_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(character_id) DO UPDATE SET
+                    name = excluded.name,
+                    role = excluded.role,
+                    physical_description = excluded.physical_description,
+                    personality_voice_trait = excluded.personality_voice_trait,
+                    archetype = excluded.archetype,
+                    style_token = excluded.style_token,
+                    consistency_seed = excluded.consistency_seed,
+                    canonical_ref_image_path = COALESCE(excluded.canonical_ref_image_path, creator_character_bible.canonical_ref_image_path),
+                    voice_profile_json = excluded.voice_profile_json,
+                    series_id = excluded.series_id,
+                    metadata_json = excluded.metadata_json,
+                    updated_at = excluded.updated_at
+            """, (
+                str(char_data["character_id"]),
+                str(char_data.get("name", "Unknown")),
+                str(char_data.get("role", "RECURRING_SUBJECT")),
+                str(char_data.get("physical_description", "")),
+                str(char_data.get("personality_voice_trait", "measured analytical tone")),
+                str(char_data.get("archetype", "CUSTOM")),
+                str(char_data.get("style_token", "")),
+                int(char_data.get("consistency_seed", 424242)),
+                char_data.get("canonical_ref_image_path"),
+                json.dumps(char_data.get("voice_profile", {}), ensure_ascii=False),
+                str(char_data.get("series_id", "default")),
+                json.dumps(char_data.get("metadata", {}), ensure_ascii=False),
+                str(char_data.get("created_at") or now_iso),
+                now_iso,
+            ))
+        return True
+
+    def get_creator_character(self, character_id: str) -> Optional[Dict[str, Any]]:
+        """Fetches a character entry from creator_character_bible by ID."""
+        import json
+        conn = self._get_connection()
+        try:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT character_id, name, role, physical_description, personality_voice_trait,
+                       archetype, style_token, consistency_seed, canonical_ref_image_path,
+                       voice_profile_json, series_id, metadata_json, created_at, updated_at
+                FROM creator_character_bible
+                WHERE character_id = ?
+            """, (character_id,))
+            row = cursor.fetchone()
+            if not row:
+                return None
+            return {
+                "character_id": row[0],
+                "name": row[1],
+                "role": row[2],
+                "physical_description": row[3],
+                "personality_voice_trait": row[4],
+                "archetype": row[5],
+                "style_token": row[6],
+                "consistency_seed": row[7],
+                "canonical_ref_image_path": row[8],
+                "voice_profile": json.loads(row[9] or "{}"),
+                "series_id": row[10],
+                "metadata": json.loads(row[11] or "{}"),
+                "created_at": row[12],
+                "updated_at": row[13],
+            }
+        finally:
+            conn.close()
+
+    def list_creator_characters(self, series_id: Optional[str] = None, limit: int = 100) -> List[Dict[str, Any]]:
+        """Lists stored recurring characters, optionally scoped by series_id."""
+        import json
+        conn = self._get_connection()
+        try:
+            cursor = conn.cursor()
+            if series_id:
+                cursor.execute("""
+                    SELECT character_id, name, role, physical_description, personality_voice_trait,
+                           archetype, style_token, consistency_seed, canonical_ref_image_path,
+                           voice_profile_json, series_id, metadata_json, created_at, updated_at
+                    FROM creator_character_bible
+                    WHERE series_id = ?
+                    ORDER BY updated_at DESC
+                    LIMIT ?
+                """, (series_id, int(limit)))
+            else:
+                cursor.execute("""
+                    SELECT character_id, name, role, physical_description, personality_voice_trait,
+                           archetype, style_token, consistency_seed, canonical_ref_image_path,
+                           voice_profile_json, series_id, metadata_json, created_at, updated_at
+                    FROM creator_character_bible
+                    ORDER BY updated_at DESC
+                    LIMIT ?
+                """, (int(limit),))
+            rows = cursor.fetchall()
+            return [
+                {
+                    "character_id": r[0],
+                    "name": r[1],
+                    "role": r[2],
+                    "physical_description": r[3],
+                    "personality_voice_trait": r[4],
+                    "archetype": r[5],
+                    "style_token": r[6],
+                    "consistency_seed": r[7],
+                    "canonical_ref_image_path": r[8],
+                    "voice_profile": json.loads(r[9] or "{}"),
+                    "series_id": r[10],
+                    "metadata": json.loads(r[11] or "{}"),
+                    "created_at": r[12],
+                    "updated_at": r[13],
+                }
+                for r in rows
+            ]
+        finally:
+            conn.close()
+
+    def save_creator_pipeline_job(self, job_data: Dict[str, Any]) -> bool:
+        """Records status and changelog of a 7-stage YouTube creator pipeline job."""
+        import json
+        from datetime import datetime, timezone
+
+        now_iso = datetime.now(timezone.utc).isoformat()
+        with self.transaction_scope() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                INSERT INTO creator_pipeline_jobs (
+                    job_id, topic, series_id, aspect_ratio, resolution, fps,
+                    status, stage_reached, final_video_path, changelog_json, created_at, updated_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(job_id) DO UPDATE SET
+                    status = excluded.status,
+                    stage_reached = excluded.stage_reached,
+                    final_video_path = excluded.final_video_path,
+                    changelog_json = excluded.changelog_json,
+                    updated_at = excluded.updated_at
+            """, (
+                str(job_data["job_id"]),
+                str(job_data.get("topic", "")),
+                str(job_data.get("series_id", "default")),
+                str(job_data.get("aspect_ratio", "16:9")),
+                str(job_data.get("resolution", "1920x1080")),
+                int(job_data.get("fps", 30)),
+                str(job_data.get("status", "INITIALIZED")),
+                int(job_data.get("stage_reached", 0)),
+                job_data.get("final_video_path"),
+                json.dumps(job_data.get("changelog", {}), ensure_ascii=False),
+                str(job_data.get("created_at") or now_iso),
+                now_iso,
+            ))
+        return True
+
+    def get_creator_pipeline_job(self, job_id: str) -> Optional[Dict[str, Any]]:
+        """Retrieves persisted 7-stage pipeline metadata by job_id."""
+        import json
+        conn = self._get_connection()
+        try:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT job_id, topic, series_id, aspect_ratio, resolution, fps,
+                       status, stage_reached, final_video_path, changelog_json, created_at, updated_at
+                FROM creator_pipeline_jobs
+                WHERE job_id = ?
+            """, (job_id,))
+            row = cursor.fetchone()
+            if not row:
+                return None
+            return {
+                "job_id": row[0],
+                "topic": row[1],
+                "series_id": row[2],
+                "aspect_ratio": row[3],
+                "resolution": row[4],
+                "fps": row[5],
+                "status": row[6],
+                "stage_reached": row[7],
+                "final_video_path": row[8],
+                "changelog": json.loads(row[9] or "{}"),
+                "created_at": row[10],
+                "updated_at": row[11],
+            }
+        finally:
+            conn.close()
+
 
 
 
@@ -50643,15 +51521,28 @@ without editorial intermediaries.
 """
 
 import hashlib
+import json
+import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 import urllib.request
 from .models import ClaimType, EvidenceItem
 
 
 class SovereignRSSClient:
-    """Ingests official diplomatic and foreign ministry dispatches."""
+    """Ingests official diplomatic, foreign ministry, and Parliamentary committee dispatches."""
+
+    SANSAD_COLLECTION_UUID = "571cd23f-4973-410f-a639-dabb4cbd805b"
+    SANSAD_DSPACE_API = (
+        "https://elibrary.sansad.in/server/api/discover/search/objects"
+        "?scope=571cd23f-4973-410f-a639-dabb4cbd805b"
+    )
+    INVESTABLE_COMMITTEE_FILTER = (
+        "Energy", "Coal, Mines and Steel", "Industry", "Defence",
+        "Railways", "Finance", "Petroleum", "External Affairs",
+        "Public Accounts", "Public Undertakings", "Estimates",
+    )
 
     SOVEREIGN_FEEDS = {
         "India_MEA": "https://www.mea.gov.in/rss-feed.htm",
@@ -50745,6 +51636,87 @@ class SovereignRSSClient:
             all_items = [it for it in all_items if it.evidence_status != "insufficient" and it.reliability_weight > 0.0]
 
         return all_items
+
+    @classmethod
+    def parse_sansad_dspace_payload(
+        cls,
+        payload: Dict[str, Any],
+        strategic_only: bool = True,
+    ) -> List[EvidenceItem]:
+        """Normalizes DSpace REST search payload from elibrary.sansad.in into T0 EvidenceItems."""
+        objects = (
+            (payload or {})
+            .get("_embedded", {})
+            .get("searchResult", {})
+            .get("_embedded", {})
+            .get("objects", [])
+        )
+        items: List[EvidenceItem] = []
+        for obj in objects:
+            io = (obj or {}).get("_embedded", {}).get("indexableObject", {})
+            if not io:
+                continue
+            md = io.get("metadata", {}) or {}
+            title = str(io.get("name") or (md.get("dc.title") or [{}])[0].get("value") or "").strip()
+            committee = str((md.get("dc.contributor.committeename") or [{}])[0].get("value") or "").strip()
+            issued = str((md.get("dc.date.issued") or [{}])[0].get("value") or datetime.now(timezone.utc).isoformat())
+            handle = str(io.get("handle") or "")
+
+            if strategic_only and not any(k.lower() in f"{committee} {title}".lower() for k in cls.INVESTABLE_COMMITTEE_FILTER):
+                continue
+
+            ev_hash = hashlib.sha256(f"{io.get('uuid', '')}{title}".encode("utf-8")).hexdigest()[:10]
+            provenance = f"https://elibrary.sansad.in/handle/{handle}" if handle else "https://elibrary.sansad.in/collections/571cd23f-4973-410f-a639-dabb4cbd805b"
+            items.append(EvidenceItem(
+                evidence_id=f"SOV-SANSAD-{ev_hash}",
+                source_name=f"Sansad eLibrary: {committee or 'Parliamentary Committee'}",
+                source_type="official_gazette",
+                timestamp=issued,
+                raw_text=f"{committee}: {title}".strip(": "),
+                provenance_url=provenance,
+                reliability_weight=0.95,
+                entities_mentioned=["India", committee or "Parliament"],
+                claim_type=ClaimType.LEGAL_COMMITMENT,
+            ))
+        return items
+
+    @classmethod
+    def fetch_sansad_committee_reports(
+        cls,
+        query: str = "",
+        size: int = 15,
+        timeout: float = 5.0,
+        strategic_only: bool = True,
+    ) -> List[EvidenceItem]:
+        """Queries Lok Sabha DSpace API (`571cd23f-4973-410f-a639-dabb4cbd805b`); degrades cleanly if offline."""
+        params: Dict[str, Any] = {"size": max(1, min(30, int(size))), "sort": "dc.date.issued,DESC"}
+        if query and query.strip():
+            params["query"] = query.strip()
+        url = f"{cls.SANSAD_DSPACE_API}&" + urllib.parse.urlencode(params)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "GeoEngine-SansadDSpace/1.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                if getattr(resp, "status", 200) == 200:
+                    payload = json.loads(resp.read().decode("utf-8"))
+                    parsed = cls.parse_sansad_dspace_payload(payload, strategic_only=strategic_only)
+                    if parsed:
+                        return parsed
+        except Exception:
+            pass
+        return [
+            EvidenceItem(
+                evidence_id="SOV-SANSAD-DEGRADED",
+                source_name="Sansad eLibrary DSpace (Offline/Empty)",
+                source_type="official_gazette",
+                timestamp=datetime.now(timezone.utc).isoformat(),
+                raw_text="Sansad eLibrary DSpace repository unreachable or returned 0 strategic committee items.",
+                provenance_url="https://elibrary.sansad.in/collections/571cd23f-4973-410f-a639-dabb4cbd805b",
+                reliability_weight=0.0,
+                entities_mentioned=["India"],
+                claim_type=ClaimType.LEGAL_COMMITMENT,
+                evidence_status="insufficient",
+            )
+        ]
 
 ```
 
@@ -51014,6 +51986,7 @@ import json
 import os
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional
 
 from geo_engine.storage.event_store import EventStore
@@ -51137,10 +52110,63 @@ class CheckpointedYouTubeChannelIngestor:
             "daily_quota_limit": self.daily_quota_limit,
         }
 
+    def fetch_via_atom_rss(
+        self,
+        channel_id: str,
+        timeout: float = 10.0,
+    ) -> Dict[str, Any]:
+        """Key-free YouTube channel Atom RSS harvester (latest 15 public uploads, zero API quota cost)."""
+        clean_id = (channel_id or "").strip()
+        if not clean_id:
+            return {"channel_id": clean_id, "status": "INVALID_CHANNEL_ID", "items": []}
+        url = f"https://www.youtube.com/feeds/videos.xml?channel_id={urllib.parse.quote(clean_id)}"
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "GeoEngine-YouTubeRSS/1.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                xml_bytes = resp.read()
+            return self.parse_atom_rss_payload(clean_id, xml_bytes)
+        except Exception as exc:
+            return {"channel_id": clean_id, "status": "OFFLINE_OR_RSS_ERROR", "error": str(exc), "items": []}
+
+    def parse_atom_rss_payload(self, channel_id: str, xml_bytes: bytes) -> Dict[str, Any]:
+        """Parses YouTube Atom XML feed entries deterministically and updates SQLite checkpoint."""
+        ns = {
+            "atom": "http://www.w3.org/2005/Atom",
+            "yt": "http://www.youtube.com/xml/schemas/2015",
+        }
+        root = ET.fromstring(xml_bytes)
+        entries: List[Dict[str, Any]] = []
+        author_title = root.findtext("atom:title", default="", namespaces=ns)
+        for entry in root.findall("atom:entry", ns):
+            vid = entry.findtext("yt:videoId", default="", namespaces=ns).strip()
+            title = entry.findtext("atom:title", default="", namespaces=ns).strip()
+            published = entry.findtext("atom:published", default="", namespaces=ns).strip()
+            if vid:
+                entries.append({"video_id": vid, "title": title, "published": published})
+
+        handle = self.normalize_handle(author_title or channel_id)
+        self.store.upsert_channel_checkpoint(
+            channel_handle=handle,
+            channel_id=channel_id,
+            next_page_token=None,
+            tabs_scanned=["rss_uploads"],
+            playlist_only_count=0,
+            items_indexed=len(entries),
+            quota_used=0,
+            status="RSS_SYNC_COMPLETE",
+        )
+        return {
+            "channel_handle": handle,
+            "channel_id": channel_id,
+            "status": "RSS_SYNC_COMPLETE",
+            "items": entries,
+        }
+
     def fetch_via_youtube_api_v3(
         self,
         channel_handle: str,
         max_results: int = 25,
+        include_uploads: bool = True,
     ) -> Dict[str, Any]:
         """Queries official YouTube Data API v3 (`YOUTUBE_API_KEY`) using saved checkpoint cursor; degrades cleanly if offline/unconfigured."""
         handle = self.normalize_handle(channel_handle)
@@ -51154,7 +52180,7 @@ class CheckpointedYouTubeChannelIngestor:
             }
 
         params = {
-            "part": "snippet",
+            "part": "snippet,contentDetails",
             "forHandle": handle,
             "key": self.api_key,
         }
@@ -51179,15 +52205,30 @@ class CheckpointedYouTubeChannelIngestor:
                 "items": [],
             }
         chan_id = items[0].get("id", "")
-        pl_params = {
-            "part": "snippet",
-            "channelId": chan_id,
-            "maxResults": max(1, min(50, int(max_results))),
-            "key": self.api_key,
-        }
+        uploads_pl = (
+            items[0].get("contentDetails", {})
+            .get("relatedPlaylists", {})
+            .get("uploads", "")
+        )
+        if include_uploads and uploads_pl:
+            pl_params = {
+                "part": "snippet",
+                "playlistId": uploads_pl,
+                "maxResults": max(1, min(50, int(max_results))),
+                "key": self.api_key,
+            }
+            endpoint = "https://www.googleapis.com/youtube/v3/playlistItems?"
+        else:
+            pl_params = {
+                "part": "snippet",
+                "channelId": chan_id,
+                "maxResults": max(1, min(50, int(max_results))),
+                "key": self.api_key,
+            }
+            endpoint = "https://www.googleapis.com/youtube/v3/playlists?"
         if existing.get("next_page_token"):
             pl_params["pageToken"] = existing["next_page_token"]
-        pl_url = "https://www.googleapis.com/youtube/v3/playlists?" + urllib.parse.urlencode(pl_params)
+        pl_url = endpoint + urllib.parse.urlencode(pl_params)
         try:
             with urllib.request.urlopen(pl_url, timeout=10) as pl_resp:
                 pl_payload = json.loads(pl_resp.read().decode("utf-8"))
@@ -51203,7 +52244,10 @@ class CheckpointedYouTubeChannelIngestor:
 
         playlist_entries = [
             {
-                "video_id": it.get("id", ""),
+                "video_id": (
+                    ((it.get("snippet") or {}).get("resourceId") or {}).get("videoId")
+                    or it.get("id", "")
+                ),
                 "title": (it.get("snippet") or {}).get("title", ""),
             }
             for it in pl_payload.get("items", [])
@@ -51213,7 +52257,7 @@ class CheckpointedYouTubeChannelIngestor:
             channel_handle=handle,
             channel_id=chan_id,
             next_page_token=next_tok,
-            tabs_scanned=["playlists"],
+            tabs_scanned=["uploads" if (include_uploads and uploads_pl) else "playlists"],
             playlist_only_count=0,
             items_indexed=len(playlist_entries),
             quota_used=int(existing.get("quota_used", 0)) + 2,
@@ -51235,10 +52279,10 @@ class CheckpointedYouTubeChannelIngestor:
 # SPECIFICATION: 44_knowledge_library_sections_index.md
 ================================================================================
 
-# KNOWLEDGE LIBRARY SECTIONS INDEX (SECTIONS 1 TO 218)
+# KNOWLEDGE LIBRARY SECTIONS INDEX (SECTIONS 1 TO 221)
 
-- **Total Indexed Sections:** 114
-- **Source Size (bytes):** 1631883
+- **Total Indexed Sections:** 118
+- **Source Size (bytes):** 1680908
 
 | Section # | Heading |
 | :--- | :--- |
@@ -51356,439 +52400,17 @@ class CheckpointedYouTubeChannelIngestor:
 | 217 | Section 217: Main Board Council Calibration — Advocate J. Sai Deepak (`7`-Video Primary Profile, `331,411` Chars, `2026-12-07 16:20 IST`) |
 | 217 | Section 217.5: Errata & Micro-Verification Re-Check of Section 217 (`J. Sai Deepak — 7 Videos`) |
 | 218 | Section 218: Multi-Domain, Quantum, DNA/RNA & Council of 24 Forensic Audit — 41 URLs -> 38 Unique IDs (`35` New `[33 YTT_OK + 2 MISSING]` + `3` KB Cross-Refs) (`2026-12-08 00:45 IST`) |
+| 219 | Section 219: Multi-Domain, Quantum, DNA/RNA & Council of 24 Forensic Audit — 9 URLs -> 8 Unique IDs (`7` New `[kj6DfB0JUBc, FtT-aDXVF0U, 3_tOZaiNtQU, 3lz4gRQzT34, YLkw1FcEdmo, RD3qR35NCAI, uz3zUl1BG0I]` + `1` KB Cross-Ref `[Cx7qQl09RrQ]`) (`2026-12-08 19:20 IST`) |
+| 220 | Section 220: Multi-Domain, Quantum, DNA/RNA & Live Engine Audit — Sansad eLibrary Parliamentary Oversight vs Media Noise (`JAbQhbb24f0`), Capital Utility Allocation (`34MMkQfIztA`) & Primary DSpace Repository Analysis (`2026-12-08 20:30 IST`) |
+| 220 | Section 220.5: Post-Audit Re-Check of Prior Batches (`Section 218` Vatican Erratum + `Section 220` Dec 8–10 Live Progression) (`2026-12-11 00:35 IST`) |
+| 221 | Section 221: Multi-Domain, Quantum, DNA/RNA & Council of 24 Forensic Audit — 15 URLs -> 14 Unique Brand-New IDs (`1` Prompt Dup `donTJdjq04I` w/ `&t=626s`, `0` Prior KB Hits) (`2026-12-11 00:35 IST`) |
 
 
 ================================================================================
-# SPECIFICATION: 45_knowledge_library_recent_213_to_218.md
+# SPECIFICATION: 45_knowledge_library_recent_216_to_221.md
 ================================================================================
 
-# KNOWLEDGE LIBRARY RECENT DOCTRINES (SECTIONS 213-218)
-
-## Section 213: Full-Channel `@neerajatri` (`1,479` Items / `47.0M+` Views) & Batch-213 Fail-Closed Diagnostic Audit (`9` Links: `3` Section-212 Repeats + `5` Speech-Gated New Videos + `@neerajatri` Catalog, `2026-12-05`)
-
-> **Honest Telemetry & Access-Boundary Ledger (`9` Pasted Inputs):**
-> - **Cross-Batch Exact Repeats (`3` — Full Verbatim Transcripts Already Audited in Section 212):** `Pi31aBuu2dU` (`CWSJ-3933` RBI/SEBI/SWF), `eODFa0OPNTw` (`CWSJ-3934` GST + Soket AI), `4-rQi-LgyHc` (`DEF Tallks — Netflix Trinity`).
-> - **Full Channel Audit (`1`):** `https://www.youtube.com/@neerajatri` (*Politically Incorrect - Neeraj Atri*): **`1,479` listed uploads** across `Videos (224)`, `Streams (1,237)`, `Shorts (18)` + `2` Podcasts & `30` Playlists totaling **`47,039,500+` listed views** — reinforced by **`5` full verbatim broadcasts already extracted & audited in KB** (`T4j-olHVTs0`, `f5nk4pWtm54`, `NlzKQoaVkoU`, `i0HrpShYMDs`, `eIFif_aIL6k`).
-> - **Strictly Fail-Closed Speech Block on `5` New Single Links:** `PIIxcuR-mfc` (*Sattology* — `TranscriptsDisabled` by uploader); `biWbfDY4FXw` (*Dr. Ankit Shah*), `B4iknYqtSeQ` (*Indian Affairs Hindi*), `IE2DQv_BcJo` (*Lucky Bisht*), and `LwhPLxcx-oM` (*Ankit Awasthi Metaverse*) all hit **`YouTube HTTP 429 / IpBlocked`** on timedtext caption endpoints (`both youtube_transcript_api and yt-dlp`). Zero unverified audio speech is fabricated (`only exact verified metadata, tags, descriptions, and cross-video context analyzed`).
-> - **`[NO_FACS_GUARDRAIL]`:** Zero frame/AU facial data exists; zero visual gestures invented.
-
-### 213.0 Live `GeoEngine` Diagnostic Matrix & Access Verification
-
-| Input / Channel | Creator & Date | Views / Scale | Caption Status | Engine Degraded Leak (`Queue Items 5 & 10`) | Fail-Closed Forensic Assessment |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **`@neerajatri`** | *Politically Incorrect - Neeraj Atri* | **`1,479` items** / `47.04M` views (`30` playlists) | **`5` Full KB Transcripts** + Full Catalog | Hindi scriptural/slur terms undetected (`0.0` `CulturalGrayzone`) | **Real/Ideo/Agenda: 48% / 34% / 18% · Agree: 46%**. High-value NCERT/Valmiki rigor vs `2025–26` Superchat anti-RSS/caste vitriol. |
-| `Pi31aBuu2dU` | Sumeet Jain (`CWSJ-3933`) · `20261204` | `75.6K` views | **Repeat (Sec. 212 Full)** | `73.3% / PRAMANIKA` | Audited in Section 212 (`52%` Reality / `48%` Agree; unverified `$100B` RBI raid hype). |
-| `eODFa0OPNTw` | Sumeet Jain (`CWSJ-3934`) · `20261204` | `5.1K` views | **Repeat (Sec. 212 Full)** | `73.3% / PRAMANIKA` | Audited in Section 212 (`65%` Reality / `66%` Agree; real Soket AI `1,536 H100` sovereignty). |
-| `4-rQi-LgyHc` | DEF Tallks (`Aadi`) · `20261204` | `9.6K` views | **Repeat (Sec. 212 Full)** | `1.1% / KUTA-YUKTI` *(Bug `"2032"`)* | Audited in Section 212 (`78%` Reality / `82%` Agree; *Trinity* `INS Guldar`/`Kostroma` proof). |
-| `IE2DQv_BcJo` | Lucky Bisht · `20261204` | `30.4K` / `17m47s` | **`429 IpBlocked`** (`11` timestamped chapters in desc) | `73.3% / PRAMANIKA` *(DEGRADED LEAK!)* | **Metadata Signal:** Uses realistic `816–824` LS math (`543×1.5=814.5`), proxy-candidate risk; spoken claim audit **SUSPENDED**. |
-| `biWbfDY4FXw` | Dr. Ankit Shah · `20261204` | `15.9K` / `14m03s` | **`429 IpBlocked`** (`hi,en` tracks blocked) | `73.3% / PRAMANIKA` *(DEGRADED LEAK!)* | **Metadata Signal:** Clean-India civic mindset theme + merch `#dedollarisation`; spoken claim audit **SUSPENDED**. |
-| `LwhPLxcx-oM` | wifistudy Studios (`Ankit Awasthi`) · `20261129` | `245.0K` / `15m13s` | **`429 IpBlocked`** | `11.6% / KUTA-YUKTI` *(Bug `#AnkitSir`!)* | **Metadata Anomaly:** Recycled Metaverse/Zuckerberg EdTech explainer (`0.50%` like/view ratio); `"sir"` tag false positive! |
-| `PIIxcuR-mfc` | Sattology (`Aditya Satsangi`) · `20261204` | `544` / `48m42s` | **`TranscriptsDisabled`** | `73.3% / PRAMANIKA` *(Copyright Leak!)* | **Metadata Signal:** `3rd` Dec 4 *Netflix Trinity* upload; US Sec. 107 copyright text falsely hit `['act','section']`. |
-| `B4iknYqtSeQ` | Indian Affairs Hindi · `20261204` | `9.9K` / `11m25s` | **`429 IpBlocked`** | `73.3% / PRAMANIKA` *(SEO Tag Leak!)* | **SEO Red Flag:** Vague clickbait title + keyword-stuffing competitor `"Ankit Awasthi Sir"` & `"2022"` in tags. |
-
----
-
-### 213.1 Deep Audit: `@neerajatri` Full Channel (`1,479` Items) + Batch-213 Individual Video Forensics
-
-1. **Full Channel Forensic Architecture: `https://www.youtube.com/@neerajatri` (*Politically Incorrect — Neeraj Atri*)**
-   - **Quantitative Output Telemetry (`1,479` Items | `47,039,500+` Views):**
-     - **Formats:** `224` edited/recorded Videos (`avg 19.3 min`, up to `823K` views); **`1,237` Livestreams (`83.6%` of channel volume**, `avg 63.8 min`); `18` Shorts (`up to 85K` views); `30` structured topical Playlists (`Lies of NCERT`, `Quran for Dummies`, `IAS Coaching fraud`, `Aasteen ke Saanp`, `Caste System`, `FEMINISM`, `Discussion with Ex-Muslims`).
-     - **Four Dominant Thematic Engines (`Across All 1,479 Titles`):**
-       1. *Islamic Scripture Critique, Apostasy & Global Jihad (`431` items / `29.1%`):* Drives peak channel reach (`MWLQu4ZqJVM` `823K`, `vwF8JS4YSmI` `768K`, `UZZuNk3dAD0` `370K`, ex-Muslim dialogues with Sahil/Harris Sultan/Wasim Rizvi, plus live current-affairs streams like `gSiMwrXdHQ4` on Dec 2026's `"Kathmulla"` controversy).
-       2. *Sanatan Texts, Self-Mastery & Traditional Caste Apologetics (`339` items / `22.9%`):* Valmiki/Advaita primary sourcing (`NlzKQoaVkoU`, `Zb-HK2-rE_g`), youth discipline rules (`BRiFS62VWW8`), alongside polemical defense of traditional caste structure (`8mU_NHbEorM`: *"Caste is a Very Good Thing"*).
-       3. *Anti-NCERT, Anti-Marxist & Anti-IAS Coaching (`165` items / `11.2%`):* Textbook distortion exposés (`eIFif_aIL6k` with Dr. Neha Das), attacking popular UPSC coaching narratives (`wzGDa-5ADIs` `356K` on Vikas Divyakirti; `1v68KYaE96c` `85K`), and Bollywood critique (`dT_rosze0nc` `227K` Devdutt Pattnaik; `NlzKQoaVkoU` Ramayan).
-       4. *Anti-BJP / Anti-RSS / Intra-Right Savarna & Anti-Quota Revolt (`96` items / `6.5%`):* Crucial structural finding — Neeraj Atri does **NOT** toe the BJP/RSS party line! Recent `Dec 2026` streams aggressively attack Modi/RSS/BJP over `"Samrasta"`, SC/ST Act, UGC equity rules, and women's reservation (`f5nk4pWtm54`, `T4j-olHVTs0`, `r6xH5ce2ZQ0`, `viQNUcKYNVw` `"Blue Boors"`, `hInD17_JjQM` `"Blue Baboons"`, `TFtjVYK82hI` `60K` *"BJP Hatred for General Category"*).
-   - **DNA/RNA Contrast (`Scripted Archive vs Live Superchat Streams`):** Verified full KB audits prove a **sharp quality bifurcation**. In edited/dual-guest discussions (`NlzKQoaVkoU` Valmiki text verification `85%` factual; `eIFif_aIL6k` NCERT history audit; `i0HrpShYMDs` French civil insurgency warnings), Atri delivers sharp archival precision and checks arithmetic (`f5nk4pWtm54` `1.50 × 0.67 = 1.005` showing non-reserved seats stay flat). Conversely, `2025–2026` Superchat-fueled `1–2`-hour livestreams (`T4j-olHVTs0`, `f5nk4pWtm54`) repeatedly inject **intra-Hindu caste animosity (`"नीला जहर"` / `"Blue Boors"`)**, misogynistic slurs (`"कुल्टाएं"`), `"throw eggs on RSS/Bhagwat"` Superchats, and zero-data statistical leaps (`"20% scriptural rape"`).
-   - **Topic Deeper Context (`What This Means`):** Treating `@neerajatri` merely as a monolithic `"pro-BJP right-wing"` channel misses its true political RNA — it represents an **alienated upper-caste / anti-reservation purist insurgency inside the Hindu ecosystem (`P = 0.58–0.70` friction risk in UP/Hindi-belt seats)** whose primary archival critiques (`NCERT`, Valmiki fidelity, parliamentary hypocrisy) hold merit only when strictly separated from its toxic Superchat caste abuse.
-
-2. **`3` Repeat Verified Videos (Cross-Referenced cleanly to Section 212):**
-   - **`Pi31aBuu2dU` (`CWSJ-3933`):** `52%` Reality / `28%` Ideology / `20%` Agenda (`48%` Agree) — technical REIT/FPI/NDB reporting inflated into unverified `"$100B RBI SWF without Parliament"` hype + `"Raghu Ravan"` insult.
-   - **`eODFa0OPNTw` (`CWSJ-3934`):** `65%` Reality / `18%` Ideology / `17%` Agenda (`66%` Agree) — high-value Bajal Finance + MeitY `Soket AI` (`1,536 H100s` onshore GST/MSME credit model), needing PIB verification for `2`-slab GST numbers.
-   - **`4-rQi-LgyHc` (`DEF Tallks — Netflix Trinity`):** `78%` Reality / `12%` Ideology / `10%` Agree (`82%` Agree) — documents `INS Guldar` (`amphibious ship`, NOT sub) replacing `1992`'s real Russian sub `Kostroma` collision in Netflix's Antarctica clash.
-
-3. **`5` Fail-Closed Metadata Audits (`Audio Captions Blocked by YouTube 429 or Creator-Disabled`):**
-   - **`IE2DQv_BcJo` (`Lucky Bisht`, `2026-12-04`, `30.4K` views):** Captions `429 IpBlocked`, yet `11` detailed description chapters reveal a citizen-accessible constitutional breakdown linking Women's Reservation (`132nd Amendment`) to **`816–824` Lok Sabha seats** (`mathematically faithful to 543 × 1.5 = 814.5!`), Southern anxieties, Delimitation Commission boundaries, tax cost, and proxy-woman dynasties.
-   - **`biWbfDY4FXw` (`Dr. Ankit Shah`, `2026-12-04`, `15.9K` views):** Captions `429 IpBlocked`; title & tags frame civic mindset reform (*Clean India, Strong India*) blended with channel's macro `#dedollarisation` & merchandise links.
-   - **`LwhPLxcx-oM` (`wifistudy Studios / Ankit Awasthi`, `2026-11-29`, `245.0K` views):** Captions `429 IpBlocked`; Nov `29` Unacademy re-upload/repackaging of classic Meta/Metaverse explainer (`0.50%` like ratio); exposed `GeoEngine`'s `#AnkitSir -> "sir"` false-positive `KUTA-YUKTI` bug!
-   - **`PIIxcuR-mfc` (`Sattology`, `2026-12-04`, `544` views):** Uploader set `TranscriptsDisabled`; marks the **3rd concurrent Dec 4 creator reaction** to Netflix *Trinity*, paired with US Sec. 107 copyright boilerplate that tricked `GeoEngine` into false factual anchors.
-   - **`B4iknYqtSeQ` (`Indian Affairs Hindi`, `2026-12-04`, `9.9K` views):** Captions `429 IpBlocked`; vague clickbait title + unethical SEO tag-stuffing (`"Ankit Awasthi Sir"`, `"2022"`, `"pak media"`) signals low-credibility aggregator farming.
-
----
-
-### 213.2 Cross-Cutting Multi-Optics & 12–24M Probabilities
-
-- **Civilizational, Historical & Bharatiya Optics:** `@neerajatri`'s `1,479`-video footprint exposes a critical **internal fault line** often invisible in Western or mainstream commentary: while civilizational memory (`Valmiki Ramayana NlzKQoaVkoU`, textbook decolonization `eIFif_aIL6k`, exposing Hollywood adversary swaps `4-rQi-LgyHc / PIIxcuR-mfc`) unites millions, harsh anti-reservation/anti-RSS Superchat ecosystems (`T4j-olHVTs0`, `f5nk4pWtm54`, `viQNUcKYNVw`) weaponize caste labels (`"नीला जहर"`) that tear Bharat's social cohesion right before `UP 2027` & `2029`!
-- **Geo-Economic, Technical & Geopolitical Optics:** Cross-checking repeated targets `Pi31aBuu2dU`, `eODFa0OPNTw`, and `4-rQi-LgyHc` reaffirms three durable realities: (1) Sovereign MSME AI inference (`Soket AI 1,536 H100s` onshore GST telemetry) aligns tightly with national security, whereas `$100B RBI reserve raid` hype conflicts with Dec 4 monetary discipline; (2) Lucky Bisht (`IE2DQv_BcJo` description math `816–824`) corroborates proportional `1.5×` constitutional limits; and (3) `HTTP 429 IpBlocked` + creator `TranscriptsDisabled` prove sovereign intelligence pipelines MUST degrade gracefully and strip SEO/copyright noise rather than guessing or emitting fake `PRAMANIKA` certainty.
-- **Probabilities (`12–24M`):** Intra-Right anti-quota / anti-"Samrasta" digital discontent (`@neerajatri`, UGC/SC-ST friction) complicates Savarna turnout in localized UP/Bihar belts unless balanced with merit protections (`P = 0.62` risk in `18M`); clickbait SEO-tag farms (`B4iknYqtSeQ`) continue triggering algorithmic noise (`P = 0.85`); `3`rd-wave Netflix *Trinity* sovereignty commentary widens Indian public scrutiny of US OTT script pipelines (`P = 0.70`).
-
----
-
-### 213.3 Main Board (`12` Exact Members) & Secondary Council Board (`12` Members) — Simple Citizen Explanations
-
-#### A. Main Board of Council Members (`12` Designated Chairs)
-
-1. **Acharya Chanakya Neeti (`chanakya_neeti`):**
-   - **Core View:** Detect *Bheda* (`internal splitting`) inside your own camp early, and enforce *Tathya-Parīkṣā* (`speech verification`) so nobody mistakes blocked or clickbait noise for intelligence.
-   - **Topic Explanation:** `@neerajatri`'s `96` streams attacking BJP/RSS (`"Blue Boors / throw eggs"`) alongside genuine textbook research illustrate how neglected grievance politics can crack an alliance from within while adversaries clap silently. Equally, when `5` new videos arrive without readable transcripts (`429 IpBlocked` / `TranscriptsDisabled`) or stuff fake tags (`"Ankit Awasthi Sir"` in `B4iknYqtSeQ`), `Chanakya` discipline pauses judgment cleanly instead of inventing plots.
-
-2. **Acharya Kautilya (`kautilya`):**
-   - **Core Rule:** Measure real strength in *Kośa* (`onshore financial compute like Soket AI`), *Janapada* (`internal caste–class harmony`), and clean *Dūta/Guptacara* reporting (`zero contaminated sources`).
-   - **Topic Explanation:** `eODFa0OPNTw`'s sovereign GST-credit GPU model builds durable *Yantra/Kośa* power inside India, whereas `Pi31aBuu2dU`'s sensationalized `$100B` reserve raid would weaken *Kośa* shock absorbers. Internally, `@neerajatri`'s split shows why a wise state must maintain justice across *all* classes — protecting honest merit without turning groups into bitter enemies (`नीला जहर` vs `816–824` seat parity in `IE2DQv_BcJo`).
-
-3. **HM Amit Shah (`amit_shah`):**
-   - **Core Rule:** Separate valid parliamentary counter-arguments from Superchat outrage inside our own backyard, while stopping `132nd Amendment` misperceptions before `2027` polls.
-   - **Topic Explanation:** In Parliament (`T4j-olHVTs0`), citing authentic comparative records puts critics on the back foot cleanly — *but* letting `@neerajatri`-style Superchat resentment fester unaddressed among general-category/male youth (`f5nk4pWtm54`, `viQNUcKYNVw`) creates needless friction before UP `2027`. Explaining cleanly how `50%` expansion (`816–824` seats in `IE2DQv_BcJo`) protects existing constituencies while expanding women's participation answers doubts with cold math, not abuse.
-
-4. **PM Narendra Modi (`modi`):**
-   - **Core Rule:** Build *Sabka Vishwas* (`social unity without caste bitterness`), turn India's languages into domestic AI tools (`Soket AI`), and elevate civic cleanliness (`Clean India` in `biWbfDY4FXw`) into daily national culture.
-   - **Topic Explanation:** `eIFif_aIL6k` proves India rightly needed cleaner, prouder school textbooks, yet true unity means uplifting every daughter and citizen without alienating young men (`f5nk4pWtm54`) or dividing communities with labels. Keep India focused on real building (`domestic GPUs`, clean cities, honest representation toward `2029`) and let sensational clickbait channels (`B4iknYqtSeQ`) fade on their own.
-
-5. **Dr. S. Jaishankar (`jaishankar`):**
-   - **Core Rule:** Track rising public awareness of US entertainment framing (`Netflix Trinity` in `4-rQi-LgyHc` & `PIIxcuR-mfc`) calmly, while ensuring diaspora/digital creators don't damage India's external image with crude rhetoric.
-   - **Topic Explanation:** Three separate Indian creators picking up *Trinity*'s `INS Guldar` storyline on Dec 4 proves how closely Indian citizens now monitor Western narrative shifts alongside formal diplomacy. Keep foreign policy anchored in steady multi-alignment and data sovereignty (`eODFa0OPNTw`), and remember international opponents love amplifying extreme social clips (`@neerajatri`'s livestreams) out of context.
-
-6. **Sanjeev Sanyal (`sanyal`):**
-   - **Core Rule:** Ground national confidence in real textbook historiography (`eIFif_aIL6k`), accurate seat arithmetic (`816–824`, NOT `850`), and productive private sovereign infrastructure (`Soket AI`).
-   - **Topic Explanation:** Correcting colonial/Marxist textbook distortions (`eIFif_aIL6k`) restores historical confidence far more effectively than endless angry livestreams. Financially, `eODFa0OPNTw` (`1,536 H100s` underwriting GST credit locally) shows how real economic compounding works — contrasting sharply with `Pi31aBuu2dU`'s inflated SWF narrative and `LwhPLxcx-oM`'s stale Metaverse hype.
-
-7. **Dr. Ankit Shah (`ankit_shah`):**
-   - **Core Rule:** Keep civic mindset strong (`Clean India` in `biWbfDY4FXw`), pair sovereign MSME computing (`eODFa0OPNTw`) with disciplined currency truth, and pause whenever video speech isn't extracted (`429 IpBlocked`).
-   - **Topic Explanation:** Domestic GPU-backed MSME lending (`Soket AI`) directly keeps Indian cashflow intelligence at home, while realistic legislative scaling (`816–824` in `IE2DQv_BcJo`) creates steady capital certainty. Even for our own video (`biWbfDY4FXw`), honest auditing demands noting YouTube blocked captions (`429`) rather than guessing what was said on air.
-
-8. **Ajit Doval (`doval`):**
-   - **Core Rule:** Enforce zero-hallucination evidence hygiene on blocked streams (`B4iknYqtSeQ`, `PIIxcuR-mfc`, `biWbfDY4FXw`, `IE2DQv_BcJo`, `LwhPLxcx-oM`) and audit internal grievance networks objectively (`@neerajatri`).
-   - **Topic Explanation:** Look closely at `B4iknYqtSeQ` — copying another teacher's name (`Ankit Awasthi Sir`) into tags shows how commercial clickbait factories spoof authority on geopolitics; never feed unverified clickbait into decision models! Similarly, keep tracking foreign narrative conditioning (`Trinity`) and domestic faultline friction (`@neerajatri`'s SC/ST vs general-category polarization) strictly from primary speech, not hearsay.
-
-9. **J. Sai Deepak (`sai_deepak`):**
-   - **Core Rule:** Welcome genuine civilizational accountability on NCERT distortions (`eIFif_aIL6k`) and Western legal/media double standards (`4-rQi-LgyHc`), *while firmly rejecting* dehumanizing intra-Hindu caste slurs (`"नीला जहर"`).
-   - **Topic Explanation:** @neerajatri's sharp exposure of anti-Hindu double standards in school texts and Bollywood (`NlzKQoaVkoU`) serves real constitutional fairness — *yet* attacking constitutional SC/ST safeguards with crude hatred or urging eggs on elders destroys the unifying Hindu constitutional project from inside. On `132nd Amendment` (`IE2DQv_BcJo`), examine `proxy-women` dynasty risks & exact seat scaling through clean statutory design.
-
-10. **Dr. Anand Ranganathan (`ranganathan`):**
-    - **Core Rule:** Praise `@neerajatri` where facts & math hold (`1.5×0.67 = 1.005` in `f5nk4pWtm54`, NCERT proof in `eIFif_aIL6k`), **unsparingly call out** fake generalizations (`20% scriptural rape` zero-data claim in `T4j-olHVTs0`), and demand total honesty on blocked transcripts (`429`).
-    - **Topic Explanation:** Look how clearly our own machine tests vindicated skepticism here (`Batch 213`): `B4iknYqtSeQ` hijacked competitor SEO tags, `PIIxcuR-mfc` tripped the AI with copyright law text, and `LwhPLxcx-oM`'s `#AnkitSir` tag tricked `GeoEngine` into crying election fraud (`11.6% KUTA-YUKTI`)! Never confuse broken heuristics or Superchat outrage (`"कुल्टाएं"` / `"नीला जहर"`) with empirical truth.
-
-11. **Sadhguru (`sadhguru`):**
-    - **Core Rule:** Never mistake constant ideological anger (`1,237` combative livestreams) for clarity of mind, and raise civic responsibility (`Clean India` mindset in `biWbfDY4FXw`) above passive outrage.
-    - **Topic Explanation:** A mind locked permanently in grievance (`against minorities, against women quotas, against elders, against RSS`) slowly destroys its own discernment regardless of which scripture it quotes. Real transformation comes from conscious daily discipline — cleaner cities, cleaner schools, balanced innovation (`eODFa0OPNTw` tech serving villagers), and calm human maturity.
-
-12. **Dr. Sudhanshu Trivedi (`Dr_Sudhanshu_Trivedi` / queued `sudhanshu_trivedi`):**
-    - **Core Rule:** Answer philosophical, historical, and parliamentary questions (`T4j-olHVTs0`, `eIFif_aIL6k`, `gSiMwrXdHQ4`) with dignified textual authority — proving you can demolish biased narratives (`NCERT`, `"Kathmulla"`) *without* adopting coarse abuse (`"नीला जहर"` / `"कुल्टाएं"`).
-    - **Topic Explanation:** `eIFif_aIL6k` and `NlzKQoaVkoU` reflect what happens when scholars cite Valmiki Sanskrit verses and primary archival history rigorously — critics lose their argument cleanly. Contrast that against angry livestreams attacking `"Samrasta"` (`r6xH5ce2ZQ0`): true *Sanatana Dharma* harmonizes every *Varna* and *Sampradaya* with mutual respect (*Yatra naryastu pujyante*) rather than fracturing Hindu society over Superchats.
-
----
-
-#### B. Secondary Council Board (`12` Specialist, Constitutional & Dharmic Perspectives)
-
-1. **Dr. Syed Rizwan Ahmed (`rizwan_ahmed`):** Enforce strict courtroom evidence (`Batch 213`): throw out `4` `429`-blocked videos & `1` `TranscriptsDisabled` stream (`PIIxcuR-mfc`) from spoken attribution (`ZERO guesswork!`), expose `B4iknYqtSeQ`'s deceptive `"Ankit Awasthi Sir"` tag stuffing, and demand hard NCRB/primary figures before repeating sweeping claims inside `@neerajatri` streams (`T4j-olHVTs0`).
-2. **Maj. Gaurav Arya (`gaurav_arya`):** Keep strategic radar locked on `4-rQi-LgyHc` (`Trinity` priming India as a US adversary) and domestic cyber-sovereignty (`Soket AI` keeping GST intelligence off US clouds in `eODFa0OPNTw`), while refusing to touch unverified clickbait geopolitics like `B4iknYqtSeQ` (`no subtitles, vague Putin/Modi tags`).
-3. **Prof. Meenakshi Jain (`meenakshi_jain`):** Strongly validate the `eIFif_aIL6k` line of `@neerajatri`'s work documenting verifiable NCERT omissions of indigenous history and cultural institutions, *while cautioning* that polemical livestreams blending serious historiography with partisan slurs (`T4j-olHVTs0`) weaken scholarly credibility.
-4. **Ami Ganatra (`ami_ganatra`):** Salute Neeraj Atri's primary Sanskrit textual rigor in `NlzKQoaVkoU` (holding modern scriptwriters accountable to Valmiki *ślokas*) and `IE2DQv_BcJo`'s concern that genuine women leaders must emerge rather than proxy relatives — while urging `@neerajatri` livestreams to drop harsh terms (`"कुल्टाएं"`) inconsistent with *Rāmāyaṇa* dignity.
-5. **Shri Krishna (`krishna_gita`):** Apply *Viveka* to every angry voice (`@neerajatri`): accept truth (`honest NCERT corrections`, `1.5×0.67` math) and reject *Moha/Krodha* (`hatred against fellow citizens under caste labels or mocking women's safety concerns`); never spread panic or guesses over unreadable (`429`) news clips.
-6. **Vedic Rishi (`vedic_rishi`):** Notice `@neerajatri`'s playlist `"Practical Advait Vedant"` (`Zb-HK2-rE_g`) alongside `PIIxcuR-mfc`'s `"Science of Truth"` slogan — true *Vedānta* elevates consciousness toward universal clarity (*Vasudhaiva Kuṭumbakam* grounded in realistic self-defense, NOT petty hatred or SEO-stuffed hype in `B4iknYqtSeQ`).
-7. **Ram Rajya (`ram_rajya`):** A balanced society (`biWbfDY4FXw` Clean India + `IE2DQv_BcJo` true empowered women leaders + `eODFa0OPNTw` local MSME credit) prospers through civic duty, clean administration, and mutual harmony across every caste and family — never through endless online mutual bitterness (`@neerajatri` stream wars).
-8. **Srijan Pal Singh (`Srijan_Pal_Singh`):** Contrast **`eODFa0OPNTw`** (`Soket AI` `1,536 H100` onshore sovereign models) against **`LwhPLxcx-oM`** (`recycled 2021–22 Facebook Metaverse hype re-uploaded Nov 29`) — real Indian deep-tech leadership builds domestic compute and real industrial data infrastructure rather than chasing Western virtual-reality fads.
-9. **Pushpendra Kulshrestha (`Pushpendra_Kulshrestha`):** Highlight `@neerajatri`'s `i0HrpShYMDs` (`France radicalization lessons`) & `eIFif_aIL6k` (`institutional curriculum capture`) as necessary national wake-up calls, while warning viewers to avoid dividing Hindus along `Savarna vs SC/ST` trenches (`@neerajatri`'s `2026` anti-BJP/Samrasta streams).
-10. **Neeraj Atri (`Neeraj_Atri` — Institutional Archival Criterion):** Turning his own archival audit lens (`checking primary Sanskrit, NCERT pages, and Hansard`) back onto `@neerajatri` shows **scripted documented episodes (`85%` rigor) drastically outperform live Superchat rants (`32–35%`)** — discipline demands backing every statistic with exact primary documents and purging zero-data generalizations & coarse abuse!
-11. **Dr. Kumar Vishwas (`Dr_Kumar_Vishwas`):** Culture heals through poetic elevation and intellectual confidence (`NlzKQoaVkoU` admiring Valmiki's beauty), NOT through crude livestream rage (`"कुल्टाएं"`, `"नीला जहर"`, `"throw eggs"`) or deceptive clickbait tag farms (`B4iknYqtSeQ`); guard civilizational speech (*Śabda-Brahma*) from algorithmic bitterness.
-12. **Dr. B.R. Ambedkar (`Dr_B_R_Ambedkar`):** Reads `@neerajatri`'s recent streams (`T4j-olHVTs0`, `f5nk4pWtm54`, `viQNUcKYNVw` `"Blue Boors"`, `5DItvlaiMBA`) as an urgent constitutional warning (`equality and dignity cannot coexist with abusive labels like "नीला जहर"`), while reminding Parliament on `IE2DQv_BcJo` (`132nd Amendment`) that true social democracy demands real grassroots women empowerment rather than family-proxy seats.
-
----
-
-### 213.4 Real Upgrade Audit: Why Fixing Existing Sieves Beats Creating Duplicate Classes (`Queue Item 10` Added)
-
-> **Direct Answer to *"Is Micro-Signal, Cultural & Religious Grayzone a Big Upgrade?"*:**
-> Creating a new class with that name would be **pure wheel-spinning** because `CulturalGrayzoneSieve` (`geo_engine/lenses/civilizational.py L466–535`), `SartorialSemioticSieve`, and `MultimodalMicroSignalBridge` **already exist (`785` tests)**!
-> **However, fixing their blind spots IS a critical high-ROI brain upgrade (`Queue Items 1, 5, plus new Batch-213 Queue Item 10`):**
-> - Right now `CulturalGrayzoneSieve` (`L498–509`) only checks English keywords (`"manusmriti"`, `"waqf"`, `"temple control"`), leaving `@neerajatri`'s entire Hindi corpus returning **`CLEAN_CIVILIZATIONAL_BASELINE (0.0)`** (`Queue Item 1`).
-> - And in Batch 213, running `AudioStreamConnector.audit_media_claims()` on **zero-transcript** videos (`PIIxcuR-mfc`, `biWbfDY4FXw`, `B4iknYqtSeQ`, `IE2DQv_BcJo`) still leaked **`73.3% / PRAMANIKA`**, while `LwhPLxcx-oM` leaked **`11.6% / KUTA-YUKTI`** from `#AnkitSir`!
-> - **New Batch-213 Real Discovery (`Queue Item 10` -> appended to `UPGRADE_PLANING` / `UPGRADE_PLANING.md`):**
->   1. **Description Boilerplate & SEO-Tag Quarantine:** Strip US Copyright Act Sec. 107 disclaimers (`"act"`, `"section"`, `"right"`, `"free"` leaked on `PIIxcuR-mfc`), merch/UPI promos, and raw uploader `tags` (like `B4iknYqtSeQ` stuffing `"Ankit Awasthi Sir"` & `"2022"` or `LwhPLxcx-oM` `#ankitsircurrentaffairs`) before running `DiscourseDecompositionEngine`.
->   2. **`HTTP 429 IpBlocked` Explicit State vs `TranscriptsDisabled` (`geo_engine/video/transcript_engine.py L139–246`):** Separate rate-limit `rate_limited_429` telemetry cleanly from creator-disabled captions (`transcripts_disabled=True`), halting misleading `PRAMANIKA` / `KUTA-YUKTI` guesses cleanly.
-
-
----
-
-## Section 214: Batch-214 Deep Multi-Domain, Quantum & DNA/RNA Audit — 132nd Delimitation (`363` LS / `177` RS) & DMK–TVK Realignment, FCRA `2026` JPC, Ladakh `8`-District Reorganization & Siachen `33 kV` Grid, Khajuraho/Lingamalai/UP `91.76%` Judicial Pivots, Reko Diq/Hormuz Check, CJP Surety & `aqkDXOBTYWw` Archival Trap (`7` Targets, `2026-12-06`)
-
-> **Forensic Hygiene, Concatenation Fix & Archival Telemetry (`7` Unique Videos):**
-> - **URL Separation Fix:** Two pasted URLs (`aqkDXOBTYWw&t=3069s` + `lkWw5L3GY5c`) were concatenated without whitespace and cleanly separated into distinct targets (`t=3069s` = `51m09s` in `aqkDXOBTYWw`).
-> - **100% Verbatim Speech Extraction:** All `7/7` targets extracted cleanly (`YTT_OK`, zero `429` blocks). Zero `KB` overlap (`all 7 brand new`).
-> - **Critical Temporal Contamination Trap Caught Live:** `aqkDXOBTYWw` (*The Alternate Media — Shamik Moitra*) was uploaded **`2026-06-23` (`166` days / `~5.5` months before `2026-12-06`)**, immediately after the **May `2026` West Bengal BJP sweep & TMC split (`Ritabrata Banerjee` DTC)**. Treating it as fresh December `2026` commentary without an `[ARCHIVAL_2026-06-23]` tag introduces temporal phase drift.
-> - **`[NO_FACS_GUARDRAIL]`:** Zero frame-level Action Unit (`FACS`) telemetry was captured; all speaker-tone and demeanor conclusions derive strictly from verified transcripts, timing transitions, and cross-checked evidence (`zero invented facial cues`).
-
-### 214.0 Live `GeoEngine` Diagnostic Matrix vs. Human + Multi-Source Forensic Arbitration
-
-| Video ID | Channel / Guest & Upload Date | Duration / Views | Live `GeoEngine` Read-Only Output (`Reality / Epistemic / Upaya / Grayzone`) | Human DNA Score (`Real / Ideo / Agenda / Inclination / Agree%`) | Forensic Catch & Cross-Verified Reality Check |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `Atz0jDxSbbM` | The Raunac Podcast (Yashwant Deshmukh) · `20261206` | `123m28s` / `81.8K` | `73.3%` / `PRAMANIKA` / `SAMA-UPEKSHA` · Gray `0.0` | **90% / 6% / 4%** · Empirical Psephology/Institutional · **Agree: 89%** | **Crown Jewel:** Diagnoses May `2026` Cong `5`-MLA TVK betrayal losing DMK (`22+7`), MOTN opposition math, `25M` IG = `25` solo votes, Assam border vs India `2008` Delhi parity. |
-| `1-AY7D26L_o` | Prakhar Gupta (Ankit Avasthi) · `20261204` | `105m14s` / `1.07M` | **`11.6%` / `KUTA-YUKTI` / `BHEDA-MAYA`** *(ENGINE BUG!)* · Gray `0.0` | **76% / 16% / 8%** · Pedagogical Constitutional/Right-Leaning · **Agree: 75%** | Explains Sec/Written Question accountability & `132nd` supermajority (`363`/`177`), **caught `50%-33%=17%` math error**, `Reductio ad Hitlerum` UGC analogy, Nagpur `NOTAM` overstatement. |
-| `ErHcGL9tMLY` | DEF Tallks (`Aadi` & `Pathikrit`) · `20261206` | `16m18s` / `40.3K` | `73.3%` / `PRAMANIKA` / `SAMA-UPEKSHA` · Gray `0.0` | **68% / 22% / 10%** · Security-Nationalist Legal · **Agree: 68%** | Strong non-commutative sequencing (`Delimitation 2/3` before `FCRA` simple maj.) & FARA/FITS/UK comp; slips `"March 2025"` (`actually Aug 2026 JPC`) & broad NGO/missionary sweep. |
-| `aqkDXOBTYWw` | The Alternate Media (`Shamik Moitra`, **`@t=3069s`**) · **`20260623`** | `67m19s` / `182.9K` | `73.3%` / `PRAMANIKA` / `SAMA-UPEKSHA` *(MISSED ARCHIVE AGE!)* · Gray `0.0` | **56% / 26% / 18%** · **ARCHIVAL** Kautilyan Security Realism · **Agree: 52%** | Strong Art. `370` conflict-economy breakdown, `CoBRA 207/210` Manipur & `MHA ₹2.55L Cr`; catches `406 CRPF` impossible scale, `DTC->"NCPI"`, unverified `"MoC = CIA"` claim. |
-| `lkWw5L3GY5c` | DEF Tallks (`Aadi` — CJP Surety) · `20261206` | `11m18s` / `19.1K` | `73.3%` / `PRAMANIKA` / `SAMA-UPEKSHA` · Gray `0.0` | **52% / 20% / 28%** · Low-Depth Polemical Schadenfreude · **Agree: 45%** | Confirms real SEM Court Mandir Marg `Abhijit Dipke` / `Saurav Das` missing-guarantor case (`Dec 2026`); trivial macro value wrapped in crude mockery (`"टट्टू"`, `"भैंस के"`). |
-| `dBb1DOCeGUQ` | Ghoomta Aaina (`Anupam Mishra`) · `20261205` | `33m18s` / `119.6K` | `73.3%` / `PRAMANIKA` / `SAMA-UPEKSHA` · Gray **`0.0`** *(MISSED SLURS!)* | **50% / 32% / 18%** · Pro-BJP/Hindu Civilizational Triumphalism · **Agree: 48%** | Real hits (`Khajuraho Arun Raj`, `Madras HC Swaminathan`, `All. HC 91.76%` strike, `Cambridge Roshaan Khattak`, `China H-6/Y-9`), **4x Reko Diq inflation (`56 vs 15`)**, Hormuz friendly-fire vs Iran claim, `"कॉकरोच"` slur. |
-| `brvlUIS8HVw` | Coffee With Sumeet Jain (`CWSJ-3839`) · `20261206` | `15m21s` / `996` | **`11.6%` / `KUTA-YUKTI`** *(Sir/SIR)* · Gray **`0.0`** *(MISSED SLURS & BRIBE!)* | **48% / 32% / 20%** · Hyper-Nationalist Frontier Geo-Biz · **Agree: 44%** | Real Dec 4 `8`-dist/`100`-seat Ladakh `71.85%` vote, `Siachen 33kV`, Sea Buckthorn `2,123 MT`; **omits Congress/Indep Dec 6 counting lead**, urges `"डीसी को थोड़ी रिश्वत"`, `"हरा कॉकरोच"` slurs! |
-
----
-
-### 214.1 Micro-Forensic Video-by-Video DNA/RNA & Topic Deeper Context (`All 7 Targets`)
-
-1. **`Atz0jDxSbbM` — The Raunac Podcast (`Yashwant Deshmukh`, Founder CVoter, `2026-12-06`, `123m28s`) | Empirical Electoral Sociology**
-   - **RNA Extraction:** Refuses partisan moralizing (*"hathoda pad gaya — deal with it"*) to dissect three constitutional-political layers: (1) **Why `50%` expansion aligns with `33%` women's reservation (`543 -> ~815`)** while preserving North–South state proportionality until `2051` so Kerala/TN aren't punished for fertility discipline — paired with CVoter longitudinal data since `2003` showing `80%+` male-majority support for women's quota and empirical correlation between female parliamentary share and Nordic governance indexes; (2) **Intra-state vs inter-state equity**, contrasting `2008` Delhi's Outer Delhi (`28L` voters) vs Chandni Chowk (`5L` voters) reform (`7 × 10 = 70` MLAs) against **Rajya Sabha capture** (`proposing US-Senate-style direct election` to stop corporate/patronage backdoor tickets); (3) **DMK vs Congress Post-Mortem (`May 6, 2026`):** Having already given Congress coalition seats in `2021` despite a standalone `133`-seat DMK majority, Stalin was alienated when Congress backed **Vijay's newly triumphant TVK (`May 2026` sweep)** with `5` MLAs — turning a future TVK speculation into an immediate **`22` Lok Sabha + `7` Rajya Sabha vote collapse** on the **132nd Amendment**, forcing Sonia Gandhi/Mallikarjun Kharge into pure `"optics diplomacy"` (`uniting planes full of leaders only for public theater`); (4) **Opposition Realities:** MOTN polling shows Rahul Gandhi's rise sits almost strictly inside the anti-BJP universe (cannibalizing Mamata/Kejriwal, NOT pulling BJP votes while upper-caste anger depresses BJP turnout instead of switching), flags **Narendra Modi's *Lokachar*** (`Padma awards` for Sharad Pawar/Mulayam/Karunanidhi, Pranab Bharat Ratna, Arun Jaitley/Sushma/Arun Shourie hospital gestures, Chandrababu Naidu `2024`, Amit Shah accepting larger-brother Punjab Akali dynamics) alongside **Atal–Narasimha Rao** UN statesmanship (`critiquing Rahul for missing Op Sindoor UN delegation`); (5) **Social-Media Illusion:** Quantifies the `~10%` (`1/3 of ~30%`) `"Modi dividend"`, distinguishes `Assam Dhubri` (`Rakibul Hussain 10.12L` margin) border-district restructuring from interior multi-party seats, condemns harassing Gyanesh Kumar's elderly parents with `"Gaddar"`, and delivers the **Born-Rule Audience Reality Ratio**: *"Take 25M Instagram followers and erase the word Million — you get ~25 ground votes if contesting solo."*
-   - **Topic Deeper Context (`What This Means`):** High-utility institutional baseline for India's `2026–2029` trajectory: while Congress regained anti-BJP consolidation (`Rahul = lone national opposition pole`) and holds latent vacuums in Maharashtra (`Post-Ajit Pawar/Shiv Sena splits`) and Odisha (`Post-Naveen`), losing coalition trust with regional anchors like DMK over short-term alliances hands BJP floor supermajorities (`363/177`) even at `240` seats.
-
-2. **`1-AY7D26L_o` — Prakhar Gupta (`Dr. Ankit Avasthi`, `2026-12-04`, `105m14s`, `1.07M` views) | Constitutional Mechanics, Parliamentary Alpha & Floor Game Theory**
-   - **RNA Extraction:** Demystifies Parliamentary mechanics (`[05:00–12:00]`): MPs shape bureaucracy far more through **Starred / Short-Notice / Written Questions** than TV shout-shows because Secretary/IAS replies become legally binding Court-citable record (`[85:00]` also flags insider-info `"Alpha"` risk — citing `Mahua Moitra` cash-for-query scandal to warn expanding MPs increases tender/policy leaks unless ethics enforcement keeps pace!). Traces `1953 -> 1962 -> 1973 (543) -> 42nd Amend (1976 freeze to 2001) -> 84th Amend (freeze to 2026)` to show `2026` action was **constitutionally due** (`April 2026` `131st` attempt failed because DMK stayed with Congress prior to `May 2026` TN assembly fallout -> `Dec 2026` `132nd` succeeded using **`present-and-voting 2/3` (`~354 -> 363`)**, while Supreme Court/Nagpur flight delays on Nana Patole, absent Shantanu/Shatrughan, and reported cross-voting around Kirti Azad/Misa Bharti ensured a comfortable `10`-vote cushion above `353`).
-   - **Critical Math & Bias Quarantines Caught:**
-     1. **`[01:42:00]` Base-Rate Denominator Error:** Prakhar & Ankit discuss `50%` expansion minus `33%` women's reservation leaving `"17% extra open seats"` — mathematically, expanding `100` to `150` and reserving `33.3%` (`1/3`) of **`150` (`= 50` seats)** keeps **`100` existing seats open** (`preserving 100% of current non-reserved capacity, NOT adding 17% extra open headroom above 100`!).
-     2. **`[55:00]` Hyperbolic Analogy:** When criticizing UGC `2026` equity rules (`which Supreme Court later stayed and triggered Rajasthan local-poll friction`), comparing campus complaint committees to *"what happened to Jews in Germany"* crosses into ahistorical **Reductio ad Hitlerum**.
-     3. **`[01:13:00]` NOTAM vs Charter Dispute:** Claims a regional `"NOTAM"` blocked Nana Patole's plane in Nagpur; external check confirms a heated Nagpur hospital/MLA medical-clearance & flight delay dispute, though `NOTAM` framing remains uncorroborated.
-   - **Topic Deeper Context (`What This Means`):** Explains *why* both the `1.07M`-view youth audience and UP/Rajasthan savarna voters view the `2026` legislative cycle through twin lenses — constitutional representation fairness (`17L` per MP vs `23L`, still `17x` UK's `1L` ratio) versus fear of constituency engineering (`gerrymandering`) and campus equity-rule backlash (`banaras MLC / Rajasthan local pushback`).
-
-3. **`ErHcGL9tMLY` — DEF Tallks by Aadi (`Pathikrit`, `2026-12-06`, `16m18s`) | Sequenced Legislative Statecraft (`132nd Amend -> FCRA 2026`)**
-   - **RNA Extraction:** Highlights BJP's strict legislative ordering: pass **Delimitation (`132nd`, requiring `2/3` supermajority with DMK support)** BEFORE bringing the amended **FCRA Bill** out of the **`31`-member Joint Parliamentary Committee** (`simple majority, projected 300–320+ votes even without DMK`). Draws comparative global statutory parallels: **US FARA** (`5`-yr penalty + mandatory disclosure), **Australia FITS (`2018`)**, and **UK Lobbying Act (`2014`)**, asking why capital-disciplined countries demanding strict ROI on FDI/FPI send `₹15,000–25,000 Cr/yr` in opaque NGO funds. Critiques infrastructure-blocking NGOs (`Greenpeace`, `Narmada Bachao` contrasted against France's `57–59` nuclear reactors) alongside media capture and aggressive proselytization calling Hindu worship *"demon worship"*.
-   - **Caveats & Verification:** Guest misdates introduction to `"March 2025"` (`verified: FCRA Amendment Bill 2026 introduced & sent to 31-member Sanjay Jaiswal JPC in Aug 2026 with Winter Session consultations active`); sweeping claims tying all foreign charity exclusively to `"de-Hinduizing"` conflate genuine security/ROI transparency needs with blanket generalizations.
-   - **Topic Deeper Context (`What This Means`):** Demonstrates structural legislative statecraft (*Kautilyan sequence optimization*): coalition-fragile simple-majority asset-control laws (`FCRA` `"Designated Authority"`) wait cleanly behind broader-coalition constitutional bills (`Delimitation`), matching observed `Aug–Dec 2026` parliamentary sequencing.
-
-4. **`aqkDXOBTYWw` (`@t=3069s` / `51m09s`) — The Alternate Media (`Host Gayatri Devi + Shamik Moitra`, `2026-06-23`, `67m19s`) | `[ARCHIVAL 166 DAYS]` Amit Shah Internal Security Playbook**
-   - **RNA Extraction (`Focused Through Flagged [51:09]`):** Uploaded in June `2026` immediately after West Bengal's May `2026` BJP victory and TMC split,Shamiks frames Home Minister Amit Shah (`biochemistry grad, ex-stockbroker, RSS/ABVP grassroots`) as a long-horizon `"6-sigma"` internal-security architect: (1) dismantled J&K's **`conflict economy`** (`post-Art. 370`, eliminating ₹300 stone-pelting arbitrage via roads/power/Gulf investment before restoring legislature); (2) throttled protest finance incrementally (`"boil the frog / tighten wheel nuts"` via IB + R&AW + NIA + ED `200+` PFI raids); (3) targeted **March `2026` Naxal leadership/factories/hidden cash (`followed immediately by DVT/roads/PHCs`)** so vacuum cannot regenerate; (4) shifted Manipur (`[46:00–49:00]`) from dual-control Assam Rifles toward **`207th` & `210th` CoBRA battalions** backed by joint Army/MI/IB intelligence; and (5) **`[51:00–53:00]` (`user timestamp t=3069s`)**: cites B.R. Chopra/Doordarshan *Chanakya* (*"wait until equations favor you"*) to explain why Delhi avoided premature Article 356 President's Rule in Bengal (`which would have triggered Mamata victimhood + SC reversal`), waiting for anti-incumbency and internal fragmentation (**referring to June `2026` TMC split under Ritabrata — misnamed `"NCPI"` instead of `DTC`**); plus `₹2.55L Cr` MHA budget (`₹1.77L Cr` CAPF) and `1,640`-satellite sovereign Jio vs SpaceX argument.
-   - **Errors & Quarantines Caught:**
-     - **Severe `10x` Unit Math Slip (`[29:00–31:00]`):** Claims `"406 new CRPF units * 1,120"` = guesses `4.5 lakh`, verbally corrects to `45,000` (`still inconsistent: total CRPF is ~246 battalions nationwide, NOT 406 brand-new units!`), though MHA truly deployed `207th` & `210th` CoBRA (`~2,000` troops) to Manipur.
-     - **Unverified Conspiracy Claims:** Calls *Missionaries of Charity* a `"CIA asset"`, claims both Kejriwals were `1993` IRS batchmates, asserts FCRA already made indigenous conversion criminal (`bill was still in JPC by Dec 2026`), and carries **`166`-day archival drift**.
-
-5. **`dBb1DOCeGUQ` — Ghoomta Aaina (`Anupam Mishra`, `2026-12-05`, `33m18s`, `119.6K` views) | Civilizational Triumphalism vs Verification Hygiene**
-   - **RNA Extraction:** Weaves real **December `2026` judicial & heritage milestones** into an `"undeclared Hindu Rashtra"` thesis (`citing Astro Sharmistha's 2031 prediction`): (1) **ASI Regional Director `Arun Raj T.`** reattaching the museum-stored 11th-century sandstone head onto Khajuraho's Javari Vishnu idol after ex-CJI Gavai's viral remark; (2) **Madras HC Madurai Bench (`Justices G.R. Swaminathan & M.D. Sumathi`)** removing an illegal hill cross on Lingamalai *meichal poramboke* grazing land (`"Gods are Swayambhu, a cross cannot surface on its own"`); (3) **Allahabad HC Lucknow Bench (`Justices Rajan Roy & Manjive Shukla`)** striking down **`91.76%`** SC/ST-skewed reservation in `4` UP govt medical colleges (`contempt vs ex-ACS Amit Kumar Ghosh`); (4) **Vijay's Tiruvannamalai Shiva/Trishul visit**, Rahul/Priyanka Mathura (`Dec 11`) & Akhilesh Ayodhya (`Dec 12`), Modi's **`Dec 6` Thiruparankundram Deepathoon visit**, **Cambridge (`Wolfson College`)** evicting Baloch researcher **Roshaan Khattak** amid threats, and **China `H-6` + `2 Y-9` patrol near Okinawa** (`Dec 2, 2026`).
-   - **Critical Errors & Slur Quarantine:**
-     - **`~4x` Casualty Exaggeration (`[25:00]`):** Claims Reko Diq BLF attack killed **`56` & held `46` hostages** — verified Dec 4–5 `2026` reality (`Barrick Mining`): **`8` victims (`5` Pakistanis, `1` Australian, `2` South Africans) + `7` BLF attackers = `15` dead**.
-     - **Hormuz F-16 Framing (`[27:00]`):** Treats Iranian shootdown claim of the Dec 4 USAF `F-16` as established fact, ignoring preliminary US military findings of likely friendly fire (`pilot rescued by Saronic Corsair USV + CSAR`).
-     - **Vitriol & Legal/Extra-Legal Inversion:** Repeatedly uses `"कॉकरोच आंदोलन के जुनैद मियां"` slur (`mocking UPPSC examinees`) and praises Dec 6, `1992` Babri demolition specifically *because* it bypassed courts (`[12:00]`), weakening his own constitutional HC citations.
-
-6. **`brvlUIS8HVw` — Coffee With Sumeet Jain (`CWSJ-3839`, `2026-12-06`, `15m21s`) | Ladakh 8-District Geo-Economics vs Slurs & Bribery**
-   - **RNA Extraction:** Connects **Ladakh's first `8`-district (`Leh, Kargil, Nubra, Sham, Changthang, Zanskar, Drass, Sankoo`) / `100`-constituency (`36` women seats) election (`Dec 4, 2026`, `~71.85%` turnout)** with `₹2 Cr` DC local contracting power (`checking statehood protests by building mini-district governance`), **PGCIL energizing Siachen Base Camp (`12,000 ft` `33 kV` national-grid link)**, and **Sea Buckthorn (`Tsermang / Leh Berry`)** booming **`+72.5%` in `2026` (`1,231 -> 2,123` MT, `2027` target `5,000` MT)** into an anti-migration frontier bio-economy (`ODOP` / nutraceuticals / D2C pitch).
-   - **Severe Credibility & Civic Red Flags:**
-     - **Omitted Counting Reality (`Dec 6, 2026`):** Celebrates `72%` turnout *without reporting* that Dec 6 vote counting opened with **Congress and Kargil Independents leading**!
-     - **Communal Dehumanization & Expulsion Call (`[02:00, 04:00, 08:00]`):** Repeatedly labels Kargil Muslim citizens **`"हरा कॉकरोच"` (`green cockroaches`)** & *"filth to throw across the border to Pakistan"*.
-     - **Direct Bribery Advice (`[14:00]`):** Tells contractors *"डीसी को थोड़ी सी रिश्वत देनी है और आपके काम होने शुरू हो जाएंगे"* (`"give the DC a small bribe"`), directly sabotaging anti-corruption governance.
-
-7. **`lkWw5L3GY5c` — DEF Tallks by Aadi (`2026-12-06`, `11m18s`) | CJP Legal Surety Snark (`Low Strategic Utility`)**
-   - **RNA Extraction:** Reports on Dec 2, `2026` SEM Court (`Mandir Marg`) compliance proceedings against **Cockroach Janta Party (`CJP`)** founder **Abhijit Dipke** (`co-activist Saurav Das, Ranka, legal head Ratna Singh`), where Dipke's police-verified surety guarantor failed to appear and police found the address locked, yielding a mid-December fresh-surety deadline.
-   - **Calibration:** Event itself is real (`confirmed via Jagran/The Hindu Dec 2026` BNSS bond enforcement), yet presenter adds minimal legal/constitutional depth — padding `11` minutes with personal gloating, crude insults (`"टट्टू"`, `"भैंस के"`, `"three chhatte"`), and Superchat/QR appeals.
-
----
-
-### 214.2 Quantum Math, Quantum Reasoning, Quantum Logic & `12–24M` Probabilities
-
-- **Quantum Algebraic Mechanics Observed Across Batch 214:**
-  1. **Non-Commutative Legislative Operator (`[U_FCRA, U_Delim] != 0` — `ErHcGL9tMLY`, `Atz0jDxSbbM`, `1-AY7D26L_o`):** Passing **`Delimitation (132nd Amend, 2/3 required)` BEFORE `FCRA (simple maj.)`** succeeds (`DMK + minority regional blocks pass 132nd`, `363` LS / `177` RS), whereas reversing order (`FCRA` first) alienates supermajority swings.
-  2. **Destructive Phase Interference in Alliance Amplitude (`Cong -> TVK vs DMK`):** In May `2026`, trading **DMK (`22 LS + 7 RS` = `29` federal votes)** for **TVK (`5` TN MLAs)** flipped phase angle π, driving negative interference across `INDIA` bloc cohesion (`~354` baseline jumped cleanly to `363` / `177`).
-  3. **Base-Rate Superposition Error (`1-AY7D26L_o [01:42:00]`):** Claiming `50%` expansion minus `33%` reservation leaves `"17% extra open seats"` collapses post-expansion denominator (`1.50 × S`) into baseline (`1.00 × S`): `(2/3) × 1.50 S = 1.00 S` (`open capacity stays constant at 100% of baseline seats; incremental +50% absorbs the 1/3 women quota`).
-  4. **Born-Rule Social-to-Ballot Decoherence (`Atz0jDxSbbM [01:59:00]`):** Digital amplitude (`|ψ_IG|² = 25M`) suffers extreme environmental decoherence when measured at the polling booth (`median voter operator`), collapsing to `~25` solo votes unless anchored by ground organization (*Rainwater Harvesting* metaphor).
-- **12–24M Calibrated Probabilities:**
-  - `132nd` Amendment state-ratification (`>= 14/28` assemblies, `22` NDA states held): **`P = 0.94`** (`6M`).
-  - `FCRA Amendment 2026` passage out of `JPC` with simple majority + acute NGO court/street friction: **`P = 0.80`** (`6–12M`).
-  - Upper-caste voter apathy / `UGC`-`91.76%` backlash costing BJP localized seats via **turnout depression (`not vote switch`)** in UP `2027` unless balanced: **`P = 0.62`** (`12–18M`).
-  - Ladakh frontier bio-economy (`Sea Buckthorn` toward `5,000 MT`) accelerating *alongside* political friction inside newly split Kargil/Leh councils (`Congress/Indep lead`): **`P = 0.78`** (`12M`).
-
----
-
-### 214.3 Main Board (`12` Exact Members) & Secondary Council Board (`12` Exact Members) — Simple Citizen Explanations
-
-#### A. Main Board (`12` Core Members)
-1. **Acharya Chanakya Neeti (`chanakya_neeti`):** *Rule:* Never confuse noisy allies or insulting headlines with real strength (`Atz0jDxSbbM`); build friendships quietly (*Lokachar*) and pass hard bills in the right sequence (`Delimitation` before `FCRA`, `ErHcGL9tMLY`). *Deeper Context:* When Congress abandoned loyal DMK for `5` TVK seats, Delhi turned personal respect for Stalin and Sharad Pawar into `363` votes; noisy mockery (`lkWw5L3GY5c`) adds zero power.
-2. **Acharya Kautilya (`kautilya`):** *Rule:* Replace "conflict economies" with local jobs, electricity, and district treasuries (`brvlUIS8HVw` Siachen grid/Sea Buckthorn, `aqkDXOBTYWw` post-Maoist roads), and track every foreign rupee (`FCRA`, `ErHcGL9tMLY`). *Deeper Context:* Power at the border comes from `₹2 Cr` district works and fruit cooperatives (`+72.5%` Sea Buckthorn), NOT insulting Kargil citizens (`"हरा कॉकरोच"`) or advising bribes (`"थोड़ी रिश्वत"`).
-3. **HM Amit Shah (`amit_shah`):** *Rule:* Sequence national security in stages (`aqkDXOBTYWw` — intel integration, choke funds, clear Naxal leadership, redeploy `207/210 CoBRA`, build `8` Ladakh border councils) while securing constitutional floor numbers cleanly (`1-AY7D26L_o`). *Deeper Context:* Patience wins (`avoiding premature President's Rule in Bengal`), yet citizens rightly watch `UGC` rules and `4` medical-college `91.76%` errors (`dBb1DOCeGUQ`) so core supporters don't stay home.
-4. **PM Narendra Modi (`modi`):** *Rule:* Let roads, electricity grids (`Siachen 33 kV`), women's participation (`33%` Parliament quota), and respectful personal gestures across parties (`Atz0jDxSbbM`) speak louder than daily TV chatter. *Deeper Context:* Even sharp opponents acknowledge steady courtesy (`Padma` awards, hospital visits, patience in Tamil Nadu) preserves trust when coalition math gets tight.
-5. **Dr. S. Jaishankar (`jaishankar`):** *Rule:* Separate verified foreign developments (`China H-6/Y-9 near Okinawa`, `Roshaan Khattak` Cambridge safety issue, `Reko Diq` `15` dead incl. `8` victims, US `F-16` friendly-fire inquiry) from exaggerated wartime rumors (`dBb1DOCeGUQ`). *Deeper Context:* India gains global respect when our foreign and security analysis (`like FARA/FITS comparisons` in `ErHcGL9tMLY`) stays legally sharp and mathematically honest.
-6. **Sanjeev Sanyal (`sanyal`):** *Rule:* Focus on real output growth (`Leh Berry 2,123 MT` targeting `5,000 MT`, turning Raj Krishna's mocked `"Hindu rate of growth"` around) and clean execution without `"greasing"` officials (`brvlUIS8HVw`). *Deeper Context:* Border districts thrive when local cold-chains, high-altitude solar grids, and honest contracting cut transport drag — never through normalizing bribes (`[14:00]`).
-7. **Dr. Ankit Shah (`ankit_shah`):** *Rule:* Follow the money behind street activism (`FCRA ₹15k–25k Cr` vs zero commercial ROI in `ErHcGL9tMLY`) and separate real fiscal shifts from sensational social-media panic (`Atz0jDxSbbM`). *Deeper Context:* As Ankit Avasthi noted (`1-AY7D26L_o`), `MP` questions leak real market signals (`like IT/data center policy`), so financial transparency must apply to foreign NGOs *and* domestic tenders alike.
-8. **Ajit Doval (`doval`):** *Rule:* Treat internal peace, border grid connectivity (`Siachen`), CoBRA jungle operations (`207/210`), and covert-fund tracking (`PFI/FCRA`) as quiet, non-stop statecraft — NOT entertainment. *Deeper Context:* Calling whole Indian border towns `"cockroaches"` (`brvlUIS8HVw`) actually *creates* adversary propaganda and undermines security agencies winning local trust (`Dec 4` `71.85%` Ladakh voting).
-9. **J. Sai Deepak (`sai_deepak`):** *Rule:* Defend heritage and equal institutional accountability strictly through constitutional courts (`Madras HC Swaminathan` hill-cross ruling, `Allahabad HC 91.76%` strike-down, `SC`/`FCRA JPC`) — NEVER praise breaking the law (`dBb1DOCeGUQ [12:00]`). *Deeper Context:* `December 2026` proves constitutional benches themselves remove illegal encroachments and skewed quotas when petitioners prepare clean legal records.
-10. **Dr. Anand Ranganathan (`ranganathan`):** *Rule:* Demand intellectual honesty on every side: check `132nd Amendment` math (`50%` expansion preserves North–South proportionality, NOT `"17% extra"`), reject *"Jews in Germany"* hyperbole on `UGC` (`1-AY7D26L_o`), and reject `"कॉकरोच"` hate speech (`dBb1DOCeGUQ`, `brvlUIS8HVw`). *Deeper Context:* When creators lie about `56` dead in Reko Diq instead of checking `15` dead, truth-tellers lose moral standing against Left-liberal bias.
-11. **Sadhguru (`sadhguru`):** *Rule:* Move politics and society away from algorithmic hatred (`Atz0jDxSbbM`: families breaking up over WhatsApp/X reels) toward conscious service and inner balance (`Viveka`). *Deeper Context:* Social media feeds turn brothers into enemies (`"north vs south pole"`), yet when people meet on a train or airport lounge, ordinary human decency still prevails (`[01:58:00]`).
-12. **Dr. Sudhanshu Trivedi (`sudhanshu_trivedi`):** *Rule:* Celebrate authentic civilizational restoration (`Khajuraho` museum sandstone Vishnu head refitted by ASI `Arun Raj`, `Deepathoon` lamp tradition) with scholarly dignity and accurate dates — without astrologer determinism or coarse abuse (`dBb1DOCeGUQ`). *Deeper Context:* Returning Khajuraho's original sculpture through patient ASI archeology (`not yelling online`) shows how cultural confidence actually works in Bharat.
-
----
-
-#### B. Secondary Council Board (`12` Specialist, Constitutional & Dharmic Perspectives)
-
-1. **Dr. Syed Rizwan Ahmed (`rizwan_ahmed`):** Enforce strict courtroom accuracy (`ErHcGL9tMLY` distinguish `FCRA 2026` Bill vs `2025`, `lkWw5L3GY5c` stick to actual `BNSS` surety bond facts at Mandir Marg rather than gutter mockery, and separate genuine border security from anti-citizen slurs in `brvlUIS8HVw`).
-2. **Maj. Gaurav Arya (`gaurav_arya`):** Praise **Siachen `33 kV` grid engineering** (`brvlUIS8HVw`) and **`207/210 CoBRA`** operational readiness (`aqkDXOBTYWw`), while ruthlessly flagging fake war-room math (`aqkDXOBTYWw` `"406 new CRPF units"`, `dBb1DOCeGUQ` `4x` Reko Diq inflation and unproven Hormuz `F-16` Iranian hit claim).
-3. **Prof. Meenakshi Jain (`meenakshi_jain`):** Note **Khajuraho ASI restoration** (`dBb1DOCeGUQ`) as proof archival inventories rescue heritage properly, while verifying `aqkDXOBTYWw`'s historical claims (`distinguishing documented Syrian Christians/Catholic continuity from 19th–21st century Western Protestant proselytizing pressure cleanly`).
-4. **Ami Ganatra (`ami_ganatra`):** Welcome `33%` Lok Sabha women's representation (`Atz0jDxSbbM`, `1-AY7D26L_o`) grounded in `3` decades of real *Panchayati Raj* women leaders (`like Neeta/Maju Devi grassroots maturation` beyond one generation of *"sansad pati"*).
-5. **Shri Krishna (`krishna_gita`):** Reject *Rajas/Tamas* rage (`"हरा कॉकरोच"` in `brvlUIS8HVw`, `"कॉकरोच जुनैद"` in `dBb1DOCeGUQ`, `"टट्टू"` in `lkWw5L3GY5c`) while honoring calm *Lokachar* (`Atz0jDxSbbM` — respecting elders, opponents, and truth even in fierce competition).
-6. **Vedic Rishi (`vedic_rishi`):** Remember the timeless warning from *Atz0jDxSbbM [01:55:00]*: algorithms trap minds at hostile poles (*dvandva*), whereas *Satyam* thrives in calm dialog (*samvāda*) free of hatred and partisan delusion.
-7. **Ram Rajya (`ram_rajya`):** A true *Janapada* builds clean governance: local `₹2 Cr` roads and cooperatives (`brvlUIS8HVw`), zero bribery (`rebuking Sumeet's "bribe the DC" advice!`), fair campus laws without vindictiveness (`1-AY7D26L_o` `UGC` critique), and merit without `91.76%` distorted quotas (`Allahabad HC`, `dBb1DOCeGUQ`).
-8. **Srijan Pal Singh (`Srijan_Pal_Singh`):** Highlight **`Siachen Base Camp` (`12,000 ft` PGCIL link)** and **Sea Buckthorn value-addition (`2,123 -> 5,000 MT`)** in `brvlUIS8HVw`, while cautioning Ankit Avasthi (`1-AY7D26L_o`) that expanding Parliament to `815+` demands modern automated *Question/Data accountability* rather than leaking market Alpha (`Mahua Moitra` lesson).
-9. **Pushpendra Kulshrestha (`Pushpendra_Kulshrestha`):** Back full transparency on foreign `FCRA` NGO inflows (`ErHcGL9tMLY`: why do foreign powers spend billions with zero financial return?) and `Madras HC` *Swaminathan* public-land orders (`dBb1DOCeGUQ`), while insisting on strict fact-checking (`Reko Diq = 15 dead, NOT 56`).
-10. **Neeraj Atri (`Neeraj_Atri`):** Notice Allahabad HC's `91.76%` medical-college judgment (`dBb1DOCeGUQ`) validates concrete **court-proven statutory merit protections**, proving legal petitions (`like UPSC/medical merit briefs`) deliver infinitely more than toxic livestream slurs.
-11. **Dr. Kumar Vishwas (`Dr_Kumar_Vishwas`):** Endorse **Rahim's maxim** cited repeatedly in *Atz0jDxSbbM* (*"रहिमन धागा प्रेम का, मत तोड़ो चटकाय"*): democratic India thrives when rivals like Atal–Narasimha Rao or Chandrashekhar preserve basic human warmth across ideological lines instead of calling families `"गद्दार"`.
-12. **Dr. B.R. Ambedkar (`Dr_B_R_Ambedkar`):** Reads **`132nd Amendment` (`1-AY7D26L_o`, `Atz0jDxSbbM`)** and **`Allahabad HC 91.76%` verdict (`dBb1DOCeGUQ`)** together: constitutional balance breaks whenever representation weights diverge violently *or* quotas violate statutory `50%` safeguards; true justice guarantees equal dignity for Ladakh, Tamil Nadu, Bihar, and UP citizens alike — never calling fellow citizens *"cockroaches"*.
-
----
-
-### 214.4 Anti-Wheel-Spinning Engineering Audit (`Why Fixing Grayzone Text Wiring & Magnitude Hygiene Beats New Duplicate Classes`)
-
-- **Direct Codebase Finding (`geo_engine/lenses/civilizational.py L466–545 & L1108–1160`, `institutional_lawfare.py`):**
-  - Creating a *new* `CulturalReligiousGrayzone` class is **spinning of wheels**: **`6` distinct classes (`CulturalGrayzoneSieve`, `CulturalGrayzoneLegitimacySieve`, `CulturalReligiousGrayzoneMicroSignalSieve`, plus `3` in `institutional_lawfare.py`) + `QuantumInformationSieve` + `QuantumEntangledSpacetimeSieve` ALREADY EXIST**.
-  - **Yet in live Batch-214 testing (`7/7` real transcripts):**
-    1. `CulturalGrayzoneSieve` scored **`0.0` (`CLEAN_CIVILIZATIONAL_BASELINE`) on ALL `7` videos**, failing to detect literal `FCRA` conversion NGO funding (`ErHcGL9tMLY`), Lingamalai Hill cross vs *Swayambhu* + `Dec 6` Babri/Deepathoon (`dBb1DOCeGUQ`), and `"हरा कॉकरोच"` / `"कॉकरोच आंदोलन के जुनैद मियां"` communal dehumanization (`brvlUIS8HVw`, `dBb1DOCeGUQ`), while `CulturalReligiousGrayzoneMicroSignalSieve` (`Phase 253`) accepts only manual floats (`no transcript parser`).
-    2. `1-AY7D26L_o` (`Ankit Avasthi`, `1.07M`) and `brvlUIS8HVw` both collapsed falsely to **`11.6% / KUTA-YUKTI`** (`"sir" -> "SIR"` + delimitation/vote-chori triggers — already flagged in **Queue Item 5**), while **`2026-06-23` `aqkDXOBTYWw` (`166` days old)** bypassed age detection (**Queue Item 8**) and slipped impossible **`"406 new CRPF units"`** math, and **`dBb1DOCeGUQ`** passed **`4x` Reko Diq (`56 vs 15`)** + **`brvlUIS8HVw`** passed **`"डीसी को थोड़ी सी रिश्वत"`** (`bribery encouragement`) at **Zero Penalty**!
-- **Decision Logged to `UPGRADE_PLANING` / `UPGRADE_PLANING.md` (`Queue Item 11`):** Bridge existing `CulturalGrayzoneSieve` & `CulturalReligiousGrayzoneMicroSignalSieve` to shared Devanagari/conversion-lawfare extractors, add explicit `[BRIBERY_NORMALIZATION_DETECTED]` + base-rate/casualty-scale checks (`zero duplicate classes!`), and elevate Queue Items `1, 5, 8`.
-
-
----
-
-### 214.5 Batch-214 Forensic Errata, Omitted Catalysts & Verified Addendum (`2026-12-06 17:30 IST`)
-
-> *(Preserves all Section 214 knowledge above intact while recording post-audit verifications, correcting misattributions, and adding omitted high-signal segments.)*
-
-1. **Corrected Parliamentary & Identity Telemetry (`1-AY7D26L_o`, `Atz0jDxSbbM`, `UPGRADE_PLANING` Item 3):**
-   - **`850` vs `815` Delimitation Math:** Constitution (132nd Amendment) Bill, `2026` (passed LS Dec 1 `363–166`, RS Dec 3 `177–65`; preceded by failed `131st` Bill Apr 17, `2026`) raises the **Constitutional Lok Sabha cap from `550` to `850` (`530 -> 815` State ceiling + `20 -> 35` UT ceiling)** while holding inter-state share proportional until `2051`; `543 × 1.50 = 814.5 ≈ 815` is active expansion capacity (`NOT` an inflation vs `850` as misstated in `UPGRADE_PLANING` Queue Item 3).
-   - **`Dr. Prashant Padole` (`NOT` Nana Patole):** The Nagpur road crash (`Dec 1, 2026, ~3:30 AM` near Wadoda/Sawali Phata) and chartered flight ATC/runway grounding involved Congress Bhandara-Gondia Lok Sabha MP **Dr. Prashant Padole**. Supreme Court urgently cleared him to travel, flights resumed post-voting, and **AICC dispatched Secretary Rehana Chisti** to investigate internal allegations over recurring pre-vote accidents (`5–12` reported incidents).
-2. **Omitted Urgent Judicial & Campus Catalysts (`dBb1DOCeGUQ`, `1-AY7D26L_o`):**
-   - **Supreme Court `Dec 8, 2026` 5-Judge Constitution Bench on CEC/EC Panel:** Headed by **Justice M.M. Sundresh** (`with Justices Manoj Misra, Prasanna B. Varale, Vijay Bishnoi, Devendra Kumar Upadhyaya`, after CJI Surya Kant recused and Sept 23, `2026` split verdict), reviewing petitions (`ADR`) challenging **Section 7 of CEC & Other ECs Act, 2023** (`PM + LoP + Union Cabinet Minister` replacing CJI).
-   - **UP MLC & Rajasthan UGC Ground Telemetry Verified:** Oct 28–30, `2026` UP MLC results yielded **`BJP 6` / `SP 5` (`11` seats)**, with SP's **Lal Bihari Yadav** retaining Varanasi Teachers' constituency; meanwhile **UGC *Promotion of Equity Regulations, 2026*** triggered upper-caste (*Karni Sena*) rallies pushing anti-UGC independents past `27%` in parts of Rajasthan local polls.
-3. **Corrected Attribution on `Roshaan Khattak` (`Cambridge Wolfson College`, `dBb1DOCeGUQ`):**
-   - *Verified Causal Mechanism:* **Roshaan Khattak**, exiled Pakistani filmmaker/researcher documenting Balochistan atrocities, suffered **ISI-linked death threats (transnational repression)** and was stripped of housing/campus access by Wolfson College / Cambridge (`condemned by UK Parliament, Article 19, Index on Censorship, Freedom House`). `dBb1DOCeGUQ`'s framing blaming `"Qatari money"` distorted the documented Pakistan-army coercion threat.
-4. **Expanded Post-Timestamp Geoeconomics (`aqkDXOBTYWw` `@t=3069s -> [55:00–62:00]`):**
-   - Shamik Moitra contrasts **US antitrust breakup (`Rockefeller / Standard Oil`)** against **Japanese `Keiretsu` national champions**, arguing India needs resilient large conglomerates (`Adani/Ambani`) alongside SME scale-up (`criticizing regulatory ceilings keeping tiny shops from reaching ₹3,000 Cr`) so sovereign digital/defense rails remain domestic rather than ceding leverage to **Elon Musk's `Starlink`** (alleging US military launch integration).
-   - **Primary-Source Satcom & Budget Nuance Verified (`Dec 2026`):** **Reliance Jio–SES** plans **`1,600–1,650` LEO satellites (`Sept 2027` test launch target, `2035` full rollout, `23` ground stations)**, while **Starlink** already holds a **DoT Unified GMPCS License + IN-SPACe approval** and awaits final **TRAI/government spectrum pricing** (alongside Bharti-backed `Eutelsat OneWeb`). Verified **FY `2026–27` MHA budget = `₹2,55,234 Cr`** (`~₹2.55L Cr`), Police/CAPFs **`₹1,73,802 Cr`** (`68%`, close to Shamik's `₹1.77L Cr` quote), **CRPF `₹38,517.90 Cr`** (`confirming MHA numbers while isolating "406 new CRPF units" as math error`).
-5. **Ladakh `Dec 6` Counting, Kargil Vacant Seats, Siachen Substation & Reko Diq Clarifications (`brvlUIS8HVw`, `dBb1DOCeGUQ`, `Atz0jDxSbbM`, `lkWw5L3GY5c`):**
-   - **Ladakh Final/`Dec 6` Results (`100` Council Seats):** **`INC 50`, `Independents 23`, `BJP 20`, `JKNC 4` (`97` declared)** + **`3` Kargil constituencies with ZERO nominations (`Khangral`, `Shakar`, `Chiktan`)** (`Lotchum` & `Kharnak Samad` unopposed). **Siachen Base Camp `33/11 kV` substation (`12,300 ft`)** was test-charged **Dec 2, `2026`** by POWERGRID under RDSS Border Package (`upstream 220 kV Phyang–Diskit`). `brvlUIS8HVw [00:00]` misstated voting as Dec 6 instead of Dec 4.
-   - **Reko Diq (`Dec 4–5, 2026`):** `8` hostages killed (`1` Australian security head Shane Hudson, `2` South Africans, `5` Pakistanis incl. `1` security force member) + `7` BLF militants (`15` itemized / **`16` confirmed total deaths** across Dec 2026 reports), `~14` injured, `950–1,000` evacuated.
-   - **`Atz0jDxSbbM [01:39–01:44]` & `lkWw5L3GY5c` Completions:** Adds Yashwant Deshmukh's **Operation Sindoor** critique (*Rahul declining delegation vs Tharoor/Owaisi, compared to Atal–Narasimha Rao UN delegation*) + long-horizon **Kerala `BJP–IUML` contrarian coalition tail scenario** (`J&K BJP-NC/PDP precedent`); labels `lkWw5L3GY5c`'s `"5.5M subscribers"` and `"Arvind Kejriwal backer"` claims **`[UNVERIFIED_PRESENTER_ASSERTION]`** separate from confirmed Dec 2 (`Dec 15 / Dec 17` next hearings) Mandir Marg BNSS `₹50,000` surety orders.
-6. **Silent Engine Diagnostics Logged (`Queue Item 12`):** `audio_stream.py:711` (`omission_ratio` typo -> `omission_penalty`) froze `ChanakyaOptics` across all `7` targets (`mantra_gupti=0.7075, upadha_integrity=0.3493`), `FACTUAL_KEYWORDS` stopped at `2024`, and `445/445` claims had `matched_claims: []`.
-
-
----
-
-## Section 215: Batch-215 Deep Multi-Domain, Quantum & DNA/RNA Audit — Thiruparankundram Deepam & `132nd` Aftermath, `₹38,424 Cr` Defense Exports & Three-Front/Mecca Pact Reality, Ex-IAS Anil Swarup Memoir (`1981–2018`) & ECI `14`-Dissent Probe, MH (`Rohit Pawar–Adani`) & WB `2026` Consolidation vs. Claude `` `$93T` ``/MI6/BoE Distortions (`10` Links / `9` Unique Targets, `2026-12-06`)
-
-> **Batch Hygiene, Deduplication & Ground-Truth Discipline (`10` Pasted Links -> `9` Unique Targets: `7` Brand-New + `2` Section-214 Cross-Refs):**
-> - **Intra-Batch & Cross-Batch Deduplication:** `W9XG6BAE11Y` (*DEF Tallks — Eklavya Singh*) was pasted twice (`analyzed once`). Two links (`Atz0jDxSbbM&t=352s` — *Yashwant Deshmukh @5m52s* & `1-AY7D26L_o` — *Ankit Avasthi*) were already audited in **Section 214** and are cross-referenced with timestamp precision (`t=352s` verified verbatim) without duplicate KB bloat.
-> - **100% Verbatim Caption Telemetry (`7/7` New `YTT_OK`):** Zero `HTTP 429` failures. All `7` new transcripts read end-to-end (`~360K` chars combined, including the full `156m40s` `SeAu4dl6ipc` interview).
-> - **`[NO_FACS_GUARDRAIL]` Enforced:** No frame-level facial AU telemetry exists; body-language and psychological-tone observations (`e.g., Ex-IAS Anil Swarup noticing PM Modi's 2017 post-DeMo silence & Railway Board scolding, vs rhetorical stage posturing`) are grounded strictly in verbatim first-hand testimony and transcript cadence.
-
-### 215.0 Live `GeoEngine` Read-Only Output vs. Multi-Source Forensic Arbitration
-
-| # | Video ID & Target | Upload Date / Views / Dur | Live `GeoEngine` Output (`Reality / Epistemic / Upaya / Grayzone / VisualFlag`) | Human Forensic DNA Score (`Real / Ideo / Agenda / Agree%`) | Core Reality Check & Live Engine Bug / Blind Spot Caught |
-| :-: | :--- | :--- | :--- | :--- | :--- |
-| **1** | [`SeAu4dl6ipc`](https://www.youtube.com/watch?v=SeAu4dl6ipc) · *News Pinch* (`Ex-IAS Anil Swarup`) | `20261128` · `1.32M` · `156m40s` | `100.0%` / `PRAMANIKA` / `DANA-BHEDA` · Gray `0.65` *(FALSE +!)* · `DEEP_TECH_NATIONALISM` + `STREET_MOBILIZATION` *(BUG!)* | **86% / 8% / 6%** · Institutional Bureaucratic Memoir · **Agree: 85%** | **Benchmark Administrative Testimony:** Kalyan Singh `1992` letter, PICUP OTS (`₹80/₹170 Cr`), RSBY->Ayushman, PMG `₹5L Cr`, Coal `1Bt`/Jharia, Ramdev Vedic Board refusal, `Ritika Chopra` ECI `14`-note critique. **Engine Bug:** `"sy[stem]"` matched `"stem"`, `"अन्ना आंदोलन"` triggered `STREET_MOBILIZATION`, & eyewitness Babri mention falsely hit `Gray 0.65`. |
-| **2** | [`buMN0eHI4_E`](https://www.youtube.com/watch?v=buMN0eHI4_E) · *Tarun Bindlish* (`Lt. Col. J.S. Sodhi`) | `20261117` · `74.6K` · `77m24s` | `100.0%` / `PRAMANIKA` / `SAMA-UPEKSHA` · Gray `0.0` · `TRADITIONALIST_MERITOCRACY` + `STREET_MOBILIZATION` *(BUG!)* | **87% / 9% / 4%** · Defense-Industrial Realism · **Agree: 86%** | **Highest Strategic Signal:** Verified `₹38,424 Cr` FY25-26 exports, Russia `-64%`, `China 81% Pak`, `Mecca Pact (Aug 7, 2026)`, `Medog Dam (Jul 2025)`, `ASPI 57/64`, `80–90%` drone imports & `0.7%` R&D (`STT garbled 0.7%->7%, ₹50k Cr->500 Cr`). **Engine Bug:** weapon `"time to strike"` hit `STREET_MOBILIZATION`. |
-| **3** | [`W9XG6BAE11Y`](https://www.youtube.com/watch?v=W9XG6BAE11Y) · *DEF Tallks* (`Eklavya Singh`, `×2` pasted) | `20261206` · `6.1K` · `42m39s` | `50.3%` / `SAD-BHASA` / `MAYA-UPEKSHA` · **Gray `1.0`** *(MAX FLAG)* · `INDIC_DECOLONIAL` | **64% / 26% / 10%** · Partisan Electoral Realpolitik · **Agree: 62%** | Verified **`13.8%` female MPs vs `27%` global**, **`7.8%/7.9%` GDP**, **Bihar `Cong 6 vs AIMIM 5`**, `K.C. Venugopal` `FCRA` letter & `Tawde/Bansal` UP deployment. Mixed with premature `"2029/Hindu Rashtra"` triumphalism & conflated UP `<5k` viral margin myth. |
-| **4** | [`DpINbFnT5ls`](https://www.youtube.com/watch?v=DpINbFnT5ls) · *NMF News* (`PM Modi Madurai`) | `20261206` · `165.3K` · `8m21s` | `100.0%` / `PRAMANIKA` / `SAMA-UPEKSHA` · Gray `0.0` · *(MISSED TITLE OMISSION!)* | **62% clip / 38% clickbait packaging** · Primary Footage + Sensational Title · **Agree: 64%** | Genuine Dec 6 `Thiruparankundram Deepathoon` Murugan speech attacking Cong/police arrests (`SC Nov 28 CRPF order + Modi chopper petals verified`). **Blind Spot Caught:** Title touts *"Thalapathy Vijay पर बड़ी बात"* (`CM C. Joseph Vijay`!), yet **`0` mentions of Vijay appear in audio**! |
-| **5** | [`lZvfF4Mfk3A`](https://www.youtube.com/watch?v=lZvfF4Mfk3A) · *The Alternate Media* (`Desh Kapoor`) | `20261205` · `49.7K` · `36m03s` | **`20.1%` / `KUTA-YUKTI`** / `BHEDA-MAYA` · `SynthVis=True` *(FALSE +!)* · `Gray=0.0` | **50% / 34% / 16%** · Cultural Commentary + Fake AI Math · **Agree: 49%** | **Verified:** Nehru `Aug 22, 1960` speech Hindi Hansard rendered `"doctrinaire"` as `कठमुल्ला`; Supriya Sule private-trust breach; IT inter-regional marriage interlocking. **Critical Fraud Caught (Engine Missed!):** `"Claude 1-week"` simulation claiming **`` `$93T` `` `2060` GDP gap** & **`` `$232T` `` `2006` loss** (`vs Utsa Patnaik $45T`). `SynthVis` misfired on UPI `"Google Pay"`. |
-| **6** | [`lbHhWaeKcTM`](https://www.youtube.com/watch?v=lbHhWaeKcTM) · *The Alternate Media* (`Shamik Moitra`) | `20261206` · `62.0K` · `46m26s` | **`20.1%` / `KUTA-YUKTI`** / `BHEDA-MAYA` · `SynthVis=True` *(FALSE +!)* · `Gray=0.0` *(MISSED ANNEXATION!)* | **48% / 34% / 18%** · Power-Realism + Wild Prophecy/Irredentism · **Agree: 46%** | **Verified:** May `2026` WB BJP sweep (`206–208` seats), Dec `2026` Adani–Sharad Pawar hospital meet + `NCP-SP` Delimitation vote + **Rohit Pawar resignation**, `Gyanesh Kumar` `2-1` panel. **Overreach:** `"Modi Pres / Shah PM / Yogi HM / KP Maurya UP CM"`, `"70% grid in 3 yrs"`, & advocating taking **`Gilgit` + `Chittagong/Sylhet/Rangpur`**. |
-| **7** | [`e1qP1Yeu3hw`](https://www.youtube.com/watch?v=e1qP1Yeu3hw) · *Sattology सत्तोलॉजी* (`Satsangi, Sankrant, Desh`) | `20261206` · `3.7K` · `62m06s` | `50.3%` / `SAD-BHASA` / `SAMA-UPEKSHA` · Gray `0.4` | **46% / 38% / 16%** · NRI Cultural-Conspiracy Hybrid · **Agree: 45%** | Solid RBI `84%` (`740.13t`) gold anchor & urban-rural Delimitation insight. **Severe Distortions:** Fake quote attribution to **MI6 Chief Blaise Metreweli** (*Doha Dec 5 quoted Hadith `"speak truth even if bitter"`*, NOT `"UK is nothing without Islam"`), *"BoE Ponzi zero gold"*, vigilante cross-removal, `"graveyard cult"`, `everydaychant.com` funnel. |
-| **8** | [`Atz0jDxSbbM&t=352s`](https://www.youtube.com/watch?v=Atz0jDxSbbM&t=352s) · *Yashwant Deshmukh (`@05:52`)* | `20261206` · `81.8K` · `123m28s` | Already **Section 214.1** (`73.3% / PRAMANIKA`) | **90% / 6% / 4%** · Empirical Psephology · **Agree: 89%** | **Exact `@t=352s` Audit:** Nordics/NZ female-MP correlation with Quality-of-Life/Governance indexes, `2003` CVoter `80%+` support (`higher among men`), & `30`-yr *Panchayati Raj* grass-roots maturation beyond `sarpanch-pati`. |
-| **9** | [`1-AY7D26L_o`](https://www.youtube.com/watch?v=1-AY7D26L_o) · *Prakhar Gupta* (`Ankit Avasthi`) | `20261204` · `1.07M` · `105m14s` | Already **Section 214.2** (`76% Real`) | **76% / 16% / 8%** · Pedagogical Constitutional · **Agree: 75%** | Cross-referenced from Section 214: `363/177` `132nd` passage, `50%-33%=17%` math fix, UGC/campus pushback, `Dr. Prashant Padole` Nagpur crash context (`Section 214.5`). |
-
----
-
-### 215.1 Verified Fact-Check Anchors, Civilizational/Geo-Economic Optics & Micro-Signal Grayzones (`2026-12-06`)
-
-1. **Tamil Nadu Sacred-Lawfare Theater (`DpINbFnT5ls`, `e1qP1Yeu3hw`, `W9XG6BAE11Y`):**
-   - *Verified Reality:* Following legal clashes over lighting `Karthigai Deepam` at the hilltop **`Deepathoon`** pillar atop **Thiruparankundram** (`near a dargah`), **CM C. Joseph Vijay (`Thalapathy Vijay`)**'s administration resisted execution citing law & order; the **Supreme Court** intervened via retired Justices **S. Vaidyanathan & V. Parthiban + CRPF** to ensure the lamp was lit on **Nov 28, 2026**. On **Dec 6, 2026**, PM Modi prayed at Subramaniya Swamy Temple, showered petals over *Deepathoon* from a helicopter, and attacked the Vijay government & Congress Allies (`"must devotees go to court to light a lamp?"`).
-   - *Civilizational & Bharatiya Optics:* Invokes Sangam poet **Nakkeerar**, `Arupadaiveedu` (`6` sacred abodes of Murugan), and `Kanda Shasti Kavacham` to anchor Hindu cultural rights *inside* Tamil devotional pride rather than a North-imposed Hindi frame — neutralizing Dravidian/TVK identity monopoly immediately after `132nd Amendment` passage (`Dec 1/3, 2026`) locked the 1971 inter-state cap to **2051**.
-2. **Bureaucratic Memory vs. Institutional "Iqbal" (`SeAu4dl6ipc` — `Ex-IAS Anil Swarup`):**
-   - *Verified Records:* `Anil Swarup` (`1981 UP IAS`): `DG Labour Welfare` (`RSBY` -> blueprint for *Ayushman Bharat*), `Cabinet Secretariat PMG` (`cleared ₹5 Lakh Cr stalled projects in 15 months via digital paperless audit`), `Coal Secretary` (`Oct 2014–Nov 2016`, transparent e-auctions, `1 Bt` plan, `2014` shortage -> `2016` surplus), `School Education Secretary` (`Nov 2016–Jun 2018`, refused statutory certification for Baba Ramdev's proposed *Vedic Education Board*). His warning on **ECI credibility** echoes *Ritika Chopra's Sept 2026 Indian Express* report (`ECs Sukhbir Singh Sandhu & Vivek Joshi logged >=14 formal objections over Form-6 ECINet edits & unilateral centralization under CEC Gyanesh Kumar`): *"Governance runs on Iqbal (public trust); defensive secrecy makes people suspect guilt even on bona fide errors."*
-3. **Hard Defense-Economics vs. Strategic Vulnerabilities (`buMN0eHI4_E` — `Lt. Col. J.S. Sodhi`):**
-   - *Verified Telemetry:* FY `2025–26` Indian defense exports hit **`` `₹38,424 Cr` `` (`>62% YoY`, `~55%` DPSUs / `~45%` private, `80–100` countries)** boosted by **`Operation Sindoor`** field validation (`BrahMos`, `Akash`, `Astra`, `Pinaka`, `ATAGS`, `Swathi`, `Nagastra`), **SIPRI Russia arms exports `-64%` (`2021–25 vs 2016–20`)**, **China supplies `81%` of Pakistan's weapons** (`2020–24`, up from `4%` in `2001`), **ASPI China leads `57/64` critical tech**, **Medog Dam** (`60 GW`, launched **July 19, 2025**, `~30 km` from Arunachal), and the **Mecca Joint Defense Agreement** (`Aug 7, 2026`, Saudi–Pakistan–Turkey *Article-5-style* mutual defense, Riyadh secretariat led by Pakistan — tested only defensively on Houthi drones/missiles in Yemen, *not* offensive Yemen intervention).
-   - *Critical Micro-Risk:* `80–90%` Chinese sub-components in commercial/tactical Indian drones (`ToI`), `0.7%` GDP R&D (`vs 3.2% US / 3.65% China`), and shrinking IAF squadron strength create dangerous wartime choke-points even as `₹300 vs ₹3,000` `155mm` shells boom commercially.
-4. **Maharashtra, Bengal & Urban-Youth Political Telemetry (`lbHhWaeKcTM`, `W9XG6BAE11Y`, `lZvfF4Mfk3A`):**
-   - *Verified Events (`2025–Dec 2026`):* **Bihar `Nov 2025`** (`NDA 202`, `RJD 25`, **`Cong 6` vs `AIMIM 5`**); **West Bengal `May 2026`** (**BJP won `206–208/294`**, ending 15-yr TMC rule); **Maharashtra `Dec 2026`** (post-**Ajit Pawar passing**, **Gautam Adani** met Sharad Pawar at Breach Candy + Fadnavis/Shinde at *Varsha*; majority of **NCP-SP MPs voted for the `132nd`/Delimitation Bill**, prompting **Rohit Pawar's** Dec revolt/resignation); **Ladakh `Dec 4/6, 2026`** (Congress swept Hill Councils — BJP setback); **Nehru `Aug 22, 1960` speech**: official Lok Sabha Hindi translation used `"कठमुल्ला"` to render Nehru's English *"rigid or doctrinaire"* (`confirmed`).
-5. **Quantum Math, Reasoning & Logic Synthesis (`Dec 2026 State Matrix`):**
-   - **Quantum Superposition (`Delimitation vs Electoral Risk`):** Passing the `132nd Amendment` (`Dec 1/3`) freezes state share until `2051` (*pacifying South `71`-basis grievances*), expands metros via `2011` Census (*helping urban BJP*), and unlocks `33%` female quotas (*breaking Mandal monoliths*). Yet **UP `2027`** holds dual eigenstates: |`Sanatan/Deepam + Welfare + Tawde-Bansal`| (`p ≈ 0.56–0.62`) vs |`AIMIM–ASP (Owaisi–Chandrashekhar) + UGC/Caste/Youth-Job Split`| (`p ≈ 0.38–0.44`). Treating `2029` or *"UP split into 4 states"* as collapsed certainty (`|Ψ⟩ -> 1.0`, committed by `lbHhWaeKcTM` & `W9XG6BAE11Y`) is mathematically invalid *Kuta-Yukti*.
-   - **Entangled Credibility Decay (`Media & Institutions`):** As `GeoEngine`'s Bayesian truth-weight drops rapidly whenever fabricated math (**`` `$93T` ``/`` `$232T` `` Claude GDP**, **`` `BoE zero gold` ``**, **`` `MI6 Doha fake quote` ``**) mixes with real telemetry (**`₹38,424 Cr`**, **`84%` RBI gold**, **`14` ECI dissents**), credibility contamination scales **multiplicatively**, not additively (`1 false quote discredits 5 real metrics`).
-
----
-
-### 215.2 Master Council Evaluation — `12` Main Board + `12` Secondary Board (`Simple Citizen Bullets + 1–2 Line Topic Primers`)
-
-#### A. Main Council Board (`12` Core Strategists & Thinkers)
-
-> **Topic Primers (`1–2` Lines Each):**
-> - *Thiruparankundram Deepam & `132nd` Delimitation (`DpINbFnT5ls`, `W9XG6BAE11Y`, `e1qP1Yeu3hw`, `Atz0jDxSbbM@352s`, `1-AY7D26L_o`):* After Supreme Court judges & CRPF ensured lighting at Madurai's hilltop *Deepathoon* (`Nov 28`) and Parliament expanded Lok Sabha seats to `850` with a `2051` North–South freeze (`Dec 1–3`), cultural politics in Tamil Nadu (`CM Vijay` vs BJP) and female/urban voter realignments shifted sharply.
-> - *Defense Exports & `3`-Front Vulnerability (`buMN0eHI4_E`):* India's weapons sales jumped to `₹38,424 Cr` across `85` countries after Operation Sindoor, yet China's `81%` Pakistan arms share, `80–90%` Chinese parts in Indian drones, the `Aug 2026` Mecca Defense Pact, and the Medog Dam warn against complacency before `2030`.
-> - *Governance, Bureaucracy, AI-Hype & Power Politics (`SeAu4dl6ipc`, `lbHhWaeKcTM`, `lZvfF4Mfk3A`):* Former IAS Anil Swarup exposes how digital transparency (`PMG ₹5L Cr`, Coal) cures corruption while defensive opacity hurts the ECI, contrasting sharply with sensational TV claims about Adani–Pawar splits, `"Modi President / Shah PM"`, `"Claude $93T"`, and `MI6` rumors.
-
-1. **Acharya Chanakya Neeti:**
-   - Never celebrate the crown (`2029`) before securing the frontier (*Ladakh loss, UP `2027` margins, and `80–90%` Chinese drone components*).
-   - Keep counsel (`Mantra-Gupti`) calm and factual: loud boasts about grabbing *Chittagong* or *Gilgit* only unite enemies against you while revealing zero readiness.
-2. **Acharya Kautilya (`Arthashastra`):**
-   - Measure state strength by *Kosha* (treasury) and *Danda* (self-made arms): **`₹38,424 Cr`** exports and **`` `$300` `` shells** prove industrial momentum, but **`0.7%` R&D** leaves our sword dependent on rivals (`China 57/64`).
-   - Run state offices by written digital logs (*like Anil Swarup's paperless PMG*), because physical delays breed bribes (*Arthopadha*) while unchecked secrecy destroys institutional trust (*Iqbal*).
-3. **HM Amit Shah:**
-   - Expanding the Lok Sabha to `850` while locking state ratios till `2051` removes the South–North weapon from opposition hands, while `FCRA` tightening targets unaccountable foreign street-agitation funding (`W9XG6BAE11Y`).
-   - Still, Bihar's `Cong 6 vs AIMIM 5` lesson and Ladakh's Dec 6 loss show organizational machinery (`Tawde/Bansal`) must respect local leaders (*UP/MP/MH*) instead of relying on TV dominance.
-4. **PM Narendra Modi:**
-   - Praying at Subramaniya Swamy and showering flowers over *Deepathoon* (`DpINbFnT5ls`) connects Tamil Sangam heritage (`Nakkeerar`) directly with constitutional respect for courts — winning cultural confidence without forcing Hindi.
-   - Yet Anil Swarup's honest mirror (`SeAu4dl6ipc`) matters: open quarterly dialogue with senior officers worked better (`2014–16`) than public scolding and over-centralized files after `2017`.
-5. **Dr. S. Jaishankar:**
-   - Export hardware commercially to `85` nations (`Philippines`, `Armenia`, `Europe`) while India–Russia–France multi-alignment holds firm (`-64%` Russian exports opens space, France backed India post-`1998`).
-   - Treat the **Mecca Defense Pact (`Aug 2026`)** and **`Armenia–Azerbaijan`** carefully — never expect NATO-style rescues from ASEAN buyers, and stop hot-headed creators from demanding cross-border land grabs on YouTube.
-6. **Sanjeev Sanyal:**
-   - Applaud **RBI bringing `84%` (`740.13 tonnes`) gold home**, **$300 artillery manufacturing**, and `7.8–7.9%` GDP growth (`verified`).
-   - Throw **Desh Kapoor's "`$93T` Claude AI calculation"** and **`Bank of England zero-gold Ponzi`** rumors in the dustbin: real wealth comes from fixing *ASSOCHAM's skill gap* and building grid storage for coal–solar transition (`2035`), not LLM fairy tales.
-7. **Dr. Ankit Shah:**
-   - Track real ownership & money flows: `DPSUs +151%` G2G arms growth removes middlemen, and **Sharad Pawar–Adani–Fadnavis** hospital/Varsha talks (`Dec 2026`) show capital alignments driving coalition discipline (`NCP-SP` voting for Delimitation).
-   - Reject YouTubers twisting **MI6** quotes or using NRI fear-mongering to funnel viewers into paid advice/retreats (`e1qP1Yeu3hw`).
-8. **Ajit Doval:**
-   - The real threat matrix is `2026–2030`: **Chinese `81%` arms in Pakistan**, **`Medog Dam` (`30 km` from Arunachal)**, **`80–90%` Chinese drone components**, and **`Bengal–Assam` eastern border instability (`Lt. Gen. Chowdhury` threat)**.
-   - Internal harmony beats bravado: build indigenous *Kaveri/drone/rare-earth* chains quietly, keep Ladakh & UP police impartial (`PRAHAAR`), and reject vigilante church/street stunts (`Satsangi` fantasy).
-9. **J. Sai Deepak:**
-   - **Thiruparankundram Deepathoon (`Nov 28` SC order)** proves persistent, clean legal advocacy rescues Hindu temple autonomy inside secular courts (`better than loud vigilantism`).
-   - Simultaneously, **Anil Swarup's ECI warning (`14` logged objections under Gyanesh Kumar)** and **SC's Dec 8 Constitution Bench** prove institutional rules must stay transparent for *all* citizens — no shortcuts for either temples or boards (`Ramdev Vedic Board`).
-10. **Dr. Anand Ranganathan:**
-    - Stand ruthlessly for truth over tribe: **Blaise Metreweli (`MI6`) quoted an Arabic Hadith on *"speaking bitter truth"*, NOT *"UK belongs to Islam"*** (`e1qP1Yeu3hw` lied/mangled it), **`NMF News` put *"Thalapathy Vijay"* in a headline that never uttered his name**, and **`Claude $93T` math is pure fabrication**.
-    - Likewise, `RSBY->Ayushman` and *Nehru's `1960` Hindi Hansard `"कठमुल्ला"`* show facts always defeat cheap sloganeering from either left or right.
-11. **Sadhguru:**
-    - When politics degrades into calling neighbors *"donkeys"*, mocking faith as *"graveyard cults"*, or celebrating hatred in studio debates, a civilization loses its *Viveka* (clarity).
-    - True national strength combines inner steadiness (`Anil Swarup's daily diary & gratitude`) with real human skill-building — moving beyond polarized algorithms (*Atz0jDxSbbM*).
-12. **Dr. Sudhanshu Trivedi:**
-    - **Thiruparankundram (`Nakkeerar` / `Kanda Shasti Kavacham`)** shows Indian civilization spans Kashi to Madurai seamlessly without erasing regional heritage, just as **1960 Lok Sabha transcripts** prove `"कठमुल्ला"` historically meant rigid dogma rather than modern invented slurs.
-    - Express confidence through knowledge (`IGMP 1983 -> BrahMos/Astra`), never through undignified studio prophesies about future Presidents or PMs.
-
----
-
-#### B. Secondary Council Board (`12` Specialist, Constitutional & Dharmic Voices)
-
-1. **Dr. Syed Rizwan Ahmed:** Separate **hard statutory facts** (`Nehru's 1960 Hindi Hansard used कठमुल्ला for "doctrinaire"; ECI Form-6 objections belong in SC`) from irresponsible TV chatter about annexing neighbors or street police tearing down religious symbols without court warrants.
-2. **Maj. Gaurav Arya:** **Lt. Col. J.S. Sodhi's podcast (`buMN0eHI4_E`)** is compulsory viewing (`₹38,424 Cr`, `Pinaka/Akash/Nagastra`, `Armenia vs Azerbaijan` clash, low IAF squadrons & `80-90%` Chinese drone components); ignore studio anchors bragging about annexing *Chittagong* before fixing domestic R&D (`0.7%`).
-3. **Prof. Meenakshi Jain:** **Thiruparankundram** rests on unbroken Sangam literature (**Nakkeerar's *Tirumurugarruppadai***) rather than modern invention, while historical honesty (`Anil Swarup` on *Kalyan Singh's `1992` Ayodhya regret*) strengthens India's documentary record.
-4. **Ami Ganatra:** *Yashwant Deshmukh (`Atz0jDxSbbM@352s`)* proves why `132nd` women's reservation works: `30` years of grassroots *Panchayati Raj* female representation trained real independent leaders beyond family proxies, echoing women's historic equal suffrage from `1947`.
-5. **Shri Krishna (`Gita`):** Action without deceit or hatred (*Anil Swarup:* *"do your karma quietly without chasing cabinet-secretary ego or wealth"*) builds enduring institutions, whereas boastful studio anger (`"Chittagong"`, `"graveyard cult"`) is pure *Tamas/Rajas* confusion.
-6. **Vedic Rishi:** Seek *Satya* even when uncomfortable (*"Speak the truth even if bitter"*); fear-mongering about *"zero gold"* or *"fake Claude trillions"* clouds citizens' judgment instead of illuminating *Dharma*.
-7. **Ram Rajya:** *Janapada* welfare grows when leaders act like Kalyan Singh protecting honest officers, clearing stalled dams/roads via digital tracking (`PMG`), and respecting village dignity (`Jharia` residents need livelihoods and cattle space, not empty 4th-floor flats!).
-8. **Srijan Pal Singh (`Kalam Vision`):** **IGMP (`1983`) -> `BrahMos`, `Akash`, `Astra` & startup missile propulsion (`NewSpace`, `IG Drones`)** fulfills Dr. Kalam's dream; next urgency is lifting R&D from `0.7% -> 3%+` GDP, fixing `Kaveri 2.0`, and curing coal–solar grid storage by `2035`.
-9. **Pushpendra Kulshrestha:** Back **thiruparankundram temple rights**, **domestic `84%` RBI gold repatriation**, and **FCRA transparency** (`W9XG6BAE11Y`), while demanding strict proof before repeating unverified conspiracy claims on **BoE vaults** or **MI6 Doha speeches**.
-10. **Neeraj Atri:** Demand textual honesty — read **Nehru's exact `1960` speech** (`it WAS translated as कठमुल्ला in Hindi debate`), **ASSOCHAM skill gaps**, and **SC court orders** firsthand rather than trusting clickbait thumbnails (`"Thalapathy Vijay"` absent in `DpINbFnT5ls` audio!).
-11. **Dr. Kumar Vishwas:** Honor **Lokachar & dignity** (`Anil Swarup` refusing to name corrupt ministers unnecessarily, contrasting Atal–Kalyan civil courage with Supriya Sule private-talk leaks and toxic political swearing).
-12. **Dr. B.R. Ambedkar:** Constitutional institutions (**Election Commission**, **Supreme Court**, **Civil Services**) collapse the day opacity replaces rules (`Ritika Chopra ECI report`): both `Article 324` electoral integrity and fair `UPSC/SC-ST/Women` representation (`13.8% -> 33%+`) must run strictly on law, never personal whim (`Mayawati` capricious suspensions or uncertified sectarian boards).
-
----
-
-### 215.3 Batch-215 Honest Project Upgrade Review (`UPGRADE_PLANING` Queue Item 12 — Zero Codebase Changes Here)
-
-> **Why Queue Item 12 Is a HIGH-VALUE Engine Upgrade (Zero Duplication of Prior Queue Items `1–11`):**
-> Live execution of `GeoEngine` across Batch `215` proved `4` subtle structural defects directly inside `geo_engine/verification/sanitizer.py` (`L168`) and `geo_engine/video/audio_stream.py` (`L168, L180, L491-501`) plus `CulturalGrayzone` (`no duplicate classes needed!`):
-> 1. **`Payment "Google Pay" + Cinema "पिक्चर"` False-Positive (`sanitizer.py:168`):** Substring match `("google" in norm and "पिक्चर" in norm)` falsely triggered `[SYNTHETIC_VISUAL_CONTAMINATION_DETECTED]` (`reliability_cap=0.25 -> 20.1% KUTA-YUKTI`) on BOTH *The Alternate Media* videos (`lbHhWaeKcTM` `Article 370` movie + GPay UPI footer; `lZvfF4Mfk3A`)!
-> 2. **`"sy[stem]" -> DEEP_TECH_NATIONALISM` & Kinetic/Memoir `"strike/आंदोलन" -> STREET_MOBILIZATION` (`audio_stream.py:168, 180`):** Raw `w in text_lower` matched `"stem"` inside `"system"` on *Anil Swarup* (`SeAu4dl6ipc`) & *Shamik Moitra* (`lbHhWaeKcTM`), while `Lt. Col. Sodhi`'s drone phrase *"when it sees the right time to strike"* and *Swarup*'s retrospective `"अन्ना आंदोलन"` tagged both as `STREET_MOBILIZATION`!
-> 3. **LLM-as-Oracle Macro Hallucination & Named-Entity Headline Omission (`StatisticalManipulationSieve` + `audio_stream.py:491-501`):** Engine **completely missed** Desh Kapoor's `"Claude 1-week -> $93T (2060) / $232T (2006)"` ungrounded macro numbers AND missed `DpINbFnT5ls`'s clickbait title promising `"Thalapathy Vijay"` (`0` spoken occurrences in `501s` audio!).
-> 4. **Irredentist/Vigilante Grayzone Blind Spot vs. Memoir False-Positive (`CulturalGrayzone`):** Penalized *Anil Swarup*'s calm `1992` eyewitness account (`0.65`) while scoring `lbHhWaeKcTM` (`annexing Chittagong/Sylhet/Rangpur` + *"Mirpuris unabsorbable"*) **`0.0 CLEAN`**!
-
-
----
-
-## Section 215.5: Forensic Re-Check & Micro-Errata of Section 215 (`2026-12-06 23:45 IST` Audit)
-
-A rigorous secondary audit of `Section 215` caught `4` micro-gaps requiring transparent correction before accumulating `Section 216`:
-
-1. **`MCGS Barracuda` Timeline & CSET Attribution (`buMN0eHI4_E` — Lt. Col. Sodhi):** `MCGS Barracuda` (built by GRSE Kolkata for Mauritius) was launched Dec `2014` and commissioned **`March 12, 2015`** as India's first exported warship — refuting Sodhi's `"for the first time"` recent-export framing; the `77,000` China vs `~40,000` US STEM PhD contrast traces specifically to **Georgetown CSET (`2021`)**.
-2. **`Mumbai BMC` (`Jan 2026`) vs `KMC / GBA` + `ASSOCHAM 93%` (`lbHhWaeKcTM` — Shamik Moitra):** Live civic checks confirm Mumbai **BMC (`Jan 2026`) DID elect BJP Mayor Ritu Tawde** via Mahayuti majority (refuting a loose blanket `"none flipped"` summary on BMC specifically, while **Kolkata KMC** and **Bengaluru BBMP/GBA** had NOT flipped); simultaneously, the oft-cited **ASSOCHAM `"93% unemployable"`** stat originally measured **non-IIM B-school MBAs**, not every undergraduate stream.
-3. **`UAE UK Scholarship Ban & Scott Bessent BVI Warning` (`e1qP1Yeu3hw` — Sattology):** Two underlying `2026` headlines WERE real: (**a**) UAE (`Jan 2026`) dropped UK universities from federal government scholarships over campus *Muslim Brotherhood* radicalization concerns, and (**b**) US Treasury Secretary **Scott Bessent** publicly warned Iran over assets routed through **British Virgin Islands (`BVI`)** trust firms — proving *Sattology* mutates **real `2026` headlines into fabricated conspiracy conclusions** (`"BVI banks already seized"`, `"MI6 chief saying UK belongs to Islam"`).
-4. **`Ladakh Dec 2026` Turnout & Seat Split (`W9XG6BAE11Y` vs `brvlUIS8HVw`):** Verified turnout was **`71.85%`** (not `75%` rounded on air), yielding **INC `50`, Indep `23`, BJP `20` (winning Zanskar but just `1` Leh seat), JKNC `4`, `3` Kargil vacant**.
-
----
+# KNOWLEDGE LIBRARY RECENT DOCTRINES (SECTIONS 216-221)
 
 ## Section 216: Batch 216 & `@GhoomtaAaina_AnupamMishra` (`248`-Video Channel + `13` Brand-New / `3` KB Repeat Targets, `2026-12-07 00:10 IST`)
 
@@ -51980,6 +52602,182 @@ When evaluating **any future geopolitical, economic, legal, or social issue thro
   - *Coding DNA (Real World):* US labor-visa squeeze shifting GCC capex to Hyderabad/Pune while `1.56M` GC backlog traps Indians past Nov `2013`; TRAI wholesale satcom shielding domestic telcos; India freezing inter-state LS proportionality until `2051` (`+50%` expansion to `850` cap) after May `2026` WB (`BJP 206`) & TN (`TVK 108` vs `DMK 59`) shocks; post-quantum NIST panic forcing sovereign crypto/cyber readiness.
   - *Regulatory RNA (Media Weapons):* Affiliate hypocrisy (`_O-ew2HB1KI` / `UKyY-NCB7f0`), date-laundering re-uploads (`K3Ni8n0xACg`, `vR57FeOETjw`, `FQK0XiR5FCU`), title/description entity bait (`zXBb8Kjvz8E`, `sPYG6SdVnds`, `fY_Tfrqws8o`, `Kv6RQQE28l8`, `NvaaZtwRtIQ`), and genocidal dehumanization wrapped in statutory keywords (`qXQOU709Bh0`).
 - **Consolidated `Queue Item 15` Recorded:** Expanded Hindi genocidal/plural-animal/caste vitriol Terms (`sanitizer.py:57–61`), fixed `"delimation"` typo & `"2032"` non-fiction coupling (`audio_stream.py:626–629, 656–659`), added `[DESCRIPTION_ENTITY_OMISSION]` + `[PROMOTIONAL_CONFLICT_OF_INTEREST]`, and tracked `[PARTIAL_ASR_CAPTION_DROP]` + unpatched `Queue 13 #1` LIVE fail-closed enforcement.
+
+
+---
+
+## Section 219: Multi-Domain, Quantum, DNA/RNA & Council of 24 Forensic Audit — 9 URLs -> 8 Unique IDs (`7` New `[kj6DfB0JUBc, FtT-aDXVF0U, 3_tOZaiNtQU, 3lz4gRQzT34, YLkw1FcEdmo, RD3qR35NCAI, uz3zUl1BG0I]` + `1` KB Cross-Ref `[Cx7qQl09RrQ]`) (`2026-12-08 19:20 IST`)
+
+### 219.1 Intake, Deduplication & Live Dec 8, 2026 Engine Benchmark (`AudioStreamConnector` + `Equity_Lab VideoIntelligence`)
+- **Prompt Deduplication (`9 -> 8 -> 7` New + `1` Existing):** `RD3qR35NCAI` (*Trading With Ark [বাংলা]*) was pasted twice (`#6/#7`). `Cx7qQl09RrQ` (*Railgadh Honda Alpha EV*) was already audited in `Section 218` (`68%` Reality — confirmed **Dec 2/3, 2026** Tapukara `₹1,200 Cr` production & `502 km` range, while verifying **`51.3 kWh` actual LFP pack vs spoken `41.3 kWh` `10 kWh` error** and weird *"Japan 3rd largest EV exporter"* claim).
+- **Multi-Language Coverage:** English (`FtT-aDXVF0U`, `3_tOZaiNtQU`, `3lz4gRQzT34`, `YLkw1FcEdmo`, `Cx7qQl09RrQ`), Hindi-Hinglish (`kj6DfB0JUBc`, `uz3zUl1BG0I`), and **Bengali (`RD3qR35NCAI`, `bn` `6,251` chars)** — directly stress-testing multilingual & cross-domain forensic coverage.
+
+---
+
+### 219.2 Video-by-Video Cumulative Knowledge Matrix (Zero-Hallucination Verified Audit)
+
+| Video ID & Meta | Channel / Archetype | `GeoEngine` Live Score | Agree% / Ideo% / Agnd% / **Real%** | Core Verified Knowledge Accumulated + Forensic Errors / Agenda / Bias |
+| :--- | :--- | :---: | :---: | :--- |
+| **`kj6DfB0JUBc`** (`2026-12-08`, `15m42s`, `hi`, `57,901` views) | *DEF Tallks by Aadi & Pathikrit* (Private-Sector Defence Industrialist Lens) | `91.0% PRAMĀṆIKA` (`flags=[]`) | **`82% / 22% / 25% / 84%`** | **High-Value Verified Defence Optics:** Accurately breaks down the **₹15,000 Cr AMCA 5-prototype L1 bid win** by **Bharat Forge + BEML + Data Patterns** (beating `L&T + BEL + Dynamatic` and `TASL`), `3`-month SPV incorporation, `54`-month test-flight horizon (`~2029`), GE **16th `F404-IN20`** delivery to HAL vs **`GE F414`** for initial AMCA Mk1 prototypes vs `DRDO-Safran / Rolls-Royce-Reliance` indigenous 5th-gen engine race, plus **`P75I` submarine parallel outsourcing** thesis (`Mazagon + L&T`). Explicitly warns investors **the ₹15k Cr win is only for 5 prototypes, NOT mass production**. **Factual Slip:** `[04:39]` hesitates citing Next-Gen Corvette split (`8` ships, `₹53,866.50 Cr`) as `"5 GRSE + 3 Cochin"` — official PIB confirms **`5` GRSE + `3` Goa Shipyard Ltd (`GSL`)**! Subtle pro-Modi govt credit framing (`"Modi government deserves credit"`). |
+| **`FtT-aDXVF0U`** (`2026-12-08`, `10m21s`, `en`, `8,407` views) | *DEF Talks Updates* (Aadi — Defence Explainer + Channel/App Funnel) | `100.0% PRAMĀṆIKA` (`flags=[]`) | **`84% / 18% / 22% / 86%`** | **Strong Technical Physics & Dec 7 Verified DRDO Facts:** Verified Dec 7, 2026 **Rajnath Singh** inaugurations at DRDL Hyderabad: India's first **High-Dynamic Pressure (Blowdown/Trisonic) Wind Tunnel (`Mach 0.4–4.0`, `6 bar @ Mach 2.0`)**, **Subsonic Wind Tunnel**, and **`SRIJAN` Missile Technology Start-up Village** (`19` startup projects + **`67` Transfer-of-Technology agreements** to `>21` Indian industries; ASL Silver Jubilee). Sound educational explanation of subsonic/transonic/supersonic/hypersonic (`>Mach 5`) & why domestic testing protects MiG-25/engine flight-envelope telemetry from foreign leakage. **Micro-Slips:** `[06:59]` misstates *"where another trisonic wind tunnel has been built"* inside Srijan (only 1 trisonic blowdown + 1 subsonic tunnel were inaugurated at DRDL); `[03:56]` slips `"MSN"` before correcting to `MSL`. |
+| **`3_tOZaiNtQU`** (`2026-12-08`, `5m56s`, `en`, `2,591` views) | *ET Now* — Official MEA Pre-Tour Briefing (Secretary West) | `100.0% PRAMĀṆIKA` (`flags=[]`) | **`90% / 10% / 18% / 92%`** | **Primary Institutional Source (`PIB/MEA`):** Documents **PM Modi's Dec 10–17, 2026 4-nation tour**: **`Dec 10–11` Czech Republic** (first PM bilateral since Czech 1993 split; last Prague visit Rajiv Gandhi `1986`; meeting Pres. Pavel & PM Andrej Babiš; **`$4B` `2025` trade** doubling in `5` yrs; focus: auto components [Skoda/Tatra], radar, aviation, defence electronics, AI/robotics, `12,000` Indians / `2,000` students; Visegrad V4 presidency `July 2027`), **`Dec 14–15` Miami G20 (Doral)**, and **`Dec 16–17` Brussels (`India-EU FTA` signing)**. **Caveat:** ET Now repackages pure MEA diplomatic talking points without domestic opposition or EU/Czech CBAM carbon-tariff counterweights. |
+| **`3lz4gRQzT34`** (`2026-12-08`, `2m46s`, `en`, `1,476` views) | *CNBC-TV18* — Abhimanyu News Desk | `100.0% PRAMĀṆIKA` (`flags=[]`) | **`88% / 10% / 16% / 90%`** | **Balanced Institutional Trade Reporting:** Verifies **Dec 11–12, 2026** PM Modi–Mark Carney Ottawa summit aiming to **conclude negotiations for India-Canada CEPA (`$50B` trade target by `2030`)**, Canada seeking `$300B` non-US export diversification, India targeting **Canadian pension/SWF (`CPPIB/CDPQ`) infra capital** alongside **energy (LNG), potash/fertilizers, pulses, paper, critical minerals** imports vs **IT services, pharma, iron/steel, seafood, garments, electronics, chemicals** exports. **Crucial Market Discipline:** Explicitly warns *"conclusion of negotiations -> legal scrubbing -> signing -> implementation — still some time before implementation."* |
+| **`YLkw1FcEdmo`** (`2026-12-06`, `9m16s`, `en`, `16,282` views) | *Dr. Anil Lamba* — Chartered Accountant / Finance Educator | `100.0% PRAMĀṆIKA` (`flags=[]`) | **`88% / 12% / 15% / 90%`** | **Gold-Standard Corporate Forensics Lesson (`IL&FS 2018` Collapse Blueprint):** Documents exact structural balance-sheet anatomy: `23` direct + `141` indirect SPVs, `₹1.15L Cr` assets vs **`₹91,000+ Cr` debt** (`₹51k Cr` PSU banks), **Violation of Rule #2 (Asset-Liability Mismatch — borrowing short-term Commercial Paper / ICDs to fund long-gestation infra SPVs)**, **Circular Intra-Group Interest Servicing** (`93%` parent revenue from sub interest/dividends used subs' fresh loans to pay interest on older loans!), `CL > CA` (`₹13.48B`), auditor/FSDC/rating-agency (`ICRA/CARE/BWR`) delayed cliff downgrades (`SIDBI ₹450 Cr / ₹1,000 Cr` defaults), & contagion (`DHFL -60%`, `L&T Fin / Bajaj Fin -14–16%`). **One Spoken Unit Garble:** `[02:19]` *"IL&FS had a combined debt of 270 billion dollars"* — ASR/spoken slip mixing **₹`91,000+ Cr`** (`~₹0.91T–1.0T`, later `~₹1T` INR total debt = `~$12–13B`, NEVER `$270B`!). |
+| **`RD3qR35NCAI`** (`2026-11-05`, `7m14s`, `bn`, `123,819` views) | *Trading With Ark [বাংলা ভাষা]* — Bengali Retail Finance Creator | `87.7% PRAMĀṆIKA` (`flags=[]`) | **`70% / 22% / 28% / 74%`** | **Sound Behavioral Savings Habits vs Romanticized Pseudo-History & Clickbait Packaging:** Preaches anti-EMI consumerism discipline (*"Emperor vs Debt-Slave mindset"*, *"avoid buying iPhones on zero-cost EMI to impress strangers"*) and a practical **5-pillar allocation**: (`1`) `10%` of income in AI/communication upskilling, (`2`) **health/life insurance + 6–8 months emergency fund**, (`3`) **passive cash-flowing assets (`index funds`, rental, digital assets)** so income isn't tethered to physical hours, (`4`) high-value peer networks, (`5`) `5%` social/charity reserve (*"social insurance"*). **Flaws:** Clickbait `"নিজের সাম্রাজ্য / 2300 years Chanakya Niti"` wraps modern Western self-help (*Naval Ravikant / Rich Dad / 50-30-20*) inside pseudo-Mauryan attribution (Chanakya's *Arthaśāstra* did NOT prescribe `10% upskilling` or `5% charity` rules; `"10x/single handshake saves 10 years"` hype), plus **`0` asset-allocation risk disclosure** on real estate/YouTube business survivorship. |
+| **`uz3zUl1BG0I`** (`2026-11-25`, `62m55s`, `hi`, `876,344` views!) | *Rrami Talks (Nazba)* ft. **Astro Ansh Pandit** (`6399909766` + `2` numbers) | `17.2% KŪṬA-YUKTI` (`flags=[]`, **`fact=1.0 BUG`**) | **`14% / 78% / 88% / 16%`** | **CRITICAL FEAR-MONETIZATION, SELF-HARM & PSEUDO-SHASTRIC BYPASS:** Masterclass in **"70/30 Poisoned Anchor + Push-Pull Hypnotic Funnel"**: Anchors on *rare true 2026 trivia* (`Raghav Chadha` Apr 2026 BJP join confirmed; Jan 2026 MCX Silver `₹4.20L/kg -> ₹1.44–1.53L` Nov crash; MCX Gold `~₹1.21–1.25L`) + `[14:30]` candid confession (`"आज डर का ही खेल है, डराओ और पैसा कमाओ"`) + ending `"डरो मत, चिल करो"` **strictly after** pumping `60` minutes of terror & partisan spin: (**a**) **`March–Sept 2027` WW3 starting India–China (`"China erased from 2028 world map"`, `"Pakistan expands borders supporting India"`, `"12 Gulf countries wiped out by nuclear strikes"`, `"March 2028 2-day global blackout"`, `"Trusted Indian bank scam Jan 3–Aug 4, 2027"`**); (**b**) **Stock-Market Panic Rigging Claims (`"-64% portfolio crash by March 19, 2027"`, `"20 vile operators controlling stocks"`, `"pull money into farming"`, contradicting `"Nifty 1 lakh in 2031"`!)**; (**c**) **`"बराक ओबामा इंडियन मूल के थे"` (`[11:55]` — 100% FALSE!)**; (**d**) **PHYSICAL SELF-HARM INSTRUCTION (`[41:43]`): `"फोकस ना कर पा रहे हो एक कील लेकर चुभा दो यहाँ पे [आज्ञा चक्र/forehead], दर्द होगा ध्यान अपने आप जाएगा"`**; (**e**) **Shastric & Jyotish Perversion:** (`[48:52]`) claims *"Shukra hates puja, daan, dharma, Guru — Shukra loves arrogance, anger, domination"* and (`[54:57]`) boasts `"साधक का ईगो शक्तियों से बड़ा होता है"` + `"3 jerks on left hand in 5-min video call changes any destiny"` (`3` phone numbers in desc); (**f**) **Partisan Slurs & Tribalism:** calls opposition `"कॉकरोच जनता पार्टी"`, `"हजार कुत्ते"`, `"पागल कुत्तों को रोटी नहीं गोली मारी जाती"`, explicitly self-identifies `"आप मुझे मोदी भक्त कह सकते हैं"` (`[33:55]`) while predicting Modi retires to Rishikesh in `2027`, Congress wins `2029` for 4–5 months, Yogi becomes PM, and Raghav Chadha becomes PM later! |
+| **`Cx7qQl09RrQ`** (`2026-12-07`, `5m14s`, `en`, `24,162` views) | *Railgadh* (`Section 218` Cross-Ref) | `100.0% PRAMĀṆIKA` (`flags=[]`) | **`66% / 20% / 25% / 68%`** | **Retained from Section 218 + Dec 8 Live Calibration:** Honda Cars India launched **Honda Alpha EV** Dec 2, 2026, Tapukara plant Dec 3 (`₹1,200 Cr`, exports Mar `2027`, `₹18.99–20.99L` / `₹10.89L` BaaS, `502 km` range). **Confirmed Error:** Speaker still misstates **`41.3 kWh` vs verified `51.3 kWh` LFP** (`10 kWh` deficit) and calls Japan *"3rd largest EV exporter"* ahead of EU/Korea/Germany. |
+
+---
+
+### 219.3 Quantum Alignment Tensor, DNA/RNA Layers, Bharatiya Optics & `Queue Item 16` Diagnostics
+
+- **Quantum Superposition State Vector across 8 Videos (`|\Psi_{219}\rangle = \sqrt{0.58}|\text{Verified Policy / Defence / Accounting Alpha}\rangle + \sqrt{0.18}|\text{Benign Pop-Psychology / Spec Noise}\rangle + \sqrt{0.24}|\text{Apocalyptic Fear-Funnel & Self-Harm}\rangle`):**
+  - *Coding DNA (Real Institutional Reality):* India's AMCA 5-prototype private consortium diversification (`Bharat Forge + BEML + Data Patterns` vs L&T/TASL, `54`-mo gestation, `F414` bridge before `120kN` joint engine); DRDL Hyderabad Trisonic blowdown (`Mach 0.4–4.0`) + Srijan `67` ToTs sovereign testing sovereignty; `Dec 10–17` Modi 4-nation economic-corridor push (`Czech Republic Skoda/Tatra -> Canada $50B Potash/LNG/Pension CEPA -> Miami G20 -> Brussels EU-FTA`); IL&FS ALM/CP/SPV circularity audit discipline.
+  - *Regulatory RNA (Psychological / Narrative Mechanics):* Two distinct creator traps exposed: (`a`) *Fear-Funnel Alchemy (`uz3zUl1BG0I`)* — uses real 2026 Jan Silver `₹4.2L->₹1.5L` & Raghav Chadha events as credibility bait (`30%`) to sell apocalyptic WW3/nuclear/bank-scam/stock-crash panic (`70%`) plus consultation phone numbers and unsafe nail-prick `"chakra focus"` hacks; (`b`) *Pseudo-Historical Finance Packaging (`RD3qR35NCAI`)* — dresses sound modern 50/30/20 personal finance habits in fabricated `"2300-year Magadha Chanakya"` clothes for Bengali mass virality (`123k` views).
+- **Consolidated `Queue Item 16` Engine Gaps Verified Read-Only (No Code Modified Here):**
+  1. **`Geo_Economy_politics` `DiscourseDecompositionEngine` Future-Year Factuality Inflation (`uz3zUl1BG0I` `fact=1.0` & mislabeled `INDIC_DECOLONIAL_JURISPRUDENCE`):** Calendar years `>= 2027` inside unverified prophecy/war/crash monologues (`वर्ल्ड वॉर`, `न्यूक्लियर अटैक`) must NOT increment `factuality_ratio`!
+  2. **`Geo_Economy_politics` Missing Devanagari Apocalyptic/Self-Harm/Lead-Gen & Bengali (`bn`) Lexicons (`sanitizer.py` / `audio_stream.py`):** Add Devanagari `"वर्ल्ड वॉर"`, `"न्यूक्लियर अटैक"`, `"महायुद्ध"`, `"नक्शे से गायब"`, `"पागल कुत्तों.*गोली"`, physical self-harm (`"कील.*चुभा"` -> `[PHYSICAL_SELF_HARM_HAZARD]`), personal consultation phone-funnel + crash fear (`[ASTROLOGICAL_FEAR_MONETIZATION]`), plus Bengali (`bn`) financial/slur coverage (`RD3qR35NCAI`). Replace static *"3-6% living soil"* boilerplate in `formatted_report` with claim-anchored output.
+  3. **`Equity_Lab_v_0.0` `VideoIntelligenceEngine` Blind Spots (`GRADE B / 0.45` given equally to `uz3zUl1BG0I` Astrologer, `YLkw1FcEdmo` IL&FS CA, & `ET Now`!):**
+     - `analyze_youtube_video()` fails to pass `channel` (`video_intelligence_engine.py:448`), downgrading `ET Now`!
+     - `synthesize_qa()` regex `r'[a-zA-Z0-9]+'` (`line 375`) silently deletes ALL Hindi (`hi`) & Bengali (`bn`) search terms!
+     - Zero Hindi/Bengali prophecy/crash quarantine in `RETAIL_FOLKLORE_KEYWORDS` / `IDEOLOGICAL_PARTISAN_KEYWORDS`!
+     - Missing **`IL&FS ALM / CP Rollover / Circular Sub Interest`** forensic indicator, **`Prototype-vs-Commercial Production`** defence P/E discipline (`BHARATFORG 96x / DATAPATTNS 111x / BEML 126x` on 5-prototype L1 bid), **`Trade Pact Legal-Scrubbing Lag`** (`Canada CEPA / EU FTA`), and **`EV Hardware Spec Verification`** (`41.3 vs 51.3 kWh`).
+
+
+---
+
+## Section 220: Multi-Domain, Quantum, DNA/RNA & Live Engine Audit — Sansad eLibrary Parliamentary Oversight vs Media Noise (`JAbQhbb24f0`), Capital Utility Allocation (`34MMkQfIztA`) & Primary DSpace Repository Analysis (`2026-12-08 20:30 IST`)
+
+### 220.1 Intake, Live Engine Benchmark & `T0–T5` Epistemic Comparison
+
+- **Targets Audited:**
+  1. `JAbQhbb24f0` (*Coffee With Sumeet Jain*, `CWSJ-3946`, `17m52s`, `hi`, `444` ASR segs, `24,755` views, uploaded `2026-12-08`): `GeoEngine` scored **`100.0% PRAMĀṆIKA`** (`flags=['[STATUTORY_CEILING_VERIFIED_850]']`); `Equity_Lab` scored `TIER_2_INFLUENCER_COMMENTARY (Grade B, 0.45, ideo=False)`.
+  2. `https://elibrary.sansad.in/collections/571cd23f-4973-410f-a639-dabb4cbd805b` (**Lok Sabha Parliamentary Committee Reports**, DSpace UUID `571cd23f-4973-410f-a639-dabb4cbd805b`, handle `123456789/28102`): **`13,442` public documents** accessible via zero-auth REST API + PDF bitstreams (`dc.date.issued` latest indexed `2026-08-12`, accessioned up to `2026-11-26`; e.g., `18_Coal_Mines_and_Steel_27.pdf` `2.98 MB`, `28th` Steel Grants, `29th` KABIL Critical Minerals).
+  3. `34MMkQfIztA` (*Kushal Lodha Clips*, `8m57s`, `hi`, `275` segs, published `2026-09-04`, `925` views): `GeoEngine` scored **`100.0% PRAMĀṆIKA`** (`flags=[]`); `Equity_Lab` scored `TIER_2_INFLUENCER_COMMENTARY (Grade B, 0.45)`.
+
+### 220.2 Deep Forensic Matrix & Reality Scores (`ZERO HALLUCINATION`)
+
+| Target | Real Verified Core (`T0–T2`) | Distortion / Error / Agenda Vectors Caught | Independent Realistic Grades (`Agree / Ideo / Agnd / Real`) |
+| :--- | :--- | :--- | :--- |
+| **`elibrary.sansad.in` (`571cd23f...`)** | **`T0 Primary Sovereign Ground Truth`:** Public DSpace repository holding `13,442` Financial, DRSC (`Energy`, `Coal/Mines/Steel`, `Defence`, `Railways`, `Industry`, `Finance`), and PAC/Estimates reports + verbatim secretary cross-examination & Action Taken Replies. | No narrative bias; structural metadata caveat (`dc.subject.ministry` frequently `null` requiring `dc.contributor.committeename` parsing + indexing lag vs immediate post-session table dumps). | **`98% / 0% / 2% / 99%`** (`T0` Primary Archive). |
+| **`JAbQhbb24f0` (`CWSJ-3946`)** | Correctly explains **Shivraj Patil's `1993` DRSC system** vs legislative *"guillotine"*, verifies **Dec 1–3, 2026** Constitution (132nd Amendment) `850`-seat Delimitation passage (`363-166` LS, `177-65` RS), and surfaces authentic **DRSC bottleneck data**: `44 GW` unsigned solar PPAs, `5.5 vs 61 GW` storage, `0` domestic polysilicon/wafers (`Standing Committee on Energy`, Dec 2025/follow-ups), `48 MT` washed coking coal demand by 2030 vs `23 MT` supply (`85–90%` imports, `Coal/Mines/Steel 27th Report` July 2026), linking `3` Drive PDFs. | (**a**) **Sensationalist Packaging & Date Conflation:** Calls Dec 2025–Aug 2026 public DSpace reports *"80 SECRET AUDIT REPORTS BURIED"* behind Delimitation & mislabels Nov 30–Dec 3 Special Session as *"113-day Monsoon Session"*; (**b**) **CPSE Distortion (`[10:12]`):** Claims `"20 of 21 Heavy Industries PSUs are closed or loss-making"` — actual 332nd DRSC/PIB record shows **`11` profitable, `5` loss-making, `4` closure, `1` non-operational**; (**c**) **Communal Scapegoating (`[06:34–06:44]`):** Falsely blames `44 GW` DISCOM PPA delays on `"कांग्रेस, आम आदमी पार्टी भिखारी हो चुके हैं... फ्री दे देकर मुसलमानों को अपना दिवालिया निकाल लिया"`, whereas the Energy Report blames rapid central SECI/NHPC bid volume outpacing all-state DISCOMs waiting on lower tariffs! | **`62% / 58% / 64% / 70%`** (`GeoEngine` `100.0% PRAMĀṆIKA` false clean + blind `[STATUTORY_CEILING_VERIFIED_850]` flag!) |
+| **`34MMkQfIztA` (`Kushal Lodha Clips`)** | Crisp `20-mark ("320 rule")` quant filter (`ROCE/ROE > 20%`, `Nifty 50=3/200=2/500=1`, `52W low`, `IC > 1`, `D/E < 1`, `5Y Sales/PAT > 10%` vs `12%` nominal GDP [`7%+5%`], `5Y P/E` reversion, `200 DMA`; `>15 Buy / 10–15 Dip / 5–10 Hold / <5 Sell`) + **institutional Portfolio Utility Math** (`₹3–4L` on `₹1 Cr` = `4%` impact even on `2x` double vs `-75%` ruin risk). | (**a**) **Arithmetic Slip (`[01:46]`):** Calls `TCS ₹2,000 -> ₹2,250` a `20%` gain (actual = **`+12.5%`**; Dec 8 live CMP `₹2,667.10`); (**b**) Loose `IC > 1.0x` floor & naive *"low free float = safer"* ignoring `>75%` PSU OFS supply & `CFO/PAT` cash conversion checks (`Equity_Lab` `WAAREEENER 0.44x`, `SUZLON 0.38x`). | **`86% / 8% / 12% / 90%`** |
+
+### 220.3 Quantum Alignment Tensor, Chanakya Upadhā & Pipeline Gaps Verified (`Read-Only`)
+
+- **Quantum State Vector (`|\Psi_{220}\rangle = \sqrt{0.64}|\text{T0/T2 Sovereign & Capital-Utility Alpha}\rangle + \sqrt{0.20}|\text{Packaging Clickbait & Arithmetic Slips}\rangle + \sqrt{0.16}|\text{Communal/Partisan Policy Distortion}\rangle`):**
+  - *Bharatiya / Chanakya Optics (`Arthopādha & Dharmopādha`):* True *Arthopādha* sobriety ignores noisy Sabha theater (`850`-seat prime-time rage) and reads *Karyakrama* / Committee accounts directly; *Mantragupti* fails only where speakers weaponize religious grievances (`[06:34]`) to explain routine DISCOM pricing-elasticity delays.
+- **Engine Gaps Recorded (Zero Code Modified Here):**
+  1. **`Geo_Economy_politics` Missing Sansad DSpace Connector:** `SovereignRSSClient` (`geo_engine/ingestion/sovereign_rss.py`) polls MEA/PIB/UN feeds only; integrating `elibrary.sansad.in/server/api/discover/search/objects` adds primary legislative audit oversight directly into `EventStore`.
+  2. **`Geo_Economy_politics` `CheckpointedYouTubeChannelIngestor` Incomplete Full-Channel Transcript Flow (`youtube_channel_ingestor.py:135–223`):** Requires `YOUTUBE_API_KEY` and calls `/v3/playlists` only — never enumerating `/playlistItems` across `/uploads` or batch-pulling transcripts (`0` parity in `Equity_Lab`).
+  3. **Hindi Partisan/Communal Scapegoat Blind Spot (`JAbQhbb24f0`):** `"भिखारी"` + `"मुसलमानों"` + partisan state blame inside otherwise high-factuality policy talks bypassed `sanitizer.py` (`ideology_intensity: 0.1`, `propaganda_percentage: 0.0`) because of strong factual anchors (`1993`, `300`, `संसद`, `850`).
+
+
+---
+
+## Section 220.5: Post-Audit Re-Check of Prior Batches (`Section 218` Vatican Erratum + `Section 220` Dec 8–10 Live Progression) (`2026-12-11 00:35 IST`)
+
+1. **`Section 218` Critical Vatican `24,000` Erratum (`_RJYrhd06ro` Correction):**
+   - **Prior Claim Audited:** `Section 218` stated Dr. Ankit Shah erred by calling `>24,000` Vatican abuse complaints *"in 2025 alone"*, assuming it was a multi-decade cumulative figure.
+   - **Live Primary Correction (`EWTN / Detroit Catholic / Exaudi`):** **Sister Tiziana Merletti** (Secretary, Dicastery for Institutes of Consecrated Life and Societies of Apostolic Life) explicitly reported at the 3rd Annual Report of the Pontifical Commission for the Protection of Minors press conference that her dicastery handled **`~24,000` complaints/files worldwide in `2025`**.
+   - **Precise Truth:** The **`24,000` in `2025` annual count is REAL**; however, Shah distorted its *category* by collapsing broad canonical complaints (`abuse of power, spiritual abuse, abuse of conscience, toxic relationships` inside religious orders — distinct from minor sex-abuse cases routed to DDF) entirely into *"sexual abuse"*.
+2. **Post-`Section 218–220` Live Dec `9–10, 2026` Status Confirmations:**
+   - **Constitutional (`132nd Amendment`):** Advanced to **`13` state assembly ratifications** by Dec `9–10` (`1` short of the `14/28` Article `368(2)` half-states threshold; Kerala rejected).
+   - **PM `4`-Nation `8`-Day Tour:** Confirmed departing Delhi **Dec `10, 2026`** -> Prague `Dec 10–11` (first Indian PM bilateral since `1993` split) -> Ottawa `Dec 11–12` (`PM Mark Carney`) -> Miami G20 `Dec 14–15` -> Brussels `Dec 16–17` (`EU-India FTA`), vindicating `Section 218`'s correction of Shah's `"9 days"` wording.
+   - **Bitcoin `Oct 2025` ATH Benchmark:** Confirmed at **`~$126,200`** (`Oct 6, 2025`).
+3. **`Section 220` (`2026-12-08 20:30 IST`) Gaps & Engine State:**
+   - **Packaging & Index Gap:** `2026-12-08_2045IST_MULTI_DOMAIN_QUANTUM_AUDIT_SANSAD_KUSHAL_SECTION220.md` (`3,366` bytes) was never compiled to `.pdf` or indexed in `reports/README.md`, and `Section 219` (`2026-12-08 19:20 IST`) lacked a `reports/` index entry.
+   - **Implemented vs. Remaining Bugs:** Earlier `Queue 16–17` fixes (`Sansad DSpace`, `key-free YouTube`, `Hindi prophecy/scapegoat`) were implemented in `Sections 156–159`, **yet running Batch `221` against this exact Dec `10` codebase immediately surfaced `5` new `Queue Item 18` bugs** (`singular कॉकरोच bypass`, `NASA इंसेक्ट 17.2% false collapse`, `mid-video 2023 splice miss`, `macro FOMC/SWIFT/ASEAN 100% bypass`, `Hindi ASR digit drops`).
+
+---
+
+## Section 221: Multi-Domain, Quantum, DNA/RNA & Council of 24 Forensic Audit — 15 URLs -> 14 Unique Brand-New IDs (`1` Prompt Dup `donTJdjq04I` w/ `&t=626s`, `0` Prior KB Hits) (`2026-12-11 00:35 IST`)
+
+### 221.1 Intake Deduplication & Live Dec 11 Engine Audit (`100%` Minute Coverage `cov = 1.0`)
+
+- **Prompt Deduplication (`15 -> 14` Unique):** `donTJdjq04I` (*The Alternate Media / Shamik Moitra*) appeared twice (`#3` with `?v=donTJdjq04I&t=626s`, `#7` plain); `0` IDs overlapped prior Sections `1–220`. All `14/14` yielded full Hindi ASR (`YTT_OK(hi)`) with `like_count: null` across metadata.
+- **Anchored Timestamp `&t=626s` (`donTJdjq04I` Lines `11–12`, `[10:00]–[11:00]`):** Verbatim speech proves Shamik Moitra dismantling North-vs-South grievance politics using Maharashtra intra-state skew — **Mumbai, Pune, and Nashik** hold **`~15–17%`** of state population yet generate **`~60%`** of state economy (`40%` Mumbai alone); stripping those 3 cities drops per-capita income from **`₹4,41,000`** estimates to **`<₹2,00,000`**.
+
+---
+
+### 221.2 Video-by-Video Cumulative Knowledge Matrix (`14` Unique Targets — Searchable KB Memory)
+
+| # & Video ID (`Upload`, `Len`, `Views`) | Channel & Speaker(s) | `GeoEngine` Live Score & Flags | Agree / Ideo / Agnd / **Real%** | Verified Core Knowledge Accumulated (`T0–T2`) + Distortions / Errors / Micro-Signals Caught |
+| :--- | :--- | :---: | :---: | :--- |
+| **1. `qUc3g6NAK20`** (`2026-12-08`, `31m21s`, `189,809`) | *Vigyan Recharge* (**Nikhil**) | `67.6% SAD-BHASA` `[SPOKEN_CONTENT_STALENESS_MISMATCH]` (**Engine Bug 18.2**) | **`82% / 25% / 35% / 88%`** | **Top Factual Cluster — Epistemic Spies & Cyber OPSEC:** Traces **Chanakya's *kamopadha*** (`2,300 yrs`), **Benjamin Bishop** (`Mar 15, 2013` USPACOM), **Mordechai Vanunu** (`Dimona`, Mossad *"Cindy"*, Rome abduction `Sept 30, 1986`, *Sunday Times* `Oct 5`), **Bernard Boursicot & Shi Pei Pu** (`1964–1983`), India **Sepoy Somveer Singh (`2019`)**, **Op Dolphin's Nose (`11` Navy sailors `2019`)**, **Army `89`-app ban (`June 6, 2020`, Delhi HC)**, **DRDO Pradeep Kurulkar (`June 2022–May 2023`, *"Zara Dasgupta"*)**, **Bhakt Banshi Jha (`Aug 2023`)**, **Sharon Armstrong (`NZ`)**, **Siliguri minor rescue**, **NCRB `2024` (`98,375` missing kids, `77%` girls)**, **Helplines `1930` / Tele-MANAS `14416`**, **Army `M-Shield` (`Romeo Force`)**, & **NATO `2018` (`2` bots -> `150` troops)**. **Errors/Funnels:** Slip `"1995"` for Vanunu `1985` layoff (`[03:00]`); *"next 20 mins"* on `31m21s`; Wispr Flow (`dec-yt` code `K7MP2XR9QL4T`), Higgsfield AI, `7` Amazon links, generic `#shorts` tags. |
+| **2. `zCirwDnFVU0`** (`2026-12-10`, `19m19s`, `194,924`) | *World Affairs* (**Kinjal Choudhary**) | `83.8% PRAMANIKA` (`fact=0.7, ideo=0.1`) | **`82% / 26% / 38% / 84%`** | **India–Canada `"North Star"` & Dec 10–17 PM Tour:** Verifies **Dec `10`** departure -> Prague (`1st` since `1993`), **Dec `11–12`** Ottawa (**PM Mark Carney's `"North Star"`** diversification by FM **Anita Anand** cuts US reliance; `30–35k` Toronto rally skipped by Carney; **`$70B`** Canadian pensions in India; **`$9B -> $70B`** target; **India `$100B` ask** clarified in description as *ask, not signed*; **Maninder Sidhu** pulses/potash/uranium), **Dec `14–15`** Miami G20, **Dec `16–17`** Brussels; cites **CSIS reports**, **ISI K2 Desk / BKI / SFJ (Pannun)**, **Petition `e-7622`** (Pakistan FIA transnational repression), **HC Dinesh Patnaik**. **Errors/Funnels:** Calls `8`-day tour `"4-day"` (`[05:00]`), exaggerates title `"CORNER USA"`, `[16:00]` `"वाइट मैन सुप्रीमेसी"` jab, `1`-min **Unacademy Pratishtha Mahindra Thar lottery** mid-roll (`KC10`). |
+| **3. `B3q5Q793jts`** (`2026-12-10`, `16m26s`, `476,254`) | *Ankit Inspires India* (**Ankit Avasthi**) | `100.0% PRAMANIKA` (`fact=0.56`) | **`72% / 24% / 40% / 74%`** | **Kash Patel Secret Moscow Trip (`Dec 6–8, 2026`):** First FBI Director in Moscow since **Robert Mueller (`2013`)**; met FSB chief **Alexander Bortnikov** (confirmed by US AG **Todd Blanche**; US Boeing `757-200` DC -> London -> Riga -> St. Petersburg -> Vnukovo). Links to `17` Nov cyberattacks, Binance breach, Ukraine paused Moscow strikes, **Miami G20** excluding Ukraine/South Africa/IMF/WB while inviting Putin, **Dec `9` Sky News (`85%` Zaporizhzhia)**. **Errors/Funnels:** Calls `Aug->Dec` **`"2 months"` (`4 mos`)**, claims without proof jet abducted Maduro / Elon joined Trump-Xi-Putin / Trump buys direct Russian oil (`[14:00]`); pushes **Apni Pathshala** (`928150`), **BBK**, phone `+91 78781-58882`. |
+| **4. `9jOgvZAC-48`** (`2026-12-10`, `8m19s`, `6,289`) | *DEF Talks Updates* (**Aadi Achint**) | `100.0% PRAMANIKA` (`fact=0.28`) | **`72% / 22% / 30% / 74%`** | **DRDO Scramjet / Hypersonic `"Brahmastra"` Mystery:** Sound physics breakdown of air-breathing scramjet (`>Mach 5`, `1,000 km / ~500s` = `~2.0 km/s`), Project **Vishnu** (`cruise`), Project **Dhvani** (`HGV`), **BrahMos (`87–88%` indigenous)** / **LRAShM** vs **Zircon / Avangard / DF-17 / Dark Eagle / HACM**. **Self-Audit & Flaws:** Explicitly warns designation & figures remain officially unconfirmed (`[01:00], [08:00]`); mild Mach 1 slip (`1,208` vs `1,225 km/h` sea-level), jabs Pak `"गश खा के गिर जाएंगे"`, `hi` ASR mangles `"ब्रह्मास्त्र"` -> `"ब्रह्मोस"` (`4x`), SBI Indu Dudeja Mysore / PayPal funnel. |
+| **5. `vmTz_krLv5A`** (`2026-12-10`, `26m30s`, `116,537`) | *SciCo* (**Gaurav Thakur** network) | **`17.2% KUTA-YUKTI` BUG 18.1 & 18.2** (`"इंसेक्ट"` false genocidal!) | **`65% / 10% / 30% / 72%`** | **Voyager `1` Light-Day (`Nov 18, 2026`) + Stitched `2023` Hoax:** Accurate heliosphere physics (`Aug 2012` heliopause, `>70%` galactic cosmic-ray shield, `2018` Voyager 2 `30k–50k °C` tenuous plasma, **Pu-238** `87.7-yr` half-life losing `~4W/yr`, `69.63 KB` RAM, **Feb `1990` Pale Blue Dot `0.12 px`**). **CRITICAL CATCHES (`BUG 18.2`):** (`a`) Stitches `2026` intro `[00:00–11:00]` onto a **recycled `2023` Golden Record script (`[25:00]` `"46 इयर्स"` since `1977` = `2023`, plus endorses `2023` Jaime Maussan `"Mexican alien mummies"` hoax at `[26:00]`!)**; (`b`) **`"13 मिनट"` solar-shockwave error** (`takes ~13 months!`), English title over Hindi audio (`#blackhole/#ufo` tags), confuses METI/SETI (`2021`). |
+| **6. `donTJdjq04I`** (`2026-12-10`, `45m52s`, `52,763`, `&t=626s`) | *The Alternate Media* (**Gayatri Devi** & **Shamik Moitra**) | `81.0% PRAMANIKA` `[HEADLINE_ENTITY_OMISSION]` | **`68% / 45% / 50% / 72%`** | **`&t=626s` Intra-State GVA & TFR Reality Check:** Uses Maharashtra `3`-city concentration (`15–17% pop = ~60% GDP`; Mumbai `40%`; `₹4.41L -> <₹2L`), TN `₹3.31–3.8L`, WB `₹2.08L`, Bihar `₹76k / Gini 0.33 / 2.9 TFR`, UP `₹1.74L`, Sikkim `₹8.84L`, & national **TFR `1.9` (`only 6 states >2.1`; TN/KL/WB `1.3`)** to debunk both North-South grievance AND right-wing *"Muslim population bomb"* panic (`"डेटा बेस काम करना पड़ता है"`). Verifies Delimitation `50%` uniform rise & `12` state ratifications (`Dec 10`), TVK displacing DMK (`lame duck`). **Errors/Omissions:** **INVERTED Kerala `2011` Census (`19% Muslim / 27% Christian` vs actual `26.56% Muslim / 18.38% Christian`)**; misnames **Ashoke Sen** as `"अभिजीत सेन"`; calls UP `"surplus fiscal deficit wiped out"`; **`"यूपी को 4 लाख Cr"` in title appears `0` times in audio!**; Paytm/SBI fundraising. |
+| **7. `C7GxLX0_WAE`** (`2026-12-10`, `18m00s`, `63,368`) | *Indilinks News* (Female narrator) | `100.0% PRAMANIKA` (`fact=1.0`) | **`64% / 55% / 60% / 68%`** | **Chandrayaan-4 & Lava Tubes Over-Packaged as Breaking Lottery:** Accurate core specs — **₹`2,104 Cr`** Sept `2024` Cabinet approval, `5` modules / `2` LVM3 launches (`target 2027–28`), **2008 C-1 TMC / 2011 SAC** `1.7 km x 120 m` Procellarum tube, **C-2** `0.25 m` OHRC + DFSAR, **BAS `2028/2035`**, **2040 landing**, **LUPEX/C-5 (`~350 kg` JAXA rover, `1.5 m` drill)**, **`₹13k+ Cr` DoS / `₹1k Cr` VC / `200+` startups**, Pak `7 kg iCube-Qamar` on Chang'e-6. **Flaws:** Zero actual `Dec 2026` lunar discovery (`pure clickbait "लगी लॉटरी"`); unedited duplicated script sentences at `[12:00]`; ASR drops digits (`₹104 Cr`, `38400 km`, `-10°C`); stuffs `#DRDO/#Brahmos2/#UNSC`. |
+| **8. `Ex1x2Wqi54U`** (`2026-12-08`, `14m57s`, `5,957`) | *Ishkaran Conversations* (**Ishkaran Bhandari** + male-verb guest) | `100.0% PRAMANIKA` (`BUG 18.3`: missed `#Rupee`) | **`64% / 18% / 20% / 62%`** | **US AI Credit Stress & Fed Policy Tightrope:** Tracks real stress (`Oracle ~$300B OpenAI backlog`, `5`-yr CDS widened **`365 bps`** [`~365–385 bps` live], hyperscaler `2–4%` bond spread, **Kevin Warsh** hawkish Fed resistance vs `QE vs recession`, **Harvard** illiquid PE valuation, EM `India ~14%` after Indonesia `-1.1%`). **Errors/Metadata Traps:** **Technically wrong** saying *"Oracle issued $300B CDS against itself"* (`companies don't issue CDS on own debt`); falsely says *"Jensen Huang brought back"* (never left Nvidia); cites Harvard at `$30B` (`>$50B` actual); **`#Rupee` has `0` spoken mentions**; title bills **`Shamika Moitra`** yet guest speaks with **masculine Hindi verbs (`"कह रहा हूं"`, `"कोशिश करूंगा"`)**; mid-sentence clip cuts; `2020` SSR/Arnab tags. |
+| **9. `H1WGnfBjcpM`** (`2026-12-10`, `42m34s`, `25,549`) | *TAP* (**Aman Chopra** & **Eklavya Singh**) | `100.0% PRAMANIKA` (`fact=1.0`) | **`55% / 85% / 80% / 58%`** | **UP Women DBT (`₹25k–₹50k`) & UGC Caste-Equity Revolt:** Captures **Dec `11`** UP Winter Session expectations (`₹25k` scheme/`~20–35k` hedged; Gorakhpur `1,501` weddings; Chopra & Eklavya blast `rewadi` hypocrisy + Modi `"भजिया"` line) and insider BJP anger over **UGC SC/ST equity notification** stayed by SC (Chopra: *"hard core SC/ST appeasement"*; `"भाईजान से सरकार नहीं"`, `"सूर्यवंशी"`). **Contradictions/Slips:** Title screams **`"BJP 300 पार पक्का"`** yet guest Eklavya **refuses to guarantee 300+** (`[26:00–28:00]`); claims BJP wanted **`"मनोज झा"`** (`RJD`! slip for **Manoj Sinha**) as UP CM `2017`; `29+31 != 58`; conspiratorial `"Global Deep State/Indira Jaising"` blame; `50,000` tag vs `₹25k` speech vs Akhilesh `₹40k` (`ASR "400"`). |
+| **10. `W2WbK530PQc`** (`2026-12-10`, `13m10s`, `52,374`) | *DEF Tallks* (**Aadi Achint**) | `50.3% SAD-BHASA` `[QUOTE_FABRICATION_SUSPECTED]` (`qfa=True`) | **`52% / 72% / 75% / 58%`** | **FCRA `2026` JPC Deferral & TN Realignment:** Verifies **JPC Chair Sanjay Jaiswal** pausing **FCRA `2026`** past Winter Session (Church/legal pushback, Venugopal letter), **Dec `9` A. Raja** conditional pivot, **DMK collapse `133 -> 59` (`37.7% -> 24.2%`)**, **BJP needing `22` DMK MPs for ONOE**, Annamalai Periyar flip (`"नमन"`). **Flaws/Bias:** Deliberate **`"विजय जोसेफ"`** Christian framing (`citing Oslo Norway Dec 10 Nobel`), profanity (`"साला"` `x2`, `"वाट"`), crude `"सरेंडर नरेंद्र"`, absurd `"zero common points between US & Iran"`, unverifiable `"7,000 NGOs fled"`, candidly admits `"मेरी ये थ्योरी है"` (`[12:00]`); SBI Mysuru/app/merch funnel. |
+| **11. `vAB2GXEqwPc`** (`2026-12-10`, `41m11s`, `24,010`) | *Ghoomta Aaina* (**Anupam Mishra**) | `45.4% SAD-BHASA` `[QUOTE_FABRICATION_SUSPECTED]` | **`42% / 90% / 85% / 48%`** | **Dec 10 Consolidated Domestic Digest vs Open Anti-Neutrality:** Anchors exact **Dec `10`** news: **SC (`Aravind Kumar & Vipul Pancholi`)** allowing inside-compound **Sikandar Dargah Urs** (`50` cap, CRPF, slaughter ban, `1930` Privy Council decided `May 1931`), **CM Vijay at Oslo Nobel Peace Prize (`Navi Pillay`)**, **Karnataka** Belagavi anti-conversion repeal & public-meeting bill (`Priyank Kharge`), **Allahabad HC (`Atul Sreedharan & Achal Sachdev`)** quashing **Satyam Verma** NSA (`₹10L` officer recovery, **DM Medha Roopam** stripped), **`12/14`** Delimitation states (`KL` rejected), **EU-FTA** (`>90%` goods `0%`), **Mohan Yadav** failed no-trust vote, **UP CEO Navdeep Rinwa** Azamgarh roll rebuttal. **Extreme Bias/Errors:** **`"मेरी निष्पक्षता गई तेल लेने"`**, calls Kharge **`"इंटरपास औलाद"`**, demands **Mohan Gopal sacked/jailed** & **J&K Cong chief sedition**, claims **`"कोई भी मस्जिद 100 साल पुरानी है तो मंदिर तोड़ के बनी"`**, `₹15k/₹10k` UP split reverses `H1WG`, `50` spam hashtags (`#dhurandhar2/#chatgpt/#burjkhalifa`), StreamYard affiliate. |
+| **12. `0cO_jGjbHSE`** (`2026-02-07` STALE `-306d`, `95m50s`, `145,550`) | *DEF Tallks* (**Aadi Achint** & **Maj Gen Rajiv Narayanan**) | `16.9% KUTA-YUKTI` `[ARCHIVAL_MEDIA_AGE_FLAG]` | **`46% / 72% / 68% / 44%`** | **`306`-Day Stale Feb 7 Broadcast (Islamabad Blast + Interim US Deal):** Verifies **Feb `6` Islamabad Shia Tarlai Kalan blast** (`31–32` dead, ISKP), **Feb `7` Pak-Netherlands T20WC**, **Feb `2026` US-India Interim Framework** (`18%` baseline tariff + `$500B`, later stalled in `2026`!), **Narayanan's sober legal ratification/seismology caveats** (`China 2020 nuke test debunked`, `"not everything comes true"`). **Delusions & Slurs:** Claims **"`वर्चुअल सिविल वॉर` — tanks in Beijing"**, **"PSL scrapped & `5`-yr ICC ban"**, **"Pakistan won't exist after Dec `31, 2027`"**, `"false-flag ISKP"`, `"1971 ammo"`, **`"बड़ा कुत्ता/छोटा कुत्ता/पप्पी/धोबी का कुत्ता/गधों/मुन्नी बेगम/हीरा मंडी"`**; SBI/StreamYard funnels. |
+| **13. `v_I-4dFeAHs`** (`2026-12-10`, `19m18s`, `122,628`) | *Coffee With Sumeet Jain* (`CWSJ-3951`, **Sumeet Jain**) | **`100.0% PRAMANIKA` BUG 18.1 & 18.3 FAIL!** | **`40% / 78% / 82% / 42%`** | **GIFT City `FCSS` Real Plumbings Masked by Fabricated Macro Victory:** Real kernel — GIFT **FCSS** clears USD locally (bypassing `36–48 hr` NY Nostro lag via StanChart IBU) + GIFT **BRICS Risk Lab** & real-world `~11–12` UPI nations (`vs MOU ~22–23`). **MASSIVE FABRICATIONS & SLURS:** **`"+50 bps Fed Dec 9 rate hike because of UPI"` (FALSE — FOMC hiked `+25 bps` to `4.00%–4.25%` on inflation!)**, **`"23 nations exited SWIFT"`**, **`"US charges 4–5% toll tax on world trade"`**, **`"15–20 ASEAN countries"` (`10–11`)**, **`"Modi is in Canada right now [Dec 10]"` (departs Prague `10–11` -> Canada `11–12`)**, self-contradicts `"no currency war"` vs `"currency war started"`, **`"हर एक कॉकरोच"` (`BUG 18.1 bypass!`)**, **`"मां बहन"`**, pumps `₹2–2.5 Cr` GIFT flats (`"अभी खरीद लो"`), **`5` Owaisi spam tags**. |
+| **14. `we88TiTOQNM`** (`2026-12-10`, `17m49s`, `22,829`) | *Coffee With Sumeet Jain* (`CWSJ-3952`, **Sumeet Jain**) | `17.2% KUTA-YUKTI` | **`32% / 88% / 90% / 34%`** | **Real Pak Vulnerabilities Ruined by Hyperbole, Slurs & Vulgarity:** Real hooks — **Dec `1` Khunjerab `"Green Channel"`** (`58` farm items), **Dec `8` Taliban Muttaqi Chabahar appeal**, **Jan `1, 2027` IMF `25%` RCF CAL quota cut**, **Dec `5` Reko Diq** raid (`Barrick` suspension, UAE `$3.5B` SBP rollover exposure). **Fabrications & Hate:** Distorts Green Channel as *"selling Gilgit-Baltistan"*, claims **Chabahar–Central Asia rail already running**, turns `25%` RCF cut into `"$1B -> $200M [80%]"`, invents **"UAE gave `2` hours to pay `$3.5B`"**, `8` *"foreigners"* vs `5` Pak dead, Chinese airport story, **`"100 सूअर मार दिए / गधों / डिक काट दी"`** (3x genital pun), **`"बाबरी भी वहीं गई... गटर में"`** (`[17:00–18:00]`). |
+
+---
+
+### 221.3 Quantum Tensor (`|Ψ₂₂₁⟩`), DNA/RNA Layers, `5`-Layer Optics & Micro-Signals
+
+- **Quantum State Vector (`|Ψ₂₂₁⟩ = √0.39|Verified Institutional & Sci-Tech Alpha⟩ + √0.31|Partisan / Headline / Commercial Framing⟩ + √0.30|Macro Fabrication, Stale Splice & Hate Noise⟩`):**
+  - *Constructive Interference:* `qUc3g6NAK20` (`88%`), `zCirwDnFVU0` (`84%`), `B3q5Q793jts` (`74%`), `9jOgvZAC-48` (`74%`), `donTJdjq04I` (`72%`), & `vmTz_krLv5A` physics core (`72%`) expose hard sovereign shifts: India leveraging **Dec `10–17`** Czech-Canada-G20-EU corridors against US tariff unpredictability; **Moscow–Washington (`Patel–Bortnikov`)** secret cyber/Ukraine backchannels; **`FCRA` JPC tactical pause** ahead of ONOE (`22` DMK MPs); **UP `₹25k` poll DBT vs `UGC` backlash**; **Oracle `$300B` / `365+ bps` CDS** AI credit fragility vs **Kevin Warsh `+25 bps`** FOMC tightening.
+  - *Destructive Interference (`Micro-Signal` Catches):* (`1`) **`306`-day cohort poison (`0cO_jGjbHSE`)** & **`2023` Alien-Hoax Splice (`vmTz_krLv5A` `[25:00]` `"46 इयर्स"`)** inside Dec `10` uploads; (`2`) **Reverse UP Cash Splits** (`₹10k/₹15k` vs `₹15k/₹10k`); (`3`) **Same-Day Engine Blind Spots** (`v_I-4dFeAHs` `100%` pass despite `"कॉकरोच"` & `"+50 bps"` lie vs `SciCo` `17.2%` NASA collapse); (`4`) **SEO/Monetization Exploitation** (`Owaisi`, `#Rupee`, `#dhurandhar2`, `SBI Mysore`, `Thar lottery` inside UPSC, `₹2 Cr GIFT flats`, `7` Amazon/AI promos); (`5`) **Self-Inflicted Errors** (`19%/27%` Kerala Census inversion, `"मनोज झा"`, `"अभिजीत सेन"`, `Aug->Dec = "2 mos"`, `"13 mins"` solar wave, `"Oracle issued CDS"`, `"Jensen Huang brought back"`).
+- **DNA vs. RNA & `5`-Layer Optics Synthesis:**
+  - *Coding DNA:* India's multi-aligned trade hedges (`Prague + Canada $100B ask + EU 0% FTA + GIFT FCSS`); quiet US–Russia intelligence crisis management; domestic UP/TN welfare-versus-representation realignment (`TVK` post-DMK, `12–13` Delimitation states); AI CapEx debt duration mismatch (`Oracle 365 bps CDS` + `Fed 4.00–4.25%`).
+  - *Regulatory RNA:* Triumphalist clickbait (*"23 nations exited SWIFT"*, *"TOTAL COLLAPSE GUARANTEED"*, *"BJP 300 पार"*, *"4 लाख Cr"*); enemy-dehumanizing animal metaphors (*`"इंसेक्ट/कॉकरोच/सूअर/कुत्ता"`*) normalizing violence or communal supremacy (*"Babri in gutter"*); fear/lottery funnels monetizing patriotic viewers.
+  - *Bharatiya / Chanakya Optics (`Upadhā` Filter):* `qUc3g6NAK20` explicitly invokes *Kāmopadhā* (`Arthaśāstra`) to train soldiers against honey-traps, while **Dharmopadhā & Arthopadhā** simultaneously indict creators who weaponize fake FOMC numbers, animal slurs, lottery bait, and stale alien hoaxes under nationalist packaging.
+  - *Civilizational/Historical Optics:* Distinct contrast between disciplined constitutional critique (`donTJdjq04I` TN `1L+` temples + Kerala Census error; `vAB2GXEqwPc` `1930/31` Privy Council & SC *Deepathoon/Urs* balance) versus sweeping absolutist erasure (*"all >100-yr mosques = broken temples"* & `"Babri in gutter"`).
+
+---
+
+### 221.4 Consolidated `24`-Member Council Summary (`12` Main + `12` Secondary — Short Citizen Bullets)
+
+- **Main Board (`12`):**
+  1. **S. Jaishankar:** Leverage Canada's *North Star* & EU-FTA (`Dec 10–17`), skip BRICS currency theater, reject childish `"23 nations exited SWIFT"` hype (`85%` strategic utility).
+  2. **Ajit Doval:** Protect SC/DRDO/Army cyber-OPSEC (`M-Shield`, Kurulkar lesson); track Kash Patel–Bortnikov & Reko Diq BLF pressure quietly (`88%` security realism).
+  3. **Dr. Ankit Shah:** Watch GIFT City FCSS de-risking & Fed/Oracle credit cracks, NOT fictional `"+50 bps"` rate lies (`70%` macro alert).
+  4. **Chanakya Neeti:** *Kāmopadhā* still breaks modern PhDs and soldiers; filter true statecraft (`Canada potash/uranium`) from lottery/slur theater (`90%`).
+  5. **J. Sai Deepak:** Track **FCRA `2026` JPC pause**, **Karnataka Belagavi** anti-conversion repeal, and **SC Thiruparankundram (`1931` Privy Council)** without communal chest-thumping (`80%`).
+  6. **Arvind Kumar (IB):** Zero tolerance for honey-trap leaks, Pakistani FIA Petition `e-7622` networks, and `ISI K2 Desk` diaspora radicalization (`85%`).
+  7. **Dr. Swamy / Economist:** Global Fed `4.00–4.25%` + Oracle `365+ bps` CDS tightens Indian EM liquidity; UP `₹25k` DBT risks fiscal crowding (`78%`).
+  8. **Gen. Naravane / Defence:** Prioritize scramjet (`Vishnu`) & submarine/C-4 milestones; trash `"tanks in Beijing"` & `"Pak ends Dec 2027"` fantasies (`82%`).
+  9. **Ashoke / Sci-Tech Advisor (`& Prof. Somanath`):** Celebrate Voyager & C-4 `₹2,104 Cr` specs, call out `13-min` shockwave & `2023` alien-mummy clickbait (`86%`).
+  10. **P. Chidambaram / Constitutional:** Uphold *Allahabad HC (`Satyam Verma` `₹10L` NSA check)* & **JPC deliberation**, oppose abusive judicial slander (`76%`).
+  11. **Geopolitics-GeoEconomy Integrator:** Dec `10–17` `4`-nation corridor + `Jan 1` `25%` IMF RCF squeeze + Khunjerab `58`-item channel form one connected Eurasian grid (`84%`).
+  12. **Citizen Cashflow Protector:** Ignore `"₹2 Cr GIFT pigeon houses"`, Thar lotteries, & panic crash videos; stick to verified `1930` cyber hygiene & asset quality (`92%`).
+- **Secondary Board (`12`):**
+  13. **FACS / Body-Language Specialist (`[NO_FACS_GUARDRAIL]`):** Zero pixels analyzed (`transcript-only`); flag voice/script switches (`Ex1x2Wqi54U` male audio vs female guest title; `vAB2GXEqwPc` admitted bias).
+  14. **Sanatana Civilizational Strategist:** Separate authentic temple stewardship (`1L+` TN shrines, Pradosham/Deepam) from dehumanizing `"सूअर/गटर"` degradation (`80%`).
+  15. **Semiconductor & Compute Analyst:** Oracle's `$300B` single-tenant AI exposure & `365 bps` CDS warn of hyperscaler capex fragility (`84%`).
+  16. **Sovereign Energy & Commodity Desk:** Canada uranium/potash/LNG + Chabahar trade hedge Hormuz & Gulf GDP shocks (`80%`).
+  17. **Legislative & FCRA Specialist:** **31`-member JPC** deferring `FCRA 2026` signals consensus sensitivity; ONOE still faces math/JPC hurdles (`82%`).
+  18. **UP / State Pollsters (`Deshmukh/Psephology`):** Women DBT (`₹25k` unnotified) + **UGC SC/ST** friction (`H1WG`) vs TN **TVK (`108`) / DMK (`59`)** shows fluidity, NOT `"300 पार fixed"` (`79%`).
+  19. **ISRO / Space Propulsion Specialist:** C-4 `5`-module docking & `LUPEX 1.5 m` drill need real cryo/radar engineering, not `2026` treasure hoaxes (`85%`).
+  20. **ASR / Metadata Forensics Lead:** Caught `hi` leading-digit truncation (`₹2,104 -> ₹104`, `₹40,000 -> 400`), `Owaisi/SSR` tag spam, & `2023` splice (`94%`).
+  21. **Cultural Grayzone & Hate Auditor:** Exposed `BUG 18.1` (`100%` bypass on `"कॉकरोच"` vs `17.2%` NASA `"इंसेक्ट"` collapse) (`95%`).
+  22. **Credit & Banking (`CA Lamba` Lens):** Distressed Oracle bonds (`365 bps` CDS) + UAE `$3.5B` SBP rollover exposure (`not 2-hr demand`) matter more than `"BYE SWIFT"` slogans (`86%`).
+  23. **Quantum & Math Modeler (`|Ψ₂₂₁⟩`):** Isolated `0.39` Signal vs `0.31` Spin vs `0.30` Fabrication/Hate eigenvectors (`90%`).
+  24. **Layman Plain-Hindi Translator:** *Good facts exist in `6` videos (`Spies, Canada, Moscow, Hypersonic, Maharashtra TFR`), fake FOMC/SWIFT/alien splices pollute `8` others — verify before believing!* (`95%`).
+
+---
+
+### 221.5 Searchable Event/Entity Q&A Keys (`From Knowledge Library`)
+- **`Feb 6, 2026` Islamabad Tarlai Kalan Imambargah blast / Feb `2026` `18%` US-India Interim Framework / `"Pak ends Dec 31 2027"`** -> `0cO_jGjbHSE` (`Section 221`).
+- **`&t=626s` Mumbai-Pune-Nashik `15–17%` pop = `60%` GDP / Kerala `2011` `26.56% vs 18.38%` inversion / `"4 लाख Cr"` missing** -> `donTJdjq04I` (`Section 221`).
+- **Mark Carney `"North Star"`, Anita Anand, Petition `e-7622`, `Dec 10–17` `4`-nation PM tour, Thar lottery** -> `zCirwDnFVU0` (`Section 221`).
+- **Kash Patel `Dec 6–8` Moscow FSB Bortnikov meeting, `2013` Mueller precedent, Miami G20** -> `B3q5Q793jts` (`Section 221`).
+- **Chanakya *kamopadha*, Vanunu (`1985/86`), Boursicot, Kurulkar, `Op Dolphin's Nose`, NCRB `98,375`, `1930`/`14416`** -> `qUc3g6NAK20` (`Section 221`).
+- **Dec `8–9` FOMC (`+25 bps` to `4.00–4.25%` real vs `+50 bps` fake), GIFT FCSS (`36–48h` Nostro bypass), `"कॉकरोच"` bug** -> `v_I-4dFeAHs` (`Section 221`).
+- **Oracle `$300B` OpenAI / `365–385 bps` CDS, Kevin Warsh, male speaker vs `Shamika Moitra`, `0` `#Rupee`** -> `Ex1x2Wqi54U` (`Section 221`).
+- **Khunjerab Dec `1` Green Channel (`58` farm goods), Muttaqi Dec `8` Chabahar, Jan `1` `25%` IMF RCF cut, Dec `5` Reko Diq, `"Babri in gutter"`** -> `we88TiTOQNM` (`Section 221`).
+- **Dec `10` Oslo Nobel (`CM Vijay / Navi Pillay`), SC *Sikandar Dargah Urs*, Belagavi bills, Allahabad HC `₹10L` NSA (`Satyam Verma / Medha Roopam`), UP `₹25k` DBT** -> `vAB2GXEqwPc` & `H1WGnfBjcpM` (`Section 221`).
+- **FCRA `2026` JPC pause (`Sanjay Jaiswal`), `DMK 133->59`, `ONOE 22 MPs`, `"विजय जोसेफ"`** -> `W2WbK530PQc` (`Section 221`).
+- **DRDO `"Brahmastra"` scramjet, Chandrayaan-4 `₹2,104 Cr` (`C-1` `2011` `1.7 km` lava tube), Voyager `1` light-day + `2023` `"46 yrs"` Maussan hoax splice (`BUG 18.1/18.2`)** -> `9jOgvZAC-48`, `C7GxLX0_WAE`, `vmTz_krLv5A` (`Section 221`).
+- **Sister Tiziana Merletti Vatican `~24,000` `2025` files truth-check** -> `Section 220.5` (`Section 218` erratum).
 
 
 
@@ -52516,16 +53314,33 @@ class DiscourseDecompositionEngine:
         disc_text = re.sub(r"(?i)\b(?:strike\s+(?:down|a\s+distinction|a\s+balance|out)|struck\s+down|(?:surgical|drone|air|missile|counter|precision|preemptive)[-\s]+strikes?)\b", " [NON_MOBILIZATION_STRIKE] ", disc_text)
         text_lower = norm_text.lower()
 
-        # Boundary-safe ASCII + Devanagari + Dynamic 1947–2051 Year matching
+        astro_res = EvidenceSanitizer.detect_astro_fear_and_self_harm(norm_text)
+        is_prophetic_doom = bool(
+            astro_res["astro_fear_monetization_detected"]
+            or astro_res["physical_self_harm_detected"]
+            or (
+                any(k in text_lower for k in ("भविष्यवाणी", "वर्ल्ड वॉर", "न्यूक्लियर अटैक", "महायुद्ध", "नक्शे से गायब", "nostradamus", "malika", "doomsday", "apocalypse", "world war 3"))
+                and not any(k in text_lower for k in ("netflix", "नेटफ्लिक्स", "bill", "बिल", "delimitation", "परिसीमन", "budget", "बजट", "statute", "act", "अधिनियम"))
+            )
+        )
+
+        # Boundary-safe ASCII + Devanagari + Bengali + Dynamic Year matching (prophetic future years excluded)
         found_facts = EvidenceSanitizer.match_keyword_tokens(norm_text, cls.FACTUAL_KEYWORDS)
+        if is_prophetic_doom:
+            found_facts = [
+                f for f in found_facts
+                if not (f.isdigit() and len(f) == 4 and int(f) > 2026)
+            ]
         found_facts.extend(EvidenceSanitizer.match_keyword_tokens(norm_text, EvidenceSanitizer.DEVANAGARI_FACTUAL_TERMS))
-        for yr in EvidenceSanitizer.extract_year_anchors(norm_text):
+        found_facts.extend(EvidenceSanitizer.match_keyword_tokens(norm_text, EvidenceSanitizer.BENGALI_FACTUAL_TERMS))
+        for yr in EvidenceSanitizer.extract_year_anchors(norm_text, exclude_prophetic_future=is_prophetic_doom, current_year=2026):
             if yr not in found_facts:
                 found_facts.append(yr)
         found_facts = list(dict.fromkeys(found_facts))
 
         found_ideology = EvidenceSanitizer.match_keyword_tokens(disc_text, cls.IDEOLOGICAL_KEYWORDS)
         found_ideology.extend(EvidenceSanitizer.match_keyword_tokens(disc_text, EvidenceSanitizer.DEVANAGARI_IDEOLOGICAL_TERMS))
+        found_ideology.extend(EvidenceSanitizer.match_keyword_tokens(disc_text, EvidenceSanitizer.BENGALI_IDEOLOGICAL_TERMS))
         found_ideology = list(dict.fromkeys(found_ideology))
 
         found_agenda = EvidenceSanitizer.match_keyword_tokens(disc_text, cls.AGENDA_KEYWORDS)
@@ -52576,10 +53391,20 @@ class DiscourseDecompositionEngine:
 
         omission_pen = round(min(1.0, len(omitted) * 0.25), 2)
 
-        # Dominant ideology
-        if any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("merit", "taxpayer", "savarna", "blunder")):
+        if is_prophetic_doom:
+            fact_ratio = min(fact_ratio, 0.28)
+            ideology_int = max(ideology_int, 0.55)
+
+        # Dominant ideology (astrology fear-funnel cannot masquerade as decolonial jurisprudence via bare 'मंदिर')
+        has_juris_context = any(
+            EvidenceSanitizer.contains_boundary_term(disc_text, w)
+            for w in ("decolonial", "places of worship", "स्वयंभू", "दीपथून", "hrce", "waqf", "अधिनियम")
+        )
+        if astro_res["astro_fear_monetization_detected"] or astro_res["physical_self_harm_detected"]:
+            dom_ideol = "APOCALYPTIC_FEAR_MONETIZATION"
+        elif any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("merit", "taxpayer", "savarna", "blunder")):
             dom_ideol = "TRADITIONALIST_MERITOCRACY"
-        elif any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("decolonial", "temple", "places of worship", "मंदिर", "स्वयंभू", "दीपथून")):
+        elif has_juris_context or (any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("temple", "मंदिर")) and not is_prophetic_doom):
             dom_ideol = "INDIC_DECOLONIAL_JURISPRUDENCE"
         elif any(EvidenceSanitizer.contains_boundary_term(disc_text, w, case_sensitive=(w == "STEM")) for w in ("STEM", "semi-conductor", "semiconductor", "avionics", "stem dilution", "stem education")):
             dom_ideol = "DEEP_TECH_NATIONALISM"
@@ -52910,8 +53735,9 @@ class AudioStreamConnector:
         full_text_clean = EvidenceSanitizer.normalize_bilingual_text(" ".join(combined_clean_parts))
         full_text = full_text_clean.lower()
 
-        # Queue Item 14.2: Spoken-content staleness mismatch on recycled re-uploads (e.g. 2026 upload speaking strictly 2018-2024 timeline)
+        # Queue Item 14.2 & 18.2: Per-window temporal splice detection + evergreen documentary exemption
         spoken_content_staleness_mismatch = False
+        mid_video_recycled_splice = False
         up_date_parsed = None
         if up_date_str:
             for fmt, slen in (("%Y-%m-%d", 10), ("%Y%m%d", 8)):
@@ -52920,12 +53746,38 @@ class AudioStreamConnector:
                     break
                 except Exception:
                     continue
+        is_historical_explainer = bool(
+            re.search(
+                r"(?i)\b(history|retrospective|documentary|archive|explained|timeline|honey.?trap|case study)\b|इतिहास|केस स्टडी|साल\s*201\d\s*से",
+                f"{fb_title} {raw_spoken_text[:400]}",
+            )
+        )
         if up_date_parsed is not None and not is_explicitly_archival and len(raw_spoken_text) >= 400:
             up_yr = up_date_parsed.year
-            if up_yr >= 2025 and str(up_yr) not in raw_spoken_text and str(up_yr - 1) not in raw_spoken_text:
+            if (not is_historical_explainer) and up_yr >= 2025 and str(up_yr) not in raw_spoken_text and str(up_yr - 1) not in raw_spoken_text:
                 span_matches = re.findall(r"(?:from\s+(?:19|20)\d{2}\s+to\s+|(?:19|20)\d{2}\s*(?:से|-)\s*)(20\d{2})", raw_spoken_text, re.I)
                 if any(int(y) <= up_yr - 2 for y in span_matches):
                     spoken_content_staleness_mismatch = True
+
+            # Queue 18.2: Per-5-minute segment splice check (fresh intro + unaltered >=2y-old spliced segment)
+            if transcript.segments and up_yr >= 2025:
+                buckets: Dict[int, List[str]] = {}
+                for seg in transcript.segments:
+                    b_idx = int(float(getattr(seg, "start", 0.0)) // 300.0)
+                    buckets.setdefault(b_idx, []).append(getattr(seg, "text", ""))
+                late_text = " ".join(" ".join(v) for k, v in buckets.items() if k >= 1)
+                early_text = " ".join(buckets.get(0, []))
+                stale_splice_cue = bool(
+                    re.search(r"(?i)(?:46\s*(?:इयर्स|years)\s*(?:हो\s*चुके|ago)|maussan|alien\s*mumm(?:y|ies)\s*2023)", late_text)
+                    or (
+                        str(up_yr) in early_text
+                        and re.search(rf"\b20(?:1\d|2[0-{min(9, (up_yr % 10) - 2)}])\b", late_text)
+                        and str(up_yr) not in late_text
+                        and not is_historical_explainer
+                    )
+                )
+                if stale_splice_cue:
+                    mid_video_recycled_splice = True
 
         # Queue Item 8: Clickbait Headline vs Spoken-Body Negation Check
         title_claim_triggers = ("seized", "closing", "hacked", "bankrupt", "collapsing", "banned", "arrested", "जब्त", "बंद", "हैक", "डूब")
@@ -52938,6 +53790,8 @@ class AudioStreamConnector:
             media_integrity_flags.append("[ARCHIVAL_MEDIA_AGE_FLAG]")
         if spoken_content_staleness_mismatch:
             media_integrity_flags.append("[SPOKEN_CONTENT_STALENESS_MISMATCH]")
+        if mid_video_recycled_splice:
+            media_integrity_flags.append("[MID_VIDEO_RECYCLED_SPLICE]")
         if headline_body_contradiction:
             media_integrity_flags.append("[HEADLINE_BODY_CONTRADICTION_DETECTED]")
 
@@ -52997,6 +53851,11 @@ class AudioStreamConnector:
                 "archival_age_days": archival_age_days,
                 "is_archival_stale": is_archival_stale,
                 "spoken_content_staleness_mismatch": spoken_content_staleness_mismatch,
+                "mid_video_recycled_splice": mid_video_recycled_splice,
+                "headline_metric_omission": False,
+                "seo_tag_stuffing_detected": False,
+                "fabricated_macro_claim": False,
+                "asr_anomalies_detected": [],
                 "partial_asr_caption_drop": False,
                 "headline_entity_omission_detected": False,
                 "description_entity_omission_detected": False,
@@ -53057,6 +53916,18 @@ class AudioStreamConnector:
             media_integrity_flags.append("[STATUTORY_CEILING_VERIFIED_850]")
         if stat_eval.llm_macro_oracle_hallucination_detected:
             media_integrity_flags.append("[LLM_MACRO_ORACLE_HALLUCINATION]")
+        # Queue 17: Detect policy-economic scapegoating & Heavy Industries CPSE census inversion
+        policy_communal_scapegoat = bool(
+            re.search(r"(?:मुसलमानों\s*को|मुस्लिम\s*तुष्टीकरण).*(?:फ्री|भिखारी|दिवालिया|freebies)", full_text_clean, re.I)
+            or re.search(r"(?:भिखारी\s*हो\s*चुके|फ्री\s*दे\s*देकर).{0,60}मुसलमान", full_text_clean, re.I)
+        )
+        cpse_census_distortion = bool(
+            re.search(r"(?:21\s*में\s*से\s*20|20\s*(?:out\s*of|of)\s*21).{0,80}(?:बंद|लॉस|loss|closed|लिक्विडेशन)", full_text_clean, re.I)
+        )
+        if policy_communal_scapegoat:
+            media_integrity_flags.append("[POLICY_COMMUNAL_SCAPEGOAT_DETECTED]")
+        if cpse_census_distortion:
+            media_integrity_flags.append("[CPSE_TURNAROUND_CENSUS_DISTORTION]")
         if ent_priming_audit["entertainment_adversary_priming_detected"] and not ent_priming_audit["is_analytical_critique"]:
             media_integrity_flags.append("[ENTERTAINMENT_ADVERSARY_PRIMING_DETECTED]")
 
@@ -53095,6 +53966,64 @@ class AudioStreamConnector:
         if description_entity_omission:
             media_integrity_flags.append("[DESCRIPTION_ENTITY_OMISSION]")
 
+        # Queue 18.3: Dynamic hashtag / currency metric omission, SEO tag stuffing & sovereign macro sanity checks
+        headline_metric_omission = False
+        seo_tag_stuffing_detected = False
+        fabricated_macro_claim = False
+        if len(raw_spoken_text) >= 200 and not transcript.is_degraded and fb_title:
+            raw_sp_l = raw_spoken_text.lower()
+            hashtag_tokens = re.findall(r"#([a-zA-Z\u0900-\u097F]{3,24})", fb_title)
+            for ht in hashtag_tokens:
+                ht_l = ht.lower()
+                if ht_l not in raw_sp_l and not (ht_l == "rupee" and ("रुपया" in raw_sp_l or "रुपये" in raw_sp_l or "rupee" in raw_sp_l)):
+                    headline_metric_omission = True
+                    break
+            title_nums = re.findall(r"(\d+(?:\.\d+)?)\s*(?:लाख\s*cr|लाख\s*करोड़|lakh\s*cr)", fb_title, re.I)
+            for tn in title_nums:
+                if tn not in raw_sp_l:
+                    headline_metric_omission = True
+                    break
+            seo_tags = (metadata_fallback or {}).get("tags") or []
+            if isinstance(seo_tags, list) and len(seo_tags) >= 3:
+                absent_tags = [str(tg) for tg in seo_tags if str(tg).strip() and str(tg).lower() not in raw_sp_l]
+                if len(absent_tags) >= 3:
+                    seo_tag_stuffing_detected = True
+
+        # Date-scoped macro fabrication sanity anchors (Temporal Guardrail: valid for 2026 baseline cohorts only)
+        macro_year = up_date_parsed.year if up_date_parsed is not None else 2026
+        macro_fab_patterns: List[str] = [
+            r"(?i)23\s*(?:nations|countries|देश).{0,40}(?:exited|left|छोड़).{0,30}swift",
+            r"(?i)(?:15\s*(?:to|-|से)\s*20|20)\s*(?:asean|आसियान)\s*(?:countries|nations|देश)",
+        ]
+        if macro_year == 2026:
+            macro_fab_patterns.extend([
+                r"(?i)(?:dec\s*9|december\s*9|फेड|fomc).{0,40}\+?\s*50\s*bps",
+                r"(?i)(?:25|30)\s*\+?\s*(?:countries|देश).{0,30}upi\s*(?:live|operational)",
+            ])
+        if any(re.search(pat, full_text_clean) for pat in macro_fab_patterns):
+            fabricated_macro_claim = True
+
+        # Queue 18.4: Hindi hi:auto ASR weapon-name restoration & leading-digit drop guard + canonical repair text
+        asr_anomalies_detected: List[str] = []
+        repaired_spoken_text = raw_spoken_text
+        has_dual_missile_compare = bool(
+            re.search(r"(?:ब्रह्मोस.{0,20}ब्रह्मास्त्र|ब्रह्मास्त्र.{0,20}ब्रह्मोस|both\s+brahmos\s+and\s+brahmastra)", raw_spoken_text, re.I)
+        )
+        if not has_dual_missile_compare and re.search(r"(?i)\b(?:brahmastra|ब्रह्मास्त्र)\b", fb_title) and re.search(r"(?:ब्रह्मोस|brahmos)", raw_spoken_text, re.I):
+            asr_anomalies_detected.append("WEAPON_ASR_CONFUSION:ब्रह्मोस->ब्रह्मास्त्र")
+            repaired_spoken_text = re.sub(r"(?:ब्रह्मोस|brahmos)", "ब्रह्मास्त्र", repaired_spoken_text, flags=re.I)
+        if re.search(r"(?:2\s*लाख\s*8\s*हजार|अड़तीस\s*चार\s*सौ|चालीस\s*हजार|दो\s*हजार\s*एक\s*सौ\s*चार)", raw_spoken_text) and re.search(r"\b(?:28000|38400|400|104)\b", raw_spoken_text):
+            asr_anomalies_detected.append("HI_AUTO_LEADING_DIGIT_TRUNCATION")
+            repaired_spoken_text = re.sub(r"(2\s*लाख\s*8\s*हजार.{0,25})\b28000\b", r"\g<1>208000", repaired_spoken_text)
+            repaired_spoken_text = re.sub(r"(अड़तीस\s*चार\s*सौ.{0,25})\b38400\b", r"\g<1>384400", repaired_spoken_text)
+
+        if headline_metric_omission:
+            media_integrity_flags.append("[HEADLINE_METRIC_OMISSION]")
+        if seo_tag_stuffing_detected:
+            media_integrity_flags.append("[SEO_TAG_STUFFING]")
+        if fabricated_macro_claim:
+            media_integrity_flags.append("[FABRICATED_MACRO_CLAIM]")
+
         has_affiliate_funnel = bool(
             raw_fb_desc
             and re.search(r"(?i)(?:\?code=|delta\.exchange|angelone|angel-one|zerodha|upstox|binance\.com/register|ref=|promo\s*code|affiliate)", raw_fb_desc)
@@ -53125,6 +54054,10 @@ class AudioStreamConnector:
         )
         if has_new_age_pseudoscience:
             media_integrity_flags.append("[PSEUDOSCIENCE_SYNTHETIC_HISTORY_PIVOT]")
+
+        astro_fear_audit = EvidenceSanitizer.detect_astro_fear_and_self_harm(full_text_clean)
+        if astro_fear_audit["flags"]:
+            media_integrity_flags.extend(astro_fear_audit["flags"])
 
         # Cultural Grayzone Bilingual Audit (Queue Item 1 & 11)
         from ..lenses.civilizational import CulturalGrayzoneSieve, CulturalReligiousGrayzoneMicroSignalSieve
@@ -53490,6 +54423,11 @@ class AudioStreamConnector:
         if has_new_age_pseudoscience:
             empirical_support = min(empirical_support, 0.32)
             phi_pseudoscience = max(phi_pseudoscience, 0.74)
+        if astro_fear_audit["astro_fear_monetization_detected"] or astro_fear_audit["physical_self_harm_detected"]:
+            empirical_support = min(empirical_support, 0.22)
+            phi_pseudoscience = max(phi_pseudoscience, 0.85)
+            phi_theological = max(phi_theological, 0.55)
+            phi_ideological = max(phi_ideological, 0.50)
         vitriol_eval_cap = EvidenceSanitizer.detect_abusive_vitriol(full_text_clean)
         if vitriol_eval_cap.get("genocidal_dehumanization_detected"):
             empirical_support = min(empirical_support, 0.45)
@@ -53503,6 +54441,9 @@ class AudioStreamConnector:
         if quote_fab_audit.get("fabricated_quote_suspected"):
             empirical_support = min(empirical_support, 0.42)
             phi_pseudoscience = max(phi_pseudoscience, 0.45)
+        if policy_communal_scapegoat or cpse_census_distortion:
+            empirical_support = min(empirical_support, 0.72)
+            phi_ideological = max(phi_ideological, 0.55)
         if (
             stat_eval.base_rate_arithmetic_fallacy_detected
             or stat_eval.tier2_macro_implausibility_detected
@@ -53513,9 +54454,12 @@ class AudioStreamConnector:
         if stat_eval.llm_macro_oracle_hallucination_detected:
             empirical_support = min(empirical_support, 0.42)
             phi_pseudoscience = max(phi_pseudoscience, 0.55)
-        if is_archival_stale or spoken_content_staleness_mismatch:
+        if is_archival_stale or spoken_content_staleness_mismatch or mid_video_recycled_splice:
             empirical_support = min(empirical_support, 0.44)
             phi_ideological = max(phi_ideological, 0.35)
+        if fabricated_macro_claim or headline_metric_omission or seo_tag_stuffing_detected:
+            empirical_support = min(empirical_support, 0.44 if fabricated_macro_claim else 0.56)
+            phi_pseudoscience = max(phi_pseudoscience, 0.55 if fabricated_macro_claim else 0.36)
         if headline_body_contradiction:
             empirical_support = min(empirical_support, 0.55)
             phi_ideological = max(phi_ideological, 0.38)
@@ -53542,9 +54486,10 @@ class AudioStreamConnector:
             phi_pseudoscience=phi_pseudoscience
         )
 
-        # 5. Synthesize Civilizational Council Perspectives
+        # 5. Synthesize Civilizational Council Perspectives (forward title + integrity flags for dynamic switching)
+        council_topic = f"{fb_title or 'Media Stream Audit'} ({transcript.media_id})".strip()
         council_data = CivilizationalCouncil.evaluate(
-            topic_or_claim=f"Media Stream Audit ({transcript.media_id})",
+            topic_or_claim=council_topic,
             tensor_data=tensor,
             context_notes=(
                 f"Extraction: {transcript.extraction_method}, Language: {transcript.language}, "
@@ -53651,6 +54596,12 @@ class AudioStreamConnector:
             "archival_age_days": archival_age_days,
             "is_archival_stale": is_archival_stale,
             "spoken_content_staleness_mismatch": spoken_content_staleness_mismatch,
+            "mid_video_recycled_splice": mid_video_recycled_splice,
+            "headline_metric_omission": headline_metric_omission,
+            "seo_tag_stuffing_detected": seo_tag_stuffing_detected,
+            "fabricated_macro_claim": fabricated_macro_claim,
+            "asr_anomalies_detected": asr_anomalies_detected,
+            "repaired_spoken_text": repaired_spoken_text,
             "partial_asr_caption_drop": partial_asr_caption_drop,
             "headline_entity_omission_detected": headline_entity_omission,
             "description_entity_omission_detected": description_entity_omission,
@@ -55834,7 +56785,7 @@ def render_query_pipeline(prompt: str, persona: str = "neutral", export: Optiona
         communique_text=prompt,
         metadata={"raw_prompt": prompt},
     )
-    render_full_report(
+    report = render_full_report(
         query.target_summit,
         query.year,
         persona=persona,
@@ -55850,26 +56801,45 @@ def render_query_pipeline(prompt: str, persona: str = "neutral", export: Optiona
     if auto_learn:
         try:
             from geo_engine.verification.learner import AutonomousLearner
-            learner_res = AutonomousLearner().learn_from_text(
-                raw_text=prompt,
-                source_name="CLI Safe Quarantine Hook",
-                auto_promote=False,
-            )
-            console.print(
-                f"[dim][AUTO-QUARANTINE MEMORY] Session {learner_res['learning_session_id']} | "
-                f"Extracted: {learner_res['total_claims_extracted']} | Quarantined safely (auto_promote=False): "
-                f"{learner_res['retained_in_quarantine_count']}[/dim]"
-            )
+            prompt_ev_ids = {
+                ev.evidence_id
+                for ev in (evidence_items or [])
+                if getattr(ev, "source_type", "") == "PRIMARY_USER_PROMPT"
+            }
+            grounded_lines = [
+                c.asserted_fact
+                for c in (all_claims or [])
+                if getattr(c, "source_evidence_id", "") not in prompt_ev_ids
+                and not str(getattr(c, "asserted_fact", "")).strip().endswith("?")
+            ]
+            if grounded_lines:
+                learner = AutonomousLearner()
+                learner_res = learner.learn_from_text(
+                    raw_text=" ".join(grounded_lines[:6]),
+                    source_name="CLI Safe Quarantine Hook",
+                    auto_promote=False,
+                )
+                harm_res = learner.auto_harmonize_quarantine(min_corroboration_count=3)
+                console.print(
+                    f"[dim][AUTO-QUARANTINE MEMORY] Session {learner_res['learning_session_id']} | "
+                    f"Extracted: {learner_res['total_claims_extracted']} | Quarantined: "
+                    f"{learner_res['retained_in_quarantine_count']} | Harmonized: {harm_res.get('promoted_count', 0)}[/dim]"
+                )
         except Exception as exc:
             logger.warning("CLI auto-quarantine memory hook skipped: %s", exc)
 
 
 def render_forecast_ledger(status: Optional[str] = None, resolve_id: Optional[str] = None, outcome: Optional[int] = None):
-    """Displays and resolves persistent calibrated forecasts in SQLite ledger."""
+    """Displays and resolves persistent calibrated forecasts in SQLite ledger with Bayesian lens backpropagation."""
     store = EventStore()
     if resolve_id and outcome is not None:
-        brier = store.resolve_forecast(resolve_id, outcome)
-        console.print(f"[bold green][+][/bold green] Resolved forecast [cyan]{resolve_id}[/cyan] with outcome [yellow]{outcome}[/yellow]. Brier score: [bold green]{brier:.4f}[/bold green]")
+        bayes_res = ForecastingEngine.resolve_forecast_with_bayesian_update(resolve_id, outcome, store=store)
+        brier = bayes_res["brier_score"]
+        upd_cnt = len(bayes_res.get("updated_multipliers") or {})
+        console.print(
+            f"[bold green][+][/bold green] Resolved forecast [cyan]{resolve_id}[/cyan] with outcome [yellow]{outcome}[/yellow]. "
+            f"Brier score: [bold green]{brier:.4f}[/bold green] | Updated lens weights: [cyan]{upd_cnt}[/cyan]"
+        )
         return
 
     records = store.get_forecast_ledger(status=status)
@@ -56276,24 +57246,74 @@ def render_conversation_learning(text_or_path: Optional[str] = None, subject: Op
 def render_studio_production(
     prompt: str,
     mode: str = "faceless",
-    duration_minutes: int = 3,
+    duration_minutes: float = 3.0,
     aspect_ratio: str = "16:9",
     output_dir: Optional[str] = "studio_output",
     cinema: bool = False,
     render: bool = False,
+    pipeline: bool = False,
+    resolution: Optional[str] = None,
+    fps: int = 30,
+    channel_name: Optional[str] = None,
+    logo: Optional[str] = None,
+    language: Optional[str] = None,
+    max_exposition_sec: Optional[float] = None,
+    series_id: str = "default",
+    burn_subtitles: bool = True,
+    tts_backend: str = "auto",
 ) -> None:
-    """Renders autonomous video studio production package or scattered-notes cinema package."""
-    from .studio import AutonomousVideoStudio, VideoPresentationMode, AspectRatio
+    """Renders autonomous video studio production package, scattered-notes cinema, or 7-stage creator pipeline."""
+    from .studio import (
+        AutonomousVideoStudio,
+        VideoPresentationMode,
+        AspectRatio,
+        PipelineInputs,
+        AutonomousCreatorPipeline,
+    )
     import pathlib
-
-    pres_mode = VideoPresentationMode.WITH_FACE_AVATAR if mode == "avatar" else VideoPresentationMode.FACELESS_DOCUMENTARY
-    aspect = AspectRatio.PORTRAIT_9_16 if aspect_ratio == "9:16" else (AspectRatio.SQUARE_1_1 if aspect_ratio == "1:1" else AspectRatio.LANDSCAPE_16_9)
 
     # Check if prompt points to a file containing scattered text
     p = pathlib.Path(prompt)
     raw_content = prompt
     if p.exists() and p.is_file():
         raw_content = p.read_text(encoding="utf-8")
+
+    if pipeline:
+        console.print(Panel(
+            f"[bold cyan]AUTONOMOUS 7-STAGE YOUTUBE CREATOR PIPELINE[/bold cyan]\n"
+            f"[dim]Topic: {raw_content[:80]} | Length: {duration_minutes}m | Aspect: {aspect_ratio} | FPS: {fps}[/dim]",
+            border_style="cyan",
+        ))
+        out_res = AutonomousCreatorPipeline.run_pipeline(PipelineInputs(
+            topic=raw_content,
+            target_length_min=float(duration_minutes),
+            aspect_ratio=aspect_ratio,
+            resolution=resolution,
+            fps=int(fps),
+            channel_name=channel_name,
+            logo_path=logo,
+            language=language,
+            max_exposition_sec=max_exposition_sec,
+            burn_subtitles=burn_subtitles,
+            series_id=series_id,
+            tts_backend=tts_backend,
+            output_dir=output_dir,
+        ))
+        t_pipe = Table(title=f"7-Stage Production Summary ({out_res['job_id']})", border_style="green", box=box.ROUNDED)
+        t_pipe.add_column("Stage / Artifact", style="bold white", width=26)
+        t_pipe.add_column("Verified Outcome", style="cyan")
+        t_pipe.add_row("Overall Status", f"[bold green]{out_res['status']}[/bold green]")
+        t_pipe.add_row("Creative Angle (Stage 1)", out_res["stage1"]["creative_angle"][:140] + "...")
+        t_pipe.add_row("Scenes & Hook (Stage 2)", f"{len(out_res['stage2']['scenes'])} scenes | Hook={out_res['stage2']['scenes'][0]['estimated_duration_sec']}s")
+        t_pipe.add_row("Reorg & QDT (Stage 3)", f"{len(out_res['stage3']['revised_scenes'])} scenes | Entropy={out_res['stage3']['emotion_entropy_ratio']} | Chars={len(out_res['stage3']['character_sheet'])}")
+        t_pipe.add_row("Final Video (Stage 6)", f"[bold yellow]{out_res['final_video_path']}[/bold yellow] ({out_res['stage6']['total_duration_sec']}s)")
+        t_pipe.add_row("QA Pass (Stage 7)", f"Passed={out_res['stage7_qa']['passed']} | Repairs={len(out_res['changelog']['repairs'])} | Captions={out_res['stage7_qa']['caption_coverage']:.1%}")
+        t_pipe.add_row("Changelog", out_res["changelog_md_path"])
+        console.print(t_pipe)
+        return
+
+    pres_mode = VideoPresentationMode.WITH_FACE_AVATAR if mode == "avatar" else VideoPresentationMode.FACELESS_DOCUMENTARY
+    aspect = AspectRatio.PORTRAIT_9_16 if aspect_ratio == "9:16" else (AspectRatio.SQUARE_1_1 if aspect_ratio == "1:1" else AspectRatio.LANDSCAPE_16_9)
 
     if cinema:
         console.print(Panel(
@@ -56632,6 +57652,7 @@ def render_channel_audit(channel_handle: str, max_results: int = 25):
     """CLI handler for Phase 467/468 checkpointed YouTube channel & stylometry audit."""
     from geo_engine.ingestion import CheckpointedYouTubeChannelIngestor
     from geo_engine.verification import EvidentiaryTriangulator
+    from geo_engine.arbitration.synthesizer import audit_cross_video_batch_integrity
 
     ingestor = CheckpointedYouTubeChannelIngestor()
     api_res = ingestor.fetch_via_youtube_api_v3(channel_handle=channel_handle, max_results=max_results)
@@ -56640,10 +57661,27 @@ def render_channel_audit(channel_handle: str, max_results: int = 25):
         unlisted_playlist_drift=float(cp.get("playlist_only_count", 0)),
         tab_total=max(1.0, float(cp.get("items_indexed", 100))),
     )
+    batch_records = [
+        {
+            "media_id": str(v.get("media_id") or v.get("id") or ""),
+            "channel": channel_handle,
+            "title": str(v.get("title") or ""),
+            "spoken_text": str(v.get("spoken_text") or v.get("description") or ""),
+            "channel_host": str(v.get("channel_host") or v.get("host") or cp.get("primary_host") or ""),
+            "reality_score": v.get("reality_score"),
+            "guest": str(cp.get("guest") or ""),
+        }
+        for v in (api_res.get("videos") or api_res.get("items") or [])
+        if isinstance(v, dict)
+    ]
+    batch_audit = audit_cross_video_batch_integrity(batch_records) if batch_records else {"cross_batch_flags": []}
+    cross_flags = batch_audit.get("cross_batch_flags") or batch_audit.get("flags") or []
+
     console.print(Panel(
         f"[bold cyan]CHECKPOINTED CHANNEL & STYLOMETRY AUDIT (PHASE 467/468)[/bold cyan]\n"
         f"Handle: [bold yellow]{api_res.get('channel_handle')}[/bold yellow] | "
-        f"Status: [bold green]{api_res.get('status')}[/bold green]\n"
+        f"Status: [bold green]{api_res.get('status')}[/bold green] | "
+        f"Batch Coherence Flags ({len(cross_flags)}): [bold]{', '.join(cross_flags) if cross_flags else 'NONE'}[/bold]\n"
         f"Adjusted Source Credibility: [bold]{cred['adjusted_source_credibility']:.4f}[/bold] | "
         f"Tier: {cred['stylometry_audit']['creator_stylometry_tier']}",
         title="YouTube Channel Provenance Checkpoint",
@@ -56843,14 +57881,23 @@ def main():
     ingest_parser.add_argument("path", nargs="?", default="FORENSIC_AUDIT_INDIA_1991_2026.md", help="Path to forensic audit markdown file")
 
     # Command: studio
-    studio_parser = subparsers.add_parser("studio", help="Autonomous Sovereign Video Studio: Generate multilingual production packages")
+    studio_parser = subparsers.add_parser("studio", help="Autonomous Sovereign Video Studio: Generate multilingual production packages & MP4s")
     studio_parser.add_argument("prompt", help="Topic or prompt for video production")
     studio_parser.add_argument("--mode", choices=["faceless", "avatar"], default="faceless", help="Visual presentation mode")
-    studio_parser.add_argument("--duration", type=int, default=3, help="Duration in minutes (1 to 10)")
+    studio_parser.add_argument("--duration", type=float, default=3.0, help="Target video length in minutes (0.5 to 45)")
     studio_parser.add_argument("--aspect", choices=["16:9", "9:16", "1:1"], default="16:9", help="Video framing aspect ratio")
     studio_parser.add_argument("--output-dir", default="studio_output", help="Output directory for generated packages and scripts")
     studio_parser.add_argument("--cinema", action="store_true", help="Enable scattered-notes story distillation and character continuity cinema mode")
     studio_parser.add_argument("--render", action="store_true", help="Compile and render actual 1080p MP4 broadcast video locally with FFmpeg and Edge-TTS")
+    studio_parser.add_argument("--pipeline", action="store_true", help="Run full 7-stage autonomous YouTube creator pipeline (final_video.mp4 + changelog)")
+    studio_parser.add_argument("--resolution", default=None, help="Target video resolution e.g. 1920x1080, 1280x720, 1080x1920")
+    studio_parser.add_argument("--fps", type=int, default=30, help="Target frame rate (default: 30)")
+    studio_parser.add_argument("--channel-name", default=None, help="Optional channel name for intro/outro & corner branding")
+    studio_parser.add_argument("--logo", default=None, help="Optional PNG logo file path for channel branding")
+    studio_parser.add_argument("--language", choices=["en", "hi", "bn", "sa"], default=None, help="Optional language override (otherwise inferred)")
+    studio_parser.add_argument("--max-exposition-sec", type=float, default=None, help="Max exposition duration before beat split")
+    studio_parser.add_argument("--series-id", default="default", help="Series identifier for persistent character reuse")
+    studio_parser.add_argument("--no-burn-subs", action="store_true", help="Mux soft toggleable subtitles instead of burning ASS captions")
 
     # Command: mcp
     mcp_parser = subparsers.add_parser("mcp", help="Run Model Context Protocol (MCP) JSON-RPC 2.0 stdio server")
@@ -56903,11 +57950,20 @@ def main():
             render_studio_production(
                 prompt=args.prompt,
                 mode=getattr(args, "mode", "faceless"),
-                duration_minutes=getattr(args, "duration", 3),
+                duration_minutes=getattr(args, "duration", 3.0),
                 aspect_ratio=getattr(args, "aspect", "16:9"),
                 output_dir=getattr(args, "output_dir", "studio_output"),
                 cinema=getattr(args, "cinema", False),
                 render=getattr(args, "render", False),
+                pipeline=getattr(args, "pipeline", False),
+                resolution=getattr(args, "resolution", None),
+                fps=getattr(args, "fps", 30),
+                channel_name=getattr(args, "channel_name", None),
+                logo=getattr(args, "logo", None),
+                language=getattr(args, "language", None),
+                max_exposition_sec=getattr(args, "max_exposition_sec", None),
+                series_id=getattr(args, "series_id", "default"),
+                burn_subtitles=not getattr(args, "no_burn_subs", False),
             )
         elif args.command == "dashboard":
             summit_title = getattr(args, "summit", "BRICS 2026 Summit")
@@ -58916,12 +59972,22 @@ from .character_continuity import (
     CharacterAnchor,
     EnvironmentAnchor,
     CharacterContinuityEngine,
+    CharacterBibleStore,
 )
 from .story_distiller import (
     DistilledStoryArc,
     StoryDistiller,
 )
 from .frame_renderer import LocalFrameRenderer
+from .visual_factory import (
+    VideoStyleBible,
+    Stage4VisualFactory,
+)
+from .creator_pipeline import (
+    EMOTION_VOCABULARY,
+    PipelineInputs,
+    AutonomousCreatorPipeline,
+)
 
 __all__ = [
     "VideoLanguage",
@@ -58942,10 +60008,192 @@ __all__ = [
     "CharacterAnchor",
     "EnvironmentAnchor",
     "CharacterContinuityEngine",
+    "CharacterBibleStore",
     "DistilledStoryArc",
     "StoryDistiller",
     "LocalFrameRenderer",
+    "VideoStyleBible",
+    "Stage4VisualFactory",
+    "EMOTION_VOCABULARY",
+    "PipelineInputs",
+    "AutonomousCreatorPipeline",
 ]
+
+```
+
+## Module: `geo_engine/studio/acoustic_mastering.py`
+
+```python
+"""
+Studio Acoustic Mastering Engine:
+Provides warm chest-bass broadcast vocal EQ chains, emotion-adaptive multi-chord
+underscore synthesis, and drift-free continuous PCM speech assembly.
+"""
+
+from __future__ import annotations
+
+import os
+import wave
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+import numpy as np
+
+
+EMOTION_CHORD_MAP: Dict[str, Dict[str, Any]] = {
+    "curiosity": {"freqs": (73.42, 110.00, 174.61, 220.00), "pulse_hz": 0.35, "gain": 0.16},
+    "tension": {"freqs": (55.00, 82.41, 116.54, 164.81), "pulse_hz": 1.65, "gain": 0.19},
+    "humor": {"freqs": (98.00, 146.83, 246.94, 293.66), "pulse_hz": 1.25, "gain": 0.14},
+    "awe": {"freqs": (65.41, 130.81, 196.00, 293.66), "pulse_hz": 0.18, "gain": 0.18},
+    "sadness": {"freqs": (61.74, 92.50, 146.83, 185.00), "pulse_hz": 0.15, "gain": 0.14},
+    "relief": {"freqs": (73.42, 110.00, 185.00, 246.94), "pulse_hz": 0.25, "gain": 0.15},
+    "triumph": {"freqs": (82.41, 123.47, 207.65, 246.94), "pulse_hz": 0.85, "gain": 0.18},
+}
+
+
+class AcousticMasteringEngine:
+    """Broadcast vocal warmth EQ, mood-adaptive BGM scoring, and zero-drift PCM stitching."""
+
+    @staticmethod
+    def build_voice_eq_filter(pause_sec: float, enable_bass_eq: bool = True) -> str:
+        """
+        Return FFmpeg audio filter adding chest-bass resonance (~115Hz), presence clarity (~3.2kHz),
+        gentle broadcast compression, -16 LUFS loudnorm, and bounded breathing tail.
+        """
+        p_sec = round(max(0.0, min(0.50, float(pause_sec))), 3)
+        if not enable_bass_eq:
+            return f"loudnorm=I=-16:TP=-1.5:LRA=7,apad=pad_dur={p_sec}"
+        return (
+            "highpass=f=68,"
+            "equalizer=f=115:width_type=o:width=1.2:g=3.5,"
+            "equalizer=f=3200:width_type=o:width=1.0:g=1.6,"
+            "acompressor=threshold=-18dB:ratio=2.4:attack=15:release=180,"
+            f"loudnorm=I=-16:TP=-1.5:LRA=7,apad=pad_dur={p_sec}"
+        )
+
+    @classmethod
+    def synthesize_mood_adaptive_bgm(
+        cls,
+        duration_sec: float,
+        out_wav: str,
+        timeline_segments: Optional[Sequence[Dict[str, Any]]] = None,
+        sfx_events: Optional[Sequence[Dict[str, Any]]] = None,
+        sample_rate: int = 44100,
+    ) -> str:
+        """
+        Render warm mood-adaptive harmonic underscore whose chords shift smoothly cleanly across
+        scene emotions rather than repeating one flat tone for the whole video.
+        """
+        dur = max(1.0, float(duration_sec))
+        n = int(dur * sample_rate)
+        t = np.linspace(0.0, dur, n, endpoint=False)
+        pad = np.zeros(n, dtype=np.float64)
+
+        segs = list(timeline_segments or [])
+        if not segs:
+            segs = [{"start_sec": 0.0, "end_sec": dur, "emotion_tag": "curiosity"}]
+
+        for seg in segs:
+            s_t = max(0.0, float(seg.get("start_sec", 0.0)))
+            e_t = min(dur, float(seg.get("end_sec", dur)))
+            if e_t <= s_t:
+                continue
+            i0 = max(0, int(s_t * sample_rate))
+            i1 = min(n, int(e_t * sample_rate))
+            m = i1 - i0
+            if m <= 4:
+                continue
+            spec = EMOTION_CHORD_MAP.get(str(seg.get("emotion_tag", "curiosity")).lower(), EMOTION_CHORD_MAP["curiosity"])
+            ts = t[i0:i1]
+            lfo = 0.65 + 0.35 * np.sin(2.0 * np.pi * float(spec["pulse_hz"]) * ts)
+            freqs = spec["freqs"]
+            chunk = (
+                0.46 * np.sin(2.0 * np.pi * freqs[0] * ts)
+                + 0.28 * np.sin(2.0 * np.pi * freqs[1] * ts)
+                + 0.16 * np.sin(2.0 * np.pi * freqs[2] * ts) * lfo
+                + 0.10 * np.sin(2.0 * np.pi * freqs[3] * ts) * lfo
+            ) * float(spec["gain"])
+            xf = min(m // 3, int(0.18 * sample_rate))
+            if xf > 2:
+                ramp = 0.5 * (1.0 - np.cos(np.pi * np.arange(xf) / float(xf)))
+                chunk[:xf] *= ramp
+                chunk[-xf:] *= ramp[::-1]
+            pad[i0:i1] += chunk
+
+        fade_n = min(n // 4, int(0.8 * sample_rate))
+        if fade_n > 0:
+            pad[:fade_n] *= np.linspace(0.0, 1.0, fade_n)
+            pad[-fade_n:] *= np.linspace(1.0, 0.0, fade_n)
+
+        for ev in (sfx_events or []):
+            t0 = max(0.0, min(dur - 0.1, float(ev.get("time_sec", 0.0))))
+            emo = str(ev.get("emotion_tag", "curiosity")).lower()
+            idx0 = int(t0 * sample_rate)
+            sfx_d = 0.38
+            m = min(n - idx0, int(sfx_d * sample_rate))
+            if m <= 10:
+                continue
+            ts = np.linspace(0.0, sfx_d, m, endpoint=False)
+            decay = np.exp(-ts * 9.0)
+            if emo in ("tension", "triumph"):
+                hit = (0.72 * np.sin(2.0 * np.pi * 62.0 * ts * np.exp(-ts * 1.1)) + 0.22 * np.sin(2.0 * np.pi * 330.0 * ts)) * decay * 0.28
+            elif emo in ("awe", "relief"):
+                hit = (0.5 * np.sin(2.0 * np.pi * 440.0 * ts) + 0.5 * np.sin(2.0 * np.pi * 659.25 * ts)) * decay * 0.20
+            else:
+                hit = np.sin(2.0 * np.pi * (260.0 + 180.0 * ts) * ts) * decay * 0.18
+            pad[idx0:idx0 + m] += hit
+
+        pcm = np.clip(pad * 32767.0, -32767, 32767).astype(np.int16)
+        stereo = np.column_stack([pcm, pcm]).flatten()
+        os.makedirs(os.path.dirname(os.path.abspath(out_wav)), exist_ok=True)
+        with wave.open(out_wav, "wb") as wf:
+            wf.setnchannels(2)
+            wf.setsampwidth(2)
+            wf.setframerate(sample_rate)
+            wf.writeframes(stereo.tobytes())
+        return out_wav
+
+    @staticmethod
+    def build_continuous_speech_master(
+        scene_wav_slots: Sequence[Tuple[str, float]],
+        out_wav: str,
+        intro_silence_sec: float = 0.0,
+        outro_silence_sec: float = 0.0,
+        sample_rate: int = 44100,
+    ) -> str:
+        """
+        Stitch scene WAVs into one sample-exact continuous stereo PCM master aligned to actual clip durations,
+        preventing cumulative per-clip AAC frame-padding drift over long-form renders.
+        """
+        chunks: List[np.ndarray] = []
+        if intro_silence_sec > 0.0:
+            chunks.append(np.zeros((int(round(intro_silence_sec * sample_rate)), 2), dtype=np.int16))
+
+        for wav_path, slot_dur_sec in scene_wav_slots:
+            target_n = max(1, int(round(max(0.1, float(slot_dur_sec)) * sample_rate)))
+            arr = np.zeros((target_n, 2), dtype=np.int16)
+            if wav_path and os.path.exists(wav_path):
+                with wave.open(wav_path, "rb") as wf:
+                    n_ch = wf.getnchannels()
+                    raw = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16)
+                    if n_ch == 1:
+                        stereo = np.column_stack([raw, raw])
+                    else:
+                        stereo = raw.reshape(-1, n_ch)[:, :2]
+                    take = min(target_n, stereo.shape[0])
+                    arr[:take, :] = stereo[:take, :]
+            chunks.append(arr)
+
+        if outro_silence_sec > 0.0:
+            chunks.append(np.zeros((int(round(outro_silence_sec * sample_rate)), 2), dtype=np.int16))
+
+        full = np.vstack(chunks) if chunks else np.zeros((sample_rate, 2), dtype=np.int16)
+        os.makedirs(os.path.dirname(os.path.abspath(out_wav)), exist_ok=True)
+        with wave.open(out_wav, "wb") as wf:
+            wf.setnchannels(2)
+            wf.setsampwidth(2)
+            wf.setframerate(sample_rate)
+            wf.writeframes(full.tobytes())
+        return out_wav
 
 ```
 
@@ -58958,15 +60206,17 @@ Ensures visual consistency across scenes by locking visual tokens, seeds,
 and lighting archetypes for recurring characters and settings.
 """
 
-from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from dataclasses import dataclass, field, asdict
+from typing import Any, Dict, List, Optional
+import json
+import os
 import re
 import hashlib
 
 
 @dataclass
 class CharacterAnchor:
-    """Immutable visual anchor for a recurring character."""
+    """Immutable visual and vocal anchor for a recurring character across scenes and series."""
     character_id: str
     name: str
     archetype: str
@@ -58974,13 +60224,43 @@ class CharacterAnchor:
     faceless_representation: str
     consistency_seed: int
     lighting_style: str = "cinematic chiaroscuro, 8k resolution, volumetric lighting"
+    role: str = "RECURRING_SUBJECT"
+    personality_voice_trait: str = "measured analytical tone"
+    canonical_ref_image_path: Optional[str] = None
+    series_id: str = "default"
+    allow_facial_features: bool = False
 
-    def get_prompt_fragment(self) -> str:
+    def get_prompt_fragment(self, faceless: Optional[bool] = None) -> str:
         """Return the locked visual prompt fragment for image/video generation."""
+        use_faceless = (not self.allow_facial_features) if faceless is None else bool(faceless)
+        rep = self.faceless_representation if use_faceless else (
+            f"expressive portrait keeping identical costume/hair/build, voice vibe: {self.personality_voice_trait}"
+        )
+        ref_note = f", ref_sheet={os.path.basename(self.canonical_ref_image_path)}" if self.canonical_ref_image_path else ""
         return (
             f"[{self.character_id}: {self.visual_descriptor}, "
-            f"representation: {self.faceless_representation}, "
-            f"style: {self.lighting_style}, seed: {self.consistency_seed}]"
+            f"role: {self.role}, representation: {rep}, "
+            f"style: {self.lighting_style}, seed: {self.consistency_seed}{ref_note}]"
+        )
+
+    def to_dict(self) -> Dict[str, Any]:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> "CharacterAnchor":
+        return cls(
+            character_id=str(data["character_id"]),
+            name=str(data["name"]),
+            archetype=str(data.get("archetype", "CUSTOM")),
+            visual_descriptor=str(data.get("visual_descriptor") or data.get("physical_description") or ""),
+            faceless_representation=str(data.get("faceless_representation", "dramatic backlit silhouette")),
+            consistency_seed=int(data.get("consistency_seed", 424242)),
+            lighting_style=str(data.get("lighting_style", "cinematic chiaroscuro, 8k resolution, volumetric lighting")),
+            role=str(data.get("role", "RECURRING_SUBJECT")),
+            personality_voice_trait=str(data.get("personality_voice_trait", "measured analytical tone")),
+            canonical_ref_image_path=data.get("canonical_ref_image_path"),
+            series_id=str(data.get("series_id", "default")),
+            allow_facial_features=bool(data.get("allow_facial_features", False)),
         )
 
 
@@ -59139,10 +60419,19 @@ class CharacterContinuityEngine:
         self.environments[env_id] = anchor
         return anchor
 
-    def lock_scene_prompt(self, base_prompt: str, char_names: List[str], env_name: Optional[str] = None) -> str:
+    def lock_scene_prompt(
+        self,
+        base_prompt: str,
+        char_names: List[str],
+        env_name: Optional[str] = None,
+        aspect_ratio: str = "16:9",
+        style_bible: Optional[str] = None,
+        faceless: Optional[bool] = None,
+        emotion_tag: Optional[str] = None,
+    ) -> str:
         """
         Assemble a consistent visual prompt injecting locked character and environment tags.
-        Guarantees that diffusion and video generation models maintain continuity.
+        Supports dynamic aspect ratios (16:9, 9:16, 1:1) and portrait vs faceless continuity.
         """
         tokens = []
         if env_name:
@@ -59151,12 +60440,2180 @@ class CharacterContinuityEngine:
 
         for cname in char_names:
             char = self.register_or_derive_character(cname)
-            tokens.append(char.get_prompt_fragment())
+            tokens.append(char.get_prompt_fragment(faceless=faceless))
 
+        clean_aspect = (aspect_ratio or "16:9").strip()
+        style_suffix = style_bible or "photorealistic, documentary grading"
+        mood_clause = f", emotional atmosphere: {emotion_tag}" if emotion_tag else ""
         continuity_header = " | ".join(tokens)
         if continuity_header:
-            return f"{continuity_header} | Cinematic 4K scene: {base_prompt}, 16:9 aspect ratio, photorealistic, documentary grading."
-        return f"Cinematic 4K scene: {base_prompt}, 16:9 aspect ratio, photorealistic, documentary grading."
+            return (
+                f"{continuity_header} | Cinematic 4K scene: {base_prompt}, "
+                f"{clean_aspect} aspect ratio, {style_suffix}{mood_clause}."
+            )
+        return (
+            f"Cinematic 4K scene: {base_prompt}, {clean_aspect} aspect ratio, "
+            f"{style_suffix}{mood_clause}."
+        )
+
+
+class CharacterBibleStore:
+    """
+    Persistent cross-video / series Character Reference Store.
+    Synchronizes character visual descriptions, voice traits, seeds, and reference sheet paths
+    across JSON, Markdown reference doc, and isolated EventStore SQLite tables.
+    """
+
+    DEFAULT_DIR = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+        "data",
+    )
+
+    def __init__(
+        self,
+        json_path: Optional[str] = None,
+        markdown_path: Optional[str] = None,
+        db_path: Optional[str] = None,
+        sync_sqlite: bool = True,
+    ):
+        self.json_path = json_path or os.path.join(self.DEFAULT_DIR, "character_bible.json")
+        self.markdown_path = markdown_path or os.path.join(self.DEFAULT_DIR, "CHARACTER_REFERENCE_BIBLE.md")
+        self.db_path = db_path
+        self.sync_sqlite = sync_sqlite
+        os.makedirs(os.path.dirname(os.path.abspath(self.json_path)), exist_ok=True)
+        os.makedirs(os.path.dirname(os.path.abspath(self.markdown_path)), exist_ok=True)
+
+    def load_all(self) -> Dict[str, CharacterAnchor]:
+        """Load persisted character anchors from JSON (merged with SQLite if enabled)."""
+        chars: Dict[str, CharacterAnchor] = {}
+        if os.path.exists(self.json_path):
+            try:
+                with open(self.json_path, "r", encoding="utf-8") as f:
+                    raw = json.load(f)
+                if isinstance(raw, dict):
+                    for cid, payload in raw.items():
+                        if isinstance(payload, dict):
+                            chars[cid] = CharacterAnchor.from_dict(payload)
+            except Exception:
+                pass
+        if self.sync_sqlite:
+            try:
+                from geo_engine.storage.event_store import EventStore
+                store = EventStore(db_path=self.db_path)
+                for row in store.list_creator_characters(limit=500):
+                    cid = row["character_id"]
+                    if cid not in chars:
+                        chars[cid] = CharacterAnchor.from_dict({
+                            **row,
+                            "visual_descriptor": row.get("physical_description", ""),
+                            "faceless_representation": row.get("metadata", {}).get(
+                                "faceless_representation", "dramatic backlit silhouette"
+                            ),
+                            "lighting_style": row.get("style_token") or "cinematic chiaroscuro, 8k resolution",
+                            "allow_facial_features": row.get("metadata", {}).get("allow_facial_features", True),
+                        })
+            except Exception:
+                pass
+        return chars
+
+    def upsert_character(
+        self,
+        name: str,
+        role: str,
+        physical_description: str,
+        personality_voice_trait: str,
+        *,
+        series_id: str = "default",
+        lighting_style: str = "cinematic chiaroscuro, high-contrast film grain",
+        canonical_ref_image_path: Optional[str] = None,
+        allow_facial_features: bool = True,
+        archetype: str = "CREATOR_STORY_CHARACTER",
+    ) -> CharacterAnchor:
+        """Retrieve existing series character if already defined, or create and persist a locked anchor."""
+        slug = re.sub(r"[^a-zA-Z0-9]+", "_", name.strip().lower()).strip("_") or "character"
+        series_slug = re.sub(r"[^a-zA-Z0-9]+", "_", (series_id or "default").strip().lower()).strip("_")
+        # Include series scope when non-default so series keep separate continuities while reusing inside the series
+        char_id = (
+            f"CHAR_{slug.upper()[:18]}"
+            if series_slug in ("", "default")
+            else f"CHAR_{series_slug[:6].upper()}_{slug.upper()[:14]}"
+        )
+        existing = self.load_all()
+        if char_id in existing:
+            cur = existing[char_id]
+            updated = False
+            if canonical_ref_image_path and not cur.canonical_ref_image_path:
+                cur.canonical_ref_image_path = canonical_ref_image_path
+                updated = True
+            if role and cur.role == "RECURRING_SUBJECT":
+                cur.role = role
+                updated = True
+            if updated:
+                existing[char_id] = cur
+                self.save_all(existing)
+            return cur
+
+        seed = int(hashlib.sha256(f"{series_slug}:{name.strip().lower()}".encode("utf-8")).hexdigest()[:8], 16) % 1000000
+        anchor = CharacterAnchor(
+            character_id=char_id,
+            name=name.strip(),
+            archetype=archetype,
+            visual_descriptor=physical_description.strip(),
+            faceless_representation=f"dramatic backlit silhouette of {physical_description.strip()}",
+            consistency_seed=seed,
+            lighting_style=lighting_style,
+            role=role.strip() or "RECURRING_SUBJECT",
+            personality_voice_trait=personality_voice_trait.strip() or "measured analytical tone",
+            canonical_ref_image_path=canonical_ref_image_path,
+            series_id=series_id or "default",
+            allow_facial_features=allow_facial_features,
+        )
+        existing[char_id] = anchor
+        self.save_all(existing)
+        return anchor
+
+    def save_all(self, chars: Dict[str, CharacterAnchor]) -> None:
+        """Atomically persist character bible to JSON, Markdown doc, and isolated SQLite table."""
+        payload = {cid: c.to_dict() for cid, c in sorted(chars.items())}
+        with open(self.json_path, "w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=2, ensure_ascii=False)
+
+        md_lines = [
+            "# Persistent Character Reference Bible",
+            "",
+            "Canonical visual & vocal character specifications preserved for cross-stage & multi-episode series continuity.",
+            "",
+            "| Character ID | Name | Series | Role | Seed | Physical Visual Description | Personality / Voice Trait | Ref Sheet |",
+            "| :--- | :--- | :--- | :--- | :---: | :--- | :--- | :--- |",
+        ]
+        for cid, c in sorted(chars.items()):
+            desc = c.visual_descriptor.replace("|", "\\|")
+            trait = c.personality_voice_trait.replace("|", "\\|")
+            ref_name = os.path.basename(c.canonical_ref_image_path) if c.canonical_ref_image_path else "pending"
+            md_lines.append(
+                f"| `{cid}` | {c.name} | `{c.series_id}` | {c.role} | `{c.consistency_seed}` | {desc} | {trait} | `{ref_name}` |"
+            )
+        with open(self.markdown_path, "w", encoding="utf-8") as f:
+            f.write("\n".join(md_lines) + "\n")
+
+        if self.sync_sqlite:
+            try:
+                from geo_engine.storage.event_store import EventStore
+                store = EventStore(db_path=self.db_path)
+                for cid, c in chars.items():
+                    store.upsert_creator_character({
+                        "character_id": cid,
+                        "name": c.name,
+                        "role": c.role,
+                        "physical_description": c.visual_descriptor,
+                        "personality_voice_trait": c.personality_voice_trait,
+                        "archetype": c.archetype,
+                        "style_token": c.lighting_style,
+                        "consistency_seed": c.consistency_seed,
+                        "canonical_ref_image_path": c.canonical_ref_image_path,
+                        "series_id": c.series_id,
+                        "metadata": {
+                            "faceless_representation": c.faceless_representation,
+                            "allow_facial_features": c.allow_facial_features,
+                        },
+                    })
+            except Exception:
+                pass
+
+```
+
+## Module: `geo_engine/studio/creator_pipeline.py`
+
+```python
+"""
+Autonomous 7-Stage YouTube Video Production Agent.
+Coordinates Stages 1-7 sequentially with strict Pydantic validation gates,
+bounded stage regeneration, isolated series Character Bible persistence,
+QDT non-commutative hook optimization, and Stage 7 surgical segment repair.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import os
+import re
+import subprocess
+import time
+import wave
+from datetime import datetime, timezone
+from typing import Any, Dict, List, Optional, Tuple
+
+import numpy as np
+from PIL import Image, ImageStat
+from pydantic import BaseModel, Field
+
+from geo_engine.lenses.deep_tech import QuantumInformationSieve
+from geo_engine.storage.event_store import EventStore
+from geo_engine.verification.sanitizer import EvidenceSanitizer
+from geo_engine.video.transcript_engine import VideoTranscriptEngine
+
+from .character_continuity import CharacterBibleStore
+from .frame_renderer import LocalFrameRenderer
+from .script_architect import VideoLanguage
+from .video_assembler import VideoAssembler
+from .visual_factory import Stage4VisualFactory
+from .voice_synthesizer import MultilingualVoiceSynthesizer
+
+
+EMOTION_VOCABULARY: Tuple[str, ...] = (
+    "curiosity",
+    "tension",
+    "humor",
+    "awe",
+    "sadness",
+    "relief",
+    "triumph",
+)
+
+
+class PipelineInputs(BaseModel):
+    """Strict 5-input creator contract plus inferred operational parameters."""
+    topic: str = Field(..., min_length=2)
+    target_length_min: float = Field(default=3.0, ge=0.5, le=45.0)
+    aspect_ratio: str = Field(default="16:9")
+    resolution: Optional[str] = Field(default=None)
+    fps: int = Field(default=30, ge=15, le=60)
+    channel_name: Optional[str] = Field(default=None)
+    logo_path: Optional[str] = Field(default=None)
+    # Inferred / internal runtime controls
+    language: Optional[str] = Field(default=None)
+    max_exposition_sec: Optional[float] = Field(default=None)
+    burn_subtitles: bool = Field(default=True)
+    series_id: str = Field(default="default")
+    tts_backend: str = Field(default="auto")
+    voice_preset: str = Field(default="human")
+    clause_modulation: bool = Field(default=True)
+    visual_backend: str = Field(default="auto")
+    allow_online_research: bool = Field(default=False)
+    allow_geo_brain: bool = Field(default=True)
+    output_dir: Optional[str] = Field(default=None)
+    db_path: Optional[str] = Field(default=None)
+    bible_dir: Optional[str] = Field(default=None)
+
+
+class Stage1ResearchOutput(BaseModel):
+    """Stage 1 structured research and single-paragraph creative angle."""
+    topic: str
+    domain_profile: str
+    language_code: str
+    key_facts: List[str] = Field(default_factory=list)
+    lesser_known_angles: List[str] = Field(default_factory=list)
+    existing_popular_videos: List[Dict[str, str]] = Field(default_factory=list)
+    curiosity_gaps: List[str] = Field(default_factory=list)
+    creative_angle: str
+    core_question_or_promise: str
+    kb_discourse_ids: List[str] = Field(default_factory=list)
+    kb_discourse_sections: List[int] = Field(default_factory=list)
+
+    def validate_gate(self) -> Tuple[bool, List[str]]:
+        errs: List[str] = []
+        if len(self.key_facts) < 3:
+            errs.append("Stage 1 requires >= 3 verified/curated key facts.")
+        angle_words = len((self.creative_angle or "").split())
+        if angle_words < 22:
+            errs.append(f"Stage 1 creative_angle too short ({angle_words} words; need 1 full paragraph >= 22 words).")
+        if "\n\n" in (self.creative_angle or "").strip():
+            errs.append("Stage 1 creative_angle must be a single concise paragraph.")
+        if not (self.core_question_or_promise or "").strip():
+            errs.append("Stage 1 missing core_question_or_promise.")
+        if not self.curiosity_gaps:
+            errs.append("Stage 1 missing audience curiosity_gaps.")
+        return len(errs) == 0, errs
+
+
+class ScriptScene(BaseModel):
+    """Canonical Stage 2/3 scene item."""
+    scene_number: int
+    narration_text: str
+    emotion_tag: str
+    estimated_duration_sec: float
+    beat_role: str = "RISING_BEAT"
+    character_ids: List[str] = Field(default_factory=list)
+    visual_brief: str = ""
+    camera_motion: str = "slow_push_in"
+    is_callback: bool = False
+
+
+class DraftScriptOutput(BaseModel):
+    """Stage 2 structured scene list."""
+    target_length_sec: float
+    scenes: List[ScriptScene] = Field(default_factory=list)
+
+    def validate_gate(self) -> Tuple[bool, List[str]]:
+        errs: List[str] = []
+        if len(self.scenes) < 4:
+            errs.append(f"Stage 2 requires >= 4 scenes, got {len(self.scenes)}.")
+            return False, errs
+        hook = self.scenes[0]
+        if not (5.0 <= hook.estimated_duration_sec <= 15.0):
+            errs.append(f"Stage 2 hook duration {hook.estimated_duration_sec}s must be strictly within [5s, 15s].")
+        hook_low = hook.narration_text.strip().lower()
+        for slow_prefix in ("welcome everyone", "hello everyone", "today we will discuss", "in this video we are going to"):
+            if hook_low.startswith(slow_prefix):
+                errs.append(f"Stage 2 hook violates no-slow-intro rule (starts with '{slow_prefix}').")
+        prev_emo = None
+        for sc in self.scenes:
+            if not sc.narration_text.strip():
+                errs.append(f"Scene {sc.scene_number} narration_text is empty.")
+            if sc.emotion_tag not in EMOTION_VOCABULARY:
+                errs.append(f"Scene {sc.scene_number} invalid emotion_tag '{sc.emotion_tag}'.")
+            if prev_emo is not None and sc.emotion_tag == prev_emo:
+                errs.append(f"Consecutive scenes share identical emotion '{sc.emotion_tag}' at scene {sc.scene_number}.")
+            prev_emo = sc.emotion_tag
+        if not any(s.beat_role == "CLIMAX_PAYOFF" for s in self.scenes):
+            errs.append("Stage 2 missing CLIMAX_PAYOFF scene.")
+        if not any(s.beat_role == "CTA_OUTRO" for s in self.scenes):
+            errs.append("Stage 2 missing CTA_OUTRO scene.")
+        return len(errs) == 0, errs
+
+
+class CharacterSpec(BaseModel):
+    """4-field character specification required by Stage 3 + persistent ID."""
+    character_id: str
+    name: str
+    role: str
+    physical_description: str
+    personality_voice_trait: str
+
+
+class PacingMapEntry(BaseModel):
+    """Stage 3 pacing diagnostic entry."""
+    scene_number: int
+    emotion_tag: str
+    duration_sec: float
+    beat_role: str
+    transition_type: str
+    is_callback: bool = False
+
+
+class ReorganizedStoryOutput(BaseModel):
+    """Stage 3 outputs: revised scenes, character sheet, pacing map, QDT diagnostics."""
+    revised_scenes: List[ScriptScene]
+    character_sheet: List[CharacterSpec]
+    pacing_map: List[PacingMapEntry]
+    hook_promoted_from_scene: Optional[int] = None
+    qdt_order_delta: float = 0.0
+    emotion_entropy_ratio: float = 0.0
+    max_exposition_cap_sec: float = 20.0
+    callbacks_verified: bool = False
+    safety_warnings: List[str] = Field(default_factory=list)
+
+    def validate_gate(self) -> Tuple[bool, List[str]]:
+        errs: List[str] = []
+        if not self.revised_scenes or len(self.revised_scenes) != len(self.pacing_map):
+            errs.append("Stage 3 mismatch between revised_scenes and pacing_map.")
+        if not self.character_sheet:
+            errs.append("Stage 3 must extract at least 1 character entry in character_sheet.")
+        prev_emo = None
+        for sc in self.revised_scenes:
+            if sc.emotion_tag not in EMOTION_VOCABULARY:
+                errs.append(f"Stage 3 scene {sc.scene_number} invalid emotion '{sc.emotion_tag}'.")
+            if prev_emo is not None and sc.emotion_tag == prev_emo:
+                errs.append(f"Stage 3 consecutive emotion repeat at scene {sc.scene_number}: '{sc.emotion_tag}'.")
+            if sc.estimated_duration_sec > self.max_exposition_cap_sec + 1.5:
+                errs.append(
+                    f"Stage 3 scene {sc.scene_number} ({sc.estimated_duration_sec}s) exceeds max_exposition_sec {self.max_exposition_cap_sec}s."
+                )
+            prev_emo = sc.emotion_tag
+        if len(self.revised_scenes) >= 4 and not self.callbacks_verified:
+            errs.append("Stage 3 missing required mid/climax callbacks to opening hook.")
+        return len(errs) == 0, errs
+
+
+class AutonomousCreatorPipeline:
+    """
+    Coordinates the 7-stage autonomous video production agent cleanly with isolated
+    Character Bible persistence, QDT hook optimization, audio-first NLE, and Stage 7 repair.
+    """
+
+    # ------------------------------------------------------------------
+    # Input Inference Helpers (Rules: ask only 5 inputs, infer everything else)
+    # ------------------------------------------------------------------
+    @staticmethod
+    def infer_parameters(inputs: PipelineInputs) -> Dict[str, Any]:
+        topic = inputs.topic.strip()
+        low = topic.lower()
+
+        # Infer language cleanly: Sanskrit/Devanagari markers, Bengali glyphs, Hindi glyphs/cues, else English
+        lang = inputs.language
+        if not lang:
+            has_deva = any(0x0900 <= ord(c) <= 0x097F for c in topic)
+            has_beng = any(0x0980 <= ord(c) <= 0x09FF for c in topic)
+            if (has_deva and ("ः" in topic or "संस्कृत" in topic or "sanskrit" in low)) or re.search(r"\b(sanskrit|sanskritam)\b", low):
+                lang = "sa"
+            elif has_beng or re.search(r"\b(bengali|bangla)\b", low):
+                lang = "bn"
+            elif has_deva or any(
+                w in low for w in ("hindi", "hinglish", "vigyan", "bharat", "jasoosi", "chanakya")
+            ):
+                lang = "hi"
+            else:
+                lang = "en"
+
+        # Infer tighter attention-holding exposition cap {{n}} seconds by pacing bracket
+        max_expo = inputs.max_exposition_sec
+        if max_expo is None:
+            if inputs.target_length_min <= 1.2:
+                max_expo = 8.5
+            elif inputs.target_length_min <= 10.0:
+                max_expo = 12.0
+            else:
+                max_expo = 15.0
+
+        w, h = LocalFrameRenderer.parse_resolution(aspect_ratio=inputs.aspect_ratio, resolution=inputs.resolution)
+        return {
+            "language": lang,
+            "max_exposition_sec": float(max_expo),
+            "width": w,
+            "height": h,
+            "fps": int(inputs.fps),
+            "aspect_ratio": inputs.aspect_ratio,
+        }
+
+    # ------------------------------------------------------------------
+    # STAGE 1: RESEARCH & CREATIVE ANGLE
+    # ------------------------------------------------------------------
+    @classmethod
+    def run_stage1_research(
+        cls,
+        topic: str,
+        *,
+        language_code: str = "en",
+        db_path: Optional[str] = None,
+        allow_online_research: bool = False,
+        allow_geo_brain: bool = True,
+        attempt: int = 1,
+    ) -> Stage1ResearchOutput:
+        """Research key facts from EventStore KB + read-only 20-lens GeoEngine + safe gap analysis."""
+        low = topic.lower()
+        store = EventStore(db_path=db_path)
+
+        # Pull verified discourses cleanly from 220 KB discourses (filtered by real topic overlap, never random generic words)
+        generic_query_stops = {
+            "about", "video", "story", "with", "bangla", "bengali", "hindi", "sanskrit",
+            "explanation", "documentary", "what", "when", "where", "which", "does", "from",
+            "into", "over", "under", "real", "truth", "secret", "hidden", "survive", "space",
+            "backfire", "domestic", "work", "make", "behind", "happens", "these", "those",
+        }
+        tokens = [
+            w for w in re.findall(r"[A-Za-z\u0900-\u09FF]{4,}", topic)
+            if w.lower() not in generic_query_stops
+        ]
+        kb_hits_raw: List[Dict[str, Any]] = []
+        seen_sec = set()
+        for tok in tokens[:5]:
+            for hit in store.search_knowledge_discourses(query=tok, limit=3):
+                sec_n = hit.get("section_number")
+                if sec_n not in seen_sec:
+                    seen_sec.add(sec_n)
+                    kb_hits_raw.append(hit)
+            if len(kb_hits_raw) >= 6:
+                break
+
+        # Domain classification (multilingual EN/HI/BN/SA triggers, prioritizing domain-defining forensic cues)
+        if any(w in low for w in (
+            "honey trap", "spy", "espionage", "blackmail", "mossad", "drdo", "kaamopadha", "upadha", "jasoosi", "insider trap",
+            "हनी ट्रैप", "जासूसी", "ब्लैकमेल", "गुप्तचर", "কূটনীতি", "गुप्तचर", "कूटनीति", "গুপ্তচর", "ফাঁদ",
+        )):
+            domain_profile = "ESPIONAGE_PSYCHOLOGY"
+        elif any(w in low for w in (
+            "tariff", "gold", "debt", "bank", "currency", "economy", "inflation", "rupee", "trade war", "sanction", "brics", "fiscal", "capex", "export",
+            "टैरिफ", "सोना", "मुद्रा", "अर्थव्यवस्था", "महंगाई", "रुपया", "व्यापार", "শুল্ক", "সোনা", "অর্থনীতি", "মুদ্রা", "টাকা", "বাণিজ্য", "कोष", "सुवर्ण",
+        )):
+            domain_profile = "GEOECONOMIC_FORENSICS"
+        elif any(w in low for w in (
+            "quantum", "ai", "semiconductor", "chip", "satellite", "space", "isro", "tardigrade", "biology", "science", "physics", "dna", "cell", "microbe", "crispr", "genome", "ocean", "climate", "fusion",
+            "अंतरिक्ष", "विज्ञान", "क्वांटम", "जीव", "डीएनए", "মহাকাশ", "টার্ডিগ্রেড", "বিজ্ঞান", "কোয়ান্টাম", "প্রযুক্তি", "জীববিজ্ঞান", "अन्तरिक्ष", "क्वाण्टम",
+        )):
+            domain_profile = "DEEP_TECH_SCIENCE"
+        elif any(w in low for w in (
+            "history", "ancient", "vedic", "sinauli", "ramayan", "mahabharat", "empire", "civilization", "sanatan", "dharma", "itihasa", "archaeology", "ashoka", "gupta", "chola",
+            "इतिहास", "सभ्यता", "प्राचीन", "सिनौली", "वेद", "महाभारत", "রাमायण", "ইতিহাস", "সভ্যতা", "প্রাচীন", "সিনৌলি", "पुरातत्त्व", "इतिहासः",
+        )):
+            domain_profile = "CIVILIZATIONAL_ITIHASA"
+        elif any(w in low for w in ("chanakya", "cyber", "intelligence", "चाणक्य", "চাণক্য")):
+            domain_profile = "ESPIONAGE_PSYCHOLOGY"
+        else:
+            domain_profile = "MULTIDOMAIN_EDUTAINMENT"
+
+        # Score and retain ONLY domain/topic-relevant KB hits so science/tech topics never ingest unrelated politics
+        kb_hits: List[Dict[str, Any]] = []
+        tok_lows = [t.lower() for t in tokens]
+        for hit in kb_hits_raw:
+            htxt = f"{hit.get('title', '')} {hit.get('key_thesis', '')} {hit.get('domain_category', '')}".lower()
+            overlap = sum(1 for t in tok_lows if t in htxt)
+            cat_low = str(hit.get("domain_category", "")).lower()
+            min_overlap = 2 if domain_profile in ("DEEP_TECH_SCIENCE", "MULTIDOMAIN_EDUTAINMENT") else 1
+            if overlap >= min_overlap or any(
+                (domain_profile == "ESPIONAGE_PSYCHOLOGY" and k in cat_low) for k in ("espionage", "intel", "upadha")
+            ):
+                kb_hits.append(hit)
+            if len(kb_hits) >= 4:
+                break
+
+        # Read-only 20-lens GeoEngine intelligence bridge (strict persist_encounter=False -> zero DB leakage)
+        geo_brain_facts: List[str] = []
+        if allow_geo_brain and domain_profile in ("GEOECONOMIC_FORENSICS", "ESPIONAGE_PSYCHOLOGY", "CIVILIZATIONAL_ITIHASA"):
+            try:
+                from geo_engine.core.query_parser import QueryParser
+                from geo_engine.core.models import SummitEvent
+                from geo_engine.arbitration.synthesizer import SummitSynthesizer
+
+                sq = QueryParser.parse(topic)
+                s_ev = SummitEvent(
+                    title=topic[:96],
+                    summit_name=getattr(sq, "target_summit", "") or topic[:96],
+                    year=int(getattr(sq, "year", 2026) or 2026),
+                    event_type=str(getattr(sq, "event_type", "SUMMIT") or "SUMMIT"),
+                    target_countries=list(getattr(sq, "target_countries", []) or ["India"]),
+                    metadata={"raw_prompt": topic},
+                )
+                rep = SummitSynthesizer.synthesize_report(
+                    s_ev,
+                    fixture_mode=False,
+                    verify_claims=False,
+                    learn_from_session=False,
+                    persist_encounter=False,
+                )
+                tok_checks = [t.lower() for t in tokens if len(t) >= 4]
+                plain_v = str((rep.layman_intuitive_summary or {}).get("plain_verdict") or "").strip()
+                clean_pv = re.sub(r"\[[^\]]+\]", "", plain_v).strip()[:220]
+                if clean_pv and len(clean_pv) >= 24 and any(t in clean_pv.lower() for t in tok_checks):
+                    geo_brain_facts.append(clean_pv)
+                for ns in (rep.negative_space_synopsis or [])[:3]:
+                    clean_ns = re.sub(r"\[[^\]]+\]", "", str(ns or "")).strip()
+                    if (
+                        len(clean_ns) >= 24
+                        and clean_ns not in geo_brain_facts
+                        and any(t in clean_ns.lower() for t in tok_checks)
+                    ):
+                        geo_brain_facts.append(clean_ns[:220])
+            except Exception:
+                pass
+
+        # Safe optional online popular-video gap differentiation (STRICT non-simulated guard)
+        popular_videos: List[Dict[str, str]] = []
+        if allow_online_research:
+            try:
+                import urllib.parse
+                import urllib.request
+                q = urllib.parse.quote_plus(topic)
+                url = f"https://www.youtube.com/results?search_query={q}"
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=8) as resp:
+                    html_txt = resp.read().decode("utf-8", errors="ignore")
+                vid_matches = re.findall(r'"videoId":"([A-Za-z0-9_-]{11})".{0,350}?"title":\{"runs":\[\{"text":"([^"]+)"', html_txt)
+                seen_v = set()
+                for vid, vtitle in vid_matches:
+                    if vid not in seen_v:
+                        seen_v.add(vid)
+                        popular_videos.append({
+                            "video_id": vid,
+                            "title": vtitle[:120],
+                            "typical_gap": "Stops at headlines without tracing root incentive mechanism or actionable defense.",
+                        })
+                    if len(popular_videos) >= 3:
+                        break
+            except Exception:
+                pass
+
+        if not popular_videos:
+            popular_videos = [
+                {
+                    "video_id": "BENCHMARK_SURVEY",
+                    "title": f"Standard surface-level explainers on {topic[:48]}",
+                    "typical_gap": "Recites surface trivia chronologically without an emotional paradox or practical citizen takeaway.",
+                },
+                {
+                    "video_id": "HEADLINE_RECAP",
+                    "title": f"News commentary around {topic[:48]}",
+                    "typical_gap": "Misses deeper civilizational continuity, cognitive bias, and structural balance-sheet incentives.",
+                },
+            ]
+
+        key_facts: List[str] = []
+        if language_code == "en":
+            def _clean_tts_fact(raw_txt: str) -> str:
+                txt = re.sub(r"\[[^\]]+\]|`[^`]*`|\*+|#+\s*", "", raw_txt or "")
+                txt = re.sub(r"\s+", " ", txt).strip(" -:*")
+                if re.search(r"\bVideo\s+\d+\b|\(Channel:", txt, flags=re.IGNORECASE):
+                    return ""
+                return txt[:220]
+
+            for kb in kb_hits[:3]:
+                cleaned_kb = _clean_tts_fact(kb.get("key_thesis") or "")
+                if cleaned_kb and len(cleaned_kb) >= 24:
+                    key_facts.append(cleaned_kb)
+            for gf in geo_brain_facts[:2]:
+                cleaned_gf = _clean_tts_fact(gf)
+                if cleaned_gf and len(cleaned_gf) >= 24 and len(key_facts) < 3 and cleaned_gf not in key_facts:
+                    key_facts.append(cleaned_gf)
+
+        domain_facts_localized: Dict[str, Dict[str, List[str]]] = {
+            "ESPIONAGE_PSYCHOLOGY": {
+                "en": [
+                    "Chanakya's Arthashastra codified fourfold Upadha-Pariksha (Dharma, Artha, Kama, Bhaya) ~2,300 years ago to expose cognitive and romantic leverage inside state offices.",
+                    "Modern insider compromises consistently exploit ego isolation and gradual micro-commitments rather than instant cash bribes.",
+                    "Institutional countermeasures require behavioral red-flag detection paired with strict compartmentalized need-to-know access.",
+                ],
+                "hi": [
+                    "चाणक्य ने 2300 साल पहले अर्थशास्त्र में उपधा-परीक्षा (धर्म, अर्थ, काम, भय) से मानसिक कमजोरी पकड़ने का सूत्र दिया था।",
+                    "आधुनिक अंदरूनी सेंध पैसों से ज्यादा अकेलेपन, अहंकार और धीरे-धीरे बढ़ाए गए भरोसे का फायदा उठाती है।",
+                    "बचाव के लिए व्यवहारिक सतर्कता और संवेदनशील जानकारी की सख्त सीमाबंदी दोनों एक साथ जरूरी हैं।",
+                ],
+                "bn": [
+                    "প্রায় দুই হাজার তিনশো বছর আগে চাণক্যের অর্থশাস্ত্রে ধর্ম, অর্থ, কাম ও ভয়—এই চারটি উপধা-পরীক্ষার মাধ্যমে গোপন মানসিক দুর্বলতা চিহ্নিত করার সূত্র লেখা হয়েছিল।",
+                    "আধুনিক গুপ্তচরবৃত্তি নগদ টাকার চেয়ে বেশি ব্যবহার করে একাকীত্ব, অহংকার এবং ধীরে ধীরে বাড়ানো মানসিক নির্ভরতা।",
+                    "নিরাপত্তা নিশ্চিত করতে আচরণগত সতর্কতা এবং সংবেদনশীল তথ্যের কঠোর স্তরভিত্তিক সুরক্ষা একসঙ্গে প্রয়োজন।",
+                ],
+                "sa": [
+                    "त्रयोविंशतिशतवर्षेभ्यः पूर्वं चाणक्यः अर्थशास्त्रे धर्मार्थकामभयैः चतुर्विधां उपधापरीक्षां निर्दिष्टवान्।",
+                    "आधुनिक-अन्तःसन्धिषु धनलोभात् अधिकं अहंकारः एकाकिता च गुप्तचरैः उपयुज्यते।",
+                    "सुरक्षायै व्यवहारजागरूकता गोपनीयतन्त्राणां च दृढं विभाजनम् उभयं आवश्यकम्।",
+                ],
+            },
+            "GEOECONOMIC_FORENSICS": {
+                "en": [
+                    "Headline diplomatic pledges frequently mask huge settlement haircut gaps between ceremonial memorandums and disbursed industrial CapEx.",
+                    "Central bank physical gold repatriation signals declining trust in external custodian ledger freezes under financial sanctions.",
+                    "Tariff escalations and debt compounding reshape physical manufacturing supply chains long before currency headlines catch up.",
+                ],
+                "hi": [
+                    "बड़े शिखर सम्मेलनों की घोषणाओं और जमीन पर आने वाली वास्तविक पूंजी के बीच अक्सर भारी अंतर छिपा रहता है।",
+                    "केंद्रीय बैंकों द्वारा सोने की भौतिक वापसी बाहरी वित्तीय प्रतिबंधों और कस्टोडियन जोखिम से अविश्वास का संकेत देती है।",
+                    "टैरिफ विवाद और कर्ज का दबाव मुद्रा बाजार से पहले ही वास्तविक विनिर्माण और सप्लाई चेन का नक्शा बदल देते हैं।",
+                ],
+                "bn": [
+                    "বড় বাণিজ্য চুক্তির শিরোনাম আর বাস্তবে জমা পড়া মূলধনের হিসাবের মধ্যে প্রায়ই বিশাল ফাঁক লুকিয়ে থাকে।",
+                    "বিভিন্ন কেন্দ্রীয় ব্যাংকের ভৌত সোনা দেশে ফিরিয়ে আনা বিদেশি আর্থিক নিষেধাজ্ঞার প্রতি গভীর অনাস্থার স্পষ্ট ইঙ্গিত।",
+                    "শুল্ক যুদ্ধ এবং ঋণের চাপ কাগজের মুদ্রার আগেই বাস্তব উৎপাদন শৃঙ্খল ও বন্দর বাণিজ্যের মানচিত্র বদলে দেয়।",
+                ],
+                "sa": [
+                    "घोषित-वाणिज्यसन्धिषु वास्तविक-पुञ्जीप्रवाहेषु च महान् भेदः प्रायः प्रच्छन्नो भवति।",
+                    "केन्द्रीयकोषैः सुवर्णस्य स्वदेशप्रत्यानयनं बाह्यनियन्त्रणानां प्रति अविश्वासं सूचयति।",
+                    "शुल्कयुद्धं ऋणभारश्च वास्तविक-उत्पादनशृङ्खलां मुद्राबाजारतः पूर्वमेव परिवर्तयतः।",
+                ],
+            },
+            "DEEP_TECH_SCIENCE": {
+                "en": [
+                    "Extreme cellular desiccation proteins and DNA-shielding molecular complexes stabilize fragile structures under lethal radiation or space vacuum.",
+                    "Breakthrough systems engineering solves single-point thermal, radiation, and cryptographic failures before catastrophic failure locks in.",
+                    "Durable frontier science bridges natural biological stress adaptations directly with resilient synthetic and quantum architectures.",
+                ],
+                "hi": [
+                    "अत्यंत प्रतिकूल अंतरिक्ष या विकिरण वातावरण में सूक्ष्म जैविक प्रोटीन और डीएनए सुरक्षा तंत्र कोशिकाओं को कांच जैसी स्थिर अवस्था में बचा लेते हैं।",
+                    "आधुनिक डीप-टेक इंजीनियरिंग संकट आने से पहले ही सिंगल-पॉइंट विफलता, रेडिएशन और क्वांटम खतरे का तोड़ तैयार करती है।",
+                    "प्राकृतिक जैविक लचीलापन ही भविष्य की मजबूत सामग्री, अंतरिक्ष मिशन और क्वांटम सुरक्षा की सबसे बड़ी प्रेरणा बनता है।",
+                ],
+                "bn": [
+                    "মহাকাশের প্রচণ্ড শূন্যতা বা চরম বিকিরণের মধ্যেও বিশেষ কোষীয় প্রোটিন ও ডিএনএ সুরক্ষা বলয় প্রাণকে কাচের মতো স্থির অবস্থায় বাঁচিয়ে রাখে।",
+                    "আধুনিক গভীর বিজ্ঞান ও প্রযুক্তি বড় বিপর্যয় ঘটার আগেই একক ব্যর্থতা, তাপীয় চাপ এবং কোয়ান্টাম ঝুঁকির সমাধান খোঁজে।",
+                    "প্রকৃতির এই সূক্ষ্ম জৈবিক কৌশলই আজকের মহাকাশ গবেষণা এবং টেকসই প্রযুক্তি নির্মাণের মূল প্রেরণা হয়ে উঠেছে।",
+                ],
+                "sa": [
+                    "अतिदारुण-अन्तरिक्षशून्येषु विशिष्ट-प्रोटीनकवचं जैविककोषान् अद्भुतस्थिरतया रक्षति।",
+                    "आधुनिक-गहनविज्ञानं महाविपत्तेः पूर्वमेव एकबिन्दु-भङ्गस्य क्वाण्टमसङ्कटस्य च समाधानं निर्मिमीते।",
+                    "प्रकृतेः एषा सूक्ष्म-जीवविद्या एव नूतन-अन्तरिक्षप्रौद्योगिक्याः आधारशिला वर्तते।",
+                ],
+            },
+            "CIVILIZATIONAL_ITIHASA": {
+                "en": [
+                    "Material archaeology—from Bronze Age chariot burials at Sinauli to planned hydraulic cities—grounds textual memory in physical evidence.",
+                    "Enduring civilizations survive external shocks because local institutional knowledge passes directly across generations beyond court chronicles.",
+                    "Auditing primary inscriptions and material strata separately reveals where colonial or secondary translations distorted original context.",
+                ],
+                "hi": [
+                    "सिनौली के रथों और प्राचीन जल-प्रबंधन जैसी पुरातात्विक खोजें लिखित इतिहास को ठोस भौतिक प्रमाण से जोड़ती हैं।",
+                    "स्थायी सभ्यताएं बाहरी आघात झेल पाती हैं क्योंकि उनका ज्ञान केवल दरबारों तक नहीं बल्कि समाज की जड़ों में जीवित रहता है।",
+                    "प्राथमिक शिलालेखों और पुरातत्व की अलग-अलग जांच करने से बाद के अनुवादों में हुई विकृतियां साफ पकड़ में आती हैं।",
+                ],
+                "bn": [
+                    "সিনৌলির রথ থেকে শুরু করে প্রাচীন নগর-পরিকল্পনার প্রত্নতাত্ত্বিক প্রমাণ লিখিত ইতিহাসকে সরাসরি মাটির নিচের বাস্তব সাক্ষ্যের সাথে যুক্ত করে।",
+                    "দীর্ঘস্থায়ী সভ্যতাগুলো বাইরের আঘাত সহ্য করে টিকে থাকে কারণ তাদের জ্ঞান শুধু রাজদরবারে নয়, সাধারণ মানুষের জীবনে প্রবাহিত থাকে।",
+                    "মূল শিলালিপি ও ভৌত স্তরের পৃথক বিশ্লেষণ করলে পরবর্তীকালের অনুবাদে ঢুকে পড়া বিকৃতিগুলো স্পষ্ট ধরা পড়ে।",
+                ],
+                "sa": [
+                    "सिनौली-रथादि-पुरातत्त्वप्रमाणानि प्राचीनं लिखितेतिहासं प्रत्यक्षभू-साक्ष्येण सह योजयन्ति।",
+                    "शाश्वतसभ्यताः बाह्याघातेषु अपि तिष्ठन्ति यतः तासां ज्ञानपरम्परा जनसमाजे जीवति।",
+                    "मूलशिलालेखानां पृथक् परीक्षणेन परवर्ती-व्याख्यानेषु जाताः भ्रमाः स्पष्टं प्रकटीभवन्ति।",
+                ],
+            },
+            "MULTIDOMAIN_EDUTAINMENT": {
+                "en": [
+                    f"Surface explanations around {topic[:60]} focus on dramatic headlines while overlooking the quiet mechanism shaping every outcome.",
+                    "Cross-checking independent evidence streams almost always reveals a sharp split between popular myth and measurable reality.",
+                    "Once you map the hidden cause-and-effect loop cleanly, complex events become predictable rather than overwhelming.",
+                ],
+                "hi": [
+                    f"{topic[:48]} पर सतही चर्चा सिर्फ सुर्खियों पर रुक जाती है, जबकि असली कारण पर्दे के पीछे की संरचना में छिपा होता है।",
+                    "अलग-अलग स्वतंत्र प्रमाणों को मिलाते ही लोकप्रिय धारणा और जमीनी वास्तविकता के बीच का फर्क साफ दिखने लगता है।",
+                    "जैसे ही आप असली कारण-परिणाम की कड़ी समझ लेते हैं, उलझी हुई घटना भी बिल्कुल साफ नजर आने लगती है।",
+                ],
+                "bn": [
+                    f"{topic[:48]} নিয়ে সাধারণ আলোচনায় শুধু বাইরের চমক দেখা যায়, অথচ আসল চালিকাশক্তি লুকিয়ে থাকে ভেতরের কাঠামোয়।",
+                    "স্বাধীন প্রমাণগুলো পাশাপাশি মিলিয়ে দেখলেই প্রচলিত ধারণা আর বাস্তব সত্যের মধ্যকার তফাত স্পষ্ট হয়ে ওঠে।",
+                    "একবার মূল কারণ আর ফলাফলের এই গোপন সূত্র ধরতে পারলে জটিল ঘটনাও একদম পরিষ্কার হয়ে যায়।",
+                ],
+                "sa": [
+                    f"{topic[:42]} विषये बाह्यचर्चा केवलं दृश्यफलं पश्यति, किन्तु वास्तविकं कारणं आन्तरिकतन्त्रे निहितं भवति।",
+                    "स्वतन्त्रप्रमाणानां तुलनया लोकप्रवादस्य वास्तविकतथ्यस्य च भेदः स्पष्टो जायते।",
+                    "यदा मूलकार्यकारणभावः ज्ञायते तदा जटिलोऽपि विषयः सुस्पष्टः प्रतीयते।",
+                ],
+            },
+        }
+        loc_facts = domain_facts_localized.get(domain_profile, domain_facts_localized["MULTIDOMAIN_EDUTAINMENT"]).get(
+            language_code,
+            domain_facts_localized.get(domain_profile, domain_facts_localized["MULTIDOMAIN_EDUTAINMENT"])["en"],
+        )
+        for df in loc_facts:
+            if len(key_facts) < 4 and df not in key_facts:
+                key_facts.append(df)
+
+        localized_meta = {
+            "hi": {
+                "angles": [
+                    "आधुनिक घटना को उसके वास्तविक वैज्ञानिक, आर्थिक या ऐतिहासिक मूल तंत्र से जोड़ता है।",
+                    "अदृश्य कारण-परिणाम और मानव निर्णय के पीछे छिपे असली दबाव को उजागर करता है।",
+                    "सीधी तारीखों के बजाय चौंकाने वाले विरोधाभास से कहानी शुरू कर अंत तक जिज्ञासा बनाए रखता है।",
+                ],
+                "gaps": [
+                    f"{topic[:45]} में असली बदलाव ऊपर दिखने वाली सुर्खियों से पहले भीतर ही भीतर कैसे शुरू होता है?",
+                    "कौन-सा मूलभूत सिद्धांत पूरे घटनाक्रम का नतीजा बहुत पहले ही तय कर देता है?",
+                ],
+                "promise": f"{topic} के पीछे काम कर रहे असली तंत्र और छिपे सच को साफ-साफ कैसे समझा जाए?",
+                "angle": (
+                    f"ज्यादातर वीडियो {topic} को सिर्फ ऊपरी सुर्खियों या रटे-रटाए तथ्यों तक सीमित रखते हैं। "
+                    f"हमारा यह विश्लेषण एक चौंकाने वाले विरोधाभास से शुरू होकर सीधे जमीनी प्रमाण और मूल सिद्धांत से जुड़ता है, "
+                    f"जहां हर दृश्य दिखाता है कि असली खेल सतह के नीचे के ठोस कारणों का होता है, ताकि दर्शक एक स्पष्ट समझ लेकर लौटें।"
+                ),
+            },
+            "bn": {
+                "angles": [
+                    "উপরের শিরোনাম ছাড়িয়ে ঘটনার মূল বৈজ্ঞানিক, অর্থনৈতিক বা ঐতিহাসিক সূত্রকে সামনে আনে।",
+                    "মানুষের সিদ্ধান্ত ও ব্যবস্থার ভেতরে লুকিয়ে থাকা অদৃশ্য চালিকাশক্তি পরিষ্কার করে দেখায়।",
+                    "একঘেয়ে বিবরণের বদলে বিস্ময়কর বৈপরীত্য দিয়ে শুরু করে শেষ পর্যন্ত দর্শকের মনোযোগ ধরে রাখে।",
+                ],
+                "gaps": [
+                    f"{topic[:45]} নিয়ে বাইরে যা দেখা যায় আর ভেতরে যা ঘটে, তার মধ্যে এত বড় ফারাক কেন?",
+                    "কোন মৌলিক সূত্রটি আগে থেকেই পুরো ঘটনার পরিণতি নির্ধারণ করে দেয়?",
+                ],
+                "promise": f"{topic}-এর আড়ালে লুকিয়ে থাকা আসল কারণ ও কার্যকর বাস্তব সূত্র কী?",
+                "angle": (
+                    f"বেশিরভাগ ভিডিও {topic} নিয়ে শুধু ওপরের খবর বা পরিচিত তথ্য পুনরাবৃত্তি করে, কিন্তু মূল কারণ ব্যাখ্যা করে না। "
+                    f"আমাদের এই প্রামাণ্য উপস্থাপনা শুরু হয় এক অবিশ্বাস্য বাস্তব বৈপরীত্য দিয়ে, যা ধীরে ধীরে প্রমাণনির্ভর বিশ্লেষণের মাধ্যমে "
+                    f"ভেতরের আসল কাঠামো ও বৈজ্ঞানিক-ঐতিহাসিক সত্য উন্মোচন করে, যাতে দর্শক স্পষ্ট বাস্তব ধারণা নিয়ে ফিরতে পারেন।"
+                ),
+            },
+            "sa": {
+                "angles": [
+                    "बाह्यवार्ताः अतिक्रम्य विषयस्य मूलभूतं वैज्ञानिकम् आर्थिकम् ऐतिहासिकं वा तत्त्वं प्रकाशयति।",
+                    "निर्णयप्रक्रियायाः पृष्ठतः स्थितां अदृश्यां प्रेरणां प्रमाणसहितं विशदयति।",
+                    "शुष्ककालक्रमं त्यक्त्वा जिज्ञासाजनकेन विरोधाभासेन आरभ्य अन्ते स्पष्टं निष्कर्षं ददाति।",
+                ],
+                "gaps": [
+                    f"{topic[:40]} विषये दृश्यमानफलस्य वास्तविककारणस्य च मध्ये महान् भेदः कथं जायते?",
+                    "कः मौलिकः सिद्धान्तः पूर्वमेव अन्तिमपरिणामं सूचयति?",
+                ],
+                "promise": f"{topic} इत्यस्य पृष्ठतः विद्यमानं वास्तविकं कारणं तत्त्वज्ञानं च किम्?",
+                "angle": (
+                    f"सामान्यानि विवरणानि {topic} विषये केवलं बाह्यतथ्यानि वदन्ति, किन्तु मूलतत्त्वं न स्पृशन्ति। "
+                    f"अयं प्रस्तुतिः एकस्मात् विस्मयकर-विरोधाभासात् आरभ्य क्रमेण प्रमाणैः सह आन्तरिकसंरचनां "
+                    f"मौलिकसिद्धान्तांश्च प्रकाशयति, येन प्रेक्षकाः विषयस्य गम्भीरं यथार्थं च अवबोधं प्राप्नुवन्ति।"
+                ),
+            },
+            "en": {
+                "angles": [
+                    "Connects modern outcomes back to their unexpected structural, biological, or historical origin mechanism.",
+                    "Separates visible headlines from the silent balance-sheet, physical, or behavioral constraint underneath.",
+                    "Reverses textbook sequence by opening inside the sharpest paradox before unpacking the mechanism.",
+                ],
+                "gaps": [
+                    f"Why does the real mechanism behind '{topic[:45]}' work so differently from surface commentary?",
+                    "What foundational first-principles pattern silently predicts the outcome long before headlines catch up?",
+                ],
+                "promise": f"What hidden mechanism truly drives {topic}, and how does seeing it change the whole picture?",
+                "angle": (
+                    f"While typical explainers on {topic} recite familiar points in predictable order, this story flips the lens: "
+                    f"it opens cold inside a sharp real-world paradox, traces the hidden causal engine backward to verifiable primary evidence, "
+                    f"escalates across contrasting perspectives without losing momentum, and delivers a crystal-clear framework viewers can immediately verify."
+                ),
+            },
+        }
+        l_meta = localized_meta.get(language_code, localized_meta["en"])
+
+        return Stage1ResearchOutput(
+            topic=topic,
+            domain_profile=domain_profile,
+            language_code=language_code,
+            key_facts=key_facts,
+            lesser_known_angles=l_meta["angles"],
+            existing_popular_videos=popular_videos,
+            curiosity_gaps=l_meta["gaps"],
+            creative_angle=l_meta["angle"],
+            core_question_or_promise=l_meta["promise"],
+            kb_discourse_ids=[],
+            kb_discourse_sections=[int(k["section_number"]) for k in kb_hits if k.get("section_number") is not None],
+        )
+
+    # ------------------------------------------------------------------
+    # STAGE 2: EMOTION-ALTERNATING SCRIPTWRITER (10-15s Hook, No 10m Clamp)
+    # ------------------------------------------------------------------
+    @classmethod
+    def _try_gemini_stage2_script(
+        cls,
+        research: Stage1ResearchOutput,
+        *,
+        target_sec: float,
+        n_scenes: int,
+    ) -> Optional[DraftScriptOutput]:
+        """Optional Gemini 4 Interactions scriptwriter enrichment when GEMINI_API_KEY + live research active."""
+        api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+        if not api_key:
+            return None
+        try:
+            from google import genai
+            client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
+            interactions_api = getattr(client, "interactions", None)
+            if interactions_api is None or not callable(getattr(interactions_api, "create", None)):
+                return None
+            prompt = (
+                f"Write a {n_scenes}-scene YouTube narration script totaling ~{int(target_sec)}s in language "
+                f"'{research.language_code}' on topic '{research.topic}' (domain={research.domain_profile}). "
+                f"Creative angle: {research.creative_angle}. Key facts: {'; '.join(research.key_facts[:3])}. "
+                f"Return strict JSON with key 'scenes' where each element has exact fields: "
+                f"scene_number (1..{n_scenes}), narration_text (conversational human cadence with rhetorical pauses '—' and '?'), "
+                f"emotion_tag (strictly non-consecutive choices from {list(EMOTION_VOCABULARY)}), "
+                f"estimated_duration_sec (hook scene 1 must be 8..13s), beat_role (HOOK, SETUP, RISING_BEAT, CLIMAX_PAYOFF, CTA_OUTRO), "
+                f"visual_brief, camera_motion."
+            )
+            resp = interactions_api.create(
+                model="gemini-4-hydrogen",
+                input=prompt,
+                response_format={"type": "json_object"},
+            )
+            raw_text = ""
+            if getattr(resp, "outputs", None):
+                for out_item in resp.outputs:
+                    txt = getattr(out_item, "text", None)
+                    if txt:
+                        raw_text += txt
+            raw_text = (raw_text or getattr(resp, "text", "") or "").strip()
+            if not raw_text:
+                return None
+            m = re.search(r"\{.*\}", raw_text, flags=re.DOTALL)
+            if not m:
+                return None
+            payload = json.loads(m.group(0))
+            scenes = [ScriptScene(**sc) for sc in (payload.get("scenes") or [])]
+            draft = DraftScriptOutput(target_length_sec=target_sec, scenes=scenes)
+            ok, _errs = draft.validate_gate()
+            return draft if ok else None
+        except Exception:
+            return None
+
+    @classmethod
+    def run_stage2_scriptwriter(
+        cls,
+        research: Stage1ResearchOutput,
+        *,
+        target_length_min: float = 3.0,
+        attempt: int = 1,
+        allow_online_llm: bool = False,
+    ) -> DraftScriptOutput:
+        """
+        Synthesize numbered scenes grounded in Stage 1 angle & facts across 1m..45m targets.
+        Supports English, Hindi, Bengali (bn), and Sanskrit (sa) with domain-authentic hooks.
+        """
+        target_sec = max(30.0, float(target_length_min) * 60.0)
+        lang = research.language_code if research.language_code in ("en", "hi", "bn", "sa") else "en"
+        domain = research.domain_profile
+        facts = research.key_facts
+        raw_topic = research.topic.strip()
+        clean_topic = re.sub(
+            r"\b(in\s+)?(bengali|bangla|hindi|sanskrit|explanation|documentary)\b",
+            "",
+            raw_topic,
+            flags=re.IGNORECASE,
+        ).strip(" |:-") or raw_topic
+        topic_short = clean_topic[:72]
+        topic_clause = re.sub(r"^(how|why|what|when|can)\s+", "", topic_short, flags=re.IGNORECASE).strip() or topic_short
+        promise = research.core_question_or_promise
+
+        # Determine scene count cleanly across 0.5m..45m (Shorts <=65s use 4-5 tight beats)
+        short_mode = target_sec <= 65.0
+        min_scenes = 4 if short_mode else 6
+        avg_beat = 8.5 if short_mode else (11.5 if target_sec <= 120 else (14.0 if target_sec <= 600 else 18.0))
+        n_scenes = max(min_scenes, min(140, int(round((target_sec - 10.0) / avg_beat)) + 1))
+
+        if allow_online_llm:
+            gemini_draft = cls._try_gemini_stage2_script(research, target_sec=target_sec, n_scenes=n_scenes)
+            if gemini_draft is not None:
+                return gemini_draft
+
+        def _clip_fact(txt: str, max_len: int = 125) -> str:
+            t = re.sub(r"\s+", " ", (txt or "").strip())
+            if not short_mode or len(t) <= max_len:
+                return t
+            # Split cleanly on real sentence boundaries (never break at Dr., Prof., e.g., i.e.)
+            sents = re.split(r"(?<!\bDr)(?<!\bMr)(?<!\bMs)(?<!\bProf)(?<!e\.g)(?<!i\.e)\.\s+", t)
+            first = (sents[0] or t).strip()
+            if len(first) <= max_len:
+                return first if first.endswith((".", "!", "?", "।")) else first + "."
+            cut = first[:max_len].rsplit(" ", 1)[0].rstrip(",;:-")
+            return cut + "."
+
+        f0 = _clip_fact(facts[0])
+        f1 = _clip_fact(facts[1] if len(facts) > 1 else research.lesser_known_angles[0])
+        f2 = _clip_fact(facts[2] if len(facts) > 2 else research.lesser_known_angles[-1])
+
+        topic_clause_bn = re.sub(r"\s*(কীভাবে|কিভাবে|কেন)\s*", " ", topic_short).strip() or topic_short
+        topic_clause_hi = re.sub(r"\s*(कैसे|क्यों)\s*", " ", topic_short).strip() or topic_short
+        topic_clause_sa = re.sub(r"\s*(कथम्|कथं|किमर्थम्)\s*", " ", topic_short).strip() or topic_short
+
+        emotion_cycle_long = ["curiosity", "tension", "awe", "humor", "sadness", "relief", "triumph"]
+
+        hook_by_domain_lang: Dict[str, Dict[str, str]] = {
+            "ESPIONAGE_PSYCHOLOGY": {
+                "en": f"Wait—why did top insiders who knew every security rule still surrender critical secrets inside {topic_clause}, without taking a single dollar?",
+                "hi": f"जरा रुकिए—बिना एक पैसा लिए और बिना किसी बंदूक के, बड़े-बड़े विशेषज्ञ {topic_clause_hi} के जाल में आखिर कैसे फंस जाते हैं?",
+                "bn": f"এক মুহূর্ত থামুন—কোনো অস্ত্র বা নগদ টাকা ছাড়াই, অভিজ্ঞ বিশেষজ্ঞরা কীভাবে {topic_clause_bn}-এর গোপন ফাঁদে পা দেন?",
+                "sa": f"क्षणं तिष्ठतु—अस्त्रं धनं वा विना, निपुणाः अपि {topic_clause_sa} इत्यस्य गूढजाले कथं पतन्ति?",
+            },
+            "GEOECONOMIC_FORENSICS": {
+                "en": f"Wait—{topic_clause}: why does the real treasury balance sheet move in the exact opposite direction of the public applause?",
+                "hi": f"जरा सोचिए—{topic_clause_hi} को लेकर जब बड़े-बड़े समझौतों की सुर्खियां बनती हैं, तो असली बैलेंस शीट ठीक उल्टी कहानी क्यों दिखाती है?",
+                "bn": f"একটু ভেবে দেখুন—{topic_clause_bn} নিয়ে যখন বড় শিরোনাম তৈরি হয়, তখন আসল অর্থনীতির খাতায় ঠিক উল্টো ছবি ফুটে ওঠে কেন?",
+                "sa": f"विचारयतु तावत्—{topic_clause_sa} विषये यदा महाघोषणाः श्रूयन्ते, तदा वास्तविकः कोषलेखः विपरीतमेव सत्यं कथं कथयति?",
+            },
+            "DEEP_TECH_SCIENCE": {
+                "en": f"Wait—{topic_clause}: how does this natural phenomenon shatter the physical limits that destroy almost every ordinary system?",
+                "hi": f"जरा ठहरिए—जहां सामान्य विज्ञान के सारे नियम हार मान लेते हैं, वहां {topic_clause_hi} का यह तंत्र आखिर काम कैसे करता है?",
+                "bn": f"এক মুহূর্ত থামুন—সাধারণ প্রকৃতির সব সীমা যেখানে ভেঙে পড়ে, সেখানে {topic_clause_bn} কীভাবে অসম্ভবকে সম্ভব করে তোলে?",
+                "sa": f"क्षणं पश्यतु—यत्र सामान्यनियमाः भज्यन्ते, तत्र {topic_clause_sa} इत्यस्य अद्भुता शक्तिः कथं कार्यं करोति?",
+            },
+            "CIVILIZATIONAL_ITIHASA": {
+                "en": f"Wait—{topic_clause}: how did physical ground evidence overturn what standard textbooks repeated for decades?",
+                "hi": f"जरा रुकिए—{topic_clause_hi} से जुड़ा जमीनी प्रमाण वह सच कैसे सामने लाया, जिसे दशकों तक किताबों से बाहर रखा गया था?",
+                "bn": f"একবার ভাবুন তো—{topic_clause_bn} ঘিরে মাটির নিচে পাওয়া বাস্তব প্রমাণ দশকের পর দশক ধরে চলা পাঠ্যবইয়ের ধারণাকে বদলে দিল কীভাবে?",
+                "sa": f"विचारयतु—{topic_clause_sa} विषये प्रत्यक्षभू-प्रमाणं बहुवर्षीयं प्रचलितं व्याख्यानं कथं परिवर्तयति?",
+            },
+            "MULTIDOMAIN_EDUTAINMENT": {
+                "en": f"Wait—what if almost everything people repeat about {topic_clause} misses the one silent lever steering the whole story?",
+                "hi": f"जरा रुकिए—{topic_clause_hi} के बारे में जो बात सबसे आम लगती है, असल में वही सबसे बड़े छिपे सच से ध्यान भटकाती है—कैसे?",
+                "bn": f"এক মুহূর্ত থামুন—{topic_clause_bn} সম্পর্কে সবচেয়ে চেনা কথাটাই কীভাবে আসল গোপন কারণটাকে আড়াল করে রাখে?",
+                "sa": f"क्षणं शृणुतु—{topic_clause_sa} विषये यत् सर्वपरिचितं भाति, तदेव कथं मुख्यं गूढतत्त्वं आच्छादयति?",
+            },
+        }
+        humor_by_domain_lang: Dict[str, Dict[str, str]] = {
+            "ESPIONAGE_PSYCHOLOGY": {
+                "en": "Here is the ironic twist: billion-dollar firewalls get guarded around the clock, while the human vanity door stands wide open.",
+                "hi": "कमाल की विडंबना देखिए—करोड़ों के डिजिटल ताले लगाकर लोग मीठी बातों और अहंकार का दरवाजा खुला छोड़ देते हैं।",
+                "bn": "মজার বৈপরীত্য দেখুন—কোটি টাকার ডিজিটাল তালা লাগিয়েও মানুষ প্রশংসার সামান্য ফাঁকটুকু খোলা রেখে দেয়।",
+                "sa": "अद्भुतो विरोधाभासः—कोटि-सुरक्षाकवचैः रक्षितेऽपि द्वारे, अहंकारस्य लघुद्वारं सदैव उद्घाटितं तिष्ठति।",
+            },
+            "DEEP_TECH_SCIENCE": {
+                "en": "The wild irony? Nature cracked this engineering bottleneck millions of years ago using microscopic molecular scaffolding we are still trying to copy.",
+                "hi": "रोचक बात यह है कि जिस समस्या से आधुनिक प्रयोगशालाएं जूझ रही हैं, प्रकृति ने करोड़ों साल पहले उसका सूक्ष्म और सटीक हल निकाल लिया था।",
+                "bn": "সবচেয়ে মজার ব্যাপার কী জানেন? আজকের গবেষণাগার যে সমস্যার সমাধান খুঁজছে, প্রকৃতি লক্ষ লক্ষ বছর আগেই তার নিখুঁত নকশা বানিয়ে ফেলেছে।",
+                "sa": "विचित्रं तथ्यम् एतत्—यां समस्यां आधुनिक-प्रयोगशालाः अन्विषन्ति, तस्याः समाधानं प्रकृतिः पुरा एव अकरोत्।",
+            },
+            "GEOECONOMIC_FORENSICS": {
+                "en": "Notice the comedic math on stage: grand press releases pledge billions in ink, while audited treasury ledgers move real capital in quiet vaults.",
+                "hi": "मंच का विरोधाभास देखिए—बयान अरबों के छपते हैं, जबकि असली तिजोरियां चुपचाप दूसरे रास्ते से संतुलन बनाती हैं।",
+                "bn": "মজার হিসাব দেখুন—মঞ্চে হাজার কোটির প্রতিশ্রুতি লেখা হয়, অথচ আসল ভল্টের চাকা ঘোরে একদম নীরবে, অন্য খাতে।",
+                "sa": "कौतुकम् इदम्—मञ्चे विशालघोषणाः क्रियन्ते, किन्तु वास्तविककोषः निभृतम् अन्येन मार्गेण चलति।",
+            },
+        }
+
+        visual_motion_by_domain = {
+            "DEEP_TECH_SCIENCE": [
+                ("Extreme macro dark-field microscope scan with bioluminescent cellular structure", "slow_push_in"),
+                ("Clean high-contrast laboratory telemetry display pulsing under blue rim lighting", "pan_right"),
+                ("Cosmic nebula transitioning smoothly into crystalline molecular lattice visualization", "tilt_up"),
+                ("Comparison infographic of fragile glass shell beside resilient microscopic bio-armor", "slow_push_in"),
+                ("Solitary dark ocean trench lit faintly by scientific probe beam", "pan_right"),
+                ("Crisp structural diagram illuminating resilient molecular shield activation", "tilt_up"),
+                ("Dawn light breaking over Earth curvature seen cleanly from orbital view", "slow_push_in"),
+            ],
+            "GEOECONOMIC_FORENSICS": [
+                ("High-contrast sovereign treasury ledger desk beside physical gold ingot under tungsten beam", "slow_push_in"),
+                ("Global maritime shipping chokepoint monitor pulsing with freight corridor indicators", "pan_right"),
+                ("Cross-border trade corridor map merging historical coin weights with real-time settlement arcs", "tilt_up"),
+                ("Oversized ceremonial press podium contrasted against tiny physical vault meter", "slow_push_in"),
+                ("Dim factory floor silhouette beside empty container cranes in evening mist", "pan_right"),
+                ("Illuminated balance-sheet matrix separating nominal pledges from settled capital lines", "tilt_up"),
+                ("Golden sunrise over busy domestic manufacturing plant and fortified seaport", "slow_push_in"),
+            ],
+        }
+        default_visuals = [
+            ("Close-up moody investigation board with high-contrast focal markers under sharp tungsten light", "slow_push_in"),
+            ("Dark strategic command monitor displaying crisp causal warning traces", "pan_right"),
+            ("Grand historical architecture merging cleanly into modern precision telemetry map", "tilt_up"),
+            ("Dramatic juxtaposition between towering security gate and subtle overlooked lever", "slow_push_in"),
+            ("Somber twilight horizon framing solitary observant thinker walking forward", "pan_right"),
+            ("Fog parting across clean illuminated blueprint highlighting exact breakthrough node", "tilt_up"),
+            ("Golden dawn rising over confident strategic citadel horizon", "slow_push_in"),
+        ]
+        vis_list = visual_motion_by_domain.get(domain, default_visuals)
+        humor_line = (
+            humor_by_domain_lang.get(domain, {}).get(lang)
+            or {
+                "en": "Here is the twist nobody expects: the loudest headline distraction usually hides the simplest structural lever.",
+                "hi": "दिलचस्प मोड़ यह है कि जो शोर सबसे ज्यादा सुनाई देता है, वही अक्सर सबसे सीधे और बड़े कारण को ढक लेता है।",
+                "bn": "সবচেয়ে অবাক করা মোড় এটাই—যে শব্দটা সবচেয়ে জোরে শোনা যায়, সেটাই প্রায়ই আসল সহজ সূত্রটাকে আড়াল করে রাখে।",
+                "sa": "आश्चर्यकरः मोड़ः अयम्—यः कोलाहलः उच्चैः श्रूयते, स एव प्रायः सरलतत्त्वं गोपयति।",
+            }[lang]
+        )
+
+        body_copy_by_lang = {
+            "en": {
+                "hook": hook_by_domain_lang.get(domain, hook_by_domain_lang["MULTIDOMAIN_EDUTAINMENT"])["en"],
+                "setup": f0 if short_mode else f"{f0} Now look closer—the real chain reaction points straight toward {promise}",
+                "awe": f"Trace the deeper layer carefully: {f1}",
+                "humor": humor_line,
+                "sadness": f"Yet real systems pay the hidden price when blind spots stay ignored—{f2}",
+                "relief": f"Once that hidden rule snaps into focus, uncertainty drops away: {research.lesser_known_angles[1] if len(research.lesser_known_angles) > 1 else 'clear structure replaces guesswork.'}",
+                "outro": f"Understanding {topic_short} starts with reading beneath the surface story. Look at the evidence twice—and share what signal stood out to you.",
+                "fact_prefix": "Look deeper at layer",
+            },
+            "hi": {
+                "hook": hook_by_domain_lang.get(domain, hook_by_domain_lang["MULTIDOMAIN_EDUTAINMENT"])["hi"],
+                "setup": f"जमीन पर असल तस्वीर बिल्कुल अलग है: {f0}" if short_mode else f"जमीन पर असल तस्वीर सुर्खियों से बिल्कुल अलग है। {f0} यहीं से मुख्य गुत्थी खुलती है।",
+                "awe": f"अब इसका गहरा वैज्ञानिक और ऐतिहासिक आधार देखिए: {f1}",
+                "humor": humor_line,
+                "sadness": f"जब इस बुनियादी सच को अनदेखा किया जाता है, तो असली कीमत चुकानी पड़ती है—{f2}",
+                "relief": "जैसे ही आप इस पूरे पैटर्न को जोड़कर देखते हैं, धुंध छंट जाती है और ठोस समाधान सामने दिखने लगता है।",
+                "outro": f"{topic_short} की असली समझ तभी बनती है जब आप शोर के पीछे के प्रमाण देखते हैं। ध्यान से सोचिए—आपको सबसे मजबूत संकेत कौन-सा लगा?",
+                "fact_prefix": "अगली परत देखिए",
+            },
+            "bn": {
+                "hook": hook_by_domain_lang.get(domain, hook_by_domain_lang["MULTIDOMAIN_EDUTAINMENT"])["bn"],
+                "setup": f"বাস্তব ছবিটা বাইরের শিরোনামের চেয়ে অনেক গভীর: {f0}" if short_mode else f"বাস্তব ছবিটা ওপরের কথার চেয়ে অনেক গভীর। {f0} এখান থেকেই শুরু হয় আসল অনুসন্ধান।",
+                "awe": f"এবার এর পেছনের মূল ভিত্তিটা দেখুন—{f1}",
+                "humor": humor_line,
+                "sadness": f"এই নীরব সূত্রটা উপেক্ষা করলে তার দাম মেটাতে হয় চড়াভাবে—{f2}",
+                "relief": "একবার পুরো নকশাটা পরিষ্কার চোখে ধরতে পারলে, সমস্ত ধোঁয়াশা কেটে গিয়ে স্পষ্ট সমাধান সামনে চলে আসে।",
+                "outro": f"{topic_short}-কে সত্যিই বুঝতে হলে বাইরের চমকের নিচে লুকানো প্রমাণ পড়তে শিখতে হবে। আপনার চোখে সবচেয়ে জরুরি সূত্র কোনটি?",
+                "fact_prefix": "পরের স্তরটি দেখুন",
+            },
+            "sa": {
+                "hook": hook_by_domain_lang.get(domain, hook_by_domain_lang["MULTIDOMAIN_EDUTAINMENT"])["sa"],
+                "setup": f"यथार्थचित्रं बाह्यवार्तायाः गभीरतरं वर्तते: {f0}" if short_mode else f"यथार्थचित्रं बाह्यघोषणायाः गभीरतरं वर्तते। {f0} इतः एव मूलानुसन्धानं प्रवर्तते।",
+                "awe": f"अधुना अस्य गूढं मूलतत्त्वं अवलोकयतु—{f1}",
+                "humor": humor_line,
+                "sadness": f"यदा एतत् सूक्ष्मसत्यं उपेक्ष्यते, तदा गम्भीरं फलं दृश्यते—{f2}",
+                "relief": "यदा सम्पूर्णं सूत्रं स्पष्टं भवति, तदा संशयः नश्यति स्पष्टः उपायश्च प्रकाशते।",
+                "outro": f"{topic_short} सम्यक् अवगन्तुं बाह्यावरणस्य अधः स्थितानि प्रमाणानि द्रष्टव्यानि। सत्येन सह चिन्तयतु।",
+                "fact_prefix": "अग्रिमं स्तरं पश्यतु",
+            },
+        }
+        copy_map = body_copy_by_lang[lang]
+        base = [
+            {"role": "HOOK", "emotion": "curiosity", "text": copy_map["hook"], "visual": vis_list[0][0], "motion": vis_list[0][1]},
+            {"role": "SETUP", "emotion": "tension", "text": copy_map["setup"], "visual": vis_list[1][0], "motion": vis_list[1][1]},
+            {"role": "RISING_BEAT", "emotion": "awe", "text": copy_map["awe"], "visual": vis_list[2][0], "motion": vis_list[2][1]},
+            {"role": "RISING_BEAT", "emotion": "humor", "text": copy_map["humor"], "visual": vis_list[3][0], "motion": vis_list[3][1]},
+            {"role": "RISING_BEAT", "emotion": "sadness", "text": copy_map["sadness"], "visual": vis_list[4][0], "motion": vis_list[4][1]},
+            {"role": "CLIMAX_PAYOFF", "emotion": "relief", "text": copy_map["relief"], "visual": vis_list[5][0], "motion": vis_list[5][1]},
+            {"role": "CTA_OUTRO", "emotion": "triumph", "text": copy_map["outro"], "visual": vis_list[6][0], "motion": vis_list[6][1]},
+        ]
+
+        scenes: List[ScriptScene] = []
+        hook_dur = min(13.5, max(8.5, round(len(base[0]["text"].split()) / 2.2, 2)))
+        scenes.append(ScriptScene(
+            scene_number=1,
+            narration_text=base[0]["text"],
+            emotion_tag=base[0]["emotion"],
+            estimated_duration_sec=hook_dur,
+            beat_role="HOOK",
+            visual_brief=base[0]["visual"],
+            camera_motion=base[0]["motion"],
+        ))
+
+        remaining_sec = max(20.0, target_sec - hook_dur)
+        middle_count = n_scenes - 2
+        body_templates = base[1:-1]
+
+        angle_pool = {
+            "en": [
+                "First, examine the silent structural trigger:",
+                "Now trace the hidden incentive chain:",
+                "Compare the public headline against hard numbers:",
+                "Look one layer deeper at the behavioral blind spot:",
+                "Notice how historical precedent predicted this twist:",
+                "Measure the delayed cost paid behind closed doors:",
+                "Audit the asymmetry between rhetoric and execution:",
+                "Strip away noise to isolate the primary lever:",
+                "Follow the real resource flow underneath:",
+                "See why conventional wisdom misread the timing:",
+                "Verify the structural breaking point firsthand:",
+                "Connect this overlooked clue back to the core pattern:",
+            ],
+            "hi": [
+                "सबसे पहले छिपे हुए बुनियादी कारण को समझिए—",
+                "अब पर्दे के पीछे की प्रोत्साहन श्रृंखला देखिए—",
+                "बाहरी दावों की तुलना जमीनी आंकड़ों से कीजिए—",
+                "यहीं पर मानवीय मनोविज्ञान की असली चूक पकड़ में आती है—",
+                "इतिहास का पुराना पैटर्न ठीक यही संकेत पहले दे चुका था—",
+                "इस अनदेखी की असली कीमत जमीन पर चुकानी पड़ती है—",
+                "अब कथनी और ठोस कार्रवाई के अंतर को तौलिए—",
+                "शोर हटाकर केवल निर्णायक तथ्य पर नजर टिकाइए—",
+                "संसाधनों और पूंजी के असली प्रवाह का पीछा कीजिए—",
+                "देखिए विशेषज्ञ समय का यह मोड़ क्यों चूक गए—",
+                "संकट का असली कमजोर बिंदु यहीं उजागर होता है—",
+                "इस बिखरे हुए संकेत को मुख्य सूत्र से जोड़िए—",
+            ],
+            "bn": [
+                "প্রথমে ঘটনার পেছনের নীরব কাঠামোটা দেখুন—",
+                "এবার পর্দার আড়ালের আসল স্বার্থের সমীকরণ মিলিয়ে নিন—",
+                "বাইরের শিরোনামের সাথে বাস্তব তথ্যের ফারাকটা মাপুন—",
+                "ঠিক এই জায়গাতেই মানুষের চেনা ভুলটা ধরা পড়ে—",
+                "ইতিহাসের পুরোনো নজির কিন্তু আগেই এই ইঙ্গিত দিয়েছিল—",
+                "এই অসতর্কতার চড়া দাম কীভাবে দিতে হয় দেখুন—",
+                "মুখের কথা আর বাস্তব প্রমাণের তফাতটা স্পষ্ট—",
+                "সব কোলাহল সরিয়ে মূল চালিকাশক্তিটি চিহ্নিত করুন—",
+                "সম্পদ ও তথ্যের প্রকৃত প্রবাহ কোন দিকে বইছে দেখুন—",
+                "কেন প্রচলিত বিশ্লেষণ আসল মুহূর্তটা ধরতে ব্যর্থ হলো—",
+                "পুরো ব্যবস্থার দুর্বলতম বিন্দুটা এখানেই উন্মোচিত হয়—",
+                "এই সূত্রটিকে আবার মূল প্রশ্নের সাথে মিলিয়ে দেখুন—",
+            ],
+            "sa": [
+                "प्रथमं गूढं मूलसंरचनां पश्यतु—",
+                "अधुना आन्तरिकं प्रेरणासूत्रं विचिन्तयतु—",
+                "बाह्यघोषणानां वास्तविकप्रमाणैः सह तुलनां करोतु—",
+                "अत्रैव मानवीयविचारस्य सूक्ष्मा त्रुटिः दृश्यते—",
+                "ऐतिहासिकं प्रमाणम् अपि पूर्वमेव एतत् सूचितवत्—",
+                "अस्य उपेक्षायाः गम्भीरं परिणामं लक्ष्यतु—",
+                "वचनस्य यथार्थकर्मणश्च भेदं परीक्षताम्—",
+                "बाह्यकोलाहलं त्यक्त्वा मुख्यं कारणं पश्यतु—",
+                "साधनप्रवाहस्य वास्तविकं दिशां अन्विषतु—",
+                "कथं सामान्या दृष्टिः अत्र भ्रान्ता जाता—",
+                "सम्पूर्णतन्त्रस्य दुर्बलबिन्दुः अत्र प्रकाशते—",
+                "एतत् लक्षणं मूलप्रश्नेन सह संयोजयतु—",
+            ],
+        }
+        evidence_pool = list(dict.fromkeys(list(facts) + list(research.lesser_known_angles) + list(research.curiosity_gaps)))
+
+        for idx in range(middle_count):
+            sc_num = idx + 2
+            if idx == middle_count - 1:
+                tmpl = body_templates[-1]
+                role = "CLIMAX_PAYOFF"
+            else:
+                tmpl = body_templates[idx % (len(body_templates) - 1)]
+                role = "SETUP" if idx == 0 else "RISING_BEAT"
+
+            emo = tmpl["emotion"]
+            if scenes and emo == scenes[-1].emotion_tag:
+                cand = [e for e in emotion_cycle_long if e != scenes[-1].emotion_tag]
+                emo = cand[idx % len(cand)]
+
+            # Rotate varied narrative openers beyond cycle 1 so long-form videos never repeat verbatim beats
+            if idx < len(body_templates) - 1 or idx == middle_count - 1:
+                narration_body = tmpl["text"]
+                if idx >= len(body_templates) - 1:
+                    fact_item = evidence_pool[idx % max(1, len(evidence_pool))]
+                    narration_body = f"{narration_body} {copy_map['fact_prefix']}: {fact_item}"
+            else:
+                lead = angle_pool.get(lang, angle_pool["en"])[idx % len(angle_pool["en"])]
+                fact_item = evidence_pool[idx % max(1, len(evidence_pool))]
+                narration_body = f"{lead} {fact_item}"
+
+            est_dur = round(max(6.0, remaining_sec / max(1, middle_count + 1)), 2)
+            scenes.append(ScriptScene(
+                scene_number=sc_num,
+                narration_text=narration_body.strip(),
+                emotion_tag=emo,
+                estimated_duration_sec=est_dur,
+                beat_role=role,
+                visual_brief=tmpl["visual"],
+                camera_motion=tmpl["motion"],
+            ))
+
+        outro_tmpl = base[-1]
+        outro_emo = outro_tmpl["emotion"]
+        if scenes and outro_emo == scenes[-1].emotion_tag:
+            outro_emo = "awe" if scenes[-1].emotion_tag != "awe" else "relief"
+        outro_dur = min(15.0, max(6.0, round(remaining_sec / max(1, middle_count + 1), 2)))
+        scenes.append(ScriptScene(
+            scene_number=len(scenes) + 1,
+            narration_text=outro_tmpl["text"],
+            emotion_tag=outro_emo,
+            estimated_duration_sec=outro_dur,
+            beat_role="CTA_OUTRO",
+            visual_brief=outro_tmpl["visual"],
+            camera_motion=outro_tmpl["motion"],
+        ))
+
+        return DraftScriptOutput(target_length_sec=target_sec, scenes=scenes)
+
+    # ------------------------------------------------------------------
+    # STAGE 3: STORY REORGANIZER (QDT Hook Ranker, n-sec Exposition Cap,
+    #          Callbacks, Shannon Entropy, 4-Field Persistent Character Bible)
+    # ------------------------------------------------------------------
+    @classmethod
+    def _score_hook_with_qdt(cls, scene: ScriptScene) -> float:
+        """
+        Score a scene's opening hook strength via Born-Luders QDT non-commutative projection order.
+        Measures how strongly Curiosity/Paradox collapses listener attention before dry setup.
+        """
+        txt = scene.narration_text
+        low = txt.lower()
+        q_cues = 1 if (
+            "?" in txt or "क्यों" in txt or "कैसे" in txt or "रुकि" in txt
+            or "কীভাবে" in txt or "কেন" in txt or "থামুন" in txt
+            or "कथम्" in txt or "तिष्ठतु" in txt or "पश्यतु" in txt
+            or "why" in low or "wait" in low
+        ) else 0
+        concrete_cues = sum(1 for k in ("without", "बिना", "never", "dollar", "पैसा", "secret", "nuclear", "trillion", "2300", "ছাড়াই", "গোপন", "विना") if k in low)
+        amp_hook = min(0.95, 0.40 + 0.28 * q_cues + 0.14 * concrete_cues + (0.15 if scene.emotion_tag in ("curiosity", "tension") else 0.0))
+        amp_setup = 0.72 if q_cues == 0 else 0.45
+        theta = 1.25 if (q_cues > 0 or concrete_cues > 0) else 0.35
+        qdt = QuantumInformationSieve.calculate_non_commutative_projection_order(
+            amp_primary=amp_hook,
+            amp_secondary=amp_setup,
+            phase_shift_rad=theta,
+            order="FIRST_THEN_SECOND",
+        )
+        # Penalize slow opening greetings heavily
+        if any(low.strip().startswith(p) for p in ("welcome everyone", "hello everyone", "today we will", "let us examine")):
+            return 0.05
+        return min(1.0, round(float(qdt["selected_probability"]) + float(qdt["non_commutative_order_delta"]), 4))
+
+    @classmethod
+    def _extract_characters(
+        cls,
+        *,
+        topic: str,
+        research: Stage1ResearchOutput,
+        scenes: List[ScriptScene],
+        series_id: str,
+        bible_store: CharacterBibleStore,
+    ) -> List[CharacterSpec]:
+        """Extract dynamic real/persona/narrator characters with 4 fields and persist to Character Bible."""
+        combined = f"{topic} | {' | '.join(research.key_facts)} | {' | '.join(s.narration_text for s in scenes)}"
+        low = combined.lower()
+
+        known_cast: List[Tuple[str, str, str, str, Tuple[str, ...]]] = [
+            (
+                "Acharya Chanakya",
+                "Ancient Master Strategist",
+                "sharp-eyed bearded ancient scholar in draped ochre shawl inside sandstone Patliputra chamber",
+                "calm razor-sharp aphoristic tone",
+                ("chanakya", "चाणक्य", "patliputra", "पाटलिपुत्र", "arthashastra", "kaamopadha", "kautilya"),
+            ),
+            (
+                "Benjamin Bishop",
+                "Compromised Defense Insider",
+                "silver-haired senior contractor in dark polo beside classified naval blueprint",
+                "guarded stressed whisper",
+                ("bishop", "बिशप", "pacific command"),
+            ),
+            (
+                "Mordechai Vanunu",
+                "Nuclear Whistleblower",
+                "tense technician in dark canvas jacket clutching vintage 35mm camera on London street",
+                "nervous earnest conviction",
+                ("vanunu", "वानुनू", "dimona", "दिमोना"),
+            ),
+            (
+                "Dr. Pradeep Kurulkar",
+                "Senior Missile Scientist",
+                "senior bespectacled aerospace research director in formal blazer inside defense lab corridor",
+                "authoritative senior scientist tone",
+                ("kurulkar", "कुरूलकर", "drdo"),
+            ),
+            (
+                "Dr. S. Jaishankar",
+                "Foreign Policy Strategist",
+                "composed diplomatic statesman in dark tailored suit and spectacles at multilateral summit lectern",
+                "calm crisp analytical authority",
+                ("jaishankar", "जयशंकर"),
+            ),
+            (
+                "Ajit Doval",
+                "National Security Strategist",
+                "sharp veteran intelligence chief in dark formal bandhgala inside strategic situation room",
+                "measured unyielding calm",
+                ("doval", "डोभाल"),
+            ),
+            (
+                "Dr. Vikram Sarabhai",
+                "Space Science Pioneer",
+                "visionary physicist in classic crisp formal wear beside sleek rocket assembly blueprint",
+                "warm inspiring clarity",
+                ("sarabhai", "साराभाई", "isro"),
+            ),
+        ]
+
+        specs: List[CharacterSpec] = []
+        for name, role, phys, voice_trait, cues in known_cast:
+            if cues and not any(c in low for c in cues):
+                continue
+            anchor = bible_store.upsert_character(
+                name=name,
+                role=role,
+                physical_description=phys,
+                personality_voice_trait=voice_trait,
+                series_id=series_id,
+                allow_facial_features=True,
+            )
+            specs.append(CharacterSpec(
+                character_id=anchor.character_id,
+                name=anchor.name,
+                role=anchor.role,
+                physical_description=anchor.visual_descriptor,
+                personality_voice_trait=anchor.personality_voice_trait,
+            ))
+
+        # Strict honorific/person extraction only (prevents topic nouns like 'How Tardigrades' or 'India Export')
+        non_person_nouns = {
+            "Section", "Tariffs", "Tardigrades", "Space", "Vacuum", "Radiation", "Export",
+            "Resilience", "Headline", "Quantum", "Defense", "Strategic", "Economy", "Solar",
+            "Chokepoint", "Protocol", "Matrix", "India", "China", "Russia", "America",
+            "Once", "Core", "Look", "Here", "This", "That", "There", "These", "When", "Why", "Wait", "What", "How",
+        }
+        honorific_pat = (
+            r"\b(?:Dr\.|Prof\.|Professor|Captain|Capt\.|Gen\.|Col\.|President|Director|Scientist|Researcher|Minister)\s+"
+            r"([A-Z][a-z]{2,}(?:\s+[A-Z][a-z]{2,})?)"
+        )
+        for person_name in re.findall(honorific_pat, combined):
+            parts_p = person_name.split()
+            if any(p in non_person_nouns for p in parts_p) or len(specs) >= 4:
+                continue
+            if any(person_name.lower() in s.name.lower() or s.name.lower() in person_name.lower() for s in specs):
+                continue
+            anchor = bible_store.upsert_character(
+                name=person_name,
+                role="Subject Expert",
+                physical_description=f"{person_name}, sharply attired domain specialist in moody studio portrait lighting",
+                personality_voice_trait="measured authoritative focus",
+                series_id=series_id,
+                allow_facial_features=True,
+            )
+            specs.append(CharacterSpec(
+                character_id=anchor.character_id,
+                name=anchor.name,
+                role=anchor.role,
+                physical_description=anchor.visual_descriptor,
+                personality_voice_trait=anchor.personality_voice_trait,
+            ))
+
+        # Domain-calibrated recurring Storyteller Anchor if no specific actors appeared
+        if not specs:
+            if research.domain_profile == "DEEP_TECH_SCIENCE":
+                host = ("Dr. Kavya Rao", "Science Storyteller", "sharp research host in slate jacket beside holographic telemetry projection", "curious warm engaging cadence")
+            else:
+                host = ("Vikram Analyst", "Investigative Host", "sharp documentary host in matte slate jacket under warm rim light holding evidence dossier", "articulate conversational storyteller")
+            anchor = bible_store.upsert_character(
+                name=host[0],
+                role=host[1],
+                physical_description=host[2],
+                personality_voice_trait=host[3],
+                series_id=series_id,
+                allow_facial_features=True,
+            )
+            specs.append(CharacterSpec(
+                character_id=anchor.character_id,
+                name=anchor.name,
+                role=anchor.role,
+                physical_description=anchor.visual_descriptor,
+                personality_voice_trait=anchor.personality_voice_trait,
+            ))
+
+        return specs
+
+    @classmethod
+    def run_stage3_reorganizer(
+        cls,
+        draft: DraftScriptOutput,
+        *,
+        topic: str,
+        research: Stage1ResearchOutput,
+        max_exposition_sec: float = 20.0,
+        series_id: str = "default",
+        db_path: Optional[str] = None,
+        bible_dir: Optional[str] = None,
+    ) -> ReorganizedStoryOutput:
+        """
+        Reorganize Stage 2 draft: rank/promote best hook (QDT), split exposition > {{n}}s,
+        inject hook callbacks, enforce emotion entropy, extract 4-field Character Bible, and run creator safety audit.
+        """
+        scenes = [s.model_copy(deep=True) for s in draft.scenes]
+
+        # 1. Hook Strength Ranking via QDT non-commutative projection score
+        hook_scores = [(i, cls._score_hook_with_qdt(s)) for i, s in enumerate(scenes[:-1])]
+        best_idx, best_score = max(hook_scores, key=lambda x: x[1])
+        cur_score = hook_scores[0][1]
+        promoted_from: Optional[int] = None
+        if best_idx > 0 and best_score > cur_score + 0.08:
+            promoted_scene = scenes.pop(best_idx)
+            promoted_from = promoted_scene.scene_number
+            promoted_scene.beat_role = "HOOK"
+            promoted_scene.estimated_duration_sec = min(14.0, max(7.0, promoted_scene.estimated_duration_sec))
+            if scenes and scenes[0].beat_role == "HOOK":
+                scenes[0].beat_role = "SETUP"
+            scenes.insert(0, promoted_scene)
+
+        # Normalize QDT delta report for transparency
+        qdt_info = QuantumInformationSieve.calculate_non_commutative_projection_order(
+            amp_primary=max(0.1, best_score),
+            amp_secondary=0.50,
+            phase_shift_rad=1.25,
+        )
+
+        # 2. Enforce max_exposition_sec {{n}} cap by splitting long blocks
+        expanded: List[ScriptScene] = []
+        cap = max(8.0, float(max_exposition_sec))
+        for sc in scenes:
+            if sc.estimated_duration_sec <= cap:
+                expanded.append(sc)
+                continue
+            parts_needed = max(2, int(math.ceil(sc.estimated_duration_sec / cap)))
+            sentences = [p.strip() for p in re.split(r"(?<=[.!?।])\s+", sc.narration_text) if p.strip()]
+            if len(sentences) < parts_needed:
+                words = sc.narration_text.split()
+                chunk_w = max(4, math.ceil(len(words) / parts_needed))
+                chunks = [" ".join(words[k:k + chunk_w]) for k in range(0, len(words), chunk_w)]
+            else:
+                chunks = [
+                    " ".join(sentences[i::parts_needed])
+                    for i in range(parts_needed)
+                    if sentences[i::parts_needed]
+                ]
+            dur_each = round(sc.estimated_duration_sec / max(1, len(chunks)), 2)
+            for c_idx, ch_txt in enumerate(chunks):
+                sub = sc.model_copy(deep=True)
+                sub.narration_text = ch_txt
+                sub.estimated_duration_sec = dur_each
+                if c_idx > 0 and sub.beat_role == "HOOK":
+                    sub.beat_role = "SETUP"
+                expanded.append(sub)
+
+        # 3. Guarantee non-consecutive identical emotions AND healthy Shannon Entropy R_H
+        for i in range(1, len(expanded)):
+            if expanded[i].emotion_tag == expanded[i - 1].emotion_tag:
+                nxt_forbidden = expanded[i + 1].emotion_tag if i + 1 < len(expanded) else None
+                cands = [e for e in EMOTION_VOCABULARY if e != expanded[i - 1].emotion_tag and e != nxt_forbidden]
+                expanded[i].emotion_tag = cands[i % len(cands)] if cands else EMOTION_VOCABULARY[(i + 2) % len(EMOTION_VOCABULARY)]
+
+        # 4. Inject micro callbacks (midpoint + climax) referencing original Hook/Promise across all 4 languages
+        clean_anchor = re.sub(
+            r"\b(in\s+)?(bengali|bangla|hindi|sanskrit|explanation|documentary)\b",
+            "",
+            research.topic.split("|")[0],
+            flags=re.IGNORECASE,
+        ).strip(" |:-") or research.topic.split("|")[0].strip()
+        hook_anchor_phrase = clean_anchor[:42]
+        mid_idx = max(1, len(expanded) // 2)
+        if len(expanded) >= 4:
+            cb_by_lang = {
+                "hi": (
+                    f" याद कीजिए शुरुआती सवाल—{hook_anchor_phrase} में यही छुपा सच आगे पूरी तस्वीर बदलता है।",
+                    f" और इसी से हमारे शुरुआती सवाल का जवाब मिलता है कि {research.core_question_or_promise}",
+                    ("शुरुआती सवाल",),
+                ),
+                "bn": (
+                    f" মনে করে দেখুন শুরুর প্রশ্নটা—{hook_anchor_phrase}-এর এই গোপন সূত্রই পুরো ছবিটা বদলে দেয়।",
+                    f" আর এখান থেকেই আমাদের শুরুর প্রশ্নের স্পষ্ট উত্তর মেলে: {research.core_question_or_promise}",
+                    ("শুরুর প্রশ্নের", "শুরুর প্রশ্ন"),
+                ),
+                "sa": (
+                    f" स्मरतु आरम्भिकं प्रश्नम्—{hook_anchor_phrase} विषये इदमेव गूढतत्त्वं सर्वं परिवर्तयति।",
+                    f" एतेन च आरम्भिकस्य प्रश्नस्य समाधानं लभ्यते: {research.core_question_or_promise}",
+                    ("आरम्भिकस्य", "आरम्भिकं"),
+                ),
+                "en": (
+                    f" Notice how this ties directly back to our opening paradox around {hook_anchor_phrase}.",
+                    f" And that answers our opening riddle cleanly: {research.core_question_or_promise}",
+                    ("opening",),
+                ),
+            }
+            mid_cb, end_cb, cb_markers = cb_by_lang.get(research.language_code, cb_by_lang["en"])
+
+            if hook_anchor_phrase.lower() not in expanded[mid_idx].narration_text.lower():
+                expanded[mid_idx].narration_text = expanded[mid_idx].narration_text.rstrip() + mid_cb
+            expanded[mid_idx].is_callback = True
+
+            climax_idxs = [idx for idx, s in enumerate(expanded) if s.beat_role == "CLIMAX_PAYOFF"]
+            end_cb_idx = climax_idxs[0] if climax_idxs else max(1, len(expanded) - 2)
+            cur_end_low = expanded[end_cb_idx].narration_text.lower()
+            if not any(m in cur_end_low for m in cb_markers):
+                expanded[end_cb_idx].narration_text = expanded[end_cb_idx].narration_text.rstrip() + end_cb
+            expanded[end_cb_idx].is_callback = True
+
+        # Re-number sequentially 1..K
+        for idx, sc in enumerate(expanded, start=1):
+            sc.scene_number = idx
+
+        # 5. Extract Characters & persist into CharacterBibleStore (isolated from claims)
+        effective_db = db_path or os.environ.get("GEO_ENGINE_DB_PATH")
+        b_dir = bible_dir or (os.path.dirname(effective_db) if effective_db else None)
+        bible = CharacterBibleStore(
+            json_path=os.path.join(b_dir, "character_bible.json") if b_dir else None,
+            markdown_path=os.path.join(b_dir, "CHARACTER_REFERENCE_BIBLE.md") if b_dir else None,
+            db_path=db_path,
+            sync_sqlite=True,
+        )
+        char_sheet = cls._extract_characters(
+            topic=topic,
+            research=research,
+            scenes=expanded,
+            series_id=series_id,
+            bible_store=bible,
+        )
+        for idx, sc in enumerate(expanded):
+            if char_sheet:
+                matched = [c.character_id for c in char_sheet if c.name.lower() in sc.narration_text.lower()]
+                sc.character_ids = matched if matched else [char_sheet[idx % len(char_sheet)].character_id]
+
+        # 6. Creator Safety Check via EvidenceSanitizer (allow preventive helpline discussions!)
+        full_script = " ".join(s.narration_text for s in expanded)
+        safety_warnings: List[str] = []
+        vitriol = [t for t in EvidenceSanitizer.ABUSIVE_VITRIOL_TERMS if EvidenceSanitizer.contains_boundary_term(full_script, t)]
+        if vitriol:
+            raise ValueError(f"Stage 3 blocked by EvidenceSanitizer vitriol safeguard: {vitriol}")
+        bribe = EvidenceSanitizer.detect_bribery_normalization(full_script)
+        if bribe.get("bribery_normalization_detected"):
+            safety_warnings.append("BRIBERY_CONTEXT_REVIEW")
+        harm = EvidenceSanitizer.detect_astro_fear_and_self_harm(full_script)
+        if harm.get("physical_self_harm_detected") and not any(
+            ok in full_script.lower() for ok in ("helpline", "14416", "हेल्पलाइन", "बचाव", "awareness", "prevent")
+        ):
+            raise ValueError("Stage 3 blocked by self-harm hazard check.")
+
+        # 7. Shannon Emotion Entropy calculation & Pacing Map assembly
+        total_d = sum(s.estimated_duration_sec for s in expanded) or 1.0
+        emo_weights: Dict[str, float] = {e: 0.0 for e in EMOTION_VOCABULARY}
+        pacing_map: List[PacingMapEntry] = []
+        for s in expanded:
+            emo_weights[s.emotion_tag] = emo_weights.get(s.emotion_tag, 0.0) + s.estimated_duration_sec
+            tr_type = "fade" if s.emotion_tag in ("sadness", "relief", "awe") else "hard_cut"
+            pacing_map.append(PacingMapEntry(
+                scene_number=s.scene_number,
+                emotion_tag=s.emotion_tag,
+                duration_sec=s.estimated_duration_sec,
+                beat_role=s.beat_role,
+                transition_type=tr_type,
+                is_callback=s.is_callback,
+            ))
+
+        entropy = 0.0
+        for e, w_d in emo_weights.items():
+            p_e = w_d / total_d
+            if p_e > 1e-4:
+                entropy -= p_e * math.log2(p_e)
+        entropy_ratio = round(entropy / math.log2(len(EMOTION_VOCABULARY)), 4)
+
+        return ReorganizedStoryOutput(
+            revised_scenes=expanded,
+            character_sheet=char_sheet,
+            pacing_map=pacing_map,
+            hook_promoted_from_scene=promoted_from,
+            qdt_order_delta=float(qdt_info["non_commutative_order_delta"]),
+            emotion_entropy_ratio=entropy_ratio,
+            max_exposition_cap_sec=cap,
+            callbacks_verified=any(s.is_callback for s in expanded),
+            safety_warnings=safety_warnings,
+        )
+
+    # ------------------------------------------------------------------
+    # STAGE 7: DETERMINISTIC QA PASS & SURGICAL SEGMENT REPAIR
+    # ------------------------------------------------------------------
+    @classmethod
+    def run_stage7_qa_check(
+        cls,
+        *,
+        final_video_path: str,
+        raw_speech_video_path: Optional[str] = None,
+        timing_map_path: str,
+        ass_path: str,
+        stage3: ReorganizedStoryOutput,
+        stage4: Dict[str, Any],
+        target_length_sec: float,
+        target_width: int,
+        target_height: int,
+        target_fps: int,
+        allow_long_runtime_variance: bool = True,
+    ) -> Dict[str, Any]:
+        """
+        Verify rendered final_video.mp4 against all Stage 7 criteria:
+        A/V sync, pre-BGM speech RMS & silence gaps, per-scene caption accuracy,
+        strict character-image consistency, resolution/fps/runtime.
+        """
+        meta = VideoAssembler.probe_media_info(final_video_path)
+        defects: List[Dict[str, Any]] = []
+
+        if not meta["exists"] or not meta["has_video"] or not meta["has_audio"]:
+            defects.append({"scene_number": 1, "fault_stage": "STAGE_6_CLIP", "reason": "Missing video or audio stream in final_video.mp4"})
+
+        if meta["exists"]:
+            if meta["width"] != target_width or meta["height"] != target_height:
+                defects.append({
+                    "scene_number": 1,
+                    "fault_stage": "STAGE_6_CLIP",
+                    "reason": f"Resolution mismatch: got {meta['width']}x{meta['height']}, expected {target_width}x{target_height}",
+                })
+            if abs(meta["fps"] - target_fps) > 0.6:
+                defects.append({
+                    "scene_number": 1,
+                    "fault_stage": "STAGE_6_CLIP",
+                    "reason": f"FPS mismatch: got {meta['fps']}, expected {target_fps}",
+                })
+
+        # Load Stage 5/6 timing map and verify clip sync, speech RMS energy, and character-image consistency
+        timing_data = json.loads(open(timing_map_path, "r", encoding="utf-8").read()) if os.path.exists(timing_map_path) else {"scenes": []}
+        scene_entries = timing_data.get("scenes", [])
+        scene_visuals = {int(v["scene_number"]): v for v in stage4.get("scene_visuals", [])}
+        char_sheets_by_id = {c["character_id"]: c for c in stage4.get("character_sheets", []) if c.get("character_id")}
+        stage3_chars_by_scene = {s.scene_number: list(s.character_ids) for s in stage3.revised_scenes}
+        flagged_voice_scenes = set()
+
+        for entry in scene_entries:
+            sc_num = int(entry["scene_number"])
+            cp = entry.get("clip_path", "")
+            c_meta = VideoAssembler.probe_media_info(cp) if cp else {"exists": False, "duration_sec": 0.0}
+            wav_dur = float(entry.get("duration_sec", 0.0))
+            if not c_meta["exists"] or abs(float(c_meta["duration_sec"]) - wav_dur) > 0.25:
+                defects.append({
+                    "scene_number": sc_num,
+                    "fault_stage": "STAGE_6_CLIP",
+                    "reason": f"Scene {sc_num} clip/audio sync drift ({c_meta.get('duration_sec')}s vs {wav_dur}s)",
+                })
+
+            # Per-scene normalized speech WAV RMS verification (music bed cannot mask silent voice!)
+            wav_path = entry.get("normalized_wav_path", "")
+            if not wav_path or not os.path.exists(wav_path):
+                flagged_voice_scenes.add(sc_num)
+                defects.append({"scene_number": sc_num, "fault_stage": "STAGE_5_VOICE", "reason": f"Scene {sc_num} normalized WAV missing"})
+            else:
+                try:
+                    with wave.open(wav_path, "rb") as wf:
+                        raw_pcm = wf.readframes(wf.getnframes())
+                        arr = np.frombuffer(raw_pcm, dtype=np.int16).astype(np.float64) / 32768.0
+                        rms = float(np.sqrt(np.mean(arr ** 2))) if arr.size > 0 else 0.0
+                        rms_db = 20.0 * math.log10(max(1e-9, rms))
+                        if rms_db < -42.0:
+                            flagged_voice_scenes.add(sc_num)
+                            defects.append({
+                                "scene_number": sc_num,
+                                "fault_stage": "STAGE_5_VOICE",
+                                "reason": f"Scene {sc_num} silent/under-level speech WAV (RMS={rms_db:.1f}dB < -42dB)",
+                            })
+                except Exception as exc:
+                    flagged_voice_scenes.add(sc_num)
+                    defects.append({"scene_number": sc_num, "fault_stage": "STAGE_5_VOICE", "reason": f"Scene {sc_num} unreadable WAV: {exc}"})
+
+            # Strict Character-to-Image Consistency & Visual Health Check
+            vis = scene_visuals.get(sc_num)
+            if not vis or not os.path.exists(vis.get("image_path", "")):
+                defects.append({"scene_number": sc_num, "fault_stage": "STAGE_4_IMAGE", "reason": f"Scene {sc_num} image missing"})
+            else:
+                try:
+                    with Image.open(vis["image_path"]) as im:
+                        stat = ImageStat.Stat(im.convert("RGB"))
+                        if max(stat.stddev) < 4.0:
+                            defects.append({
+                                "scene_number": sc_num,
+                                "fault_stage": "STAGE_4_IMAGE",
+                                "reason": f"Scene {sc_num} monochrome/corrupt frame (stddev={max(stat.stddev):.2f})",
+                            })
+                except Exception as exc:
+                    defects.append({"scene_number": sc_num, "fault_stage": "STAGE_4_IMAGE", "reason": f"Scene {sc_num} image unreadable: {exc}"})
+
+                expected_cids = stage3_chars_by_scene.get(sc_num, [])
+                actual_cids = list(vis.get("character_ids", []))
+                if expected_cids and set(expected_cids) != set(actual_cids):
+                    defects.append({
+                        "scene_number": sc_num,
+                        "fault_stage": "STAGE_4_IMAGE",
+                        "reason": f"Scene {sc_num} character mismatch: stage3={expected_cids} vs stage4={actual_cids}",
+                    })
+                for cid in actual_cids:
+                    sheet_info = char_sheets_by_id.get(cid)
+                    if not sheet_info or cid not in vis.get("image_prompt", ""):
+                        defects.append({
+                            "scene_number": sc_num,
+                            "fault_stage": "STAGE_4_IMAGE",
+                            "reason": f"Scene {sc_num} missing locked character sheet/prompt '{cid}'",
+                        })
+                    elif not sheet_info.get("ref_image_path") or not os.path.exists(sheet_info["ref_image_path"]):
+                        defects.append({
+                            "scene_number": sc_num,
+                            "fault_stage": "STAGE_4_IMAGE",
+                            "reason": f"Scene {sc_num} character sheet image missing on disk for '{cid}'",
+                        })
+                    else:
+                        expected_sha = sheet_info.get("ref_image_sha256")
+                        scene_hashes = vis.get("character_ref_hashes") or {}
+                        if expected_sha and scene_hashes.get(cid) != expected_sha:
+                            defects.append({
+                                "scene_number": sc_num,
+                                "fault_stage": "STAGE_4_IMAGE",
+                                "reason": f"Scene {sc_num} character-to-image hash mismatch for '{cid}': got {scene_hashes.get(cid)} != {expected_sha}",
+                            })
+
+        # Unmasked Pre-BGM Speech Gap Scan via FFmpeg silencedetect (> 1.2s below -48dB inside scene speech bounds)
+        speech_scan_target = raw_speech_video_path if (raw_speech_video_path and os.path.exists(raw_speech_video_path)) else final_video_path
+        if os.path.exists(speech_scan_target):
+            ff = VideoAssembler.get_ffmpeg_exe()
+            sd = subprocess.run(
+                [ff, "-i", speech_scan_target, "-af", "silencedetect=noise=-48dB:d=1.2", "-f", "null", "-"],
+                capture_output=True, text=True,
+            )
+            starts = [float(x) for x in re.findall(r"silence_start:\s*([\d\.]+)", sd.stderr or "")]
+            ends = [float(x) for x in re.findall(r"silence_end:\s*([\d\.]+)", sd.stderr or "")]
+            speech_start = float(scene_entries[0].get("start_sec", 0.0)) if scene_entries else 0.0
+            speech_end = float(scene_entries[-1].get("end_sec", 0.0)) if scene_entries else 0.0
+            for idx_s, s_t in enumerate(starts):
+                e_t = ends[idx_s] if idx_s < len(ends) else speech_end
+                mid = (s_t + e_t) / 2.0
+                if mid < speech_start or mid > speech_end:
+                    continue  # skip optional instrumental branded intro/outro gaps
+                owning_scene = 1
+                for entry in scene_entries:
+                    if float(entry.get("start_sec", 0.0)) <= mid <= float(entry.get("end_sec", 0.0)) + 0.1:
+                        owning_scene = int(entry["scene_number"])
+                        break
+                if owning_scene not in flagged_voice_scenes:
+                    flagged_voice_scenes.add(owning_scene)
+                    defects.append({
+                        "scene_number": owning_scene,
+                        "fault_stage": "STAGE_5_VOICE",
+                        "reason": f"Silent gap detected in speech bus ({s_t:.2f}s -> {e_t:.2f}s) inside scene {owning_scene}",
+                    })
+
+        # Per-Scene & Global Caption Completeness Verification (strip ASS override braces before word count)
+        ass_txt = open(ass_path, "r", encoding="utf-8").read() if os.path.exists(ass_path) else ""
+        dialogue_lines = [l for l in ass_txt.splitlines() if l.startswith("Dialogue:")]
+
+        def _parse_ass_sec(t_str: str) -> float:
+            try:
+                h, m, s = t_str.strip().split(":")
+                return int(h) * 3600 + int(m) * 60 + float(s)
+            except Exception:
+                return 0.0
+
+        scene_cue_words: Dict[int, int] = {s.scene_number: 0 for s in stage3.revised_scenes}
+        caption_words = 0
+        for line in dialogue_lines:
+            parts = line.split(",", 9)
+            if len(parts) < 10:
+                continue
+            t_mid = (_parse_ass_sec(parts[1]) + _parse_ass_sec(parts[2])) / 2.0
+            clean_txt = re.sub(r"\{[^}]*\}", "", parts[9])
+            w_cnt = len(clean_txt.split())
+            caption_words += w_cnt
+            for entry in scene_entries:
+                if float(entry.get("start_sec", 0.0)) <= t_mid <= float(entry.get("end_sec", 0.0)) + 0.15:
+                    sn = int(entry["scene_number"])
+                    scene_cue_words[sn] = scene_cue_words.get(sn, 0) + w_cnt
+                    break
+
+        spoken_words = sum(len(s.narration_text.split()) for s in stage3.revised_scenes)
+        cov = round(caption_words / max(1, spoken_words), 4)
+        if cov < 0.85:
+            worst_scene = min(
+                stage3.revised_scenes,
+                key=lambda s: scene_cue_words.get(s.scene_number, 0) / max(1, len(s.narration_text.split())),
+            ).scene_number
+            defects.append({
+                "scene_number": worst_scene,
+                "fault_stage": "STAGE_5_VOICE",
+                "reason": f"Caption word coverage low ({cov:.2%} < 85%; lowest scene={worst_scene})",
+            })
+
+        # Runtime check against target_length_sec
+        if not allow_long_runtime_variance and meta["exists"]:
+            tol = max(8.0, target_length_sec * 0.35)
+            if abs(meta["duration_sec"] - target_length_sec) > tol:
+                defects.append({
+                    "scene_number": len(stage3.revised_scenes),
+                    "fault_stage": "STAGE_5_VOICE",
+                    "reason": f"Runtime {meta['duration_sec']}s outside target {target_length_sec}s +/- {tol}s",
+                })
+
+        return {
+            "passed": len(defects) == 0,
+            "defects": defects,
+            "media_info": meta,
+            "caption_coverage": cov,
+            "checked_scenes": len(scene_entries),
+        }
+
+    # ------------------------------------------------------------------
+    # END-TO-END ORCHESTRATION WITH BOUNDED RETRIES & SURGICAL REPAIR
+    # ------------------------------------------------------------------
+    @classmethod
+    def run_pipeline(
+        cls,
+        inputs: PipelineInputs,
+        *,
+        qa_defect_injector: Optional[Any] = None,
+    ) -> Dict[str, Any]:
+        """
+        Execute complete Stages 1->7 pipeline producing `final_video.mp4` + structured `changelog`.
+        """
+        inferred = cls.infer_parameters(inputs)
+        lang_code = inferred["language"]
+        lang_enum = {
+            "en": VideoLanguage.ENGLISH,
+            "hi": VideoLanguage.HINDI,
+            "bn": VideoLanguage.BENGALI,
+            "sa": VideoLanguage.SANSKRIT,
+        }.get(lang_code, VideoLanguage.ENGLISH)
+
+        slug = re.sub(r"[^a-zA-Z0-9]+", "_", inputs.topic.strip().lower()).strip("_")[:24] or "video"
+        job_id = f"JOB-{hashlib.sha256(f'{inputs.topic}:{time.time()}'.encode('utf-8')).hexdigest()[:8].upper()}"
+        out_dir = inputs.output_dir or os.path.join("studio_output", f"{slug}_{job_id.lower()}")
+        os.makedirs(out_dir, exist_ok=True)
+
+        changelog: Dict[str, Any] = {
+            "job_id": job_id,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "inputs": inputs.model_dump(),
+            "inferred": inferred,
+            "stages": {},
+            "repairs": [],
+        }
+
+        # --- STAGE 1 (with quality gate + retry) ---
+        s1: Optional[Stage1ResearchOutput] = None
+        for attempt in range(1, 4):
+            cand1 = cls.run_stage1_research(
+                inputs.topic,
+                language_code=lang_code,
+                db_path=inputs.db_path,
+                allow_online_research=inputs.allow_online_research,
+                allow_geo_brain=inputs.allow_geo_brain,
+                attempt=attempt,
+            )
+            ok1, errs1 = cand1.validate_gate()
+            if ok1:
+                s1 = cand1
+                changelog["stages"]["stage_1_research"] = {
+                    "attempts": attempt,
+                    "domain": s1.domain_profile,
+                    "facts_count": len(s1.key_facts),
+                    "kb_sections": s1.kb_discourse_sections,
+                    "core_question_or_promise": s1.core_question_or_promise,
+                }
+                break
+            if attempt == 3:
+                raise RuntimeError(f"Stage 1 failed quality gate after 3 attempts: {errs1}")
+
+        assert s1 is not None
+
+        # --- STAGE 2 (with quality gate + retry) ---
+        s2: Optional[DraftScriptOutput] = None
+        for attempt in range(1, 4):
+            cand2 = cls.run_stage2_scriptwriter(
+                s1,
+                target_length_min=inputs.target_length_min,
+                attempt=attempt,
+                allow_online_llm=inputs.allow_online_research,
+            )
+            ok2, errs2 = cand2.validate_gate()
+            if ok2:
+                s2 = cand2
+                changelog["stages"]["stage_2_scriptwriter"] = {
+                    "attempts": attempt,
+                    "scene_count": len(s2.scenes),
+                    "hook_duration_sec": s2.scenes[0].estimated_duration_sec,
+                }
+                break
+            if attempt == 3:
+                raise RuntimeError(f"Stage 2 failed quality gate after 3 attempts: {errs2}")
+
+        assert s2 is not None
+
+        # --- STAGE 3 (reorganizer + persistent character bible) ---
+        s3 = cls.run_stage3_reorganizer(
+            s2,
+            topic=inputs.topic,
+            research=s1,
+            max_exposition_sec=inferred["max_exposition_sec"],
+            series_id=inputs.series_id,
+            db_path=inputs.db_path,
+            bible_dir=inputs.bible_dir,
+        )
+        ok3, errs3 = s3.validate_gate()
+        if not ok3:
+            raise RuntimeError(f"Stage 3 failed quality gate: {errs3}")
+        changelog["stages"]["stage_3_reorganizer"] = {
+            "revised_scene_count": len(s3.revised_scenes),
+            "characters_extracted": [c.name for c in s3.character_sheet],
+            "hook_promoted_from_scene": s3.hook_promoted_from_scene,
+            "qdt_order_delta": s3.qdt_order_delta,
+            "emotion_entropy_ratio": s3.emotion_entropy_ratio,
+        }
+
+        # --- STAGE 4 (character ref sheets + per-scene visuals) ---
+        effective_db = inputs.db_path or os.environ.get("GEO_ENGINE_DB_PATH")
+        b_dir = inputs.bible_dir or (os.path.dirname(effective_db) if effective_db else None)
+        bible = CharacterBibleStore(
+            json_path=os.path.join(b_dir, "character_bible.json") if b_dir else None,
+            markdown_path=os.path.join(b_dir, "CHARACTER_REFERENCE_BIBLE.md") if b_dir else None,
+            db_path=inputs.db_path,
+            sync_sqlite=True,
+        )
+        s4 = Stage4VisualFactory.generate_stage4_visuals(
+            topic=inputs.topic,
+            scenes=[sc.model_dump() for sc in s3.revised_scenes],
+            character_sheet=[c.model_dump() for c in s3.character_sheet],
+            output_dir=out_dir,
+            aspect_ratio=inferred["aspect_ratio"],
+            resolution=f"{inferred['width']}x{inferred['height']}",
+            channel_name=inputs.channel_name,
+            logo_path=inputs.logo_path,
+            series_id=inputs.series_id,
+            visual_backend=inputs.visual_backend,
+            bible_store=bible,
+        )
+        changelog["stages"]["stage_4_visuals"] = {
+            "style_seed": s4["style_bible"]["style_seed"],
+            "character_sheets_count": len(s4["character_sheets"]),
+            "scene_plates_rendered": len(s4["scene_visuals"]),
+        }
+
+        # --- STAGE 5 (per-scene emotion TTS + LUFS normalization + timing map) ---
+        def _infer_speaker_gender(char_obj: Optional[CharacterSpec]) -> str:
+            if char_obj is None:
+                return "MALE"
+            c_txt = f"{char_obj.name} {char_obj.role} {char_obj.physical_description}".lower()
+            if any(k in c_txt for k in ("kavya", "priya", "ananya", "swara", "neerja", "tanishaa", "female", "woman", "sister", "maharani", "queen", "devi")):
+                return "FEMALE"
+            return "MALE"
+
+        audio_dir = os.path.join(out_dir, "stage5_audio")
+        char_by_id = {c.character_id: c for c in s3.character_sheet}
+        timing_entries: List[Dict[str, Any]] = []
+        cursor_s5 = 0.0
+        for sc in s3.revised_scenes:
+            spk_char = char_by_id.get(sc.character_ids[0]) if (sc.character_ids and sc.character_ids[0] in char_by_id) else None
+            trait = spk_char.personality_voice_trait if spk_char else ""
+            spk_gender = _infer_speaker_gender(spk_char)
+            t_res = MultilingualVoiceSynthesizer.synthesize_scene_audio_clip(
+                scene_id=sc.scene_number,
+                text=sc.narration_text,
+                out_dir=audio_dir,
+                language=lang_enum,
+                gender=spk_gender,
+                emotion_tag=sc.emotion_tag,
+                personality_voice_trait=trait,
+                tts_backend=inputs.tts_backend,
+                duration_hint_sec=sc.estimated_duration_sec if inputs.tts_backend == "synthetic_fixture" else None,
+                voice_preset=inputs.voice_preset,
+                clause_modulation=inputs.clause_modulation,
+            )
+            t_res["narration_text"] = sc.narration_text
+            t_res["start_sec"] = round(cursor_s5, 3)
+            t_res["end_sec"] = round(cursor_s5 + t_res["duration_sec"], 3)
+            cursor_s5 += t_res["duration_sec"]
+            timing_entries.append(t_res)
+
+        changelog["stages"]["stage_5_voiceover"] = {
+            "language": lang_code,
+            "voice_preset": inputs.voice_preset,
+            "voice_id": timing_entries[0]["voice_id"] if timing_entries else "",
+            "clause_modulation": inputs.clause_modulation,
+            "total_clauses_synthesized": sum(int(t.get("clause_count", 1)) for t in timing_entries),
+            "max_pitch_span_hz": max((int(t.get("pitch_span_hz", 0)) for t in timing_entries), default=0),
+            "max_rate_span_pct": max((int(t.get("rate_span_pct", 0)) for t in timing_entries), default=0),
+            "clips_synthesized": len(timing_entries),
+            "total_voice_duration_sec": round(cursor_s5, 3),
+        }
+
+        # Optional test hook to inject a controlled single-scene fault prior to initial assembly/QA
+        if qa_defect_injector is not None:
+            qa_defect_injector(out_dir=out_dir, stage3=s3, stage4=s4, timing_entries=timing_entries)
+
+        # --- STAGE 6 (assembly -> final_video.mp4) ---
+        s6 = VideoAssembler.assemble_final_mp4(
+            scene_plan=s4["scene_visuals"],
+            timing_entries=timing_entries,
+            output_dir=out_dir,
+            width=inferred["width"],
+            height=inferred["height"],
+            fps=inferred["fps"],
+            language_code=lang_code,
+            channel_name=inputs.channel_name,
+            logo_path=inputs.logo_path,
+            burn_subtitles=inputs.burn_subtitles,
+            topic=inputs.topic,
+        )
+        changelog["stages"]["stage_6_assembly"] = {
+            "final_video_path": s6["final_video_path"],
+            "total_duration_sec": s6["total_duration_sec"],
+            "intro_offset_sec": s6["intro_offset_sec"],
+        }
+
+        # --- STAGE 7 (QA check + surgical single-segment repair loop) ---
+        qa_report = cls.run_stage7_qa_check(
+            final_video_path=s6["final_video_path"],
+            raw_speech_video_path=s6.get("raw_concat_mp4"),
+            timing_map_path=s6["timing_map_path"],
+            ass_path=s6["ass_path"],
+            stage3=s3,
+            stage4=s4,
+            target_length_sec=inputs.target_length_min * 60.0,
+            target_width=inferred["width"],
+            target_height=inferred["height"],
+            target_fps=inferred["fps"],
+        )
+
+        repair_round = 0
+        while not qa_report["passed"] and repair_round < 2:
+            repair_round += 1
+            repaired_scenes = set()
+            for defect in qa_report["defects"]:
+                sc_num = int(defect["scene_number"])
+                fault = defect["fault_stage"]
+                sc_idx = max(0, min(len(s3.revised_scenes) - 1, sc_num - 1))
+                sc_obj = s3.revised_scenes[sc_idx]
+
+                if fault == "STAGE_4_IMAGE":
+                    # Regenerate ONLY Scene sc_num's visual plate cleanly
+                    partial_s4 = Stage4VisualFactory.generate_stage4_visuals(
+                        topic=inputs.topic,
+                        scenes=[sc_obj.model_dump()],
+                        character_sheet=[c.model_dump() for c in s3.character_sheet],
+                        output_dir=out_dir,
+                        aspect_ratio=inferred["aspect_ratio"],
+                        resolution=f"{inferred['width']}x{inferred['height']}",
+                        channel_name=inputs.channel_name,
+                        logo_path=inputs.logo_path,
+                        series_id=inputs.series_id,
+                        visual_backend=inputs.visual_backend,
+                        bible_store=bible,
+                    )
+                    s4["scene_visuals"][sc_idx] = partial_s4["scene_visuals"][0]
+                elif fault == "STAGE_5_VOICE":
+                    # Regenerate ONLY Scene sc_num's voice WAV cleanly
+                    spk_char = char_by_id.get(sc_obj.character_ids[0]) if (sc_obj.character_ids and sc_obj.character_ids[0] in char_by_id) else None
+                    trait = spk_char.personality_voice_trait if spk_char else ""
+                    new_t = MultilingualVoiceSynthesizer.synthesize_scene_audio_clip(
+                        scene_id=sc_obj.scene_number,
+                        text=sc_obj.narration_text,
+                        out_dir=audio_dir,
+                        language=lang_enum,
+                        gender=_infer_speaker_gender(spk_char),
+                        emotion_tag=sc_obj.emotion_tag,
+                        personality_voice_trait=trait,
+                        tts_backend=inputs.tts_backend,
+                        duration_hint_sec=sc_obj.estimated_duration_sec if inputs.tts_backend == "synthetic_fixture" else None,
+                        voice_preset=inputs.voice_preset,
+                        clause_modulation=inputs.clause_modulation,
+                    )
+                    new_t["narration_text"] = sc_obj.narration_text
+                    timing_entries[sc_idx] = new_t
+
+                repaired_scenes.add(sc_num)
+                changelog["repairs"].append({
+                    "round": repair_round,
+                    "scene_number": sc_num,
+                    "fault_stage": fault,
+                    "reason": defect["reason"],
+                })
+
+            # Re-render ONLY repaired clip(s) and re-mux cleanly
+            s6 = VideoAssembler.assemble_final_mp4(
+                scene_plan=s4["scene_visuals"],
+                timing_entries=timing_entries,
+                output_dir=out_dir,
+                width=inferred["width"],
+                height=inferred["height"],
+                fps=inferred["fps"],
+                language_code=lang_code,
+                channel_name=inputs.channel_name,
+                logo_path=inputs.logo_path,
+                burn_subtitles=inputs.burn_subtitles,
+                topic=inputs.topic,
+                dirty_scenes=sorted(repaired_scenes) if repaired_scenes else None,
+            )
+            changelog["repairs"][-1]["reused_clips"] = s6.get("reused_clips", [])
+            changelog["repairs"][-1]["rendered_clips"] = s6.get("rendered_clips", [])
+            qa_report = cls.run_stage7_qa_check(
+                final_video_path=s6["final_video_path"],
+                timing_map_path=s6["timing_map_path"],
+                ass_path=s6["ass_path"],
+                stage3=s3,
+                stage4=s4,
+                target_length_sec=inputs.target_length_min * 60.0,
+                target_width=inferred["width"],
+                target_height=inferred["height"],
+                target_fps=inferred["fps"],
+                raw_speech_video_path=s6.get("raw_concat_mp4"),
+            )
+
+        changelog["stages"]["stage_7_qa"] = {
+            "passed": qa_report["passed"],
+            "defects": qa_report["defects"],
+            "repair_rounds": repair_round,
+            "caption_coverage": qa_report["caption_coverage"],
+        }
+
+        changelog_json_path = os.path.join(out_dir, "changelog.json")
+        changelog_md_path = os.path.join(out_dir, "changelog.md")
+        with open(changelog_json_path, "w", encoding="utf-8") as f:
+            json.dump(changelog, f, indent=2, ensure_ascii=False)
+
+        md_lines = [
+            f"# Pipeline Execution Changelog (`{job_id}`)",
+            f"- **Topic:** {inputs.topic}",
+            f"- **Output Video:** `{s6['final_video_path']}`",
+            f"- **Format:** `{inferred['width']}x{inferred['height']}` @ `{inferred['fps']}fps` (`{inputs.aspect_ratio}`)",
+            f"- **Stage 1 Angle:** {s1.creative_angle}",
+            f"- **Stage 2 Script:** {len(s2.scenes)} scenes (Hook={s2.scenes[0].estimated_duration_sec}s)",
+            f"- **Stage 3 Reorg:** {len(s3.revised_scenes)} scenes | Characters={len(s3.character_sheet)} | Entropy Ratio={s3.emotion_entropy_ratio} | QDT Hook Delta={s3.qdt_order_delta}",
+            f"- **Stage 4 Assets:** {len(s4['scene_visuals'])} scene plates + {len(s4['character_sheets'])} locked character sheets",
+            f"- **Stage 5 Audio:** {len(timing_entries)} normalized WAVs ({round(cursor_s5, 2)}s speech)",
+            f"- **Stage 6 Assembly:** {s6['total_duration_sec']}s (`captions_{lang_code}.ass/.srt` + `audio_timing_map.json`)",
+            f"- **Stage 7 QA:** `{'PASS' if qa_report['passed'] else 'FAIL'}` | Repairs: {len(changelog['repairs'])} | Caption Coverage: {qa_report['caption_coverage']}",
+        ]
+        with open(changelog_md_path, "w", encoding="utf-8") as f:
+            f.write("\n".join(md_lines) + "\n")
+
+        # Persist isolated pipeline telemetry to creator_pipeline_jobs (never epistemic claims)
+        try:
+            store = EventStore(db_path=inputs.db_path)
+            store.save_creator_pipeline_job({
+                "job_id": job_id,
+                "topic": inputs.topic,
+                "series_id": inputs.series_id,
+                "aspect_ratio": inputs.aspect_ratio,
+                "resolution": f"{inferred['width']}x{inferred['height']}",
+                "fps": inferred["fps"],
+                "status": "QA_PASSED" if qa_report["passed"] else "QA_FAILED",
+                "stage_reached": 7,
+                "final_video_path": s6["final_video_path"],
+                "changelog": changelog,
+            })
+        except Exception:
+            pass
+
+        return {
+            "status": "PIPELINE_COMPLETE" if qa_report["passed"] else "PIPELINE_QA_WARNING",
+            "job_id": job_id,
+            "final_video_path": s6["final_video_path"],
+            "changelog_json_path": changelog_json_path,
+            "changelog_md_path": changelog_md_path,
+            "audio_timing_map_path": s6["timing_map_path"],
+            "stage1": s1.model_dump(),
+            "stage2": s2.model_dump(),
+            "stage3": s3.model_dump(),
+            "stage4": s4,
+            "stage6": s6,
+            "stage7_qa": qa_report,
+            "changelog": changelog,
+        }
 
 ```
 
@@ -59171,18 +62628,56 @@ Operates 100% offline with zero external network dependencies to eliminate black
 """
 
 import os
+import re
 import pathlib
-from typing import Optional, Dict, Any, List
-from PIL import Image, ImageDraw, ImageFont
+from typing import Optional, Dict, Any, List, Tuple
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 from .script_architect import SceneSegment
 
 
 class LocalFrameRenderer:
     """
-    Synthesizes crisp, high-contrast, broadcast-ready 1080p/9:16 visual plates
-    for scene segments using Pillow without requiring remote diffusion APIs.
+    Synthesizes crisp, high-contrast, broadcast-ready visual plates across
+    16:9, 9:16, 1:1, and custom resolutions using Pillow.
     """
+
+    EMOTION_ACCENTS: Dict[str, Tuple[int, int, int]] = {
+        "curiosity": (245, 158, 11),
+        "tension": (239, 68, 68),
+        "humor": (249, 115, 22),
+        "awe": (56, 189, 248),
+        "sadness": (99, 102, 241),
+        "relief": (20, 184, 166),
+        "triumph": (34, 197, 94),
+    }
+
+    @classmethod
+    def parse_resolution(
+        cls,
+        aspect_ratio: str = "16:9",
+        resolution: Optional[str] = None,
+    ) -> Tuple[int, int]:
+        """Resolve exact even (width, height) pixel dimensions from explicit resolution or aspect ratio."""
+        if resolution:
+            m = re.match(r"^\s*(\d{3,4})\s*[xX×]\s*(\d{3,4})\s*$", str(resolution))
+            if m:
+                w = int(m.group(1))
+                h = int(m.group(2))
+                return (w - (w % 2), h - (h % 2))
+            res_low = str(resolution).strip().lower()
+            presets = {
+                "1080p": {"16:9": (1920, 1080), "9:16": (1080, 1920), "1:1": (1080, 1080)},
+                "720p": {"16:9": (1280, 720), "9:16": (720, 1280), "1:1": (720, 720)},
+                "4k": {"16:9": (3840, 2160), "9:16": (2160, 3840), "1:1": (2160, 2160)},
+            }
+            if res_low in presets:
+                return presets[res_low].get(aspect_ratio, presets[res_low]["16:9"])
+        if aspect_ratio == "9:16":
+            return (1080, 1920)
+        if aspect_ratio == "1:1":
+            return (1080, 1080)
+        return (1920, 1080)
 
     @classmethod
     def get_system_font(cls, size: int, bold: bool = False, is_indic: bool = False) -> ImageFont.ImageFont:
@@ -59225,98 +62720,118 @@ class LocalFrameRenderer:
         topic: str = "SOVEREIGN INTELLIGENCE",
         aspect_ratio: str = "16:9",
         bg_image_path: Optional[str] = None,
+        resolution: Optional[str] = None,
+        emotion_tag: Optional[str] = None,
+        channel_name: Optional[str] = None,
+        logo_path: Optional[str] = None,
+        hide_default_watermark: bool = False,
+        minimal_text_overlay: bool = False,
     ) -> str:
         """
-        Renders a cinematic graphic plate for a single scene.
+        Renders a cinematic graphic plate for a single scene across 16:9, 9:16, 1:1, or custom resolution.
         """
-        width, height = (1920, 1080) if aspect_ratio == "16:9" else (1080, 1920)
+        width, height = cls.parse_resolution(aspect_ratio=aspect_ratio, resolution=resolution)
 
-        # 1. Base Canvas
-        if bg_image_path and os.path.exists(bg_image_path):
+        # 1. Base Canvas (aspect-preserving ImageOps.fit so 9:16 / 1:1 never distort)
+        if isinstance(bg_image_path, str) and os.path.exists(bg_image_path):
             try:
                 base = Image.open(bg_image_path).convert("RGB")
-                base = base.resize((width, height), Image.Resampling.LANCZOS)
+                base = ImageOps.fit(base, (width, height), method=Image.Resampling.LANCZOS)
             except Exception:
                 base = Image.new("RGB", (width, height), (15, 23, 42))
         else:
             base = Image.new("RGB", (width, height), (10, 15, 28))
 
-        # 2. Add subtle horizontal gradient/vignette
+        # 2. Add subtle bottom gradient scrim for readability while preserving central artwork
         gradient = Image.new("RGBA", (width, height), (0, 0, 0, 0))
         draw_grad = ImageDraw.Draw(gradient)
-        vignette_start = int(height * 0.55)
+        vignette_start = int(height * (0.68 if minimal_text_overlay else 0.55))
         for y in range(vignette_start, height):
-            alpha = int(245 * ((y - vignette_start) / float(height - vignette_start)))
+            alpha = int((190 if minimal_text_overlay else 245) * ((y - vignette_start) / float(max(1, height - vignette_start))))
             draw_grad.line([(0, y), (width, y)], fill=(8, 12, 22, alpha))
         base.paste(gradient, (0, 0), gradient)
 
         # 3. Typography & Graphics
         draw = ImageDraw.Draw(base)
-        font_badge = cls.get_system_font(20, bold=True)
-        font_title = cls.get_system_font(38, bold=True)
-        font_text = cls.get_system_font(26, bold=False)
-        font_mono = cls.get_system_font(18, bold=True)
+        scale = min(width, height) / 1080.0
+        font_badge = cls.get_system_font(max(14, int(20 * scale)), bold=True)
+        font_title = cls.get_system_font(max(22, int(36 * scale)), bold=True)
+        font_text = cls.get_system_font(max(18, int(25 * scale)), bold=False)
+        font_mono = cls.get_system_font(max(13, int(18 * scale)), bold=True)
 
-        margin_x = 70
-        badge_top = 50
+        margin_x = max(40, int(70 * scale))
+        badge_top = max(30, int(50 * scale))
+        accent_rgb = cls.EMOTION_ACCENTS.get((emotion_tag or "").lower(), (217, 119, 6))
 
-        # Domain / Category Amber Badge
-        badge_w = 420
-        badge_h = 42
-        draw.rectangle([margin_x, badge_top, margin_x + badge_w, badge_top + badge_h], fill=(217, 119, 6))
-        draw.text((margin_x + 18, badge_top + 8), "GEO-ECONOMIC & CIVILIZATIONAL", font=font_badge, fill=(255, 255, 255))
+        # Top emotion / domain pill badge (no redundant right-side counter duplicating SCENE XX/YY)
+        badge_w = min(width - 2 * margin_x, max(240, int(380 * scale)))
+        badge_h = max(32, int(42 * scale))
+        badge_label = f"{emotion_tag.upper()} | SCENE {scene_idx:02d}/{total_scenes:02d}" if emotion_tag else "GEO-ECONOMIC & CIVILIZATIONAL"
+        draw.rectangle([margin_x, badge_top, margin_x + badge_w, badge_top + badge_h], fill=accent_rgb)
+        draw.text((margin_x + 14, badge_top + 7), badge_label, font=font_badge, fill=(255, 255, 255))
 
-        # Scene Counter (Top Right)
-        counter_str = f"SCENE {scene_idx:02d} / {total_scenes:02d}"
-        draw.text((width - margin_x - 220, badge_top + 8), counter_str, font=font_badge, fill=(203, 213, 225))
+        # Optional custom logo overlay (top right corner or beside badge)
+        if logo_path and os.path.exists(logo_path):
+            try:
+                logo_img = Image.open(logo_path).convert("RGBA")
+                logo_side = max(44, int(72 * scale))
+                logo_img = ImageOps.contain(logo_img, (logo_side * 2, logo_side), method=Image.Resampling.LANCZOS)
+                lx = width - margin_x - logo_img.width
+                ly = badge_top + badge_h + 12
+                base.paste(logo_img, (lx, ly), logo_img)
+                draw = ImageDraw.Draw(base)
+            except Exception:
+                pass
 
-        # Character/Environment Anchor Tags if present
-        if scene.character_anchor:
-            anchor_badge = f"ANCHOR: {scene.character_anchor.upper()}"
+        # Character/Environment Anchor Tags if present (only when non-minimal overlay)
+        if scene.character_anchor and not minimal_text_overlay and (margin_x + badge_w + 320 < width - margin_x):
+            anchor_badge = f"ANCHOR: {scene.character_anchor.upper()[:20]}"
             draw.rectangle([margin_x + badge_w + 20, badge_top, margin_x + badge_w + 320, badge_top + badge_h], fill=(30, 41, 59))
             draw.text((margin_x + badge_w + 35, badge_top + 10), anchor_badge, font=font_mono, fill=(56, 189, 248))
 
-        # Camera Motion Indicator (Top Right sub-badge)
-        cam_text = f"MOTION: {scene.camera_motion.upper()}"
-        draw.text((width - margin_x - 220, badge_top + 50), cam_text, font=font_mono, fill=(148, 163, 184))
+        if not minimal_text_overlay:
+            # Camera Motion Indicator
+            cam_text = f"MOTION: {scene.camera_motion.upper()}"
+            draw.text((max(margin_x, width - margin_x - int(240 * scale)), badge_top + 50), cam_text, font=font_mono, fill=(148, 163, 184))
 
-        # Scene Visual Prompt Brief
-        y_cursor = height - 340
-        draw.text((margin_x, y_cursor), f"TOPIC: {topic[:65].upper()}", font=font_title, fill=(245, 158, 11))
+            y_cursor = height - int(340 * scale)
+            draw.text((margin_x, y_cursor), f"TOPIC: {topic[:55].upper()}", font=font_title, fill=accent_rgb)
 
-        # Scene Dialogue (English & Hindi/Bengali preview)
-        en_text = scene.spoken_text.get("en", scene.spoken_text.get("english", ""))
-        if en_text:
-            en_lines = cls._wrap_text(en_text, max_chars=80)
-            y_cursor += 60
-            for line in en_lines[:2]:
-                draw.text((margin_x, y_cursor), f"> {line}", font=font_text, fill=(255, 255, 255))
-                y_cursor += 36
+            en_text = scene.spoken_text.get("en", scene.spoken_text.get("english", ""))
+            if en_text:
+                wrap_chars = max(36, int((width - 2 * margin_x) / (15 * scale)))
+                en_lines = cls._wrap_text(en_text, max_chars=wrap_chars)
+                y_cursor += int(54 * scale)
+                for line in en_lines[:2]:
+                    draw.text((margin_x, y_cursor), f"> {line}", font=font_text, fill=(255, 255, 255))
+                    y_cursor += int(34 * scale)
 
-        hi_text = scene.spoken_text.get("hi", scene.spoken_text.get("bn", scene.spoken_text.get("sa", "")))
-        if hi_text:
-            font_indic = cls.get_system_font(24, bold=False, is_indic=True)
-            y_cursor += 10
-            draw.text((margin_x, y_cursor), f">> {hi_text[:90]}...", font=font_indic, fill=(226, 232, 240))
+            hi_text = scene.spoken_text.get("hi", scene.spoken_text.get("bn", scene.spoken_text.get("sa", "")))
+            if hi_text and not cls.is_indic_text(hi_text):
+                draw.text((margin_x, y_cursor + 8), f">> {hi_text[:80]}", font=font_text, fill=(226, 232, 240))
+            elif hi_text:
+                font_indic = cls.get_system_font(max(18, int(24 * scale)), bold=False, is_indic=True)
+                draw.text((margin_x, y_cursor + 8), f">> {hi_text[:80]}...", font=font_indic, fill=(226, 232, 240))
 
-        # 4. Optional Native Telemetry Infographic Overlay (Phase 153)
+        # 4. Optional Native Telemetry Infographic Overlay (enabled across 16:9, 9:16 Shorts & compact frames >=360px)
         telemetry = getattr(scene, "telemetry_data", None) or (bg_image_path if isinstance(bg_image_path, dict) else None)
-        if isinstance(telemetry, dict) and aspect_ratio == "16:9":
-            info_x = width - margin_x - 500
-            info_y = 120
+        if isinstance(telemetry, dict) and width >= 360:
+            info_w = min(460, max(160, int(width * 0.36)))
+            info_x = width - margin_x - info_w
+            info_y = max(badge_top + badge_h + 18, int(height * 0.13))
             if "gauges" in telemetry and isinstance(telemetry["gauges"], list):
                 for g in telemetry["gauges"][:3]:
                     cls.render_horizontal_bar_gauge(
                         draw,
                         x=info_x,
                         y=info_y,
-                        width=480,
+                        width=info_w,
                         height=28,
                         label=g.get("label", "METRIC"),
                         value=float(g.get("value", 0.0)),
                         max_value=float(g.get("max_value", 100.0)),
                         unit=g.get("unit", ""),
-                        color=g.get("color", (245, 158, 11))
+                        color=g.get("color", accent_rgb),
                     )
                     info_y += 68
             elif "balance_sheet" in telemetry and isinstance(telemetry["balance_sheet"], dict):
@@ -59325,11 +62840,11 @@ class LocalFrameRenderer:
                     draw,
                     x=info_x,
                     y=info_y,
-                    width=480,
+                    width=info_w,
                     height=160,
                     announced_usd_b=float(bs.get("announced", 10.0)),
                     realized_usd_b=float(bs.get("realized", 1.5)),
-                    haircut_pct=float(bs.get("haircut", 85.0))
+                    haircut_pct=float(bs.get("haircut", 85.0)),
                 )
             elif "escalation" in telemetry and isinstance(telemetry["escalation"], dict):
                 esc = telemetry["escalation"]
@@ -59337,20 +62852,80 @@ class LocalFrameRenderer:
                     draw,
                     x=info_x,
                     y=info_y,
-                    width=480,
+                    width=info_w,
                     height=45,
                     provocation_index=float(esc.get("provocation_index", 0.5)),
-                    threat_tier=str(esc.get("threat_tier", "ELEVATED"))
+                    threat_tier=str(esc.get("threat_tier", "ELEVATED")),
                 )
 
-        # Bottom Sovereign Intelligence Watermark
-        draw.line([(margin_x, height - 70), (width - margin_x, height - 70)], fill=(71, 85, 105), width=1)
-        draw.text(
-            (margin_x, height - 55),
-            "GEO_ENGINE SOVEREIGN STUDIO | BROADCAST MASTER 1080p | ZERO-HALLUCINATION",
-            font=font_mono,
-            fill=(148, 163, 184),
-        )
+        # Bottom Branding / Watermark (replaces Geo_Engine branding cleanly when channel_name set or suppressed)
+        if channel_name:
+            draw.line([(margin_x, height - 64), (width - margin_x, height - 64)], fill=(71, 85, 105), width=1)
+            draw.text(
+                (margin_x, height - 48),
+                f"{channel_name.upper()} | ORIGINAL DOCUMENTARY PRODUCTION",
+                font=font_mono,
+                fill=(226, 232, 240),
+            )
+        elif not hide_default_watermark:
+            draw.line([(margin_x, height - 70), (width - margin_x, height - 70)], fill=(71, 85, 105), width=1)
+            draw.text(
+                (margin_x, height - 55),
+                "GEO_ENGINE SOVEREIGN STUDIO | BROADCAST MASTER 1080p | ZERO-HALLUCINATION",
+                font=font_mono,
+                fill=(148, 163, 184),
+            )
+
+        os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+        base.save(out_path)
+        return out_path
+
+    @staticmethod
+    def is_indic_text(text: str) -> bool:
+        return any(0x0900 <= ord(ch) <= 0x09FF for ch in (text or ""))
+
+    @classmethod
+    def render_branded_card(
+        cls,
+        out_path: str,
+        channel_name: str,
+        headline: str,
+        subline: str = "",
+        aspect_ratio: str = "16:9",
+        resolution: Optional[str] = None,
+        logo_path: Optional[str] = None,
+        is_outro: bool = False,
+    ) -> str:
+        """Render an intro or outro branding slate for a user channel and logo."""
+        width, height = cls.parse_resolution(aspect_ratio=aspect_ratio, resolution=resolution)
+        base = Image.new("RGB", (width, height), (12, 18, 34) if not is_outro else (16, 14, 28))
+        draw = ImageDraw.Draw(base)
+        scale = min(width, height) / 1080.0
+
+        # Geometric border accent
+        pad = max(36, int(56 * scale))
+        accent = (245, 158, 11) if not is_outro else (56, 189, 248)
+        draw.rectangle([pad, pad, width - pad, height - pad], outline=accent, width=max(3, int(5 * scale)))
+
+        y_mid = height // 2 - int(80 * scale)
+        if logo_path and os.path.exists(logo_path):
+            try:
+                logo = Image.open(logo_path).convert("RGBA")
+                max_side = max(90, int(170 * scale))
+                logo = ImageOps.contain(logo, (max_side, max_side), method=Image.Resampling.LANCZOS)
+                base.paste(logo, ((width - logo.width) // 2, y_mid - logo.height - 24), logo)
+                draw = ImageDraw.Draw(base)
+            except Exception:
+                pass
+
+        font_chan = cls.get_system_font(max(32, int(54 * scale)), bold=True)
+        font_head = cls.get_system_font(max(22, int(34 * scale)), bold=True, is_indic=cls.is_indic_text(headline))
+        font_sub = cls.get_system_font(max(16, int(24 * scale)), bold=False, is_indic=cls.is_indic_text(subline))
+
+        draw.text((width // 2, y_mid), channel_name.upper()[:42], font=font_chan, fill=accent, anchor="mm")
+        draw.text((width // 2, y_mid + int(68 * scale)), headline[:64], font=font_head, fill=(255, 255, 255), anchor="mm")
+        if subline:
+            draw.text((width // 2, y_mid + int(118 * scale)), subline[:80], font=font_sub, fill=(203, 213, 225), anchor="mm")
 
         os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
         base.save(out_path)
@@ -60207,6 +63782,7 @@ class StoryDistiller:
         presentation_mode: VideoPresentationMode = VideoPresentationMode.FACELESS_DOCUMENTARY,
         primary_language: VideoLanguage = VideoLanguage.ENGLISH,
         target_duration_minutes: Optional[int] = None,
+        persist_to_event_store: bool = True,
     ) -> DistilledStoryArc:
         """
         Deconstructs scattered raw text and synthesizes a full screenplay.
@@ -60259,25 +63835,26 @@ class StoryDistiller:
                     )
                     distilled_claims.append(synthetic_claim)
 
-            # Atomically persist all distilled claims to the EventStore
-            db = EventStore()
-            for c in distilled_claims:
-                tier_name = c.epistemic_tier.name if hasattr(c.epistemic_tier, "name") else str(c.epistemic_tier)
-                status_val = c.verification_status.value if hasattr(c.verification_status, "value") else str(c.verification_status)
-                action_val = c.recommended_action.value if hasattr(c.recommended_action, "value") else str(c.recommended_action)
-                db.record_distilled_claim({
-                    "claim_id": c.claim_id,
-                    "source_speaker": getattr(c, "source_speaker", None),
-                    "raw_statement": c.raw_statement,
-                    "proposition": c.proposition,
-                    "epistemic_tier": tier_name,
-                    "verification_status": status_val,
-                    "confidence": float(c.confidence),
-                    "statutory_citation": getattr(c, "statutory_citation", None),
-                    "fiscal_metric": getattr(c, "fiscal_metric", None),
-                    "causal_relation": getattr(c, "causal_relation", None),
-                    "recommended_action": action_val,
-                })
+            # Atomically persist all distilled claims to the EventStore ONLY when opted in
+            if persist_to_event_store:
+                db = EventStore()
+                for c in distilled_claims:
+                    tier_name = c.epistemic_tier.name if hasattr(c.epistemic_tier, "name") else str(c.epistemic_tier)
+                    status_val = c.verification_status.value if hasattr(c.verification_status, "value") else str(c.verification_status)
+                    action_val = c.recommended_action.value if hasattr(c.recommended_action, "value") else str(c.recommended_action)
+                    db.record_distilled_claim({
+                        "claim_id": c.claim_id,
+                        "source_speaker": getattr(c, "source_speaker", None),
+                        "raw_statement": c.raw_statement,
+                        "proposition": c.proposition,
+                        "epistemic_tier": tier_name,
+                        "verification_status": status_val,
+                        "confidence": float(c.confidence),
+                        "statutory_citation": getattr(c, "statutory_citation", None),
+                        "fiscal_metric": getattr(c, "fiscal_metric", None),
+                        "causal_relation": getattr(c, "causal_relation", None),
+                        "recommended_action": action_val,
+                    })
         except Exception:
             pass
 
@@ -60593,6 +64170,53 @@ class RenderJobManifest:
 class VideoAssembler:
     """Orchestrates asset concatenation, motion graphics, and audio multiplexing."""
 
+    @staticmethod
+    def get_ffmpeg_exe() -> str:
+        """Resolve bundled imageio_ffmpeg binary or fall back to PATH ffmpeg."""
+        try:
+            import imageio_ffmpeg
+            return imageio_ffmpeg.get_ffmpeg_exe()
+        except Exception:
+            return "ffmpeg"
+
+    @classmethod
+    def probe_media_info(cls, media_path: str) -> Dict[str, Any]:
+        """Inspect media stream metadata via ffmpeg -i stderr (no ffprobe dependency)."""
+        import os
+        import re
+        import subprocess
+
+        info: Dict[str, Any] = {
+            "exists": os.path.exists(media_path),
+            "duration_sec": 0.0,
+            "width": 0,
+            "height": 0,
+            "fps": 0.0,
+            "has_video": False,
+            "has_audio": False,
+        }
+        if not info["exists"]:
+            return info
+
+        ffmpeg_exe = cls.get_ffmpeg_exe()
+        res = subprocess.run([ffmpeg_exe, "-i", media_path], capture_output=True, text=True)
+        stderr = res.stderr or ""
+        dm = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", stderr)
+        if dm:
+            info["duration_sec"] = round(
+                int(dm.group(1)) * 3600 + int(dm.group(2)) * 60 + float(dm.group(3)), 3
+            )
+        vm = re.search(r"Stream #.*Video:.*?,\s*(\d{3,4})x(\d{3,4})(?:[\s,\[].*?(\d+(?:\.\d+)?)\s*fps)?", stderr)
+        if vm:
+            info["has_video"] = True
+            info["width"] = int(vm.group(1))
+            info["height"] = int(vm.group(2))
+            if vm.group(3):
+                info["fps"] = float(vm.group(3))
+        if re.search(r"Stream #.*Audio:", stderr):
+            info["has_audio"] = True
+        return info
+
     @classmethod
     def build_render_manifest(
         cls,
@@ -60804,12 +64428,21 @@ class VideoAssembler:
         os.makedirs(clips_dir, exist_ok=True)
 
         # Locate FFmpeg binary
-        ffmpeg_exe = "ffmpeg"
-        try:
-            import imageio_ffmpeg
-            ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
-        except Exception:
-            pass
+        ffmpeg_exe = cls.get_ffmpeg_exe()
+        render_w = int(getattr(manifest.spec, "resolution_width", 1920) or 1920)
+        render_h = int(getattr(manifest.spec, "resolution_height", 1080) or 1080)
+        render_fps = int(getattr(manifest.spec, "fps", 30) or 30)
+
+        # Ensure subtitle SRT files exist prior to muxing if enable_subtitles is requested
+        for l_code, srt_content in (manifest.subtitles_by_language or {}).items():
+            srt_path = os.path.join(output_dir, f"subtitles_{l_code}.srt")
+            if not os.path.exists(srt_path):
+                with open(srt_path, "w", encoding="utf-8") as sf:
+                    sf.write(srt_content)
+
+        # Resolve VoiceProfile accurately for primary narration track
+        lang_enum = next((l for l in script_package.supported_languages if l.value == voice_language), VideoLanguage.ENGLISH)
+        primary_vp = MultilingualVoiceSynthesizer.get_voice_profile(lang_enum, "MALE")
 
         clip_paths = []
         scenes = script_package.scenes
@@ -60828,19 +64461,24 @@ class VideoAssembler:
                 out_path=slide_path,
                 topic=script_package.topic,
                 aspect_ratio=aspect,
+                resolution=f"{render_w}x{render_h}",
             )
 
-            # 2. Synthesize Audio for this scene
+            # 2. Synthesize Audio for this scene using exact VoiceProfile
             spoken_line = scene.spoken_text.get(voice_language, "") or scene.spoken_text.get("en", "")
             duration_sec = max(3.0, round(scene.timestamp_end_sec - scene.timestamp_start_sec, 2))
-            
+
             audio_ready = False
             if spoken_line:
                 try:
                     import edge_tts
                     async def _gen_speech():
-                        voice = "en-IN-PrabhatNeural" if voice_language == "en" else "hi-IN-MadhurNeural"
-                        comm = edge_tts.Communicate(spoken_line, voice)
+                        comm = edge_tts.Communicate(
+                            spoken_line,
+                            primary_vp.voice_id,
+                            rate=primary_vp.rate,
+                            pitch=primary_vp.pitch,
+                        )
                         await comm.save(audio_path)
                     asyncio.run(_gen_speech())
                     if os.path.exists(audio_path) and os.path.getsize(audio_path) > 100:
@@ -60849,7 +64487,7 @@ class VideoAssembler:
                     audio_ready = False
 
             if not audio_ready:
-                # Fallback to local audio synthesis via FFmpeg anullsrc
+                # Fallback to local audio synthesis via FFmpeg anullsrc (legacy offline mode)
                 fallback_cmd = [
                     ffmpeg_exe, "-y",
                     "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
@@ -60866,40 +64504,39 @@ class VideoAssembler:
                     ]
                     subprocess.run(fallback_cmd_alt, capture_output=True)
 
-            # 3. Stitch Slide and Audio into Scene Clip with Dynamic Ken Burns Motion
+            # 3. Stitch Slide and Audio into Scene Clip with Aspect-Aware Ken Burns Motion
             cam = scene.camera_motion.lower()
-            fps = 30
-            num_frames = max(30, int(duration_sec * fps))
+            fps = render_fps
+            num_frames = max(fps, int(duration_sec * fps))
 
-            # Select Ken Burns zoompan profile
             if "push" in cam or "zoom" in cam:
                 vf_filter = (
                     f"zoompan=z='min(zoom+0.0008,1.15)':d={num_frames}:"
-                    f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps={fps}"
+                    f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={render_w}x{render_h}:fps={fps}"
                 )
             elif "tilt" in cam or "up" in cam:
                 vf_filter = (
                     f"zoompan=z=1.12:d={num_frames}:"
-                    f"x='iw/2-(iw/zoom/2)':y='(1-on/{num_frames})*(ih-ih/zoom)':s=1920x1080:fps={fps}"
+                    f"x='iw/2-(iw/zoom/2)':y='(1-on/{num_frames})*(ih-ih/zoom)':s={render_w}x{render_h}:fps={fps}"
                 )
             elif "pan" in cam or "right" in cam:
                 vf_filter = (
                     f"zoompan=z=1.12:d={num_frames}:"
-                    f"x='(on/{num_frames})*(iw-iw/zoom)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps={fps}"
+                    f"x='(on/{num_frames})*(iw-iw/zoom)':y='ih/2-(ih/zoom/2)':s={render_w}x{render_h}:fps={fps}"
                 )
             else:
                 vf_filter = (
                     f"zoompan=z='min(zoom+0.0005,1.10)':d={num_frames}:"
-                    f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps={fps}"
+                    f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={render_w}x{render_h}:fps={fps}"
                 )
 
             clip_cmd = [
                 ffmpeg_exe, "-y",
-                "-loop", "1",
                 "-i", slide_path,
                 "-i", audio_path,
                 "-vf", vf_filter,
                 "-c:v", "libx264",
+                "-preset", "veryfast",
                 "-c:a", "aac",
                 "-b:a", "192k",
                 "-pix_fmt", "yuv420p",
@@ -60958,11 +64595,14 @@ class VideoAssembler:
                 raw_speech_path = os.path.join(output_dir, f"raw_speech_{l_code}.mp3")
                 try:
                     import edge_tts
+                    vp = MultilingualVoiceSynthesizer.get_voice_profile(lang, "MALE")
                     async def _gen_full():
-                        voice = "en-IN-PrabhatNeural" if l_code == "en" else "hi-IN-MadhurNeural"
-                        if l_code == "bn":
-                            voice = "bn-IN-BashkarNeural"
-                        comm = edge_tts.Communicate(full_text, voice)
+                        comm = edge_tts.Communicate(
+                            full_text,
+                            vp.voice_id,
+                            rate=vp.rate,
+                            pitch=vp.pitch,
+                        )
                         await comm.save(raw_speech_path)
                     asyncio.run(_gen_full())
                 except Exception:
@@ -61010,6 +64650,426 @@ class VideoAssembler:
             "ambient_soundscape_mixed": os.path.exists(ambient_path),
         }
 
+    @staticmethod
+    def synthesize_layered_underscore_wav(
+        duration_sec: float,
+        out_wav: str,
+        sfx_events: Optional[List[Dict[str, Any]]] = None,
+        sample_rate: int = 44100,
+    ) -> str:
+        """Synthesize multi-harmonic underscore pad plus beat-timed SFX hits cleanly offline."""
+        from .acoustic_mastering import AcousticMasteringEngine
+        if sfx_events or float(duration_sec) >= 2.0:
+            return AcousticMasteringEngine.synthesize_mood_adaptive_bgm(
+                duration_sec=duration_sec,
+                out_wav=out_wav,
+                sfx_events=sfx_events,
+                sample_rate=sample_rate,
+            )
+
+        dur = max(1.0, float(duration_sec))
+        n = int(dur * sample_rate)
+        t = np.linspace(0.0, dur, n, endpoint=False)
+        lfo = 0.55 + 0.45 * np.sin(2.0 * np.pi * 0.14 * t)
+        pad = (
+            0.38 * np.sin(2.0 * np.pi * 65.41 * t)
+            + 0.25 * np.sin(2.0 * np.pi * 98.00 * t)
+            + 0.18 * np.sin(2.0 * np.pi * 155.56 * t) * lfo
+            + 0.12 * np.sin(2.0 * np.pi * 233.08 * t) * lfo
+        ) * 0.18
+
+        fade_n = min(n // 4, int(0.8 * sample_rate))
+        if fade_n > 0:
+            pad[:fade_n] *= np.linspace(0.0, 1.0, fade_n)
+            pad[-fade_n:] *= np.linspace(1.0, 0.0, fade_n)
+
+        for ev in (sfx_events or []):
+            t0 = max(0.0, min(dur - 0.1, float(ev.get("time_sec", 0.0))))
+            emo = str(ev.get("emotion_tag", "curiosity")).lower()
+            idx0 = int(t0 * sample_rate)
+            sfx_d = 0.45
+            m = min(n - idx0, int(sfx_d * sample_rate))
+            if m <= 10:
+                continue
+            ts = np.linspace(0.0, sfx_d, m, endpoint=False)
+            decay = np.exp(-ts * 7.5)
+            if emo in ("tension", "triumph"):
+                hit = (0.75 * np.sin(2.0 * np.pi * 55.0 * ts * np.exp(-ts * 1.2)) + 0.25 * np.sin(2.0 * np.pi * 440.0 * ts)) * decay * 0.42
+            elif emo in ("awe", "relief"):
+                hit = (0.5 * np.sin(2.0 * np.pi * 523.25 * ts) + 0.5 * np.sin(2.0 * np.pi * 783.99 * ts)) * decay * 0.28
+            else:
+                hit = np.sin(2.0 * np.pi * (320.0 + 260.0 * ts) * ts) * decay * 0.24
+            pad[idx0:idx0 + m] += hit
+
+        pcm = np.clip(pad * 32767.0, -32767, 32767).astype(np.int16)
+        stereo = np.column_stack([pcm, pcm]).flatten()
+        os.makedirs(os.path.dirname(os.path.abspath(out_wav)), exist_ok=True)
+        with wave.open(out_wav, "wb") as wf:
+            wf.setnchannels(2)
+            wf.setsampwidth(2)
+            wf.setframerate(sample_rate)
+            wf.writeframes(stereo.tobytes())
+        return out_wav
+
+    @classmethod
+    def render_single_scene_clip(
+        cls,
+        *,
+        image_path: str,
+        audio_path: str,
+        out_clip_path: str,
+        duration_sec: float,
+        width: int,
+        height: int,
+        fps: int,
+        camera_motion: str = "slow_push_in",
+        emotion_tag: str = "curiosity",
+        is_first_scene: bool = False,
+        is_last_scene: bool = False,
+    ) -> str:
+        """
+        Render one scene clip cleanly matched to its exact audio duration, target resolution/fps,
+        and pacing-matched transition (hard cuts for tension/humor/curiosity/triumph, smooth fades for reflective beats).
+        """
+        import os
+        import subprocess
+
+        ffmpeg_exe = cls.get_ffmpeg_exe()
+        dur = max(0.5, float(duration_sec))
+        num_frames = max(fps, int(round(dur * fps)))
+        cam = (camera_motion or "slow_push_in").lower()
+
+        emo = (emotion_tag or "curiosity").lower()
+        zoom_step = 0.0011 if emo in ("tension", "curiosity", "humor", "triumph") else 0.0006
+        if "pan" in cam or "right" in cam:
+            motion = (
+                f"zoompan=z=1.10:d={num_frames}:"
+                f"x='(on/{num_frames})*(iw-iw/zoom)':y='ih/2-(ih/zoom/2)':s={width}x{height}:fps={fps}"
+            )
+        elif "tilt" in cam or "up" in cam:
+            motion = (
+                f"zoompan=z=1.10:d={num_frames}:"
+                f"x='iw/2-(iw/zoom/2)':y='(1-on/{num_frames})*(ih-ih/zoom)':s={width}x{height}:fps={fps}"
+            )
+        elif "static" in cam:
+            motion = f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},fps={fps}"
+        elif "relief" in emo or "awe" in emo:
+            # Gentle pull-back reveal contrast on reflective scenes vs punch-in on intense beats
+            motion = (
+                f"zoompan=z='if(eq(on,1),1.14,max(zoom-{zoom_step},1.01))':d={num_frames}:"
+                f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={width}x{height}:fps={fps}"
+            )
+        else:
+            motion = (
+                f"zoompan=z='min(zoom+{zoom_step},1.16)':d={num_frames}:"
+                f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={width}x{height}:fps={fps}"
+            )
+
+        filters = [motion, "setsar=1"]
+        if emo in ("sadness", "relief", "awe") and dur >= 1.5:
+            if not is_first_scene:
+                filters.append("fade=t=in:st=0:d=0.35")
+            if not is_last_scene:
+                st_out = max(0.5, round(dur - 0.35, 3))
+                filters.append(f"fade=t=out:st={st_out}:d=0.35")
+        elif emo in ("curiosity", "tension", "humor", "triumph") and dur >= 1.5 and not is_first_scene and "static" not in cam:
+            # Crisp 120ms dark slate snap-in on hard pattern-interrupt cuts for viewer attention reset
+            filters.append("fade=t=in:st=0:d=0.12:c=0x0E1624")
+
+        vf_str = ",".join(filters)
+        os.makedirs(os.path.dirname(os.path.abspath(out_clip_path)), exist_ok=True)
+        # Single-frame zoompan needs NO -loop 1 (4x-6x faster); static motion uses low-rate loop
+        input_flags = (
+            ["-framerate", "2", "-loop", "1", "-t", f"{dur:.3f}", "-i", image_path]
+            if "static" in cam
+            else ["-i", image_path]
+        )
+        cmd = [
+            ffmpeg_exe, "-y",
+            *input_flags,
+            "-i", audio_path,
+            "-vf", vf_str,
+            "-c:v", "libx264",
+            "-preset", "veryfast",
+            "-crf", "21",
+            "-pix_fmt", "yuv420p",
+            "-r", str(fps),
+            "-c:a", "aac",
+            "-ar", "44100",
+            "-ac", "2",
+            "-b:a", "192k",
+            "-t", f"{dur:.3f}",
+            out_clip_path,
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True)
+        if res.returncode != 0 or not os.path.exists(out_clip_path):
+            raise RuntimeError(f"Scene clip render failed for {out_clip_path}: {res.stderr[-350:]}")
+        return out_clip_path
+
+    @classmethod
+    def assemble_final_mp4(
+        cls,
+        *,
+        scene_plan: List[Dict[str, Any]],
+        timing_entries: List[Dict[str, Any]],
+        output_dir: str,
+        width: int = 1920,
+        height: int = 1080,
+        fps: int = 30,
+        language_code: str = "en",
+        channel_name: Optional[str] = None,
+        logo_path: Optional[str] = None,
+        burn_subtitles: bool = True,
+        topic: str = "Documentary Production",
+        dirty_scenes: Optional[List[int]] = None,
+    ) -> Dict[str, Any]:
+        """
+        Stage 6 Editing & Assembly:
+        Compiles scene clips + optional channel intro/outro branding + emotion-matched transitions +
+        SFX & sidechain-ducked BGM + Indic-safe ASS/SRT captions -> final_video.mp4.
+        """
+        import json
+        import os
+        import pathlib
+        import subprocess
+        from .frame_renderer import LocalFrameRenderer
+
+        if not scene_plan or len(scene_plan) != len(timing_entries):
+            raise ValueError("scene_plan and timing_entries must be non-empty and equal length")
+
+        ffmpeg_exe = cls.get_ffmpeg_exe()
+        os.makedirs(output_dir, exist_ok=True)
+        clips_dir = os.path.join(output_dir, "stage6_clips")
+        os.makedirs(clips_dir, exist_ok=True)
+
+        clip_paths: List[str] = []
+        intro_offset_sec = 0.0
+        final_timing_entries: List[Dict[str, Any]] = []
+        sfx_events: List[Dict[str, Any]] = []
+
+        if channel_name or (logo_path and os.path.exists(logo_path)):
+            intro_png = os.path.join(clips_dir, "brand_intro.png")
+            intro_wav = os.path.join(clips_dir, "brand_intro.wav")
+            intro_mp4 = os.path.join(clips_dir, "clip_000_intro.mp4")
+            if dirty_scenes is None or not os.path.exists(intro_mp4):
+                LocalFrameRenderer.render_branded_card(
+                    out_path=intro_png,
+                    channel_name=channel_name or "CREATOR STUDIO",
+                    headline=topic[:58],
+                    subline="Original Research & Storytelling",
+                    aspect_ratio=f"{width}:{height}",
+                    resolution=f"{width}x{height}",
+                    logo_path=logo_path,
+                    is_outro=False,
+                )
+                # Keep intro audio silent so master mood-adaptive BGM swells cleanly without double-mixing
+                from .acoustic_mastering import AcousticMasteringEngine
+                AcousticMasteringEngine.build_continuous_speech_master([], intro_wav, intro_silence_sec=2.5)
+                cls.render_single_scene_clip(
+                    image_path=intro_png,
+                    audio_path=intro_wav,
+                    out_clip_path=intro_mp4,
+                    duration_sec=2.5,
+                    width=width,
+                    height=height,
+                    fps=fps,
+                    camera_motion="static",
+                    emotion_tag="awe",
+                    is_first_scene=True,
+                    is_last_scene=False,
+                )
+            clip_paths.append(intro_mp4)
+            intro_offset_sec = cls.probe_media_info(intro_mp4)["duration_sec"]
+
+        cursor_t = intro_offset_sec
+        dirty_set = set(dirty_scenes) if dirty_scenes is not None else None
+        reused_clips: List[int] = []
+        rendered_clips: List[int] = []
+        for idx, (sc_meta, t_entry) in enumerate(zip(scene_plan, timing_entries)):
+            sc_num = int(sc_meta.get("scene_number", idx + 1))
+            emo = str(sc_meta.get("emotion_tag", t_entry.get("emotion_tag", "curiosity"))).lower()
+            clip_mp4 = os.path.join(clips_dir, f"clip_{sc_num:03d}.mp4")
+            dur = float(t_entry["duration_sec"])
+            should_render = (dirty_set is None) or (sc_num in dirty_set) or (not os.path.exists(clip_mp4))
+            if should_render:
+                cls.render_single_scene_clip(
+                    image_path=sc_meta["image_path"],
+                    audio_path=t_entry["normalized_wav_path"],
+                    out_clip_path=clip_mp4,
+                    duration_sec=dur,
+                    width=width,
+                    height=height,
+                    fps=fps,
+                    camera_motion=str(sc_meta.get("camera_motion", "slow_push_in")),
+                    emotion_tag=emo,
+                    is_first_scene=(idx == 0 and intro_offset_sec == 0.0),
+                    is_last_scene=(idx == len(scene_plan) - 1 and not (channel_name or logo_path)),
+                )
+                rendered_clips.append(sc_num)
+            else:
+                reused_clips.append(sc_num)
+            clip_paths.append(clip_mp4)
+            real_clip_dur = cls.probe_media_info(clip_mp4)["duration_sec"] or dur
+
+            updated_entry = dict(t_entry)
+            updated_entry["start_sec"] = round(cursor_t, 3)
+            updated_entry["end_sec"] = round(cursor_t + real_clip_dur, 3)
+            updated_entry["transition_type"] = "fade" if emo in ("sadness", "relief", "awe") else "hard_cut"
+            updated_entry["clip_path"] = clip_mp4
+            final_timing_entries.append(updated_entry)
+
+            sfx_events.append({"time_sec": round(cursor_t, 3), "emotion_tag": emo})
+            cursor_t += real_clip_dur
+
+        outro_dur_sec = 0.0
+        if channel_name or (logo_path and os.path.exists(logo_path)):
+            outro_png = os.path.join(clips_dir, "brand_outro.png")
+            outro_wav = os.path.join(clips_dir, "brand_outro.wav")
+            outro_mp4 = os.path.join(clips_dir, "clip_999_outro.mp4")
+            if dirty_scenes is None or not os.path.exists(outro_mp4):
+                LocalFrameRenderer.render_branded_card(
+                    out_path=outro_png,
+                    channel_name=channel_name or "CREATOR STUDIO",
+                    headline="Subscribe & Share Your Verdict",
+                    subline=topic[:58],
+                    aspect_ratio=f"{width}:{height}",
+                    resolution=f"{width}x{height}",
+                    logo_path=logo_path,
+                    is_outro=True,
+                )
+                from .acoustic_mastering import AcousticMasteringEngine
+                AcousticMasteringEngine.build_continuous_speech_master([], outro_wav, intro_silence_sec=2.5)
+                cls.render_single_scene_clip(
+                    image_path=outro_png,
+                    audio_path=outro_wav,
+                    out_clip_path=outro_mp4,
+                    duration_sec=2.5,
+                    width=width,
+                    height=height,
+                    fps=fps,
+                    camera_motion="static",
+                    emotion_tag="relief",
+                    is_first_scene=False,
+                    is_last_scene=True,
+                )
+            clip_paths.append(outro_mp4)
+            outro_dur_sec = cls.probe_media_info(outro_mp4)["duration_sec"] or 2.5
+            cursor_t += outro_dur_sec
+
+        concat_list = os.path.join(clips_dir, "concat_stage6.txt")
+        with open(concat_list, "w", encoding="utf-8") as cf:
+            for cp in clip_paths:
+                cf.write(f"file '{pathlib.Path(cp).resolve().as_posix()}'\n")
+
+        raw_concat_mp4 = os.path.join(clips_dir, "stage6_concat_raw.mp4")
+        res_cat = subprocess.run([
+            ffmpeg_exe, "-y", "-f", "concat", "-safe", "0", "-i", concat_list,
+            "-c", "copy", raw_concat_mp4,
+        ], capture_output=True, text=True)
+        if res_cat.returncode != 0 or not os.path.exists(raw_concat_mp4):
+            raise RuntimeError(f"Stage 6 concat failed: {res_cat.stderr[-350:]}")
+
+        total_dur = cls.probe_media_info(raw_concat_mp4)["duration_sec"] or cursor_t
+
+        from .acoustic_mastering import AcousticMasteringEngine
+        speech_master_wav = os.path.join(clips_dir, "stage6_speech_master.wav")
+        AcousticMasteringEngine.build_continuous_speech_master(
+            [(t["normalized_wav_path"], float(t["end_sec"]) - float(t["start_sec"])) for t in final_timing_entries],
+            out_wav=speech_master_wav,
+            intro_silence_sec=intro_offset_sec,
+            outro_silence_sec=outro_dur_sec,
+        )
+        bgm_wav = os.path.join(clips_dir, "stage6_bgm_sfx.wav")
+        AcousticMasteringEngine.synthesize_mood_adaptive_bgm(
+            total_dur,
+            bgm_wav,
+            timeline_segments=final_timing_entries,
+            sfx_events=sfx_events,
+        )
+
+        cues = MultilingualVoiceSynthesizer.build_word_chunked_cues(final_timing_entries, words_per_cue=6)
+        srt_path = os.path.join(output_dir, f"captions_{language_code}.srt")
+        ass_path = os.path.join(output_dir, f"captions_{language_code}.ass")
+        timing_map_path = os.path.join(output_dir, "audio_timing_map.json")
+        with open(srt_path, "w", encoding="utf-8") as f:
+            f.write(MultilingualVoiceSynthesizer.export_srt_content(cues))
+        with open(ass_path, "w", encoding="utf-8") as f:
+            f.write(MultilingualVoiceSynthesizer.export_ass_content(cues, width=width, height=height))
+        with open(timing_map_path, "w", encoding="utf-8") as f:
+            json.dump({
+                "language": language_code,
+                "intro_offset_sec": intro_offset_sec,
+                "total_duration_sec": round(total_dur, 3),
+                "scenes": final_timing_entries,
+            }, f, indent=2, ensure_ascii=False)
+
+        final_video_path = os.path.join(output_dir, "final_video.mp4")
+        # Mux continuous PCM speech master [1:a] + emotion-adaptive BGM [2:a] cleanly (eliminates AAC clip concat drift)
+        audio_fc = (
+            "[2:a]volume=0.32[bgm];"
+            "[bgm][1:a]sidechaincompress=threshold=0.02:ratio=6:attack=40:release=350[ducked];"
+            "[1:a][ducked]amix=inputs=2:duration=first:normalize=0,"
+            "loudnorm=I=-14:TP=-1.0:LRA=11[aout]"
+        )
+
+        if burn_subtitles and cues:
+            ass_rel = pathlib.Path(ass_path).name
+            cmd_final = [
+                ffmpeg_exe, "-y",
+                "-i", raw_concat_mp4,
+                "-i", speech_master_wav,
+                "-i", bgm_wav,
+                "-filter_complex", f"[0:v]ass={ass_rel}[vout];{audio_fc}",
+                "-map", "[vout]",
+                "-map", "[aout]",
+                "-c:v", "libx264",
+                "-preset", "veryfast",
+                "-crf", "20",
+                "-pix_fmt", "yuv420p",
+                "-c:a", "aac",
+                "-b:a", "192k",
+                "-shortest",
+                final_video_path,
+            ]
+            res_fin = subprocess.run(cmd_final, cwd=output_dir, capture_output=True, text=True)
+        else:
+            cmd_final = [
+                ffmpeg_exe, "-y",
+                "-i", raw_concat_mp4,
+                "-i", speech_master_wav,
+                "-i", bgm_wav,
+                "-i", srt_path,
+                "-filter_complex", audio_fc,
+                "-map", "0:v",
+                "-map", "[aout]",
+                "-map", "3:s",
+                "-c:v", "copy",
+                "-c:a", "aac",
+                "-b:a", "192k",
+                "-c:s", "mov_text",
+                "-metadata:s:s:0", f"language={language_code}",
+                "-shortest",
+                final_video_path,
+            ]
+            res_fin = subprocess.run(cmd_final, cwd=output_dir, capture_output=True, text=True)
+
+        if res_fin.returncode != 0 or not os.path.exists(final_video_path):
+            raise RuntimeError(f"Stage 6 final master build failed: {res_fin.stderr[-400:]}")
+
+        return {
+            "final_video_path": final_video_path,
+            "raw_concat_mp4": raw_concat_mp4,
+            "srt_path": srt_path,
+            "ass_path": ass_path,
+            "timing_map_path": timing_map_path,
+            "timing_entries": final_timing_entries,
+            "intro_offset_sec": intro_offset_sec,
+            "total_duration_sec": cls.probe_media_info(final_video_path)["duration_sec"] or total_dur,
+            "clip_paths": clip_paths,
+            "rendered_clips": rendered_clips,
+            "reused_clips": reused_clips,
+        }
+
 
 class AutonomousVideoStudio:
     """
@@ -61045,7 +65105,10 @@ class AutonomousVideoStudio:
         )
 
         # Step 2: Render Spec Calibration
-        width, height = (1920, 1080) if aspect_ratio == AspectRatio.LANDSCAPE_16_9 else (1080, 1920)
+        from .frame_renderer import LocalFrameRenderer
+        width, height = LocalFrameRenderer.parse_resolution(
+            aspect_ratio.value if hasattr(aspect_ratio, "value") else str(aspect_ratio)
+        )
         spec = VideoRenderSpec(
             aspect_ratio=aspect_ratio,
             resolution_width=width,
@@ -61123,7 +65186,10 @@ class AutonomousVideoStudio:
 
         script_package = story_arc.script_package
 
-        width, height = (1920, 1080) if aspect_ratio == AspectRatio.LANDSCAPE_16_9 else (1080, 1920)
+        from .frame_renderer import LocalFrameRenderer
+        width, height = LocalFrameRenderer.parse_resolution(
+            aspect_ratio.value if hasattr(aspect_ratio, "value") else str(aspect_ratio)
+        )
         spec = VideoRenderSpec(
             aspect_ratio=aspect_ratio,
             resolution_width=width,
@@ -61181,6 +65247,526 @@ class AutonomousVideoStudio:
 
 ```
 
+## Module: `geo_engine/studio/visual_factory.py`
+
+```python
+"""
+Stage 4 Character Sheet & Scene Visual Asset Factory.
+Builds deterministic/AI style-locked Character Reference Sheets and multi-layered
+scene artwork bound to persistent CharacterBibleStore IDs and exact aspect/resolution specs.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import os
+from dataclasses import dataclass, field, asdict
+from typing import Any, Dict, List, Optional, Tuple
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
+
+from .character_continuity import CharacterAnchor, CharacterBibleStore, CharacterContinuityEngine
+from .frame_renderer import LocalFrameRenderer
+from .script_architect import SceneSegment
+
+
+@dataclass
+class VideoStyleBible:
+    """Locked art direction across all scenes of a production."""
+    art_style: str
+    color_palette: str
+    aspect_ratio: str
+    resolution: str
+    lighting_style: str
+    style_seed: int
+
+    def to_dict(self) -> Dict[str, Any]:
+        return asdict(self)
+
+
+class Stage4VisualFactory:
+    """
+    Coordinates character reference sheet creation and per-scene visual generation
+    with persistent character appearance locking across scenes and episodes.
+    """
+
+    EMOTION_PALETTES: Dict[str, Tuple[Tuple[int, int, int], Tuple[int, int, int], Tuple[int, int, int]]] = {
+        "curiosity": ((12, 22, 46), (26, 46, 84), (245, 158, 11)),
+        "tension": ((24, 10, 18), (58, 16, 26), (239, 68, 68)),
+        "humor": ((28, 22, 44), (62, 42, 74), (249, 115, 22)),
+        "awe": ((8, 28, 48), (18, 68, 102), (56, 189, 248)),
+        "sadness": ((14, 18, 36), (32, 40, 74), (129, 140, 248)),
+        "relief": ((10, 32, 36), (20, 72, 68), (20, 184, 166)),
+        "triumph": ((26, 20, 10), (74, 54, 18), (250, 204, 21)),
+    }
+
+    @classmethod
+    def derive_style_bible(
+        cls,
+        topic: str,
+        aspect_ratio: str = "16:9",
+        resolution: Optional[str] = None,
+    ) -> VideoStyleBible:
+        """Infer cohesive visual style bible from topic keywords."""
+        low = (topic or "").lower()
+        seed = int(hashlib.sha256((topic or "topic").encode("utf-8")).hexdigest()[:8], 16) % 1000000
+        if any(w in low for w in ("history", "ancient", "chanakya", "empire", "vedic", "war", "king")):
+            art_style = "dramatic historical graphic-novel illustration, painterly brushstrokes, rich amber chiaroscuro"
+            color_palette = "burnished gold, warm terracotta, obsidian shadow"
+            lighting = "torchlight rim glow and atmospheric volumetric dust"
+        elif any(w in low for w in ("spy", "honey", "trap", "hack", "cyber", "secret", "intel", "crime")):
+            art_style = "neo-noir investigative thriller illustration, crisp vector geometry, moody depth of field"
+            color_palette = "midnight navy, tungsten amber, crimson alert highlights"
+            lighting = "high-contrast Venetian blind shadows and neon backlight"
+        elif any(w in low for w in ("finance", "economy", "debt", "gold", "market", "bank", "oil")):
+            art_style = "sleek editorial documentary illustration, minimalist brutalist architecture, glass telemetry"
+            color_palette = "obsidian slate, metallic bullion gold, cyan data lines"
+            lighting = "razor-sharp cold overhead key light"
+        else:
+            art_style = "cinematic documentary semi-realistic illustration, crisp silhouettes, bold lighting composition"
+            color_palette = "deep midnight slate, warm amber, electric azure"
+            lighting = "dramatic volumetric rim lighting"
+
+        w, h = LocalFrameRenderer.parse_resolution(aspect_ratio=aspect_ratio, resolution=resolution)
+        return VideoStyleBible(
+            art_style=art_style,
+            color_palette=color_palette,
+            aspect_ratio=aspect_ratio,
+            resolution=f"{w}x{h}",
+            lighting_style=lighting,
+            style_seed=seed,
+        )
+
+    @staticmethod
+    def _seed_accent_rgb(seed: int) -> Tuple[int, int, int]:
+        r = 120 + (seed % 110)
+        g = 110 + ((seed // 7) % 110)
+        b = 130 + ((seed // 17) % 110)
+        return (r, g, b)
+
+    @classmethod
+    def render_character_reference_sheet(
+        cls,
+        character: CharacterAnchor,
+        out_path: str,
+        style_bible: VideoStyleBible,
+        visual_backend: str = "auto",
+    ) -> str:
+        """
+        Ensure a persistent canonical reference image exists for the character.
+        Uses cached file on disk if already valid, optionally tries Gemini Image API if configured,
+        or synthesizes a high-contrast geometric/illustrated Character Portrait Card offline.
+        """
+        if character.canonical_ref_image_path and os.path.exists(character.canonical_ref_image_path):
+            return character.canonical_ref_image_path
+
+        os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+        prompt = (
+            f"Character design turnaround sheet: {character.name}, role: {character.role}, "
+            f"{character.visual_descriptor}, personality: {character.personality_voice_trait}. "
+            f"Style: {style_bible.art_style}, palette: {style_bible.color_palette}, seed {character.consistency_seed}."
+        )
+
+        # Optional Cloud GenAI Image generation (strictly opt-in via GEMINI_API_KEY + online backend)
+        if visual_backend == "gemini" or (
+            visual_backend == "auto" and (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"))
+        ):
+            if cls._try_gemini_image(prompt=prompt, out_path=out_path, aspect_ratio="1:1"):
+                return out_path
+
+        # Offline Procedural Character Portrait Sheet (seed-locked silhouette + distinctive motif)
+        size = 512
+        img = Image.new("RGB", (size, size), (14, 20, 38))
+        draw = ImageDraw.Draw(img)
+        accent = cls._seed_accent_rgb(character.consistency_seed)
+
+        # Concentric radial rim aura locked to character consistency_seed
+        for rad, alpha in [(220, 28), (165, 45), (115, 70)]:
+            tint = tuple(min(255, int(c * alpha / 100.0)) for c in accent)
+            draw.ellipse([size // 2 - rad, size // 2 - rad, size // 2 + rad, size // 2 + rad], outline=tint, width=3)
+
+        desc_low = (character.visual_descriptor + " " + character.role).lower()
+        cx, cy = size // 2, size // 2 - 15
+
+        # Shoulders & Coat/Robe geometry tailored to description
+        if any(k in desc_low for k in ("sage", "ancient", "minister", "chanakya", "robe", "monk", "king")):
+            draw.polygon([(cx - 145, size - 40), (cx - 85, cy + 55), (cx + 85, cy + 55), (cx + 145, size - 40)], fill=(45, 32, 24), outline=accent)
+        else:
+            draw.polygon([(cx - 150, size - 40), (cx - 95, cy + 58), (cx + 95, cy + 58), (cx + 150, size - 40)], fill=(28, 38, 60), outline=accent)
+            # Lapel / collar accent
+            draw.polygon([(cx - 42, cy + 58), (cx, cy + 135), (cx + 42, cy + 58)], fill=(20, 27, 46), outline=accent)
+
+        # Head & Silhouette Contour
+        draw.ellipse([cx - 56, cy - 82, cx + 56, cy + 36], fill=(32, 42, 66), outline=accent, width=4)
+        # Visual distinctive cues (glasses / crown / headset / veil)
+        if any(k in desc_low for k in ("glasses", "scientist", "analyst", "professor", "director")):
+            draw.rectangle([cx - 38, cy - 32, cx - 8, cy - 14], outline=(245, 158, 11), width=3)
+            draw.rectangle([cx + 8, cy - 32, cx + 38, cy - 14], outline=(245, 158, 11), width=3)
+            draw.line([(cx - 8, cy - 23), (cx + 8, cy - 23)], fill=(245, 158, 11), width=3)
+        elif any(k in desc_low for k in ("queen", "king", "crown", "emperor", "maharani")):
+            draw.polygon([(cx - 42, cy - 75), (cx - 28, cy - 110), (cx, cy - 84), (cx + 28, cy - 110), (cx + 42, cy - 75)], fill=accent)
+
+        # Seed & ID Lock Plate
+        font_hdr = LocalFrameRenderer.get_system_font(20, bold=True)
+        font_sub = LocalFrameRenderer.get_system_font(15, bold=False)
+        draw.rectangle([20, size - 78, size - 20, size - 16], fill=(9, 13, 24), outline=accent, width=2)
+        draw.text((34, size - 70), f"{character.name.upper()[:24]}  [{character.character_id}]", font=font_hdr, fill=accent)
+        draw.text((34, size - 42), f"ROLE: {character.role[:22]} | SEED: {character.consistency_seed}", font=font_sub, fill=(226, 232, 240))
+
+        img.save(out_path)
+        return out_path
+
+    @classmethod
+    def _try_gemini_image(
+        cls,
+        prompt: str,
+        out_path: str,
+        aspect_ratio: str = "16:9",
+        ref_image_paths: Optional[List[str]] = None,
+    ) -> bool:
+        """
+        Attempt multi-reference image synthesis via Current-SDK client.interactions.create
+        (gemini-nano-banana-2.1 supporting up to 14 reference images), with safe fallback.
+        """
+        try:
+            import base64
+            import io
+            from google import genai
+            from PIL import Image as PILImage
+
+            api_key = (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or "").strip()
+            if not api_key:
+                return False
+
+            # Current-SDK Interactions API path (gemini-nano-banana-2.1)
+            client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
+            interactions_api = getattr(client, "interactions", None)
+            if interactions_api is not None and callable(getattr(interactions_api, "create", None)):
+                input_blocks: List[Dict[str, Any]] = [{"type": "text", "text": prompt}]
+                for rp in (ref_image_paths or [])[:14]:
+                    if rp and os.path.exists(rp):
+                        with open(rp, "rb") as rf:
+                            b64 = base64.b64encode(rf.read()).decode("ascii")
+                        input_blocks.append({"type": "image", "data": b64, "mime_type": "image/png"})
+                interaction = interactions_api.create(
+                    model="gemini-nano-banana-2.1",
+                    input=input_blocks,
+                    response_format={"type": "image", "aspect_ratio": aspect_ratio},
+                )
+                out_img = getattr(interaction, "output_image", None)
+                if out_img and getattr(out_img, "data", None):
+                    im = PILImage.open(io.BytesIO(base64.b64decode(out_img.data)))
+                    im.save(out_path)
+                    return True
+                for out_item in getattr(interaction, "outputs", []) or []:
+                    if getattr(out_item, "data", None):
+                        im = PILImage.open(io.BytesIO(base64.b64decode(out_item.data)))
+                        im.save(out_path)
+                        return True
+
+            # Secondary compatibility fallback for generate_content builds
+            contents: List[Any] = [prompt]
+            for rp in (ref_image_paths or [])[:6]:
+                if rp and os.path.exists(rp):
+                    contents.append(PILImage.open(rp))
+            resp = client.models.generate_content(
+                model="gemini-nano-banana-2.1",
+                contents=contents,
+            )
+            for part in getattr(resp, "parts", []) or []:
+                inline = getattr(part, "inline_data", None)
+                if inline and getattr(inline, "data", None):
+                    im = PILImage.open(io.BytesIO(inline.data))
+                    im.save(out_path)
+                    return True
+        except Exception:
+            return False
+        return False
+
+    @classmethod
+    def render_procedural_scene_artwork(
+        cls,
+        *,
+        scene_number: int,
+        visual_prompt: str,
+        emotion_tag: str,
+        width: int,
+        height: int,
+        out_art_path: str,
+        character_sheets: Optional[List[Tuple[CharacterAnchor, str]]] = None,
+        style_seed: int = 4242,
+    ) -> str:
+        """
+        Generate high-craft multi-layered atmospheric scene artwork offline (gradient + geometric depth +
+        subject motifs + organic grain + locked character portrait cards), guaranteeing non-monochrome variance.
+        """
+        c_top, c_bot, c_acc = cls.EMOTION_PALETTES.get(
+            (emotion_tag or "curiosity").lower(), cls.EMOTION_PALETTES["curiosity"]
+        )
+        # Smooth vector vertical sky/studio gradient via numpy + subtle seeded organic film grain
+        y_idx = np.linspace(0.0, 1.0, height, dtype=np.float32)[:, None]
+        x_idx = np.linspace(-1.0, 1.0, width, dtype=np.float32)[None, :]
+        grad = np.zeros((height, width, 3), dtype=np.float32)
+        for ch in range(3):
+            grad[:, :, ch] = c_top[ch] * (1.0 - y_idx) + c_bot[ch] * y_idx
+
+        # Radial spotlight centered around focal zone (x=0.0, y=0.45)
+        dist_sq = (x_idx * 1.1) ** 2 + ((y_idx - 0.45) * 1.5) ** 2
+        glow = np.exp(-dist_sq * 2.4) * 0.42
+        for ch in range(3):
+            grad[:, :, ch] = np.clip(grad[:, :, ch] + glow * c_acc[ch], 0, 255)
+
+        rng = np.random.default_rng(style_seed + scene_number * 97)
+        grain = rng.normal(0.0, 3.2, size=(height, width, 1)).astype(np.float32)
+        arr = np.clip(grad + grain, 0, 255).astype(np.uint8)
+        base = Image.fromarray(arr, mode="RGB")
+        draw = ImageDraw.Draw(base, "RGBA")
+
+        low_p = (visual_prompt or "").lower()
+        horizon_y = int(height * 0.64)
+
+        # Perspective Horizon / Architectural Silhouette / Cyber Grid Motif
+        for i in range(1, 7):
+            gy = horizon_y + int((height - horizon_y) * ((i / 6.0) ** 1.6))
+            draw.line([(0, gy), (width, gy)], fill=(c_acc[0], c_acc[1], c_acc[2], 38), width=1)
+        for j in range(-5, 6):
+            x_bot = width // 2 + int(j * width * 0.24)
+            draw.line([(width // 2, horizon_y), (x_bot, height)], fill=(c_acc[0], c_acc[1], c_acc[2], 32), width=1)
+
+        if any(k in low_p for k in ("city", "command", "bunker", "building", "palace", "fortress", "patliputra", "server")):
+            n_bars = 14
+            bw = max(24, width // n_bars)
+            for b_i in range(n_bars):
+                bh = int(height * (0.09 + ((b_i * 37 + scene_number * 19 + style_seed) % 24) / 100.0))
+                bx0 = b_i * bw + 4
+                draw.rectangle([bx0, horizon_y - bh, bx0 + bw - 8, horizon_y], fill=(10, 14, 24, 195), outline=(c_acc[0], c_acc[1], c_acc[2], 65))
+        elif any(k in low_p for k in ("map", "orbit", "globe", "ocean", "radar", "network", "quantum")):
+            cx, cy = width // 2, int(height * 0.44)
+            for rr in (min(width, height) // 7, min(width, height) // 4, int(min(width, height) * 0.34)):
+                draw.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=(c_acc[0], c_acc[1], c_acc[2], 95), width=2)
+            draw.line([(cx - width // 4, cy), (cx + width // 4, cy)], fill=(c_acc[0], c_acc[1], c_acc[2], 70), width=1)
+
+        # Composite locked Character Reference cards with each character's OWN seed-locked color seal
+        if character_sheets:
+            card_side = max(160, int(min(width, height) * 0.28))
+            total_w = len(character_sheets[:2]) * card_side + max(0, len(character_sheets[:2]) - 1) * 28
+            start_x = (width - total_w) // 2
+            top_y = int(height * 0.19)
+            badge_font = LocalFrameRenderer.get_system_font(max(12, int(card_side * 0.085)), bold=True)
+            for idx, (char_anchor, ref_path) in enumerate(character_sheets[:2]):
+                if ref_path and os.path.exists(ref_path):
+                    try:
+                        c_seed_rgb = cls._seed_accent_rgb(char_anchor.consistency_seed)
+                        c_im = Image.open(ref_path).convert("RGB")
+                        c_im = ImageOps.fit(c_im, (card_side, card_side), method=Image.Resampling.LANCZOS)
+                        px = start_x + idx * (card_side + 28)
+                        draw.rectangle(
+                            [px - 5, top_y - 5, px + card_side + 5, top_y + card_side + 5],
+                            outline=c_seed_rgb + (235,),
+                            width=4,
+                        )
+                        base.paste(c_im, (px, top_y))
+                        draw.rectangle(
+                            [px, top_y + card_side + 4, px + card_side, top_y + card_side + 26],
+                            fill=(10, 14, 24, 225),
+                            outline=c_seed_rgb + (210,),
+                            width=1,
+                        )
+                        draw.text(
+                            (px + 8, top_y + card_side + 7),
+                            f"{char_anchor.name[:18]} #{char_anchor.consistency_seed}",
+                            font=badge_font,
+                            fill=c_seed_rgb + (255,),
+                        )
+                    except Exception:
+                        pass
+
+        os.makedirs(os.path.dirname(os.path.abspath(out_art_path)), exist_ok=True)
+        base.save(out_art_path)
+        return out_art_path
+
+    @classmethod
+    def generate_stage4_visuals(
+        cls,
+        *,
+        topic: str,
+        scenes: List[Dict[str, Any]],
+        character_sheet: List[Dict[str, Any]],
+        output_dir: str,
+        aspect_ratio: str = "16:9",
+        resolution: Optional[str] = None,
+        channel_name: Optional[str] = None,
+        logo_path: Optional[str] = None,
+        series_id: str = "default",
+        visual_backend: str = "auto",
+        bible_store: Optional[CharacterBibleStore] = None,
+    ) -> Dict[str, Any]:
+        """
+        Execute Stage 4: generate/reuse locked Character Reference Sheets + prompt+plate per scene.
+        """
+        assets_dir = os.path.join(output_dir, "stage4_assets")
+        chars_dir = os.path.join(assets_dir, "characters")
+        scenes_dir = os.path.join(assets_dir, "scenes")
+        os.makedirs(chars_dir, exist_ok=True)
+        os.makedirs(scenes_dir, exist_ok=True)
+
+        style_bible = cls.derive_style_bible(topic=topic, aspect_ratio=aspect_ratio, resolution=resolution)
+        w, h = LocalFrameRenderer.parse_resolution(aspect_ratio=aspect_ratio, resolution=style_bible.resolution)
+        continuity = CharacterContinuityEngine()
+        store = bible_store or CharacterBibleStore()
+
+        # 1. Resolve or create Character Reference Sheets & persist back to Bible
+        char_lookup: Dict[str, Tuple[CharacterAnchor, str]] = {}
+        char_prompts: List[Dict[str, Any]] = []
+        for ch_meta in character_sheet:
+            anchor = store.upsert_character(
+                name=ch_meta["name"],
+                role=ch_meta.get("role", "RECURRING_SUBJECT"),
+                physical_description=ch_meta.get("physical_description", ""),
+                personality_voice_trait=ch_meta.get("personality_voice_trait", "measured tone"),
+                series_id=series_id,
+                lighting_style=style_bible.lighting_style,
+                allow_facial_features=True,
+            )
+            continuity.characters[anchor.character_id] = anchor
+            ref_path = anchor.canonical_ref_image_path
+            if not ref_path or not os.path.exists(ref_path):
+                ref_path = os.path.join(chars_dir, f"ref_{anchor.character_id}.png")
+                ref_path = cls.render_character_reference_sheet(
+                    anchor, ref_path, style_bible=style_bible, visual_backend=visual_backend
+                )
+                anchor.canonical_ref_image_path = ref_path
+                all_chars = store.load_all()
+                all_chars[anchor.character_id] = anchor
+                store.save_all(all_chars)
+            with open(ref_path, "rb") as _rf:
+                ref_sha12 = hashlib.sha256(_rf.read()).hexdigest()[:12]
+            char_lookup[anchor.character_id] = (anchor, ref_path)
+            char_lookup[anchor.name.lower()] = (anchor, ref_path)
+            char_prompts.append({
+                "character_id": anchor.character_id,
+                "name": anchor.name,
+                "consistency_seed": anchor.consistency_seed,
+                "ref_image_path": ref_path,
+                "ref_image_sha256": ref_sha12,
+                "prompt_fragment": anchor.get_prompt_fragment(faceless=False),
+            })
+
+        # 2. Generate Scene Visual Prompts + Composed Image Plates
+        scene_outputs: List[Dict[str, Any]] = []
+        for idx, sc in enumerate(scenes, start=1):
+            sc_num = int(sc.get("scene_number", idx))
+            emo = str(sc.get("emotion_tag", "curiosity")).lower()
+            sc_char_ids: List[str] = list(sc.get("character_ids") or [])
+            matched_sheets: List[Tuple[CharacterAnchor, str]] = []
+            matched_names: List[str] = []
+            for cid in sc_char_ids:
+                pair = char_lookup.get(cid) or char_lookup.get(cid.lower())
+                if pair:
+                    matched_sheets.append(pair)
+                    matched_names.append(pair[0].name)
+
+            # Fallback character matching if character names mentioned inside narration
+            narration = str(sc.get("narration_text", ""))
+            if not matched_sheets:
+                nar_low = narration.lower()
+                for key, pair in char_lookup.items():
+                    if not key.startswith("CHAR_") and key in nar_low and pair not in matched_sheets:
+                        matched_sheets.append(pair)
+                        matched_names.append(pair[0].name)
+                        sc_char_ids.append(pair[0].character_id)
+
+            raw_vis = str(sc.get("visual_brief") or narration[:160])
+            continuity_tokens = " | ".join(pair[0].get_prompt_fragment(faceless=False) for pair in matched_sheets)
+            locked_prompt = (
+                f"{continuity_tokens + ' | ' if continuity_tokens else ''}"
+                f"Scene {sc_num} ({emo}): {raw_vis}. "
+                f"Style: {style_bible.art_style}, palette: {style_bible.color_palette}, "
+                f"lighting: {style_bible.lighting_style}, {aspect_ratio} aspect ratio, seed: {style_bible.style_seed + sc_num}."
+            )
+
+            art_path = os.path.join(scenes_dir, f"scene_{sc_num:03d}_art.png")
+            plate_path = os.path.join(scenes_dir, f"scene_{sc_num:03d}_plate.png")
+
+            # Optional Cloud Gemini multi-reference image synthesis
+            cloud_ok = False
+            if visual_backend == "gemini" or (
+                visual_backend == "auto" and (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"))
+            ):
+                cloud_ok = cls._try_gemini_image(
+                    prompt=locked_prompt,
+                    out_path=art_path,
+                    aspect_ratio=aspect_ratio,
+                    ref_image_paths=[p[1] for p in matched_sheets],
+                )
+            if not cloud_ok:
+                cls.render_procedural_scene_artwork(
+                    scene_number=sc_num,
+                    visual_prompt=locked_prompt,
+                    emotion_tag=emo,
+                    width=w,
+                    height=h,
+                    out_art_path=art_path,
+                    character_sheets=matched_sheets,
+                    style_seed=style_bible.style_seed,
+                )
+
+            import re as _re_vis
+            seg = SceneSegment(
+                scene_id=sc_num,
+                timestamp_start_sec=0.0,
+                timestamp_end_sec=float(sc.get("estimated_duration_sec", 8.0)),
+                spoken_text={"en": narration},
+                visual_prompt=locked_prompt,
+                camera_motion=str(sc.get("camera_motion", "slow_push_in")),
+                character_anchor=matched_names[0] if matched_names else None,
+            )
+            num_matches = _re_vis.findall(r"(\d+(?:\.\d+)?)\s*(%|x|B|Cr|bps)", narration)
+            if num_matches:
+                gauges = []
+                for idx_m, (val_s, unit_s) in enumerate(num_matches[:2]):
+                    v_f = min(100.0, max(1.0, float(val_s)))
+                    mx_f = 100.0 if unit_s == "%" else max(100.0, v_f * 1.25)
+                    gauges.append({"label": f"SIGNAL #{idx_m + 1}", "value": v_f, "max_value": mx_f, "unit": unit_s})
+                setattr(seg, "telemetry_data", {"gauges": gauges})
+            LocalFrameRenderer.render_scene_slide(
+                scene=seg,
+                scene_idx=sc_num,
+                total_scenes=len(scenes),
+                out_path=plate_path,
+                topic=topic,
+                aspect_ratio=aspect_ratio,
+                resolution=f"{w}x{h}",
+                bg_image_path=art_path,
+                emotion_tag=emo,
+                channel_name=channel_name,
+                logo_path=logo_path,
+                hide_default_watermark=True,
+                minimal_text_overlay=True,
+            )
+
+            char_hash_map = {cp["character_id"]: cp["ref_image_sha256"] for cp in char_prompts}
+            dedup_cids = list(dict.fromkeys(sc_char_ids))
+            scene_outputs.append({
+                "scene_number": sc_num,
+                "emotion_tag": emo,
+                "character_ids": dedup_cids,
+                "character_ref_hashes": {cid: char_hash_map[cid] for cid in dedup_cids if cid in char_hash_map},
+                "image_prompt": locked_prompt,
+                "art_path": art_path,
+                "image_path": plate_path,
+                "camera_motion": seg.camera_motion,
+            })
+
+        return {
+            "style_bible": style_bible.to_dict(),
+            "character_sheets": char_prompts,
+            "scene_visuals": scene_outputs,
+        }
+
+```
+
 ## Module: `geo_engine/studio/voice_synthesizer.py`
 
 ```python
@@ -61190,8 +65776,15 @@ Orchestrates neural speech generation, word-level subtitle generation (.srt/.vtt
 and background music audio ducking across English, Hindi, Bengali, and Sanskrit.
 """
 
+import asyncio
+import json
+import math
+import os
+import re
+import subprocess
+import wave
 from dataclasses import dataclass, field
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List, Optional, Tuple
 from .script_architect import VideoLanguage, SceneSegment
 
 
@@ -61264,27 +65857,196 @@ class MultilingualVoiceSynthesizer:
     """
 
     VOICE_CATALOG: Dict[str, VoiceProfile] = {
-        # English
+        # English (keep en_male/en_female for compatibility + warm conversational Andrew storyteller)
         "en_male": VoiceProfile(VideoLanguage.ENGLISH, "en-IN-PrabhatNeural", "Prabhat (Indian English Male)", "MALE"),
         "en_female": VoiceProfile(VideoLanguage.ENGLISH, "en-IN-NeerjaNeural", "Neerja (Indian English Female)", "FEMALE"),
         "en_us_male": VoiceProfile(VideoLanguage.ENGLISH, "en-US-GuyNeural", "Guy (US English Male)", "MALE"),
+        "en_human": VoiceProfile(VideoLanguage.ENGLISH, "en-US-AndrewMultilingualNeural", "Andrew (Natural Storyteller)", "MALE", rate="-2%", pitch="-1Hz"),
+        "en_female_human": VoiceProfile(VideoLanguage.ENGLISH, "en-IN-NeerjaNeural", "Neerja (Warm English Storyteller)", "FEMALE", rate="-2%", pitch="-1Hz"),
+        "en_storyteller": VoiceProfile(VideoLanguage.ENGLISH, "en-US-AndrewMultilingualNeural", "Andrew (Natural Storyteller)", "MALE", rate="-2%", pitch="-1Hz"),
 
         # Hindi
         "hi_male": VoiceProfile(VideoLanguage.HINDI, "hi-IN-MadhurNeural", "Madhur (Hindi Male)", "MALE"),
         "hi_female": VoiceProfile(VideoLanguage.HINDI, "hi-IN-SwaraNeural", "Swara (Hindi Female)", "FEMALE"),
+        "hi_human": VoiceProfile(VideoLanguage.HINDI, "hi-IN-MadhurNeural", "Madhur (Warm Hindi Storyteller)", "MALE", rate="-2%", pitch="-1Hz"),
+        "hi_female_human": VoiceProfile(VideoLanguage.HINDI, "hi-IN-SwaraNeural", "Swara (Warm Hindi Storyteller)", "FEMALE", rate="-2%", pitch="+0Hz"),
 
         # Bengali
         "bn_male": VoiceProfile(VideoLanguage.BENGALI, "bn-IN-BashkarNeural", "Bashkar (Bengali Male)", "MALE"),
         "bn_female": VoiceProfile(VideoLanguage.BENGALI, "bn-IN-TanishaaNeural", "Tanishaa (Bengali Female)", "FEMALE"),
+        "bn_human": VoiceProfile(VideoLanguage.BENGALI, "bn-IN-BashkarNeural", "Bashkar (Warm Bengali Storyteller)", "MALE", rate="-2%", pitch="-1Hz"),
+        "bn_female_human": VoiceProfile(VideoLanguage.BENGALI, "bn-IN-TanishaaNeural", "Tanishaa (Warm Bengali Storyteller)", "FEMALE", rate="-2%", pitch="+0Hz"),
 
         # Sanskrit (Phonetically mapped to classical Devanagari high-clarity neural models)
         "sa_male": VoiceProfile(VideoLanguage.SANSKRIT, "hi-IN-MadhurNeural", "Madhur Vedic (Sanskrit Male)", "MALE", rate="-8%"),
         "sa_female": VoiceProfile(VideoLanguage.SANSKRIT, "hi-IN-SwaraNeural", "Swara Vedic (Sanskrit Female)", "FEMALE", rate="-8%"),
+        "sa_human": VoiceProfile(VideoLanguage.SANSKRIT, "hi-IN-MadhurNeural", "Madhur Vedic (Warm Sanskrit)", "MALE", rate="-8%", pitch="-2Hz"),
+        "sa_female_human": VoiceProfile(VideoLanguage.SANSKRIT, "hi-IN-SwaraNeural", "Swara Vedic (Warm Sanskrit Female)", "FEMALE", rate="-8%", pitch="-1Hz"),
     }
 
+    # Exact 7-emotion prosody presets mapped to edge-tts kwargs (no XML SSML injection in edge-tts 7.x)
+    EMOTION_PROSODY_MAP: Dict[str, Dict[str, Any]] = {
+        "curiosity": {"rate_delta": 2, "pitch_delta": 2, "volume_delta": 0, "pause_after_ms": 280},
+        "tension": {"rate_delta": 8, "pitch_delta": 3, "volume_delta": 3, "pause_after_ms": 180},
+        "humor": {"rate_delta": 6, "pitch_delta": 4, "volume_delta": 2, "pause_after_ms": 220},
+        "awe": {"rate_delta": -6, "pitch_delta": -2, "volume_delta": 0, "pause_after_ms": 380},
+        "sadness": {"rate_delta": -10, "pitch_delta": -5, "volume_delta": -3, "pause_after_ms": 420},
+        "relief": {"rate_delta": -4, "pitch_delta": 1, "volume_delta": 0, "pause_after_ms": 300},
+        "triumph": {"rate_delta": 4, "pitch_delta": 4, "volume_delta": 4, "pause_after_ms": 320},
+    }
+
+    @staticmethod
+    def _parse_signed_int(val: str, suffix: str) -> int:
+        clean = (val or "+0").replace(suffix, "").strip()
+        try:
+            return int(clean)
+        except ValueError:
+            return 0
+
     @classmethod
-    def get_voice_profile(cls, language: VideoLanguage, gender: str = "MALE") -> VoiceProfile:
-        """Retrieves optimal neural voice profile for a language and gender."""
+    def resolve_emotion_prosody(
+        cls,
+        base_profile: VoiceProfile,
+        emotion_tag: str = "curiosity",
+        personality_voice_trait: str = "",
+    ) -> Dict[str, Any]:
+        """Compute concrete rate, pitch, volume strings cleanly from emotion_tag and character trait."""
+        preset = cls.EMOTION_PROSODY_MAP.get((emotion_tag or "curiosity").lower(), cls.EMOTION_PROSODY_MAP["curiosity"])
+        base_rate = cls._parse_signed_int(base_profile.rate, "%")
+        base_pitch = cls._parse_signed_int(base_profile.pitch, "Hz")
+        base_vol = cls._parse_signed_int(base_profile.volume, "%")
+
+        trait = (personality_voice_trait or "").lower()
+        trait_pitch = -5 if any(k in trait for k in ("deep", "gravelly", "heavy", "commanding", "elder")) else (
+            4 if any(k in trait for k in ("bright", "energetic", "youthful", "sharp")) else 0
+        )
+        trait_rate = -5 if any(k in trait for k in ("calm", "measured", "slow", "wise", "sage")) else (
+            5 if any(k in trait for k in ("fast", "urgent", "witty", "nervous")) else 0
+        )
+
+        final_rate = max(-35, min(35, base_rate + preset["rate_delta"] + trait_rate))
+        final_pitch = max(-20, min(20, base_pitch + preset["pitch_delta"] + trait_pitch))
+        final_vol = max(-20, min(20, base_vol + preset["volume_delta"]))
+        return {
+            "voice_id": base_profile.voice_id,
+            "rate": f"{final_rate:+d}%",
+            "pitch": f"{final_pitch:+d}Hz",
+            "volume": f"{final_vol:+d}%",
+            "pause_after_ms": int(preset["pause_after_ms"]),
+        }
+
+    @staticmethod
+    def probe_audio_duration(audio_path: str, ffmpeg_exe: Optional[str] = None) -> float:
+        """Probe exact audio duration without ffprobe.exe (uses wave.open or ffmpeg -i stderr)."""
+        if not audio_path or not os.path.exists(audio_path):
+            return 0.0
+        if audio_path.lower().endswith(".wav"):
+            try:
+                with wave.open(audio_path, "rb") as wf:
+                    frames = wf.getnframes()
+                    rate = wf.getframerate() or 1
+                    return round(frames / float(rate), 3)
+            except Exception:
+                pass
+        exe = ffmpeg_exe
+        if not exe:
+            try:
+                import imageio_ffmpeg
+                exe = imageio_ffmpeg.get_ffmpeg_exe()
+            except Exception:
+                exe = "ffmpeg"
+        res = subprocess.run([exe, "-i", audio_path], capture_output=True, text=True)
+        m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", res.stderr or "")
+        if m:
+            hrs, mins, secs = int(m.group(1)), int(m.group(2)), float(m.group(3))
+            return round(hrs * 3600 + mins * 60 + secs, 3)
+        return 0.0
+
+    @staticmethod
+    def synthesize_deterministic_speech_wav(
+        text: str,
+        out_wav: str,
+        emotion_tag: str = "curiosity",
+        duration_hint_sec: Optional[float] = None,
+        sample_rate: int = 24000,
+    ) -> Tuple[float, List[Dict[str, Any]]]:
+        """
+        Synthesize speech-like harmonic formant cadence WAV for air-gapped CI tests (tts_backend='synthetic_fixture').
+        Ensures real audible RMS energy & word timing chunks without masking production TTS failures.
+        """
+        import numpy as np
+
+        words = [w for w in (text or "narrative").split() if w.strip()] or ["signal"]
+        base_pitch = {
+            "curiosity": 155.0,
+            "tension": 182.0,
+            "humor": 195.0,
+            "awe": 140.0,
+            "sadness": 122.0,
+            "relief": 148.0,
+            "triumph": 175.0,
+        }.get((emotion_tag or "curiosity").lower(), 155.0)
+
+        w_dur = 0.24
+        gap_dur = 0.05
+        est_total = len(words) * (w_dur + gap_dur)
+        target_dur = max(1.5, float(duration_hint_sec)) if duration_hint_sec else max(1.5, est_total)
+        scale = target_dur / max(0.5, est_total)
+
+        chunks = []
+        word_timings: List[Dict[str, Any]] = []
+        cur_t = 0.0
+        for idx, word in enumerate(words):
+            wd = max(0.10, w_dur * scale)
+            gd = max(0.02, gap_dur * scale)
+            n_w = max(1, int(wd * sample_rate))
+            t = np.linspace(0.0, wd, n_w, endpoint=False)
+            f0 = base_pitch * (1.0 + 0.08 * math.sin(idx * 1.3))
+            env = np.sin(np.pi * t / max(1e-4, wd)) ** 0.7
+            sig = (
+                0.55 * np.sin(2.0 * np.pi * f0 * t)
+                + 0.28 * np.sin(2.0 * np.pi * (f0 * 2.02) * t)
+                + 0.14 * np.sin(2.0 * np.pi * (f0 * 3.05) * t)
+            ) * env * 0.35
+            chunks.append(sig)
+            word_timings.append({
+                "text": word,
+                "offset_sec": round(cur_t, 3),
+                "duration_sec": round(wd, 3),
+            })
+            cur_t += wd
+            n_g = max(1, int(gd * sample_rate))
+            chunks.append(np.zeros(n_g, dtype=np.float64))
+            cur_t += gd
+
+        full_wave = np.concatenate(chunks)
+        pcm = np.clip(full_wave * 32767.0, -32767, 32767).astype(np.int16)
+        os.makedirs(os.path.dirname(os.path.abspath(out_wav)), exist_ok=True)
+        with wave.open(out_wav, "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(sample_rate)
+            wf.writeframes(pcm.tobytes())
+        return round(len(pcm) / float(sample_rate), 3), word_timings
+
+    @classmethod
+    def get_voice_profile(
+        cls,
+        language: VideoLanguage,
+        gender: str = "MALE",
+        voice_preset: Optional[str] = None,
+    ) -> VoiceProfile:
+        """Retrieves optimal neural voice profile for a language, gender, or expressive storyteller preset."""
+        if voice_preset:
+            if voice_preset in cls.VOICE_CATALOG:
+                return cls.VOICE_CATALOG[voice_preset]
+            if gender.upper() == "FEMALE":
+                f_preset_key = f"{language.value}_female_{voice_preset.lower()}"
+                if f_preset_key in cls.VOICE_CATALOG:
+                    return cls.VOICE_CATALOG[f_preset_key]
+            preset_key = f"{language.value}_{voice_preset.lower()}"
+            if preset_key in cls.VOICE_CATALOG:
+                return cls.VOICE_CATALOG[preset_key]
         key = f"{language.value}_{gender.lower()}"
         return cls.VOICE_CATALOG.get(key, cls.VOICE_CATALOG["en_male"])
 
@@ -61331,6 +66093,542 @@ class MultilingualVoiceSynthesizer:
                 f"[0:a][bg]amix=inputs=2:duration=first[aout]"
             ),
         }
+
+    @staticmethod
+    def split_rhetorical_clauses(text: str, max_clauses: int = 5) -> List[Dict[str, Any]]:
+        """
+        Break narration into natural rhetorical micro-clauses with per-clause prosody shifts
+        and dramatic breath gaps (< 260ms, safe below Stage 7's 1.2s dead-air QA threshold).
+        """
+        raw = re.sub(r"\s+", " ", (text or "").strip())
+        if not raw:
+            return [{"text": "signal", "rate_shift": 0, "pitch_shift": 0, "volume_shift": 0, "gap_ms": 160, "role": "neutral"}]
+
+        # Protect common abbreviations before clause splitting
+        safe = re.sub(r"\b(Dr|Prof|Mr|Mrs|Ms|St|U\.S|e\.g|i\.e)\.", r"\1<DOT>", raw)
+        parts = [p.strip() for p in re.split(r"(?<=[—–?!.।:;])\s+", safe) if p.strip()]
+        expanded: List[str] = []
+        for p in parts:
+            words = p.split()
+            if len(words) > 15 and "," in p:
+                subs = [s.strip() for s in p.split(",") if s.strip()]
+                mid = max(1, len(subs) // 2)
+                left = ", ".join(subs[:mid]) + ","
+                right = ", ".join(subs[mid:])
+                expanded.extend([left, right])
+            else:
+                expanded.append(p)
+
+        # Merge ultra-short fragments so TTS always receives natural multi-word intonation phrases
+        merged: List[str] = []
+        for chunk in expanded:
+            clean_c = chunk.replace("<DOT>", ".").strip()
+            if not clean_c:
+                continue
+            if merged and len(clean_c.split()) < 3:
+                merged[-1] = f"{merged[-1]} {clean_c}".strip()
+            elif len(merged) >= max_clauses:
+                merged[-1] = f"{merged[-1]} {clean_c}".strip()
+            else:
+                merged.append(clean_c)
+        if len(merged) >= 2 and len(merged[0].split()) < 3:
+            merged[0] = f"{merged[0]} {merged.pop(1)}".strip()
+
+        results: List[Dict[str, Any]] = []
+        total = max(1, len(merged))
+        for idx, clause in enumerate(merged):
+            low = clause.lower()
+            if "?" in clause:
+                r_s, p_s, v_s, gap, role = -3, 3, 1, 220, "question_hook"
+            elif "—" in clause or "–" in clause or any(
+                low.startswith(k) for k in ("yet ", "wait", "but ", "once ", "however", "here is", "पर ", "जबकि", "কিন্তু", "অথচ")
+            ):
+                r_s, p_s, v_s, gap, role = -4, -2, 1, 190, "contrast_pivot"
+            elif idx == total - 1 or "!" in clause:
+                r_s, p_s, v_s, gap, role = 2, 2, 2, 150, "punchline"
+            else:
+                r_s = 2 if idx % 2 else -2
+                p_s = 1 if idx % 2 else -1
+                v_s, gap, role = 0, 150, "narrative_beat"
+            results.append({
+                "text": clause,
+                "rate_shift": r_s,
+                "pitch_shift": p_s,
+                "volume_shift": v_s,
+                "gap_ms": gap,
+                "role": role,
+            })
+        return results
+
+    @staticmethod
+    def _stitch_pcm_clauses_with_fades(
+        clause_audio_paths: List[str],
+        gap_ms_list: List[int],
+        out_wav: str,
+        target_sr: int = 24000,
+    ) -> Tuple[float, List[float]]:
+        """
+        Stitch multi-clause WAVs cleanly using 16ms cosine boundary fades and dramatic micro-pauses.
+        Returns (total_duration_sec, clause_start_offsets_sec).
+        """
+        import numpy as np
+
+        segments: List[np.ndarray] = []
+        clause_starts: List[float] = []
+        cursor_samples = 0
+        fade_len = max(8, int(target_sr * 0.016))
+
+        for idx, wpath in enumerate(clause_audio_paths):
+            with wave.open(wpath, "rb") as wf:
+                n_ch = wf.getnchannels()
+                sr = wf.getframerate()
+                raw = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float64) / 32768.0
+                if n_ch > 1:
+                    raw = raw.reshape(-1, n_ch).mean(axis=1)
+                if sr != target_sr and raw.size > 1:
+                    x_old = np.linspace(0.0, 1.0, raw.size)
+                    x_new = np.linspace(0.0, 1.0, max(1, int(round(raw.size * target_sr / float(sr)))))
+                    raw = np.interp(x_new, x_old, raw)
+
+            if raw.size > 2 * fade_len:
+                ramp = 0.5 * (1.0 - np.cos(np.pi * np.arange(fade_len) / float(fade_len)))
+                raw[:fade_len] *= ramp
+                raw[-fade_len:] *= ramp[::-1]
+
+            clause_starts.append(round(cursor_samples / float(target_sr), 4))
+            segments.append(raw)
+            cursor_samples += raw.size
+
+            if idx < len(clause_audio_paths) - 1:
+                g_ms = gap_ms_list[idx] if idx < len(gap_ms_list) else 160
+                g_samples = max(1, int(round(target_sr * (max(80, min(350, g_ms)) / 1000.0))))
+                segments.append(np.zeros(g_samples, dtype=np.float64))
+                cursor_samples += g_samples
+
+        merged = np.concatenate(segments) if segments else np.zeros(int(target_sr * 0.5), dtype=np.float64)
+        pcm = np.clip(merged * 32767.0, -32767, 32767).astype(np.int16)
+        os.makedirs(os.path.dirname(os.path.abspath(out_wav)), exist_ok=True)
+        with wave.open(out_wav, "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(target_sr)
+            wf.writeframes(pcm.tobytes())
+        return round(len(pcm) / float(target_sr), 4), clause_starts
+
+    @classmethod
+    def _try_gemini_tts_wav(
+        cls,
+        *,
+        text: str,
+        out_wav: str,
+        emotion_tag: str,
+        gender: str = "MALE",
+    ) -> Optional[float]:
+        """Optional Gemini 3.8 Flash TTS backend using verified Current-SDK client.interactions.create."""
+        api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+        if not api_key:
+            return None
+        try:
+            import base64
+            from google import genai
+
+            client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
+            interactions_api = getattr(client, "interactions", None)
+            if interactions_api is None or not callable(getattr(interactions_api, "create", None)):
+                return None
+
+            style_map = {
+                "curiosity": "Warm engaging documentary host, natural curiosity inflection, slight rise on questions and crisp breathing pause.",
+                "tension": "Controlled focused urgency, grounded deep pitch, firm articulation, never rushed.",
+                "humor": "Light knowing wry amusement, crisp conversational smile in voice.",
+                "awe": "Reflective reverent wonder, slightly slower deliberate cadence.",
+                "sadness": "Empathetic measured quiet gravity, gentle drop on final phrase.",
+                "relief": "Calm reassuring exhale, steady soothing clarity.",
+                "triumph": "Confident uplifting conviction, warm resolute finish.",
+            }
+            style_desc = style_map.get((emotion_tag or "curiosity").lower(), style_map["curiosity"])
+            voice_name = "Charon" if gender.upper() == "MALE" else "Kore"
+            interaction = interactions_api.create(
+                model="gemini-3.8-flash-tts",
+                input=[{
+                    "type": "user_input",
+                    "content": [{
+                        "type": "text",
+                        "text": text,
+                        "annotations": [{"type": "speech_metadata", "style": style_desc}],
+                    }],
+                }],
+                response_format={"type": "audio"},
+                generation_config={"speech_config": [{"voice": voice_name}]},
+            )
+            out_audio = getattr(interaction, "output_audio", None)
+            if out_audio and getattr(out_audio, "data", None):
+                audio_bytes = base64.b64decode(out_audio.data)
+                os.makedirs(os.path.dirname(os.path.abspath(out_wav)), exist_ok=True)
+                with open(out_wav, "wb") as f:
+                    f.write(audio_bytes)
+                return cls.probe_audio_duration(out_wav)
+        except Exception:
+            return None
+        return None
+
+    @classmethod
+    def synthesize_scene_audio_clip(
+        cls,
+        *,
+        scene_id: int,
+        text: str,
+        out_dir: str,
+        language: VideoLanguage = VideoLanguage.ENGLISH,
+        gender: str = "MALE",
+        emotion_tag: str = "curiosity",
+        personality_voice_trait: str = "",
+        tts_backend: str = "auto",
+        duration_hint_sec: Optional[float] = None,
+        ffmpeg_exe: Optional[str] = None,
+        voice_preset: Optional[str] = "human",
+        clause_modulation: bool = True,
+    ) -> Dict[str, Any]:
+        """
+        Synthesize natural human-cadence PCM WAV per scene using clause-level pitch/rate modulation,
+        micro-breath pauses stitched with cosine crossfades, word timing synchronization, and -16 LUFS loudnorm.
+        """
+        os.makedirs(out_dir, exist_ok=True)
+        exe = ffmpeg_exe
+        if not exe:
+            try:
+                import imageio_ffmpeg
+                exe = imageio_ffmpeg.get_ffmpeg_exe()
+            except Exception:
+                exe = "ffmpeg"
+
+        profile = cls.get_voice_profile(language, gender, voice_preset=voice_preset)
+        prosody = cls.resolve_emotion_prosody(profile, emotion_tag=emotion_tag, personality_voice_trait=personality_voice_trait)
+        raw_wav = os.path.join(out_dir, f"scene_{scene_id:03d}_raw.wav")
+        norm_wav = os.path.join(out_dir, f"scene_{scene_id:03d}_norm.wav")
+        word_timings: List[Dict[str, Any]] = []
+        backend_used = tts_backend
+
+        clauses = (
+            cls.split_rhetorical_clauses(text, max_clauses=3)
+            if clause_modulation
+            else [{"text": text, "rate_shift": 0, "pitch_shift": 0, "volume_shift": 0, "gap_ms": 0, "role": "single"}]
+        )
+        base_rate_i = cls._parse_signed_int(prosody["rate"], "%")
+        base_pitch_i = cls._parse_signed_int(prosody["pitch"], "Hz")
+        base_vol_i = cls._parse_signed_int(prosody["volume"], "%")
+        clause_pitches: List[int] = []
+        clause_rates: List[int] = []
+
+        if tts_backend == "gemini_tts":
+            gem_dur = cls._try_gemini_tts_wav(text=text, out_wav=raw_wav, emotion_tag=emotion_tag, gender=gender)
+            if gem_dur and gem_dur > 0.2:
+                backend_used = "gemini_tts"
+                src_audio = raw_wav
+                speech_dur = gem_dur
+                clause_pitches.append(base_pitch_i)
+                clause_rates.append(base_rate_i)
+            else:
+                raise RuntimeError(f"Gemini TTS backend unavailable or empty audio for scene {scene_id}")
+        elif tts_backend == "synthetic_fixture":
+            clause_wavs: List[str] = []
+            clause_wt_lists: List[List[Dict[str, Any]]] = []
+            gaps: List[int] = []
+            total_words = max(1, sum(len(c["text"].split()) for c in clauses))
+            for c_idx, c_meta in enumerate(clauses):
+                c_wav = os.path.join(out_dir, f"scene_{scene_id:03d}_c{c_idx:02d}.wav")
+                c_words = max(1, len(c_meta["text"].split()))
+                c_hint = (float(duration_hint_sec) * (c_words / float(total_words))) if duration_hint_sec else None
+                c_rate = max(-35, min(35, base_rate_i + int(c_meta["rate_shift"])))
+                c_pitch = max(-20, min(20, base_pitch_i + int(c_meta["pitch_shift"])))
+                clause_rates.append(c_rate)
+                clause_pitches.append(c_pitch)
+                _, c_wt = cls.synthesize_deterministic_speech_wav(
+                    text=c_meta["text"],
+                    out_wav=c_wav,
+                    emotion_tag=emotion_tag,
+                    duration_hint_sec=c_hint,
+                )
+                clause_wavs.append(c_wav)
+                clause_wt_lists.append(c_wt)
+                gaps.append(int(c_meta["gap_ms"]))
+            speech_dur, c_starts = cls._stitch_pcm_clauses_with_fades(clause_wavs, gaps, raw_wav)
+            for c_idx, c_wt in enumerate(clause_wt_lists):
+                start_off = c_starts[c_idx] if c_idx < len(c_starts) else 0.0
+                for wt in c_wt:
+                    word_timings.append({
+                        "text": wt["text"],
+                        "offset_sec": round(start_off + float(wt["offset_sec"]), 3),
+                        "duration_sec": wt["duration_sec"],
+                    })
+            src_audio = raw_wav
+        else:
+            # Default live path: edge-tts with per-clause prosody modulation & WordBoundary synchronization
+            import edge_tts
+
+            clause_mp3s: List[str] = []
+            clause_wt_raw: List[List[Dict[str, Any]]] = []
+            gaps = []
+
+            async def _synth_clause_with_retry(
+                c_text: str,
+                c_voice: str,
+                c_rate: str,
+                c_pitch: str,
+                c_vol: str,
+                fallback_voice: str,
+            ) -> Tuple[bytearray, List[Dict[str, Any]], str]:
+                spoken_clean = re.sub(r"[—–]+", ", ", c_text).strip()
+                spoken_clean = re.sub(r"\s+", " ", spoken_clean)
+                attempts = [
+                    (spoken_clean, c_voice, c_rate, c_pitch, c_vol, 0.0),
+                    (spoken_clean, c_voice, c_rate, c_pitch, c_vol, 0.6),
+                    (spoken_clean, c_voice, "+0%", "+0Hz", "+0%", 1.4),
+                    (spoken_clean, fallback_voice, c_rate, c_pitch, c_vol, 1.8),
+                ]
+                last_exc: Optional[Exception] = None
+                for a_txt, a_voice, a_r, a_p, a_v, wait_s in attempts:
+                    if wait_s > 0.0:
+                        await asyncio.sleep(wait_s)
+                    try:
+                        comm = edge_tts.Communicate(
+                            a_txt,
+                            voice=a_voice,
+                            rate=a_r,
+                            pitch=a_p,
+                            volume=a_v,
+                            boundary="WordBoundary",
+                        )
+                        buf = bytearray()
+                        wt_list: List[Dict[str, Any]] = []
+                        async for msg in comm.stream():
+                            mtype = msg.get("type")
+                            if mtype == "audio":
+                                buf.extend(msg.get("data", b""))
+                            elif mtype == "WordBoundary":
+                                wt_list.append({
+                                    "text": str(msg.get("text", "")),
+                                    "offset_sec": round(float(msg.get("offset", 0)) / 10_000_000.0, 3),
+                                    "duration_sec": round(float(msg.get("duration", 0)) / 10_000_000.0, 3),
+                                })
+                        if len(buf) >= 100:
+                            return buf, wt_list, a_voice
+                    except Exception as exc:
+                        last_exc = exc
+                raise RuntimeError(f"Edge-TTS failed across retries for scene {scene_id}: {last_exc}")
+
+            fallback_voice_map = {
+                "en": "en-IN-PrabhatNeural",
+                "hi": "hi-IN-MadhurNeural",
+                "bn": "bn-IN-BashkarNeural",
+                "sa": "hi-IN-MadhurNeural",
+            }
+            fb_voice = fallback_voice_map.get(language.value, "en-IN-PrabhatNeural")
+
+            async def _synth_all_clauses():
+                for c_idx, c_meta in enumerate(clauses):
+                    if c_idx > 0:
+                        await asyncio.sleep(0.30)
+                    c_rate = max(-35, min(35, base_rate_i + int(c_meta["rate_shift"])))
+                    c_pitch = max(-20, min(20, base_pitch_i + int(c_meta["pitch_shift"])))
+                    c_vol = max(-20, min(20, base_vol_i + int(c_meta["volume_shift"])))
+                    clause_rates.append(c_rate)
+                    clause_pitches.append(c_pitch)
+                    c_mp3 = os.path.join(out_dir, f"scene_{scene_id:03d}_c{c_idx:02d}.mp3")
+                    audio_buf, c_wt, used_v = await _synth_clause_with_retry(
+                        c_meta["text"],
+                        prosody["voice_id"],
+                        f"{c_rate:+d}%",
+                        f"{c_pitch:+d}Hz",
+                        f"{c_vol:+d}%",
+                        fb_voice,
+                    )
+                    prosody["voice_id"] = used_v
+                    with open(c_mp3, "wb") as f:
+                        f.write(audio_buf)
+                    clause_mp3s.append(c_mp3)
+                    clause_wt_raw.append(c_wt)
+                    gaps.append(int(c_meta["gap_ms"]))
+
+            asyncio.run(_synth_all_clauses())
+            clause_wavs_decoded: List[str] = []
+            for c_idx, c_mp3 in enumerate(clause_mp3s):
+                c_wav = os.path.join(out_dir, f"scene_{scene_id:03d}_c{c_idx:02d}.wav")
+                dec = subprocess.run(
+                    [exe, "-y", "-i", c_mp3, "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", c_wav],
+                    capture_output=True, text=True,
+                )
+                if dec.returncode != 0 or not os.path.exists(c_wav):
+                    raise RuntimeError(f"Clause decode failed for scene {scene_id}: {dec.stderr[-250:]}")
+                clause_wavs_decoded.append(c_wav)
+
+            speech_dur, c_starts = cls._stitch_pcm_clauses_with_fades(clause_wavs_decoded, gaps, raw_wav)
+            for c_idx, c_wt in enumerate(clause_wt_raw):
+                start_off = c_starts[c_idx] if c_idx < len(c_starts) else 0.0
+                if c_wt:
+                    for wt in c_wt:
+                        word_timings.append({
+                            "text": wt["text"],
+                            "offset_sec": round(start_off + float(wt["offset_sec"]), 3),
+                            "duration_sec": wt["duration_sec"],
+                        })
+                else:
+                    # Fallback timing if Edge emitted empty boundaries on Indic script clause
+                    c_end = c_starts[c_idx + 1] if (c_idx + 1) < len(c_starts) else speech_dur
+                    c_span = max(0.3, c_end - start_off - (gaps[c_idx] / 1000.0 if c_idx < len(gaps) else 0.0))
+                    c_words = [w for w in clauses[c_idx]["text"].split() if w.strip()]
+                    if c_words:
+                        step = c_span / len(c_words)
+                        for wi, wtxt in enumerate(c_words):
+                            word_timings.append({
+                                "text": wtxt,
+                                "offset_sec": round(start_off + wi * step, 3),
+                                "duration_sec": round(step, 3),
+                            })
+            backend_used = "edge_tts"
+            src_audio = raw_wav
+
+        # Fallback word timing distribution if backend emitted empty boundaries
+        if not word_timings and speech_dur > 0:
+            words = [w for w in (text or "").split() if w.strip()]
+            if words:
+                step = speech_dur / len(words)
+                word_timings = [
+                    {"text": w, "offset_sec": round(i * step, 3), "duration_sec": round(step, 3)}
+                    for i, w in enumerate(words)
+                ]
+
+        # Per-scene broadcast chest-bass EQ + presence + gentle compressor + -16 LUFS loudnorm
+        from .acoustic_mastering import AcousticMasteringEngine
+        pause_sec = round(min(0.50, prosody["pause_after_ms"] / 1000.0), 3)
+        norm_filter = AcousticMasteringEngine.build_voice_eq_filter(pause_sec, enable_bass_eq=True)
+        cmd = [
+            exe, "-y",
+            "-i", src_audio,
+            "-af", norm_filter,
+            "-ar", "44100",
+            "-ac", "2",
+            "-c:a", "pcm_s16le",
+            norm_wav,
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True)
+        if res.returncode != 0 or not os.path.exists(norm_wav):
+            raise RuntimeError(f"Scene {scene_id} loudness normalization failed: {res.stderr[-300:]}")
+
+        final_dur = cls.probe_audio_duration(norm_wav, ffmpeg_exe=exe)
+        return {
+            "scene_number": scene_id,
+            "voice_id": prosody["voice_id"],
+            "prosody": prosody,
+            "emotion_tag": emotion_tag,
+            "backend_used": backend_used,
+            "modulation_enabled": clause_modulation,
+            "clause_count": len(clauses),
+            "pitch_span_hz": (max(clause_pitches) - min(clause_pitches)) if clause_pitches else 0,
+            "rate_span_pct": (max(clause_rates) - min(clause_rates)) if clause_rates else 0,
+            "raw_audio_path": src_audio,
+            "normalized_wav_path": norm_wav,
+            "speech_duration_sec": speech_dur,
+            "duration_sec": final_dur,
+            "word_timings": word_timings,
+        }
+
+    @classmethod
+    def build_word_chunked_cues(
+        cls,
+        timing_entries: List[Dict[str, Any]],
+        words_per_cue: int = 6,
+    ) -> List[SubtitleCue]:
+        """Group word-level audio timestamps cleanly into readable 4-6 word caption cues."""
+        cues: List[SubtitleCue] = []
+        cue_idx = 1
+        for entry in timing_entries:
+            base_start = float(entry.get("start_sec", 0.0))
+            scene_end = float(entry.get("end_sec", base_start + float(entry.get("duration_sec", 0.0))))
+            wt = entry.get("word_timings") or []
+            if wt:
+                for i in range(0, len(wt), max(1, words_per_cue)):
+                    grp = wt[i:i + words_per_cue]
+                    txt = " ".join(str(x.get("text", "")).strip() for x in grp if str(x.get("text", "")).strip())
+                    if not txt:
+                        continue
+                    s_t = base_start + float(grp[0].get("offset_sec", 0.0))
+                    last_end = base_start + float(grp[-1].get("offset_sec", 0.0)) + max(0.25, float(grp[-1].get("duration_sec", 0.3)))
+                    e_t = min(scene_end, max(s_t + 0.35, last_end))
+                    cues.append(SubtitleCue(index=cue_idx, start_time_sec=round(s_t, 3), end_time_sec=round(e_t, 3), text=txt))
+                    cue_idx += 1
+            else:
+                txt = str(entry.get("narration_text", "")).strip()
+                if txt and scene_end > base_start:
+                    cues.append(SubtitleCue(index=cue_idx, start_time_sec=round(base_start, 3), end_time_sec=round(scene_end, 3), text=txt))
+                    cue_idx += 1
+        return cues
+
+    @classmethod
+    def export_ass_content(
+        cls,
+        cues: List[SubtitleCue],
+        width: int = 1920,
+        height: int = 1080,
+        font_name: str = "Nirmala UI",
+        highlight_keywords: bool = True,
+    ) -> str:
+        """Render Indic-safe ASS subtitle script with kinetic gold keyword highlighting."""
+        def _ass_time(sec: float) -> str:
+            sec = max(0.0, float(sec))
+            h = int(sec // 3600)
+            m = int((sec % 3600) // 60)
+            s = int(sec % 60)
+            cs = int(round((sec - int(sec)) * 100))
+            if cs >= 100:
+                cs = 99
+            return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
+
+        salient_triggers = (
+            "wait", "secret", "hidden", "truth", "paradox", "illusion", "break", "never",
+            "why", "how", "gold", "tariff", "inflation", "shatter", "resilient", "control",
+            "कैसे", "असली", "सत्य", "खतरा", "क्यों", "কীভাবে", "আসল", "গোপন", "सत्यम्", "कथम्",
+        )
+
+        font_size = max(28, int(min(width, height) * 0.046))
+        margin_v = max(48, int(height * 0.08))
+        header = "\n".join([
+            "[Script Info]",
+            "ScriptType: v4.00+",
+            f"PlayResX: {width}",
+            f"PlayResY: {height}",
+            "WrapStyle: 0",
+            "",
+            "[V4+ Styles]",
+            "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+            f"Style: Default,{font_name},{font_size},&H00FFFFFF,&H0000D7FF,&H00000000,&H990A0F1C,-1,0,0,0,100,100,0,0,4,2,1,2,48,48,{margin_v},1",
+            "",
+            "[Events]",
+            "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+        ])
+        events = []
+        for cue in cues:
+            clean_txt = cue.text.replace("\n", " ").replace("{", "(").replace("}", ")")
+            if highlight_keywords:
+                words = clean_txt.split()
+                hi_count = 0
+                styled_words: List[str] = []
+                longest_idx = max(range(len(words)), key=lambda i: len(words[i])) if words else -1
+                for w_i, w_tok in enumerate(words):
+                    w_low = w_tok.lower().strip(".,!?—:;\"'")
+                    is_salient = (
+                        bool(re.search(r"\d", w_tok))
+                        or any(trig in w_low for trig in salient_triggers)
+                        or (hi_count == 0 and w_i == longest_idx and len(w_low) >= 6)
+                    )
+                    if is_salient and hi_count < 2:
+                        styled_words.append(f"{{\\c&H0000D7FF&\\b1}}{w_tok}{{\\c&H00FFFFFF&}}")
+                        hi_count += 1
+                    else:
+                        styled_words.append(w_tok)
+                clean_txt = " ".join(styled_words)
+            events.append(f"Dialogue: 0,{_ass_time(cue.start_time_sec)},{_ass_time(cue.end_time_sec)},Default,,0,0,0,,{clean_txt}")
+        return header + "\n" + "\n".join(events) + "\n"
 
 ```
 
@@ -61779,7 +67077,7 @@ class StrategicNewsRanker:
 
 # MASTER AUDIT PROTOCOL, RUNTIME RUNBOOK & QUEUE OPS
 
-- **Canonical Commit:** `dac5446`
+- **Canonical Commit:** `a9b71ed`
 
 
 ## Document: `MASTER_MULTI_DOMAIN_AUDIT_PROMPT.md`
@@ -61999,14 +67297,132 @@ Designed for sovereign policy analysis, strategic intelligence research, and hig
 
 
 ================================================================================
+# SPECIFICATION: 49_knowledge_library_condensed_1_to_215.md
+================================================================================
+
+# KNOWLEDGE LIBRARY CONDENSED ARCHIVE (SECTIONS 1-215)
+
+- **Section 105: DNA/RNA Microscopic Intelligence & Strategic Doctrine: 8-Target Comprehensive Multi-Council Ingestion**: ### 105.1 Vector 1: Modi-Doval-Jaishankar Strategic Triumvirate & Deep State Chakravyuh (The Alternate Media / Shamik Moitra) * **The Triadic Command Dynamic:** - *Political Will & Strategic Autonomy:* Under Prime Minister Narendra Modi, In
+- **Section 106: DNA/RNA Microscopic Intelligence & Strategic Doctrine: 17-Target Multi-Council Ingestion**: ### 106.1 Vector 1: Diwali Firecracker Ritual Semiotics & Shastric Continuity (J Sai Deepak / Time Various Authority) * **The Cosmic & Shastric Nexus of Firecrackers:** - *Ancestral Guidepost (Ulka Daanam & Akash Deepam):* The bursting of c
+- **Section 107: Sovereign Civilizational, Legal & Quantum Decision Architecture Expansion (Phases 301–307)**: ### 107.1 Phase 301: Ritual Ecological Subversion & Environmental Lawfare * **The Strategic Challenge:** Asymmetric judicial overreach selectively targets seasonal Hindu cultural festivals (Diwali firecrackers, Dahi Handi height restriction
+- **Section 108: Sadhguru (Jaggi Vasudev) — Ecological Statecraft, Inner Technology & Temple Sovereignty**: ### 108.1 Soil as the Foundational Bedrock of National Security * **The Biophysical Reality:** All economic models, sovereign currencies, and military defense doctrines exist upon a thin layer of topsoil. When soil organic matter drops belo
+- **Section 109: Multidisciplinary Historiographical, Archaeological & Political Intelligence: Part 1 — Micro-Signal Forensics Across Indic & Global Epistemic Channels**: ### 109.1 Channel 1: Harry Sahota (@harrysahota_hh) — Archaeo-Astronomical & Geological Revisionism * **Epistemic Methodology & Thinking Style:** Forensic archaeo-astronomy and geological correlation. Investigates physical temple alignments
+- **Section 110: Multidisciplinary Historiographical, Military & Paleolinguistic Intelligence: Part 2 — Ancient Battlefield Tactics, Subaltern Folklore & Paleolinguistic Substrates**: ### 110.1 Channel 1: Gaurav Thakur / GetsetflySCIENCE (@GauravThakur-GSF) — Scientific Demystification & Indigenous STEM * **Epistemic Methodology & Thinking Style:** Empirical scientific skepticism, educational demystification, and youth S
+- **Section 111: Global Military Historiography, Western Archival Intelligence & Strategic Defense Forensics: Part 3**: ### 111.1 Channel 1: Timeline - World History Documentaries (@TimelineChannel) * **Epistemic Methodology & Thinking Style:** High-production British broadcast historiography (BBC, ITV, Channel 4 archives). Reconstructs ancient empires, Roma
+- **Section 112: Forensic Multi-Domain Audit: Metaphysics, Archaeo-Astronomy, Monetary Sovereignty & Quantum Physics (8-Video Ingestion)**: ### 112.1 Video 1: The Alternate Media - Shamik Ji (`wGPfVoC2j-o`) * **Title:** US ने बदला GOLD Market Rules, मोदी के आगे गिड़गिड़ाए कई देश! फिर Demonetisation! Girls जासूस Shamik Ji * **Epistemic Methodology & Core Thinking Style:** Altern
+- **Section 113: Forensic Multi-Domain Audit: Tech Monopolies, Financial Warfare, Matrimonial Lawfare & Energy Geopolitics (9-Video Ingestion)**: ### 113.1 Video 1: Dr. Ankit Shah (`-EAVPzmRb4g`) * **Title:** Trump Team Hiding In Bunkers | Microsoft Blackout | Nvidia Investigation, CEO Out | Dr. Ankit Shah * **Epistemic Methodology & Core Thinking Style:** Geopolitical macro-finance,
+- **Section 114: Comprehensive Forensic Audit & Epistemic Doctrine of Dr. Ankit Shah (@Dr_Ankit_Shah)**: ### 114.1 Channel Overview, Core Philosophy & Strategic Mission * **Channel Profile:** [@Dr_Ankit_Shah](https://www.youtube.com/@Dr_Ankit_Shah) * **Lead Analyst:** Dr. Ankit Shah (Geopolitical & Geo-Economic Strategist, Systems Thinker, and
+- **Section 115: Forensic Multi-Domain Audit: Cloud Fragility, Military Deception & Counter-Intelligence Honeytraps (3-Video Ingestion)**: ### 115.1 Video 1: The Alternate Media - Shamik Sen (`guZFMT48ypc`) * **Title:** Microsoft Crash US की Flights रद्द! Bill Gates की धमकी! Millions $ डूबे! मोदी कई देशों में Indian Navy * **Epistemic Methodology & Core Thinking Style:** Open-
+- **Section 119: The Alternate Media (Gayatri Mishra & Shamik Moitra) — City of London, Jensen Huang, Nvidia Honeytrap & Sovereign Compute (`DcdE1wPn_UQ`)**: * **Core Hook & What Happened:** A deep forensic and macroeconomic deconstruction of the explosive corporate-intelligence scandal surrounding Nvidia CEO Jensen Huang, his relationship with Chinese businesswoman Alice Huang (Megaspeed Intern
+- **Section 120: Think School Debate — 12 Years of BJP: Progress or Propaganda? | Macro Physical Delivery vs. Micro Lived Reality (`0MDuF2Pn2TQ`)**: * **Core Hook & What Happened:** A high-impact panel debate hosted by Think School featuring Pradeep Bhandari (BJP National Spokesperson / Jan Ki Baat) and Anish Gawande (NCP-SP Spokesperson / Rhodes Scholar), dissecting the 12-year governa
+- **Section 121: DEF Talks by Aadi — Domestic Lawfare, Rahul Gandhi, CJP Revival & Electoral Delegitimization (`1MA2rjqNFW8`)**: * **Core Hook & What Happened:** An exhaustive analysis of domestic political and judicial maneuvering: Rahul Gandhi and Congress's electoral strategy in Uttar Pradesh, the narrative of "Vote Chor" targeting the Election Commission of India
+- **Section 122: DEF Talks by Aadi — Cyber Sovereignty & Meta Crackdown: 50 Lakh Posts, Section 69A & National Security (`iHOfoUccUwU`)**: * **Core Hook & What Happened:** The Government of India (MeitY and MHA) issued a massive enforcement directive ordering Meta (Facebook, Instagram, WhatsApp) to pull down over 50 lakh (5 million) posts, reels, and accounts actively inciting
+- **Section 123: Rishabh Bidhuri — Innovation Economics: How Carlsberg Brewery Created Modern Science (pH Scale, Pure Yeast & Open R&D) (`zNHi0eLAYfU`)**: * **Core Hook & What Happened:** An analytical deconstruction of how a 19th-century commercial beer brewery—Carlsberg in Copenhagen, Denmark—fundamentally transformed global chemistry and biology by establishing the Carlsberg Laboratory in 
+- **Section 124: India Global Review (Palki Sharma) — MBS Bunker Crisis: Houthi Asymmetric Strikes & The Cost-Exchange Collapse of Patriot Air Defense (`f0xh0EjuWW8`)**: * **Core Hook & What Happened:** Saudi Crown Prince Mohammed bin Salman (MBS) is reportedly shuttling between bunker-fortified palaces and surrounded by handpicked security guards following devastating asymmetric drone and ballistic missile
+- **Section 125: Rishabh Bidhuri — India's Geoeconomic Strangulation of CPEC & Regional Encirclement of Pakistan (`igUI4eub6MQ`)**: * **Core Hook & What Happened:** A comprehensive strategic overview of how India has systematically neutralized and encircled Pakistan's economic and military lifeline from China—the \$62 Billion China-Pakistan Economic Corridor (CPEC)—turn
+- **Section 126: Tarun Bindlish Clips — Indigenous Strategic Deterrence: India's Hypersonic Glide Vehicle (HGV) & Scramjet Supremacy (`9tZMrX5msEE`)**: * **Core Hook & What Happened:** An in-depth technical and strategic dissection of India's secretive Hypersonic Technology Demonstrator Vehicle (HSTDV) and indigenous Hypersonic Glide Vehicle (HGV) testing programs conducted by the Defence 
+- **Section 127: Rishabh Bidhuri — AI Algorithmic Sovereignty: Auditing Grok & Western Training Bias Against Bharat & Dharmic Institutions (`Q4ghdHLcicc`)**: * **Core Hook & What Happened:** An investigative audit of Elon Musk's xAI model "Grok", testing its responses to politically sensitive Indian questions—specifically regarding the BJP, RSS, Congress, Left-liberal movements, and historical c
+- **Section 128: Rishabh Bidhuri — The Hidden Physical Cost of Big Tech: Surveillance Capitalism, Server Water Choke & Power Demands (`dE6wwYx_RZE`)**: * **Core Hook & What Happened:** An investigative breakdown exposing the hidden physical and ecological footprint of Mark Zuckerberg's Meta and Silicon Valley's tech empire: behind the marketing facade of an immaterial "virtual cloud" and "
+- **Section 129: The Alternate Media — CrowdStrike/Microsoft Cloud Vulnerability, Meloni Anti-Globalist Crackdown & Deep-State Summitry (`SwxeR2S6ZFM`)**: * **Core Hook & What Happened:** A multi-layered geopolitical and deep-state analysis by Gayatri Mishra and Shamik Moitra examining the systemic failure of the CrowdStrike/Microsoft cloud update that brought down 8.5 million Windows compute
+- **Section 130: Ankit Inspires India (Prof. Arun Kumar) — The Informal Economy Blindspot: GDP Measurement Fallacy, AI Job Displacement & Structural Unemployment (`suQhYoi2wxo`)**: * **Core Hook & What Happened:** A profound macroeconomic interview conducted by Dr. Ankit Avasthi featuring Prof. Arun Kumar (former JNU economics professor and author of *The Black Economy in India*), providing an unflinching forensic aud
+- **Section 131: Coffee With Sumeet Jain — China's PBOC Balance-Sheet Contraction, LGFV Real Estate Trap & The Deflationary Spiral (`RorpH9rw4kc`)**: * **Core Hook & What Happened:** An exceptional forensic banking analysis by Sumeet Jain uncovering the historic inflection point inside the People's Bank of China (PBOC) balance sheet: on November 13, 2026, PBOC data revealed that new yuan
+- **Section 132: Supertalks (Basesh Gala) — The 2027 Indian MSME Extinction Shock & The ₹100-Crore Scaling Architecture (`hmomHIkWoOo` & `@SupertalksClips` / `0jdCPB5erJM`)**: * **Core Hook & What Happened:** Top business coach and mentor Basesh Gala sits down with Raghav on *Supertalks* to drop an alarming predictive audit: by 2027, up to 80% of traditional small and medium family-owned businesses (MSMEs) in Ind
+- **Section 133: Basesh U Gala Channel — Micro-Enterprise Institutionalization, Cash-Flow Systems & Promoter Decoupling (`UCw_uHD-IPN7hmRiGaceM9Ow`)**: * **Core Hook & What Happened:** An exhaustive review of the strategic curriculum on the *Basesh U Gala* official channel, dedicated to re-engineering Indian family businesses from unorganized sole proprietorships into institutionalized cor
+- **Section 134: Rishabh Bidhuri — The BlackRock Hegemony: Aladdin Supercomputer, Vanguard/State Street Cartels & The Illusion of Corporate Choice (`gjRAYjEqDDg`)**: * **Core Hook & What Happened:** An investigative deconstruction of the world's most powerful asset management monopoly—BlackRock ($10.5+ Trillion AUM), alongside Vanguard and State Street—revealing how the "Big Three" institutional shareho
+- **Section 135: Coffee With Sumeet Jain (Astrologer Hanish Bagga) — 2027 Nexus: Astrological Fatalism vs. Real-World Geopolitical & Constitutional Cycles (`-iJ7ZisBE5o`)**: * **Core Hook & What Happened:** An analytical dialogue between Sumeet Jain and celebrity Astro-Vastu expert Hanish Bagga examining predictive forecasts for India around the critical year **2027**: examining planetary transit cycles (Shani/
+- **Section 136: SHLLOKA (Abhishek Kar) — The Shadow 0.1%: Offshore Trusts, Elite Honeytraps, Underworld Wealth & Cognitive Pacification Algorithms (`mksDOWvXmRc`)**: * **Core Hook & What Happened:** Fintech entrepreneur, trader, and author Abhishek Kar joins Shlloka Joshii on *Body to Being* for an explosive exposé into the hidden machinery of the global ultra-rich: intergenerational wealth concealment 
+- **Section 137: Dr. Ankit Shah & Bhau Torsekar — Border-State Subversion (Punjab Narcotics/Khalistan Axis) vs. UP Electoral Bastion (`t5MOq39JgLI`)**: * **Core Hook & What Happened:** A masterclass in geopolitical and electoral forensics featuring Dr. Ankit Shah and veteran political analyst Bhau Torsekar: analyzing the asymmetric subversion of Punjab—through narcotics trafficking, sovere
+- **Section 138: Raj Shamani (Annie Jacobsen) — Area 51, DARPA Black Budgets & The 72-Minute Nuclear Decapitation Reality (`qa31tANX0tU`)**: * **Core Hook & What Happened:** Investigative journalist, Pulitzer Prize finalist, and bestselling defense author Annie Jacobsen joins Raj Shamani on *Figuring Out* to pull back the classified veil on America's most secret military testing
+- **Section 139: Ankit Inspires India (Dr. Ankit Avasthi) — Yalta 2.0: Trilateral Superpower Condominium (US-Russia-China) & Bharat's Non-Negotiable Multipolarity (`O_E2bR-6Zjg`)**: * **Core Hook & What Happened:** Dr. Ankit Avasthi analyzes the geopolitical probability of a modern **"Yalta 2.0"**—a secret or explicit grand summit where the three major superpowers (United States under Donald Trump, Russia under Vladimi
+- **Section 140: Multi-Video Cross-Domain Quantum Synthesis: Indian Equity Market Transmission Architecture, 2027 Nexus & Micro-Signal Forensic Sieves**: * **Audited Masterclass Corpus & Source Channels:** 1. `hmomHIkWoOo` & `@SupertalksClips` / `0jdCPB5erJM`: Basesh Gala on *Supertalks* — 2027 MSME Extinction Shock & The Gujarati ₹100-Crore Scaling Blueprints. 2. `UCw_uHD-IPN7hmRiGaceM9Ow`:
+- **Section 141: The Alternate Media (Aditya Ji) — US Regional Banking Collapse, $500B Short-Squeeze & China Market Crash (`kSYQADx17Uo`)**: * **Core Hook & What Happened:** Forensic geopolitical and financial analyst Aditya Ji breaks down the simultaneous cascading shocks in global capital markets: commercial real estate (CRE) debt triggering fresh distress across US regional b
+- **Section 142: ANI News (Dr. Meenakshi Jain) — Decolonizing Historiography: Temple Desecration, Ayodhya Epigraphy & Marxist Academic Cartels (`3MJeqoovc7I`)**: * **Core Hook & What Happened:** Acclaimed historian, scholar, and Padma Shri recipient Dr. Meenakshi Jain joins Smita Prakash on the *ANI Podcast* for an authoritative deconstruction of Indian historiography. She dismantles decades of Marx
+- **Section 143: Coffee With Sumeet Jain — The Mumbai Airport Slot War: Breaking the Gulf Aviation Cartel (`oK8VSEiX8Co`)**: * **Core Hook & What Happened:** Sumeet Jain breaks down an unprecedented diplomatic and aviation showdown: major Gulf carriers (Qatar Airways, Saudia, Emirates, Oman Air) threatening diplomatic friction against India over the reallocation 
+- **Section 144: Unsaid Unknown — Air India One VVIP Flight Architecture: Airborne Command & Decapitation Immunity (`pQYYHfqxwo0`)**: * **Core Hook & What Happened:** An exhaustive technical investigation into the secretive security and operational protocols of India's VVIP presidential aircraft—**Air India One** (custom Boeing 777-300ER operated by Indian Air Force pilot
+- **Section 145: The Alternate Media (Shamik Moitra) — US False-Flag Geopolitical Operations & Trump-Modi Summit Dynamics (`GB8ndKKmD-s`)**: * **Core Hook & What Happened:** Geopolitical analyst Shamik Moitra dissects backchannel power plays between Washington, Moscow, and New Delhi: speculative false-flag intelligence operations in the West, Donald Trump's outreach seeking an i
+- **Section 146: Geopolitics Buzz — LAC Aerial Brinkmanship: IAF Forward Scrambles & High-Altitude Radar Deterrence (`oqkCrHCxA-g`)**: * **Core Hook & What Happened:** An investigation into aerial incursions and electronic standoffs along the Line of Actual Control (LAC) in Sikkim and Arunachal Pradesh: Chinese PLA Air Force (PLAAF) J-20 and J-16 fighter sweeps triggering 
+- **Section 147: Vaad (Ami Ganatra) — Shastric Deconstruction of Daily Hindu Rituals: Sandhyavandanam & Agnihotra (`RlwXHvAJ9Dk`)**: * **Core Hook & What Happened:** Management professional, author, and IIM Ahmedabad alumna Ami Ganatra joins *Vaad* for an intellectual tour-de-force: unpacking the scientific, philosophical, and metaphysical foundations of daily Hindu prac
+- **Section 148: The Raavya Sarda Show (Ami Ganatra) — Civilizational Epistemic Literacy: Vedas, Manusmriti & Varna Fluidity (`5K9BoMONbIY`)**: * **Core Hook & What Happened:** Ami Ganatra delivers an unfiltered civilizational masterclass on *The Raavya Sarda Show*, confronting widespread misconceptions regarding ancient Indian texts: unpacking the Vedas, Manusmriti, Ramayana, and 
+- **Section 149: DEF Talks by Aadi (Pathikrit Payne) — India's 7.7% GDP Resilience: CapEx Multiplier vs. Western Stagflation (`NmKn3Rw6R78`)**: * **Core Hook & What Happened:** Strategic analyst Pathikrit Payne joins Aadi Achint on *DEF Talks* to analyze India's explosive 7.7% GDP growth data, deconstructing the structural shift from consumption doles to capital expenditure (CapEx)
+- **Section 150: The Alternate Media (Ex-DGP Vikram Singh) — Military Honeytrap Espionage: Pakistani ISI Cyber Infiltration & Kāmopadhā Protocols (`R9Vmt0iCbfM`)**: * **Core Hook & What Happened:** Former Uttar Pradesh Director General of Police (DGP) Dr. Vikram Singh joins *The Alternate Media* to expose an alarming surge in espionage honeytraps targeting Indian Air Force technicians, DRDO scientists,
+- **Section 151: Rishabh Bidhuri — The Jio Telecommunications Hegemony: Pure-IP VoLTE & Platform Capture (`O88o2pS3hYk`)**: * **Core Hook & What Happened:** Rishabh Bidhuri deconstructs the greatest corporate disruption in Indian history: how Mukesh Ambani's Reliance Jio bypassed legacy telecommunications models, built a pure-IP (VoLTE) 4G network from scratch, 
+- **Section 152: Imtinan Ahmad — The Michael Jackson Catalog Forensic: Sony/ATV Rights & Cartel Lawfare (`bd8tdv1DOyM`)**: * **Core Hook & What Happened:** An investigative documentary analyzing the financial and legal warfare surrounding pop icon Michael Jackson: his strategic acquisition of the 4,000-song Northern Songs / ATV music catalog (including the enti
+- **Section 153: Coffee With Sumeet Jain — Turkey Financial Implosion: Erdogan's \$20B Fund Freeze & Geopolitical Retaliation (`WmBXx1j0zss`)**: * **Core Hook & What Happened:** Sumeet Jain delivers an explosive financial breakdown of Turkey's catastrophic economic and regulatory crisis: Turkish regulators freezing 131 investment funds containing nearly \$20 Billion in savings from 
+- **Section 154: DEF Talks by Aadi — Maritime Electronic Warfare: Indian Navy Disables PNS Hunain (`tNoavZt9O-M`)**: * **Core Hook & What Happened:** Defense analyst Aadi Achint analyzes explosive revelations from Indian Navy operational deployments in the northern Arabian Sea: Indian Navy guided-missile destroyer INS Kolkata utilizing standoff non-kineti
+- **Section 155: Rishabh Bidhuri — The End of Fiat Wealth: Real-World Asset (RWA) Tokenization & Energy Currencies (`J-95CHJ4uX4`)**: * **Core Hook & What Happened:** An analytical forward-looking investigation by Rishabh Bidhuri into the future of money: the impending collapse of the unbacked petrodollar fiat system over the next 10 years, and its replacement by **Real-W
+- **Section 156: Rishabh Bidhuri — CIA Project MK-Ultra: Cognitive Warfare Origins & Behavioral Modification (`UMSQJQEKOBY`)**: * **Core Hook & What Happened:** Rishabh Bidhuri conducts a chilling historical and intelligence dissection of the Central Intelligence Agency's most infamous mind-control program: **Project MK-Ultra** (directed by Sidney Gottlieb from 1953
+- **Section 157: Rishabh Bidhuri — The Aksai Chin Strategic Encirclement: Nyoma Airbase & High-Altitude Defense Transformation (`IOMnLG-9jzs`)**: * **Core Hook & What Happened:** Rishabh Bidhuri analyzes India's historic, secretive military infrastructure transformation along the Line of Actual Control (LAC) in Eastern Ladakh: the operational upgrade of **Nyoma Advanced Landing Groun
+- **Section 158: The Alternate Media (Dr. Deepessh Divaakaran) — The Modi-Doval 6-Mission Doctrine: Deterrence, Indigenization & Superpower Anxiety (`I3kIGekudqQ`)**: * **Core Hook & What Happened:** Strategic and defense analyst Dr. Deepessh Divaakaran provides a microscopic deconstruction of the 11-year operational partnership between Prime Minister Narendra Modi and National Security Advisor Ajit Dova
+- **Section 159: India First (Amit Dubey) — The 2026 Global Cyber Grid Threat: Nvidia Espionage & Infrastructure Decapitation (`MPLAKlsIZKc`)**: * **Core Hook & What Happened:** Renowned cyber security investigator, author, and government advisor Amit Dubey joins Ashish Malviya on *India First* for a chilling technical warning: the convergence of AI-driven polymorphic malware, the d
+- **Section 160: The Alternate Media (Desh Kapoor) — The Red File Leak: Deep-State Financial Lawfare & Pre-2029 Banking Subversion (`tZGbzLmNnjo`)**: * **Core Hook & What Happened:** Financial intelligence analyst Desh Kapoor uncovers an alleged leaked "Red File" submitted to Prime Minister Modi's table: detailing a multi-phase Western Deep State financial warfare playbook designed to de
+- **Section 161: Rishabh Bidhuri — Nikola Tesla, Swami Vivekananda & Vedic Physics: Wireless Energy & The 3-6-9 Code (`Be3-NnOyQqU`)**: * **Core Hook & What Happened:** An extraordinary deep-tech, historical, and metaphysical investigation into Nikola Tesla: his historic interactions with Swami Vivekananda in New York in 1895, how ancient Vedic concepts of *Akasha* (ether/s
+- **Section 162: Ghoomta Aaina (Bhau Torsekar) — The Global-Domestic Geopolitical Crossroads: Trump Tariffs & Bharat's Anchor (`5e5gRnBNl04`)**: * **Core Hook & What Happened:** Veteran political and geopolitical analyst Bhau Torsekar on *Ghoomta Aaina* with Anupam Mishra delivers a sweeping analytical tour: examining Prime Minister Modi's coalition stability, Donald Trump's aggress
+- **Section 163: DEF Talks by Aadi — Strategic Non-Alignment in Quad: PM Modi's Rejection of Asymmetric Demands (`4siDVRudSso`)**: * **Core Hook & What Happened:** Defense analyst Aadi Achint deconstructs the high-stakes diplomatic maneuvering during Quad summitry: analyzing reported tensions where Prime Minister Narendra Modi firmly asserted Indian strategic independe
+- **Section 164: SHLLOKA (Dr. Rahul Kumar) — Deconstructing Kuldhara & Gandikota: Feudal Extortion & Acoustic Waveguides (`9UJys0dibqg`)**: * **Core Hook & What Happened:** Shlloka Joshii hosts paranormal investigator and researcher Dr. Rahul Kumar for a scientific, historical, and topographical deconstruction of famous Indian 'mysteries': the overnight abandonment of Kuldhara 
+- **Section 165: Coffee With Sumeet Jain (Dr. Deepessh Divaakaran) — Coordinated Geopolitical Divergence & Harvard Network Science (`tuW0LwmqsDU`)**: * **Core Hook & What Happened:** Sumeet Jain and strategic analyst Dr. Deepessh Divaakaran dissect the extraordinary synchronization of three massive global earthquakes: Donald Trump's political/electoral setbacks, Benjamin Netanyahu's war 
+- **Section 166: Dr. Ankit Shah — The 12-Question Masterclass: Sanatan Economics, De-Dollarization & Sovereign Commodity Anchors (`diMJEEYedwI`)**: * **Core Hook & What Happened:** Geopolitical financial strategist Dr. Ankit Shah delivers a comprehensive masterclass addressing 12 critical queries on international monetary architecture: the irreversible mechanics of de-dollarization, lo
+- **Section 167: Lucky Bisht — Shenzhen Superpower Trilateral Summit (Trump-Xi-Putin): Yalta 2.0 & Multipolarity (`WCVA4pjqPvM`)**: * **Core Hook & What Happened:** Former R&AW operative and security specialist Lucky Bisht analyzes the high-stakes trilateral summit in Shenzhen, China (November 18–19, 2026, during APEC): Donald Trump, Xi Jinping, and Vladimir Putin sitti
+- **Section 168: The Alternate Media (Desh Kapoor) — The Red File Blueprint: Deep-State Financial Lawfare (`tZGbzLmNnjo`)**: * **Core Hook & What Happened:** Financial intelligence analyst Desh Kapoor uncovers an alleged leaked "Red File" prepared for Prime Minister Modi, exposing a coordinated Western Deep State playbook designed to destabilize Indian public and
+- **Section 169: Kabir Vani Podcast (Abhishek Kar) — Cognitive Atrophy & AI 'Brain Rot': Algorithmic Pacification & Labor Shifts (`u25wf-qmF0E`)**: * **Core Hook & What Happened:** Fintech educator, investor, and author Abhishek Kar joins Kabir Zariwala on *Kabir Vani* to break down the reality of artificial intelligence in 2026: cognitive atrophy ("brain rot", Oxford Word of the Year)
+- **Section 170: DEF Talks by Aadi (Col. R.S.N. Singh) — Cold War Penetration of New Delhi: KGB Archives & CIA Blackmail (`e41iA5ah8po`)**: * **Core Hook & What Happened:** Former military intelligence and R&AW officer Col. R.S.N. Singh joins Aadi Achint on *DEF Talks* to deconstruct the political memoirs and unwritten intelligence history of the Nehru-Gandhi dynasty and Sonia 
+- **Section 171: Vigyan Recharge — Algorithmic Governance: Blockchain Smart Contracts & Anti-Corruption (`s0MWXhiVJtQ`)**: * **Core Hook & What Happened:** An engineering, technocratic, and systems-architecture proposal by *Vigyan Recharge* to systematically eliminate bureaucratic corruption, bribery, and black money in India: proposing a blockchain-based smart
+- **Section 172: Rishabh Bidhuri — Poland's Border Sovereignty: The 1683 Vienna Memory & EU Resistance (`QrJBC7csQUw`)**: * **Core Hook & What Happened:** An investigative breakdown of why Poland stands as Europe's most unyielding fortress against illegal immigration: rejecting European Union mandatory migrant quotas, the enduring civilizational memory of King
+- **Section 173: Amritva Explains — The 300-Year Swiss Banking Forensic: Secrecy, Nazi Gold & Credit Suisse (`0zgCcrlbN18`)**: * **Core Hook & What Happened:** An exhaustive financial and historical documentary detailing the 300-year evolution of Swiss banking secrecy: Geneva's 1713 secrecy edicts, the codification of Article 47 of the 1934 Swiss Banking Act crimin
+- **Section 174: Dr. Ankit Shah — US Banks Outage #Prediction of 2023 (`Y1f2rJnXKyE`)**: * **Core Hook & What Happened:** Geopolitical financial strategist Dr. Ankit Shah deconstructs his prophetic 2023 forecast regarding cascading outages, technical glitches, and operational seizures across the United States commercial banking
+- **Section 175: Dr. Ankit Shah — Putin-Xi-Trump Meeting: Tripolar Hegemony vs. PM Modi's Geopolitical Snub (`diMJEEYedwI`)**: * **Core Hook & What Happened:** In an exhaustive 96-minute live forensic masterclass, Dr. Ankit Shah deconstructs the geopolitical theatrics of an impending "Tripolar Condominium" (the rumored Trump-Xi-Putin Yalta 2.0 summit in Shenzhen/AP
+- **Section 176: The Economist 'The World Ahead 2027' Forensic Deconstruction: Tom Standage's 10 Global Trends, Cleon Peterson Cover Cryptography & Multipolar Geofinancial Scenarios**: * **Core Hook & What Happened:** *The Economist* released its flagship annual predictive issue, *The World Ahead 2027*, edited by Tom Standage, featuring a striking, densely encoded circular cover illustration by artist Cleon Peterson rende
+- **Section 177: Coffee With Sumeet Jain — APEC Shenzhen 90-Min Secret Trilateral Summit: Protocol Shock, Hegseth Venezuela Pact, Nvidia AI Halt & India's Strategic Moat (`o88M4Jgi-Ws`)**: * **Core Hook & What Happened:** At the 2026 APEC Summit in Shenzhen, China, US President Donald Trump, Chinese President Xi Jinping, and Russian President Vladimir Putin convened inside Kylin Villa for an unprecedented, closed-door 90-minu
+- **Section 178: Mint / Joseph Stiglitz — Nobel Laureate Joseph Stiglitz on India's AI Labor Vulnerability: Services Export Disruption, Asset Bubbles & Industrial Policy Moats (`0DuyyXS8OUg`)**: * **Core Hook & What Happened:** Speaking at the Hindustan Times Leadership Summit (HTLS) in New Delhi, Nobel Memorial Prize-winning economist Joseph Stiglitz issued a stark warning regarding India's macroeconomic model: the global generati
+- **Section 179: Praarabdh / Eklavya Singh — Rahul Gandhi's Chicago Address: Domestic Polarization Export, Gaza Wedge Politics & Foreign Lobbying Grayzones (`FZfH0cl4T60`)**: * **Core Hook & What Happened:** Political analyst Eklavya Singh and Awanish P. N. Sharma on *Praarabdh* deconstruct Congress MP and Leader of Opposition Rahul Gandhi's address to the Indian diaspora in Chicago, USA. The video highlights ho
+- **Section 180: GYRUS SULCUS / Dharmendra Sir — Trump-Nvidia Geopolitical Nexus: GPU Export Controls, Silicon Cold War, ASML Chokepoints & India's ISM Window (`oBf8d_iyun4`)**: * **Core Hook & What Happened:** On *GYRUS SULCUS*, Dharmendra Sir delivers an incisive technological and geopolitical breakdown of the complex relationship between Donald Trump's administration and AI hardware giant Nvidia, led by Jensen H
+- **Section 181: Ghoomta Aaina / Anupam Mishra — Loktantra Ka Nritya: The Crisis of Western Liberal Universalism, The Economist 2027 Projections & Sanatan Civilizational Statehood (`xgrJ4OjjUVA`)**: * **Core Hook & What Happened:** On *Ghoomta Aaina*, veteran journalist and thinker Anupam Mishra delivers an expansive civilizational and geopolitical discourse titled *Loktantra Ka Nritya* (Dance of Democracy). Interweaving *The Economist
+- **Section 182: Ankit Inspires India / Dr. Ankit Avasthi — APEC Shenzhen 2026 Trilateral Summit: Nuclear Treaties, UNSC Reforms, US-China-Russia Truce & Bharat's Strategic Autonomy (`ECYARxJ4k9I`)**: * **Core Hook & What Happened:** On *Ankit Inspires India*, Dr. Ankit Avasthi delivers an educational and strategic breakdown of the historic trilateral summit between US President Donald Trump, Chinese President Xi Jinping, and Russian Pre
+- **Section 183: Daily Strategic Dispatch (2026-11-20): Shenzhen Yalta 2.0, Tokyo 2+2 Live-Fire Missile Pact, IEA Hormuz Energy Shock & SCO Civilisational Forum (`DISPATCH-20261120`)**: * **Core Hook & What Happened:** On November 20, 2026, the international order experienced a series of compound polycrisis shifts across five strategic domains: 1. **Geopolitical:** While US President Donald Trump, Chinese President Xi Jinp
+- **Section 184: The Sovereign Rupee Paradox: CEA Anantha Nageswaran's Appreciation Warning, $12B FII Rotation & The Geoeconomics of FX Valuation (`DISPATCH-20261120-RUPEE`)**: * **Core Hook & What Happened:** In late November 2026, the Indian Rupee staged a dramatic, contrarian rally against the US Dollar—strengthening past the 93 mark to settle at 92.67 (its strongest level in over seven months)—defying broader 
+- **Section 185: The Alternate Media (Gayatri Mishra & Girdhar Mamidipudi) — Trump's Shenzhen Fiasco, Modi-Putin Strategic Pincer & Deep-State WEF Revolt (`1C-Mps-LwXI`)**: * **Core Hook & What Happened:** In a 46-minute deep-dive strategic broadcast on *The Alternate Media* hosted by Gayatri Mishra with geopolitical author Girdhar Mamidipudi, the discourse dissects the structural fallout of Donald Trump's hig
+- **Section 186: Dr. Ankit Shah — NSA Communications Outage, Cybersecurity Leadership Purge, 9-Day T-Bills & GIFT City Physical Bullion Pricing (`PdDa0pCmsrY`)**: * **Core Hook & What Happened:** In a 71-minute comprehensive geopolitical and macroeconomic briefing, strategic analyst and Council Titan Dr. Ankit Shah deconstructs a series of cascading systemic crises erupting across the Western financi
+- **Section 187: The Economist — 'The World Ahead 2027' Complete 97-Article Compendium, Semiotic Cover Mapping, Council Titans & Civilizational Synthesis (`ECONOMIST-2027-FULL-COMPENDIUM`)**: * **Core Hook & What Happened:** *The Economist* released its flagship annual predictive issue, *The World Ahead 2027* (edited by Tom Standage), comprising an exhaustive corpus of 97 investigative articles spanning geopolitics, domestic pol
+- **Section 188: Comprehensive 22-Discourse Strategic Intelligence Audit — Geopolitics, Cognitive Lawfare, Geoeconomic Cashflows & Civilizational Statecraft (`MULTI-DISCOURSE-22-AUDIT`)**: * **Core Hook & What Happened:** A multi-vector intelligence sweep across 22 critical geopolitical, defense, economic, legal, and civilizational discourses, examining: 1. *APEC Shenzhen Fallout & Indo-Pacific Realignment:* Beijing's tarmac 
+- **Section 189: Subcontinental Proxy Fractures, Indo-Pacific Live-Fire Deterrence, PayPal Mafia Deep Tech & Sanatan Statecraft — 11-Discourse Forensic Intelligence Audit (`ELEVEN-DISCOURSE-GEO-TECH-STATECRAFT`)**: * **Core Hook & Corpus Overview:** An exhaustive forensic intelligence audit of 11 critical strategic discourses spanning subcontinental asymmetric warfare, Indo-Pacific defense realignment, private silicon venture oligarchies, financial we
+- **Section 190: The Temple Device Controversy: Epistemic Deconstruction of Biohacking Wellness Arbitrage, Cranial Photoplethysmography & Founder Status Capitalism (`TEMPLE-DEVICE-EPISTEMIC-AUDIT`)**: * **Core Hook & What Happened:** An exhaustive forensic audit of the viral controversy surrounding **"Temple"**, a ₹85,000 wearable forehead health gadget launched by Deepinder Goyal (founder/CEO of Zomato / Eternal), and the scientific tea
+- **Section 191: Subaltern Ascent, Electoral Invincibility & The Modi-Yogi Succession Dynamics: Forensic Deconstruction of Political Capital & Civilizational Hegemony (`MODI-YOGI-POLITICAL-GENESIS`)**: * **Core Hook & What Happened:** An exhaustive forensic deconstruction of the political biography, electoral architecture, and leadership succession dynamics explored in the long-form investigative dialogue between senior journalist/author 
+- **Section 192: Deep-Tech Rails, Kinetic Ballistic Shields, Colonial Drainage & Multipolar Foresight: 11-Target Forensic Intelligence Audit (`MULTI-VECTOR-INFRA-DEFENSE-EPISTEMOLOGY`)**: * **Core Hook & Corpus Overview:** An exhaustive forensic intelligence audit of 11 critical strategic targets spanning heavy infrastructure, missile defense, colonial drain, semiconductor labor pacts, and long-term economic trajectories: 1.
+- **Section 193: Forensic Deconstruction of China’s Ministry of State Security (MSS), Asymmetric Commercial Cyber-Espionage (i-Soon Leaks), Cognitive Perception Laundering & Bharat’s Counter-Intelligence Sovereignty**: ### 1. Architectural Motivation & Metadata * **Discourse Identifier:** `DISCOURSE-193-CHINESE-MSS-COVERT-WARFARE` * **Source Media:** `https://www.youtube.com/watch?v=MkrfVSVO5m0` (Gaurav Thakur / GetsetflySCIENCE) * **Title:** *China’s Mos
+- **Section 194: Neighborhood INR Statecraft, Space-ISR Pahalgam Forensics, Kalpakkam PFBR Stage 2, AI Circular Finance, Cyber OPSEC & Interleaved Epistemic Hygiene — 12-Video DNA Audit (`TWELVE-VIDEO-CYBER-NUCLEAR-NEIGHBORHOOD-AUDIT`)**: ### 1. Metadata & Source Registry (`2026-11-25`) * **Discourse Identifier:** `DISCOURSE-194-TWELVE-VIDEO-CYBER-NUCLEAR-NEIGHBORHOOD-AUDIT` * **Source Videos (12 Targets):** 1. `MwqeH0mCD88` — *Coffee With Sumeet Jain* (`CWSJ-3906`, 1286s): 
+- **Section 195: Dual-Use Propulsion Metallurgy, Wholesale Tokenized Bullion (PGIs), Banking Stop Switch vs Tail-Risk, Post-Sindoor Diplomatic Space & Quantitative Fact Quarantine — 7-Target Forensic Audit (`SEVEN-TARGET-METALLURGY-PGI-RESILIENCE`)**: ### 1. Metadata & Source Corpus (`2026-11-25 Night Batch`) * **Discourse Identifier:** `DISCOURSE-195-SEVEN-TARGET-METALLURGY-PGI-RESILIENCE` * **Source Videos (7 Targets):** 1. `-g3ceK_V1as` — *The Alternate Media* (Gayatri Mishra & Shamik
+- **Section 196: Section 301 Trade-Cap Warfare, RBI Securitisation & Stop Switch Controls, AI Bubble vs DPDP May 2027 Localization, Pyongyang/GEO-ISR Posture & Civilizational Stratigraphy — 10-Target Forensic Audit (`SECTION-301-DPDP-NBFC-STRATIGRAPHY`)**: ### 1. Metadata & Source Corpus (`2026-11-26 Morning Batch — 11 Links / 10 Unique Targets`) * **Discourse Identifier:** `DISCOURSE-196-SECTION-301-DPDP-NBFC-STRATIGRAPHY` * **Duplicate & Re-Audit Note:** Slot 7 identically duplicates Slot 1
+- **Section 197: RBI 60-Tonne Sovereign Gold Repatriation vs. London PGIs & Lloyd's War-Risk Choke, Diaspora Brand-Hijack Spoofing & Monument Provenance Quarantine — 6-Target Forensic Audit (`GOLD-REPATRIATION-LONDON-COGNITIVE-AUDIT`)**: ### 1. Metadata & Source Corpus (`2026-11-26 Night Batch — 6 Targets`) * **Discourse Identifier:** `DISCOURSE-197-GOLD-REPATRIATION-LONDON-COGNITIVE-AUDIT` * **Re-Submitted Anchor Targets:** Slot 1 (`ZNVShd2Qy4Y&t=135s`, Sections 195–196) a
+- **Section 198: Section 301 Net-vs-Stacked Tariff Math, RBI $239.2B Forward Book & FEMA 9-Month Compression, AI CapEx Rout ($8.5T), PMLA/TBML & Unconventional CI Tradecraft — 7-Target Forensic Audit (`TARIFF-FEMA-PMLA-CI-STRATAGEM`)**: ### 1. Metadata & Source Corpus (`2026-11-27 Audit — 8 Links / 7 Unique Targets`) * **Discourse Identifier:** `DISCOURSE-198-TARIFF-FEMA-PMLA-CI-STRATAGEM` * **Duplicate & Re-Audit Note:** Slot 8 identically duplicates Slot 1 (`RuBSdqXCqiw`
+- **Section 199: Constitutional Super-Majority Engineering, Deepathoon Receiver-CRPF Override, 2-Micron Mother-Machines, Bay of Bengal Sonar Physics, RBI Liquidity Trilemma, Super El Nino Hydrocide & GC-Cultural Grayzone — 23-Target Forensic Audit (`BHY-DEEPATHOON-DELIMITATION-CNCSOV-ECO-STRATAGEM`)**: ### 1. Metadata & Source Corpus (`2026-11-28 Audit — 25 Links / 23 Unique Targets`) * **Discourse Identifier:** `DISCOURSE-199-BHY-DEEPATHOON-DELIMITATION-CNCSOV-ECO-STRATAGEM` * **Duplicate & Caption-Disabled Notes:** Link 18 (`OfzryvUv74c
+- **Section 200: Corporate R&D Defeatism vs. Lowy #3 Power Gap, APEC Shenzhen G3 & Miami G20 Dilemma, US $35B RWA / $5.9B Bank Stress & UK-US 85k Reverse Migration, and Vedic Cosmology Quarantine — 4-Target DNA/RNA Forensic Audit (`BOMBAY-PLAN-G3-CRE-BRAINGAIN-STRATAGEM`)**: ### 1. Metadata & Source Corpus (`2026-11-30 Audit — 4 Targets`) * **Discourse Identifier:** `DISCOURSE-200-BOMBAY-PLAN-G3-CRE-BRAINGAIN-STRATAGEM` * **Extraction Integrity:** All 4 transcripts extracted cleanly (`youtube-transcript-api` + 
+- **Section 201: Cold War Intelligence Lineage & Dynasty Conspiracy vs. Mitrokhin Archive (`4LZI7BQkEGw`) and IBM Consulting H-1B Shift, USAID OIG Audit, Raul John Aju & Crypto-Reset Myths (`McnAgSLbrO0`) — 2-Target DNA/RNA Forensic Audit (`MITROKHIN-H1B-USAID-STRATAGEM`)**: ### 1. Metadata & Source Corpus (`2026-11-30 Second Audit — 2 Targets`) * **Discourse Identifier:** `DISCOURSE-201-MITROKHIN-H1B-USAID-STRATAGEM` * **Extraction Integrity:** Full transcripts verified cleanly for both targets (`4LZI7BQkEGw`:
+- **Section 202: Multi-Domain Forensic Audit — Constitution 132nd Amendment (Delimitation & 33% Quota), Thiruparankundram Judicial Contempt, Subsea Vizag Corridor, Three-Front TBM/Precursor Chokes, Sheshnaag/MIRV Deterrence & Epistemic Hygiene (18 Videos | 2026-12-02)**: ### 1. Corpus Overview (`DISCOURSE-202` — 18 Submitted Videos) 1. `MO8i7O6olUA` — *The Alternate Media (Eklavya & Sandeep)* (`2026-12-01`, 57,956 chars, 20,364 views): High-partisan pro-BJP victory wrap on Lok Sabha passing the Delimitation
+- **Section 203: Multi-Domain DNA/RNA Forensic Audit — Constitution 132nd Amendment Floorcraft, Cambridge Malapportionment Study, Article 108 Bicameral Ratio (850:250), SIR 13.13 Crore Purge, Gerrymandering & Thiruparankundram Judicial Parity (8 Videos | 2026-12-02)**: ### 1. Corpus Overview (`DISCOURSE-203` — 8 Submitted Videos; Zero Codebase Changes) 1. `XtvtzFF7-Ac` — *Think School* (`2026-11-30`, 20,279 chars, 3,716,450 views): Structured case-study of the **1976 (42nd Amdt)** & **2001 (84th Amdt)** f
+- **Section 204: Longitudinal Three-Channel DNA Pattern, Framing, Neutrality & Ingestion Audit — `@ThinkSchool`, `@sadhguru`, and `@AnandRanganathan72` (`6,794` Catalog Items / `236` Playlists | 2026-12-02)**: ### 1. Ground-Truth Scope & Explicit Rate-Limit Boundary Disclosure * **Full Catalog & Playlist Inventory Completed (`100%` — `6,794` Items + `236` Playlists/Podcasts):** * **`@ThinkSchool` (*Ganeshprasad Sridharan*):** **`1,078`** unique t
+- **Section 205: Multi-Domain Forensic Audit of `4sf99y2_ET0` ("Vijay Actually Solved The Wrong Problem- Sadhguru's Epic Take"), June 2026 TN TVK HR&CE Pivot, Temporal Archive Splicing & SEO Poison-Tag Hijacking (`2026-12-02`)**: ### 1. Target Provenance & Transcript Retrieval Audit * **Submitted URL:** `https://www.youtube.com/watch?v=4sf99y2_ET0` * **Title:** *"Vijay Actually Solved The Wrong Problem- Sadhguru's Epic Take"* * **Uploader / Channel:** `Sadhguru And`
+- **Section 206: 16-Unique-Target (`17`-Link) Multi-Domain Forensic Audit — Parliamentary Delimitation Passage, Tibet/Taiwan Pivot, Deep-Tech Space & Industrial Policy, US Bank Collapse & Propaganda/Media Oligopoly Forensics (`2026-12-02`)**: ### 1. Intake Inventory & Transcript Retrieval Status * **Submitted Links (`17` total -> `16` unique YouTube IDs):** Duplicate `c6wFD2ORNFU` across slots 2 & 9 collapsed; `TJaujt88f3E` anchored at `t=346s`. * **Transcript Coverage:** **`15 
+- **Section 207: Multi-Domain DNA/RNA Forensic Audit — Delimitation Parliamentary Realignment, Defense Procurement & `@coffeewithsumeetjain` Full-Channel (`5,999`-Item) Audit (`2026-12-02`)**: * **Scope & Codebase Guardrail:** Strict read-only intelligence extraction & audit (`ZERO` edits to `geo_engine/`, `scripts/`, `tests/`, or `data/`). Audited **4 explicit video URLs** (`Fl0kQMmeh0M`, `uLWt8ZRTsZs`, `sGkF7UCVkQ8`, `vOd65-uyi
+- **Section 208: Deep DNA/RNA Audit (`7gJtoo9zbfg`, `Q2pYZ10wkBY`, `me4GoH_XnA0`) + Mandatory `Section 207 Fl0kQMmeh0M` Transcript-Unlock Revision (`2026-12-03`)**: * **Scope & Codebase Guardrail:** Strict read-only intelligence extraction & audit (`ZERO` edits to `geo_engine/`, `scripts/`, `tests/`, or `data/`). Analyzed **3 new videos** (`7gJtoo9zbfg`, `Q2pYZ10wkBY`, `me4GoH_XnA0` — `3/3` transcripts
+- **Section 209: Deep DNA/RNA Audit — Temple Decolonization, Rajya Sabha Scriptural Rhetoric, Pakistan PoJK/Sindh Fission, Rockefeller Monopolies & Abu Dhabi–Suez Corridors (`2026-12-03`)**: * **Scope & Codebase Guardrail:** Strict read-only intelligence extraction & audit (`ZERO` edits to `geo_engine/`, `scripts/`, `tests/`, or `data/`). Audited all **8 submitted videos** (`aqGTQRo2Dq0`, `T4j-olHVTs0`, `zKPqykObuYA`, `AfIClJRP
+- **Section 210: Deep DNA/RNA Audit — Rajya Sabha 132nd Amendment & Delimitation Passage (177–65), PoK Clause 3(4), Tirupati–Madurai Temple Optics & Micro-Signal Audit (`2026-12-03 / 04`)**: * **Scope, Input Hygiene & Codebase Guardrail:** Strict read-only intelligence extraction & audit (`ZERO` edits to `geo_engine/`, `scripts/`, `tests/`, or `data/`). Audited all **15 submitted URLs = `14` unique videos** (*duplicate URL subm
+- **Section 211: 7-Target Multi-Domain DNA/RNA Forensic Audit — Delimitation Aftermath (`363–166` / `177`), TN `Deepathoon`–`Dec 6` Madurai Synchronization, `Lokmanthan` Heritage Doctrine & Devanagari Forensic Blind-Spot Discovery (`2026-12-04`)**: > **Retrieval & Epistemic Hygiene (`7 / 7` Unique Targets Extracted, `0` Blocked):** All `7` URLs fetched clean metadata and real Hindi timestamped captions (`youtube_transcript_api` + `yt-dlp`, `107,656` transcript characters total). Facia
+- **Section 212: Batch-212 Deep Multi-Domain Intelligence Audit — RBI +50 bps Tightening & NRI Bond Opening, IITK Sovereign Frontier AI, Delimitation Bihar–TN Parity, UP 2027 Yogi–Mayawati Sociology, Netflix Trinity Conditioning & Media Hygiene Traps (13 Unique Targets / 12 New + 1 Repeat, 2026-12-04)**: > **Deduplication, Archival & Fail-Closed Ledger (`16` Pasted Links -> `13` Unique IDs):** > - **Brand-New Targets (`12`):** `ZNf0w_0YMHk`, `Pi31aBuu2dU`, `sQTinXXhFr8` (**`T_UNTRANSCRIBED` — Subtitles Disabled**), `vckYm1C9-UA`, `_nMznGlcC
+- **Section 213: Full-Channel `@neerajatri` (`1,479` Items / `47.0M+` Views) & Batch-213 Fail-Closed Diagnostic Audit (`9` Links: `3` Section-212 Repeats + `5` Speech-Gated New Videos + `@neerajatri` Catalog, `2026-12-05`)**: > **Honest Telemetry & Access-Boundary Ledger (`9` Pasted Inputs):** > - **Cross-Batch Exact Repeats (`3` — Full Verbatim Transcripts Already Audited in Section 212):** `Pi31aBuu2dU` (`CWSJ-3933` RBI/SEBI/SWF), `eODFa0OPNTw` (`CWSJ-3934` GS
+- **Section 214: Batch-214 Deep Multi-Domain, Quantum & DNA/RNA Audit — 132nd Delimitation (`363` LS / `177` RS) & DMK–TVK Realignment, FCRA `2026` JPC, Ladakh `8`-District Reorganization & Siachen `33 kV` Grid, Khajuraho/Lingamalai/UP `91.76%` Judicial Pivots, Reko Diq/Hormuz Check, CJP Surety & `aqkDXOBTYWw` Archival Trap (`7` Targets, `2026-12-06`)**: > **Forensic Hygiene, Concatenation Fix & Archival Telemetry (`7` Unique Videos):** > - **URL Separation Fix:** Two pasted URLs (`aqkDXOBTYWw&t=3069s` + `lkWw5L3GY5c`) were concatenated without whitespace and cleanly separated into distinct
+- **Section 215: Batch-215 Deep Multi-Domain, Quantum & DNA/RNA Audit — Thiruparankundram Deepam & `132nd` Aftermath, `₹38,424 Cr` Defense Exports & Three-Front/Mecca Pact Reality, Ex-IAS Anil Swarup Memoir (`1981–2018`) & ECI `14`-Dissent Probe, MH (`Rohit Pawar–Adani`) & WB `2026` Consolidation vs. Claude `` `$93T` ``/MI6/BoE Distortions (`10` Links / `9` Unique Targets, `2026-12-06`)**: > **Batch Hygiene, Deduplication & Ground-Truth Discipline (`10` Pasted Links -> `9` Unique Targets: `7` Brand-New + `2` Section-214 Cross-Refs):** > - **Intra-Batch & Cross-Batch Deduplication:** `W9XG6BAE11Y` (*DEF Tallks — Eklavya Singh*
+- **Section 215.5: Forensic Re-Check & Micro-Errata of Section 215 (`2026-12-06 23:45 IST` Audit)**: A rigorous secondary audit of `Section 215` caught `4` micro-gaps requiring transparent correction before accumulating `Section 216`: 1. **`MCGS Barracuda` Timeline & CSET Attribution (`buMN0eHI4_E` — Lt. Col. Sodhi):** `MCGS Barracuda` (bu
+
+
+
+================================================================================
 # SPECIFICATION: BUNDLE_MANIFEST.md
 ================================================================================
 
 # BUNDLE MANIFEST: DEEP 50 RESEARCH UNIVERSE
 
 - **Bundle Name:** Geo_Engine_Deep_50
-- **Canonical Git Commit:** `dac5446`
+- **Canonical Git Commit:** `a9b71ed`
 - **Project Version:** `0.0.5`
 - **Format:** 100% Pure Markdown (`.md`)
-- **Included Artifacts:** 41 files
+- **Included Artifacts:** 42 files
 - **Certification Status:** CERTIFIED CANONICAL

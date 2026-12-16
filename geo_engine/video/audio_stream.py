@@ -111,16 +111,33 @@ class DiscourseDecompositionEngine:
         disc_text = re.sub(r"(?i)\b(?:strike\s+(?:down|a\s+distinction|a\s+balance|out)|struck\s+down|(?:surgical|drone|air|missile|counter|precision|preemptive)[-\s]+strikes?)\b", " [NON_MOBILIZATION_STRIKE] ", disc_text)
         text_lower = norm_text.lower()
 
-        # Boundary-safe ASCII + Devanagari + Dynamic 1947–2051 Year matching
+        astro_res = EvidenceSanitizer.detect_astro_fear_and_self_harm(norm_text)
+        is_prophetic_doom = bool(
+            astro_res["astro_fear_monetization_detected"]
+            or astro_res["physical_self_harm_detected"]
+            or (
+                any(k in text_lower for k in ("भविष्यवाणी", "वर्ल्ड वॉर", "न्यूक्लियर अटैक", "महायुद्ध", "नक्शे से गायब", "nostradamus", "malika", "doomsday", "apocalypse", "world war 3"))
+                and not any(k in text_lower for k in ("netflix", "नेटफ्लिक्स", "bill", "बिल", "delimitation", "परिसीमन", "budget", "बजट", "statute", "act", "अधिनियम"))
+            )
+        )
+
+        # Boundary-safe ASCII + Devanagari + Bengali + Dynamic Year matching (prophetic future years excluded)
         found_facts = EvidenceSanitizer.match_keyword_tokens(norm_text, cls.FACTUAL_KEYWORDS)
+        if is_prophetic_doom:
+            found_facts = [
+                f for f in found_facts
+                if not (f.isdigit() and len(f) == 4 and int(f) > 2026)
+            ]
         found_facts.extend(EvidenceSanitizer.match_keyword_tokens(norm_text, EvidenceSanitizer.DEVANAGARI_FACTUAL_TERMS))
-        for yr in EvidenceSanitizer.extract_year_anchors(norm_text):
+        found_facts.extend(EvidenceSanitizer.match_keyword_tokens(norm_text, EvidenceSanitizer.BENGALI_FACTUAL_TERMS))
+        for yr in EvidenceSanitizer.extract_year_anchors(norm_text, exclude_prophetic_future=is_prophetic_doom, current_year=2026):
             if yr not in found_facts:
                 found_facts.append(yr)
         found_facts = list(dict.fromkeys(found_facts))
 
         found_ideology = EvidenceSanitizer.match_keyword_tokens(disc_text, cls.IDEOLOGICAL_KEYWORDS)
         found_ideology.extend(EvidenceSanitizer.match_keyword_tokens(disc_text, EvidenceSanitizer.DEVANAGARI_IDEOLOGICAL_TERMS))
+        found_ideology.extend(EvidenceSanitizer.match_keyword_tokens(disc_text, EvidenceSanitizer.BENGALI_IDEOLOGICAL_TERMS))
         found_ideology = list(dict.fromkeys(found_ideology))
 
         found_agenda = EvidenceSanitizer.match_keyword_tokens(disc_text, cls.AGENDA_KEYWORDS)
@@ -171,10 +188,20 @@ class DiscourseDecompositionEngine:
 
         omission_pen = round(min(1.0, len(omitted) * 0.25), 2)
 
-        # Dominant ideology
-        if any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("merit", "taxpayer", "savarna", "blunder")):
+        if is_prophetic_doom:
+            fact_ratio = min(fact_ratio, 0.28)
+            ideology_int = max(ideology_int, 0.55)
+
+        # Dominant ideology (astrology fear-funnel cannot masquerade as decolonial jurisprudence via bare 'मंदिर')
+        has_juris_context = any(
+            EvidenceSanitizer.contains_boundary_term(disc_text, w)
+            for w in ("decolonial", "places of worship", "स्वयंभू", "दीपथून", "hrce", "waqf", "अधिनियम")
+        )
+        if astro_res["astro_fear_monetization_detected"] or astro_res["physical_self_harm_detected"]:
+            dom_ideol = "APOCALYPTIC_FEAR_MONETIZATION"
+        elif any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("merit", "taxpayer", "savarna", "blunder")):
             dom_ideol = "TRADITIONALIST_MERITOCRACY"
-        elif any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("decolonial", "temple", "places of worship", "मंदिर", "स्वयंभू", "दीपथून")):
+        elif has_juris_context or (any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("temple", "मंदिर")) and not is_prophetic_doom):
             dom_ideol = "INDIC_DECOLONIAL_JURISPRUDENCE"
         elif any(EvidenceSanitizer.contains_boundary_term(disc_text, w, case_sensitive=(w == "STEM")) for w in ("STEM", "semi-conductor", "semiconductor", "avionics", "stem dilution", "stem education")):
             dom_ideol = "DEEP_TECH_NATIONALISM"
@@ -505,8 +532,9 @@ class AudioStreamConnector:
         full_text_clean = EvidenceSanitizer.normalize_bilingual_text(" ".join(combined_clean_parts))
         full_text = full_text_clean.lower()
 
-        # Queue Item 14.2: Spoken-content staleness mismatch on recycled re-uploads (e.g. 2026 upload speaking strictly 2018-2024 timeline)
+        # Queue Item 14.2 & 18.2: Per-window temporal splice detection + evergreen documentary exemption
         spoken_content_staleness_mismatch = False
+        mid_video_recycled_splice = False
         up_date_parsed = None
         if up_date_str:
             for fmt, slen in (("%Y-%m-%d", 10), ("%Y%m%d", 8)):
@@ -515,12 +543,38 @@ class AudioStreamConnector:
                     break
                 except Exception:
                     continue
+        is_historical_explainer = bool(
+            re.search(
+                r"(?i)\b(history|retrospective|documentary|archive|explained|timeline|honey.?trap|case study)\b|इतिहास|केस स्टडी|साल\s*201\d\s*से",
+                f"{fb_title} {raw_spoken_text[:400]}",
+            )
+        )
         if up_date_parsed is not None and not is_explicitly_archival and len(raw_spoken_text) >= 400:
             up_yr = up_date_parsed.year
-            if up_yr >= 2025 and str(up_yr) not in raw_spoken_text and str(up_yr - 1) not in raw_spoken_text:
+            if (not is_historical_explainer) and up_yr >= 2025 and str(up_yr) not in raw_spoken_text and str(up_yr - 1) not in raw_spoken_text:
                 span_matches = re.findall(r"(?:from\s+(?:19|20)\d{2}\s+to\s+|(?:19|20)\d{2}\s*(?:से|-)\s*)(20\d{2})", raw_spoken_text, re.I)
                 if any(int(y) <= up_yr - 2 for y in span_matches):
                     spoken_content_staleness_mismatch = True
+
+            # Queue 18.2: Per-5-minute segment splice check (fresh intro + unaltered >=2y-old spliced segment)
+            if transcript.segments and up_yr >= 2025:
+                buckets: Dict[int, List[str]] = {}
+                for seg in transcript.segments:
+                    b_idx = int(float(getattr(seg, "start", 0.0)) // 300.0)
+                    buckets.setdefault(b_idx, []).append(getattr(seg, "text", ""))
+                late_text = " ".join(" ".join(v) for k, v in buckets.items() if k >= 1)
+                early_text = " ".join(buckets.get(0, []))
+                stale_splice_cue = bool(
+                    re.search(r"(?i)(?:46\s*(?:इयर्स|years)\s*(?:हो\s*चुके|ago)|maussan|alien\s*mumm(?:y|ies)\s*2023)", late_text)
+                    or (
+                        str(up_yr) in early_text
+                        and re.search(rf"\b20(?:1\d|2[0-{min(9, (up_yr % 10) - 2)}])\b", late_text)
+                        and str(up_yr) not in late_text
+                        and not is_historical_explainer
+                    )
+                )
+                if stale_splice_cue:
+                    mid_video_recycled_splice = True
 
         # Queue Item 8: Clickbait Headline vs Spoken-Body Negation Check
         title_claim_triggers = ("seized", "closing", "hacked", "bankrupt", "collapsing", "banned", "arrested", "जब्त", "बंद", "हैक", "डूब")
@@ -533,6 +587,8 @@ class AudioStreamConnector:
             media_integrity_flags.append("[ARCHIVAL_MEDIA_AGE_FLAG]")
         if spoken_content_staleness_mismatch:
             media_integrity_flags.append("[SPOKEN_CONTENT_STALENESS_MISMATCH]")
+        if mid_video_recycled_splice:
+            media_integrity_flags.append("[MID_VIDEO_RECYCLED_SPLICE]")
         if headline_body_contradiction:
             media_integrity_flags.append("[HEADLINE_BODY_CONTRADICTION_DETECTED]")
 
@@ -592,6 +648,11 @@ class AudioStreamConnector:
                 "archival_age_days": archival_age_days,
                 "is_archival_stale": is_archival_stale,
                 "spoken_content_staleness_mismatch": spoken_content_staleness_mismatch,
+                "mid_video_recycled_splice": mid_video_recycled_splice,
+                "headline_metric_omission": False,
+                "seo_tag_stuffing_detected": False,
+                "fabricated_macro_claim": False,
+                "asr_anomalies_detected": [],
                 "partial_asr_caption_drop": False,
                 "headline_entity_omission_detected": False,
                 "description_entity_omission_detected": False,
@@ -652,6 +713,18 @@ class AudioStreamConnector:
             media_integrity_flags.append("[STATUTORY_CEILING_VERIFIED_850]")
         if stat_eval.llm_macro_oracle_hallucination_detected:
             media_integrity_flags.append("[LLM_MACRO_ORACLE_HALLUCINATION]")
+        # Queue 17: Detect policy-economic scapegoating & Heavy Industries CPSE census inversion
+        policy_communal_scapegoat = bool(
+            re.search(r"(?:मुसलमानों\s*को|मुस्लिम\s*तुष्टीकरण).*(?:फ्री|भिखारी|दिवालिया|freebies)", full_text_clean, re.I)
+            or re.search(r"(?:भिखारी\s*हो\s*चुके|फ्री\s*दे\s*देकर).{0,60}मुसलमान", full_text_clean, re.I)
+        )
+        cpse_census_distortion = bool(
+            re.search(r"(?:21\s*में\s*से\s*20|20\s*(?:out\s*of|of)\s*21).{0,80}(?:बंद|लॉस|loss|closed|लिक्विडेशन)", full_text_clean, re.I)
+        )
+        if policy_communal_scapegoat:
+            media_integrity_flags.append("[POLICY_COMMUNAL_SCAPEGOAT_DETECTED]")
+        if cpse_census_distortion:
+            media_integrity_flags.append("[CPSE_TURNAROUND_CENSUS_DISTORTION]")
         if ent_priming_audit["entertainment_adversary_priming_detected"] and not ent_priming_audit["is_analytical_critique"]:
             media_integrity_flags.append("[ENTERTAINMENT_ADVERSARY_PRIMING_DETECTED]")
 
@@ -690,6 +763,64 @@ class AudioStreamConnector:
         if description_entity_omission:
             media_integrity_flags.append("[DESCRIPTION_ENTITY_OMISSION]")
 
+        # Queue 18.3: Dynamic hashtag / currency metric omission, SEO tag stuffing & sovereign macro sanity checks
+        headline_metric_omission = False
+        seo_tag_stuffing_detected = False
+        fabricated_macro_claim = False
+        if len(raw_spoken_text) >= 200 and not transcript.is_degraded and fb_title:
+            raw_sp_l = raw_spoken_text.lower()
+            hashtag_tokens = re.findall(r"#([a-zA-Z\u0900-\u097F]{3,24})", fb_title)
+            for ht in hashtag_tokens:
+                ht_l = ht.lower()
+                if ht_l not in raw_sp_l and not (ht_l == "rupee" and ("रुपया" in raw_sp_l or "रुपये" in raw_sp_l or "rupee" in raw_sp_l)):
+                    headline_metric_omission = True
+                    break
+            title_nums = re.findall(r"(\d+(?:\.\d+)?)\s*(?:लाख\s*cr|लाख\s*करोड़|lakh\s*cr)", fb_title, re.I)
+            for tn in title_nums:
+                if tn not in raw_sp_l:
+                    headline_metric_omission = True
+                    break
+            seo_tags = (metadata_fallback or {}).get("tags") or []
+            if isinstance(seo_tags, list) and len(seo_tags) >= 3:
+                absent_tags = [str(tg) for tg in seo_tags if str(tg).strip() and str(tg).lower() not in raw_sp_l]
+                if len(absent_tags) >= 3:
+                    seo_tag_stuffing_detected = True
+
+        # Date-scoped macro fabrication sanity anchors (Temporal Guardrail: valid for 2026 baseline cohorts only)
+        macro_year = up_date_parsed.year if up_date_parsed is not None else 2026
+        macro_fab_patterns: List[str] = [
+            r"(?i)23\s*(?:nations|countries|देश).{0,40}(?:exited|left|छोड़).{0,30}swift",
+            r"(?i)(?:15\s*(?:to|-|से)\s*20|20)\s*(?:asean|आसियान)\s*(?:countries|nations|देश)",
+        ]
+        if macro_year == 2026:
+            macro_fab_patterns.extend([
+                r"(?i)(?:dec\s*9|december\s*9|फेड|fomc).{0,40}\+?\s*50\s*bps",
+                r"(?i)(?:25|30)\s*\+?\s*(?:countries|देश).{0,30}upi\s*(?:live|operational)",
+            ])
+        if any(re.search(pat, full_text_clean) for pat in macro_fab_patterns):
+            fabricated_macro_claim = True
+
+        # Queue 18.4: Hindi hi:auto ASR weapon-name restoration & leading-digit drop guard + canonical repair text
+        asr_anomalies_detected: List[str] = []
+        repaired_spoken_text = raw_spoken_text
+        has_dual_missile_compare = bool(
+            re.search(r"(?:ब्रह्मोस.{0,20}ब्रह्मास्त्र|ब्रह्मास्त्र.{0,20}ब्रह्मोस|both\s+brahmos\s+and\s+brahmastra)", raw_spoken_text, re.I)
+        )
+        if not has_dual_missile_compare and re.search(r"(?i)\b(?:brahmastra|ब्रह्मास्त्र)\b", fb_title) and re.search(r"(?:ब्रह्मोस|brahmos)", raw_spoken_text, re.I):
+            asr_anomalies_detected.append("WEAPON_ASR_CONFUSION:ब्रह्मोस->ब्रह्मास्त्र")
+            repaired_spoken_text = re.sub(r"(?:ब्रह्मोस|brahmos)", "ब्रह्मास्त्र", repaired_spoken_text, flags=re.I)
+        if re.search(r"(?:2\s*लाख\s*8\s*हजार|अड़तीस\s*चार\s*सौ|चालीस\s*हजार|दो\s*हजार\s*एक\s*सौ\s*चार)", raw_spoken_text) and re.search(r"\b(?:28000|38400|400|104)\b", raw_spoken_text):
+            asr_anomalies_detected.append("HI_AUTO_LEADING_DIGIT_TRUNCATION")
+            repaired_spoken_text = re.sub(r"(2\s*लाख\s*8\s*हजार.{0,25})\b28000\b", r"\g<1>208000", repaired_spoken_text)
+            repaired_spoken_text = re.sub(r"(अड़तीस\s*चार\s*सौ.{0,25})\b38400\b", r"\g<1>384400", repaired_spoken_text)
+
+        if headline_metric_omission:
+            media_integrity_flags.append("[HEADLINE_METRIC_OMISSION]")
+        if seo_tag_stuffing_detected:
+            media_integrity_flags.append("[SEO_TAG_STUFFING]")
+        if fabricated_macro_claim:
+            media_integrity_flags.append("[FABRICATED_MACRO_CLAIM]")
+
         has_affiliate_funnel = bool(
             raw_fb_desc
             and re.search(r"(?i)(?:\?code=|delta\.exchange|angelone|angel-one|zerodha|upstox|binance\.com/register|ref=|promo\s*code|affiliate)", raw_fb_desc)
@@ -720,6 +851,10 @@ class AudioStreamConnector:
         )
         if has_new_age_pseudoscience:
             media_integrity_flags.append("[PSEUDOSCIENCE_SYNTHETIC_HISTORY_PIVOT]")
+
+        astro_fear_audit = EvidenceSanitizer.detect_astro_fear_and_self_harm(full_text_clean)
+        if astro_fear_audit["flags"]:
+            media_integrity_flags.extend(astro_fear_audit["flags"])
 
         # Cultural Grayzone Bilingual Audit (Queue Item 1 & 11)
         from ..lenses.civilizational import CulturalGrayzoneSieve, CulturalReligiousGrayzoneMicroSignalSieve
@@ -1085,6 +1220,11 @@ class AudioStreamConnector:
         if has_new_age_pseudoscience:
             empirical_support = min(empirical_support, 0.32)
             phi_pseudoscience = max(phi_pseudoscience, 0.74)
+        if astro_fear_audit["astro_fear_monetization_detected"] or astro_fear_audit["physical_self_harm_detected"]:
+            empirical_support = min(empirical_support, 0.22)
+            phi_pseudoscience = max(phi_pseudoscience, 0.85)
+            phi_theological = max(phi_theological, 0.55)
+            phi_ideological = max(phi_ideological, 0.50)
         vitriol_eval_cap = EvidenceSanitizer.detect_abusive_vitriol(full_text_clean)
         if vitriol_eval_cap.get("genocidal_dehumanization_detected"):
             empirical_support = min(empirical_support, 0.45)
@@ -1098,6 +1238,9 @@ class AudioStreamConnector:
         if quote_fab_audit.get("fabricated_quote_suspected"):
             empirical_support = min(empirical_support, 0.42)
             phi_pseudoscience = max(phi_pseudoscience, 0.45)
+        if policy_communal_scapegoat or cpse_census_distortion:
+            empirical_support = min(empirical_support, 0.72)
+            phi_ideological = max(phi_ideological, 0.55)
         if (
             stat_eval.base_rate_arithmetic_fallacy_detected
             or stat_eval.tier2_macro_implausibility_detected
@@ -1108,9 +1251,12 @@ class AudioStreamConnector:
         if stat_eval.llm_macro_oracle_hallucination_detected:
             empirical_support = min(empirical_support, 0.42)
             phi_pseudoscience = max(phi_pseudoscience, 0.55)
-        if is_archival_stale or spoken_content_staleness_mismatch:
+        if is_archival_stale or spoken_content_staleness_mismatch or mid_video_recycled_splice:
             empirical_support = min(empirical_support, 0.44)
             phi_ideological = max(phi_ideological, 0.35)
+        if fabricated_macro_claim or headline_metric_omission or seo_tag_stuffing_detected:
+            empirical_support = min(empirical_support, 0.44 if fabricated_macro_claim else 0.56)
+            phi_pseudoscience = max(phi_pseudoscience, 0.55 if fabricated_macro_claim else 0.36)
         if headline_body_contradiction:
             empirical_support = min(empirical_support, 0.55)
             phi_ideological = max(phi_ideological, 0.38)
@@ -1137,9 +1283,10 @@ class AudioStreamConnector:
             phi_pseudoscience=phi_pseudoscience
         )
 
-        # 5. Synthesize Civilizational Council Perspectives
+        # 5. Synthesize Civilizational Council Perspectives (forward title + integrity flags for dynamic switching)
+        council_topic = f"{fb_title or 'Media Stream Audit'} ({transcript.media_id})".strip()
         council_data = CivilizationalCouncil.evaluate(
-            topic_or_claim=f"Media Stream Audit ({transcript.media_id})",
+            topic_or_claim=council_topic,
             tensor_data=tensor,
             context_notes=(
                 f"Extraction: {transcript.extraction_method}, Language: {transcript.language}, "
@@ -1246,6 +1393,12 @@ class AudioStreamConnector:
             "archival_age_days": archival_age_days,
             "is_archival_stale": is_archival_stale,
             "spoken_content_staleness_mismatch": spoken_content_staleness_mismatch,
+            "mid_video_recycled_splice": mid_video_recycled_splice,
+            "headline_metric_omission": headline_metric_omission,
+            "seo_tag_stuffing_detected": seo_tag_stuffing_detected,
+            "fabricated_macro_claim": fabricated_macro_claim,
+            "asr_anomalies_detected": asr_anomalies_detected,
+            "repaired_spoken_text": repaired_spoken_text,
             "partial_asr_caption_drop": partial_asr_caption_drop,
             "headline_entity_omission_detected": headline_entity_omission,
             "description_entity_omission_detected": description_entity_omission,
