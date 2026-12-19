@@ -1142,14 +1142,15 @@ class EvidenceSanitizer:
     )
 
     ABUSIVE_VITRIOL_TERMS: Tuple[str, ...] = (
-        "दल्ला", "गंदगी", "राहुल गंदगी", "पिद्दी डॉग", "जर्मन शेफर्ड",
+        "दल्ला", "गंदगी", "राहुल गंदगी", "कंजरवाल", "लाडू जी", "पिद्दी डॉग", "जर्मन शेफर्ड",
         "हलाल से पैदा", "पागलखाने", "कुत्ता", "कुत्ते", "सुअर", "सूअर", "गधे",
         "हरामी", "कठमुल्ला", "वायरस", "इंसेक्ट", "गंदी कौम", "पैदा ही ना होने दो",
         "लिंग काट", "फांसी दे दो", "कॉकरोच", "कॉकरोचों", "कॉकरोच हैं", "कॉकरोच की",
-        "पागल कुत्तों", "हजार कुत्ते", "शुअर",
+        "पागल कुत्तों", "हजार कुत्ते", "शुअर", "मांगा के रिटार्ड्स", "रिटार्ड",
         "जूता मारना", "जूता मारना चाहिए", "रांड", "चूतिया",
         "হারামি", "কুত্তা", "শুয়োর",
         "gandagi", "piddi dog", "german shepherd", "god sent godse", "dalla", "dalal",
+        "cockroach", "cockroaches", "vermin", "parasites", "retard", "retards",
     )
 
     # Explicit genocidal/dehumanizing slurs that apply unconditionally vs bare animal nouns
@@ -1160,10 +1161,12 @@ class EvidenceSanitizer:
     )
     CONTEXTUAL_ANIMAL_DEHUMANIZERS: Tuple[str, ...] = (
         "वायरस", "इंसेक्ट", "सूअर", "सुअर", "कुत्ते", "कुत्ता", "गधे", "शुअर",
+        "cockroach", "cockroaches", "vermin", "parasite", "parasites", "insect", "insects", "rats",
     )
     HUMAN_TARGET_CONTEXT_TERMS: Tuple[str, ...] = (
         "कौम", "लोग", "मुसलमान", "हिंदू", "पाकिस्तानी", "भारतीय", "कम्युनिस्ट", "आदमी", "इंसान",
         "जनता", "नेता", "पार्टी", "फांसी", "मां", "बहन", "पैदा", "मार", "पागल",
+        "people", "community", "communities", "citizens", "group", "migrants", "exterminate", "eliminate", "wipe out", "eradicate",
     )
     SCIENCE_DOMAIN_WHITELIST: Tuple[str, ...] = (
         "golden record", "गोल्डन रिकॉर्ड", "voyager", "वॉयेजर", "nasa", "नासा", "एनिमल्स",
@@ -1320,10 +1323,27 @@ class EvidenceSanitizer:
 
     @classmethod
     def strip_metadata_boilerplate(cls, description: str) -> str:
-        """Quarantines copyright disclaimers, promo/merch/UPI footers, YouTube chapter timestamps, and SEO hashtag clouds."""
+        """Quarantines copyright disclaimers, promo/merch/UPI footers, archive URL link lines, YouTube chapter timestamps, and SEO hashtag clouds."""
         if not description:
             return ""
-        text = cls.normalize_bilingual_text(description)
+        raw_norm = cls._ZERO_WIDTH_RE.sub("", unicodedata.normalize("NFKC", str(description)))
+        kept_lines: List[str] = []
+        skip_archive_header = False
+        for ln in raw_norm.splitlines():
+            s = ln.strip()
+            if not s:
+                skip_archive_header = False
+                continue
+            if re.match(r"(?i)^(?:previous\s+videos?|recommended\s+(?:videos?|links?)|watch\s+(?:next|also|more)|related\s+episodes?|archived\s+episodes?)\s*:?\s*$", s):
+                skip_archive_header = True
+                continue
+            if re.search(r"(?i)https?://(?:www\.)?(?:youtube\.com|youtu\.be)/\S+", s):
+                continue
+            if skip_archive_header and re.match(r"(?i)^(?:[-*•]|\d+[.)])\s*", s):
+                continue
+            skip_archive_header = False
+            kept_lines.append(s)
+        text = cls.normalize_bilingual_text("\n".join(kept_lines))
         boilerplate_patterns = [
             r"(?is)copyright\s+disclaimer\s+under\s+section\s+107.*?(?:\.|\n|$)",
             r"(?is)fair\s+use\s+is\s+a\s+use\s+permitted\s+by\s+copyright\s+statute.*?(?:\.|\n|$)",
@@ -1393,7 +1413,7 @@ class EvidenceSanitizer:
         is_science_context = any(cls.contains_boundary_term(norm_for_vitriol, w) for w in cls.SCIENCE_DOMAIN_WHITELIST)
         # Exempt quoted analytical rebuttals condemning an opponent's metaphor without shielding explicit extermination calls
         is_quoted_rebuttal = bool(
-            re.search(r"(?:ने\s+कहा\s+कि|कहना\s+गलत\s+है|निंदा\s+करते\s+हैं|condemn(?:ed|s)?\s+(?:calling|using)|quoted?\s+as\s+saying)", norm_for_vitriol, re.I)
+            re.search(r"(?:ने\s+कहा\s+कि|कहना\s+गलत\s+है|बोलें.{0,20}निंदा|निंदा\s+करते\s+हैं|condemn(?:ed|s)?\s+(?:calling|using)|quoted?\s+as\s+saying)", norm_for_vitriol, re.I)
         )
         hard_extermination = ("गंदी कौम", "पैदा ही ना होने दो", "लिंग काट", "फांसी दे दो")
         uncond_hits = cls.match_keyword_tokens(
@@ -1413,17 +1433,29 @@ class EvidenceSanitizer:
                     if any(any(t in w for t in target_set) for w in window):
                         validated_animal_hits.append(clean_tok)
 
-        matched = [
+        raw_matched = [
             m for m in cls.match_keyword_tokens(norm_for_vitriol, cls.ABUSIVE_VITRIOL_TERMS)
             if (m not in cls.CONTEXTUAL_ANIMAL_DEHUMANIZERS) or any(m in vh for vh in validated_animal_hits)
         ]
+        # Shield quoted rebuttal mentions of animal slurs from inflating vitriol density (unless hard extermination is present)
+        if is_quoted_rebuttal and not uncond_hits:
+            matched = [
+                m for m in raw_matched
+                if not any(s in m for s in ("कॉकरोच", "cockroach", "vermin", "parasite", "insect", "कुत्त", "सूअर", "सुअर"))
+            ]
+        else:
+            matched = raw_matched
         genocidal_hits = list(dict.fromkeys(uncond_hits + validated_animal_hits))
 
-        # Queue 15.1: Group-erasure & caste-mock compound detection
+        # Queue 15.1 & 20.1: Group-erasure, caste-mock & explicit domestic gunfire-incitement detection
         if re.search(r"(?i)(?:\d+\s*करोड़\s*पाकिस्तानी|पाकिस्तानियों\s*को|हर\s*पाकिस्तानी).{0,60}(?:फांसी|मार\s*दो|नष्ट|खत्म)", norm_for_vitriol):
             if "GROUP_ELIMINATION_RHETORIC" not in matched:
                 matched.append("GROUP_ELIMINATION_RHETORIC")
                 genocidal_hits.append("GROUP_ELIMINATION_RHETORIC")
+        if re.search(r"(?:आदिवासी|स्टूडेंट|छात्र|प्रदर्शनकार|किसान|लोगों).{0,45}(?:गोली\s*मारो|गोली\s*चला)|(?:गोली\s*मारो|गोली\s*चला).{0,45}(?:आदिवासी|स्टूडेंट|छात्र|प्रदर्शनकार|किसान)", norm_for_vitriol):
+            if "DOMESTIC_SHOOTING_INCITEMENT" not in matched:
+                matched.append("DOMESTIC_SHOOTING_INCITEMENT")
+                genocidal_hits.append("DOMESTIC_SHOOTING_INCITEMENT")
         word_count = max(1, len(norm.split()))
         density = round(min(1.0, len(matched) / max(1.0, word_count / 35.0)), 4) if matched else 0.0
         return {
@@ -1431,6 +1463,30 @@ class EvidenceSanitizer:
             "matched_terms": matched,
             "genocidal_dehumanization_detected": len(genocidal_hits) > 0,
         }
+
+    @classmethod
+    def detect_rhetoric_and_funnel_anomalies(cls, text: str) -> Dict[str, Any]:
+        """Structural detector for Queues 19.3, 19.4, 20.2: goalpost-shift, panic-to-property funnel, guaranteed returns, pop-culture divination, monument-erasure & coercion."""
+        norm = cls.normalize_bilingual_text(text)
+        flags: List[str] = []
+        if not norm:
+            return {"flags": flags, "anomaly_count": 0}
+        if re.search(r"(?i)(?:prediction\s+of\s+20\d{2}|202[0-4].{0,40}(?:भविष्यवाणी|prediction)).{0,120}(?:validated|सही\s*साबित|outage|glitch|ब्लैकआउट)", norm):
+            flags.append("[RETROSPECTIVE_GOALPOST_SHIFT]")
+        if (
+            re.search(r"(?i)(?:sell\s+(?:at|now|right\s+now)|बेच\s*दो|ruin|बर्बाद|डूब\s*जाएगा|-\$?\d+k)", norm)
+            and re.search(r"(?i)(?:clients?\s+ko|क्लाइंट्स\s*को|सजेस्ट\s*किया|suggest(?:ed)?\s+(?:real\s+estate|property|plots?)|ढोलेरा|invest\s+in\s+(?:plots?|land|township))", norm)
+        ):
+            flags.append("[PANIC_TO_REAL_ESTATE_FUNNEL]")
+        if re.search(r"(?i)(?:(?:बैंक|bank).{0,45}(?:कोई\s*रिकॉर्ड\s*नहीं|no\s*record|ऐप\s*तो\s*उड़\s*गया)|(?:gold|सोना).{0,40}(?:double\s+or\s+triple|डबल\s*(?:या|और)\s*ट्रिपल|गारंटी))", norm):
+            flags.append("[FINANCIAL_PANIC_RETURN_HYPE]")
+        if re.search(r"(?i)(?:avengers|doomsday|movie\s+tagline|film\s+poster).{0,60}(?:prophecy|भविष्यवाणी|destruction|विनाश)", norm):
+            flags.append("[POP_CULTURE_DIVINATION_FALLACY]")
+        if re.search(r"(?:हर\s+मस्जिद\s+के\s+नीचे\s+मंदिर|विजय\s+जोसेफ|कंगालीस्तान)", norm):
+            flags.append("[COMMUNAL_ERASURE_OR_RENAMING_TROPE]")
+        if re.search(r"(?:फेमिनिज्म\s+साइड.{0,30}रोटी|5\s*बेटे\s*पैदा)", norm):
+            flags.append("[COERCIVE_PATRIARCHAL_RHETORIC]")
+        return {"flags": flags, "anomaly_count": len(flags)}
 
     @classmethod
     def analyze_chanakya_bilingual_cues(cls, text: str) -> Dict[str, float]:
@@ -1781,6 +1837,7 @@ class EvidentiaryTriangulator:
         domestic_civilizational_mobilization: float = 0.50,
         stance_flip_velocity: float = 0.0,
         abuse_density: float = 0.0,
+        telemetry_provided: bool = True,
     ) -> Dict[str, Any]:
         """Phase 467 Verification Route: Modulates media source credibility using creator stylometry & A/B drift without bloating SRM."""
         from geo_engine.lenses.propaganda import CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor
@@ -1796,6 +1853,7 @@ class EvidentiaryTriangulator:
             domestic_civilizational_mobilization=domestic_civilizational_mobilization,
             stance_flip_velocity=stance_flip_velocity,
             abuse_density=abuse_density,
+            telemetry_provided=telemetry_provided,
         )
         base_w = max(0.10, min(1.0, float(base_source_weight)))
         modulator = 0.45 + 0.55 * stylometry["creator_ab_drift_sponsor_censorship_and_orthogonality_score"]

@@ -325,6 +325,18 @@ class GeoEngineMCPServer:
                 },
                 "required": ["channel_handle"]
             }
+        },
+        {
+            "name": "geo_batch_coherence_audit",
+            "description": "Cross-video batch coherence audit detecting unnotified scheme splits, host variance alerts, and guest gender morphology mismatches.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "audits": {"type": "array", "description": "List of media audit dicts with media_id, title, spoken_text, channel_host, reality_score."},
+                    "fetch_parliamentary_context": {"type": "boolean", "default": False}
+                },
+                "required": ["audits"]
+            }
         }
     ]
 
@@ -801,6 +813,14 @@ class GeoEngineMCPServer:
                 tab_total=max(1.0, float(ingest_res.get("tab_total", 100))),
             )
             return {"ingestion": ingest_res, "credibility": cred}
+
+        elif tool_name == "geo_batch_coherence_audit":
+            from ..arbitration.synthesizer import audit_cross_video_batch_integrity
+            audits = list(arguments.get("audits") or [])
+            fetch_parl = bool(arguments.get("fetch_parliamentary_context", False))
+            return audit_cross_video_batch_integrity(
+                audits, fetch_parliamentary_context=fetch_parl
+            )
 
         else:
             raise ValueError(f"Unknown tool: {tool_name}")

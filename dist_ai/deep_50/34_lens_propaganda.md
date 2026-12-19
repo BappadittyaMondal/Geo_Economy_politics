@@ -436,6 +436,7 @@ class PropagandaLens:
             peer_data_citation_density=p467_meta.get("peer_data_citation_density", 0.60),
             global_secular_packaging=p467_meta.get("global_secular_packaging", 0.80 if has_ab_drift else 0.50),
             domestic_civilizational_mobilization=p467_meta.get("domestic_civilizational_mobilization", 0.35 if has_ab_drift else 0.50),
+            telemetry_provided=bool(p467_meta) or has_ab_drift,
         )
         metrics["creator_ab_drift_sponsor_censorship_and_orthogonality_score"] = _p467_res["creator_ab_drift_sponsor_censorship_and_orthogonality_score"]
         metrics["creator_stylometry_tier"] = _p467_res["creator_stylometry_tier"]
@@ -1664,6 +1665,7 @@ class CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor:
         domestic_civilizational_mobilization: float = 0.50,
         stance_flip_velocity: float = 0.0,
         abuse_density: float = 0.0,
+        telemetry_provided: bool = True,
     ) -> Dict[str, Any]:
         u_drift = max(0.0, float(unlisted_playlist_drift))
         n_tab = max(1.0, float(tab_total))
@@ -1698,22 +1700,31 @@ class CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor:
             4,
         )
 
-        if composite >= 0.65:
-            tier = "HIGH_ORTHOGONAL_CREDIBILITY_SIGNAL"
-            verdict = "PRESERVE_INDEPENDENT_ANALYST_SOURCE_WEIGHT"
-        elif composite >= 0.42:
-            tier = "MODERATE_SPONSOR_SOFTENING_OR_DUAL_REGISTER_DRIFT"
-            verdict = "APPLY_SPONSOR_INCENTIVE_AND_TITLE_DRIFT_DISCOUNT"
+        if not telemetry_provided:
+            tier = "INSUFFICIENT_CHANNEL_TELEMETRY"
+            verdict = "DEFER_CHANNEL_CREDIBILITY_BOOST_AWAIT_LIVE_TELEMETRY"
+            coverage_status = "INSUFFICIENT_CHANNEL_TELEMETRY"
+            rationale = (
+                f"Creator stylometry deferred (no live channel drift/sponsor telemetry supplied; "
+                f"baseline prior {composite:.4f} NOT certified as independent analyst credibility; abuse_density={b_abuse:.4f})."
+            )
         else:
-            tier = "SEVERE_AB_TITLE_DRIFT_AND_SELF_CENSORSHIP_CAPTURE"
-            verdict = "DOWNGRADE_MEDIA_CREDIBILITY_AND_FLAG_COMMERCIAL_FUNNEL_BIAS"
-
-        rationale = (
-            f"Creator stylometry score {composite:.4f}: A/B sponsor softening risk {ab_drift_softening_risk:.2f}, "
-            f"principled orthogonality {principled_orthogonality:.2f}, dual-register arbitrage gap {dual_register_gap:.2f}."
-        )
-        if credibility_ceiling < 1.0:
-            rationale += f" Flip-flop/abuse ceiling applied ({credibility_ceiling:.2f})."
+            coverage_status = "TELEMETRY_MEASURED"
+            if composite >= 0.65:
+                tier = "HIGH_ORTHOGONAL_CREDIBILITY_SIGNAL"
+                verdict = "PRESERVE_INDEPENDENT_ANALYST_SOURCE_WEIGHT"
+            elif composite >= 0.42:
+                tier = "MODERATE_SPONSOR_SOFTENING_OR_DUAL_REGISTER_DRIFT"
+                verdict = "APPLY_SPONSOR_INCENTIVE_AND_TITLE_DRIFT_DISCOUNT"
+            else:
+                tier = "SEVERE_AB_TITLE_DRIFT_AND_SELF_CENSORSHIP_CAPTURE"
+                verdict = "DOWNGRADE_MEDIA_CREDIBILITY_AND_FLAG_COMMERCIAL_FUNNEL_BIAS"
+            rationale = (
+                f"Creator stylometry score {composite:.4f}: A/B sponsor softening risk {ab_drift_softening_risk:.2f}, "
+                f"principled orthogonality {principled_orthogonality:.2f}, dual-register arbitrage gap {dual_register_gap:.2f}."
+            )
+            if credibility_ceiling < 1.0:
+                rationale += f" Flip-flop/abuse ceiling applied ({credibility_ceiling:.2f})."
 
         return {
             "creator_ab_drift_sponsor_censorship_and_orthogonality_score": composite,
@@ -1724,6 +1735,7 @@ class CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor:
             "stance_flip_velocity": round(w_flip, 4),
             "abuse_density": round(b_abuse, 4),
             "credibility_ceiling": credibility_ceiling,
+            "telemetry_coverage_status": coverage_status,
             "creator_stylometry_tier": tier,
             "operational_verdict": verdict,
             "tactical_rationale": rationale,

@@ -1,7 +1,7 @@
-# KNOWLEDGE LIBRARY SECTIONS INDEX (SECTIONS 1 TO 221)
+# KNOWLEDGE LIBRARY SECTIONS INDEX (SECTIONS 1 TO 226)
 
-- **Total Indexed Sections:** 118
-- **Source Size (bytes):** 1680908
+- **Total Indexed Sections:** 127
+- **Source Size (bytes):** 1743034
 
 | Section # | Heading |
 | :--- | :--- |
@@ -123,3 +123,12 @@
 | 220 | Section 220: Multi-Domain, Quantum, DNA/RNA & Live Engine Audit — Sansad eLibrary Parliamentary Oversight vs Media Noise (`JAbQhbb24f0`), Capital Utility Allocation (`34MMkQfIztA`) & Primary DSpace Repository Analysis (`2026-12-08 20:30 IST`) |
 | 220 | Section 220.5: Post-Audit Re-Check of Prior Batches (`Section 218` Vatican Erratum + `Section 220` Dec 8–10 Live Progression) (`2026-12-11 00:35 IST`) |
 | 221 | Section 221: Multi-Domain, Quantum, DNA/RNA & Council of 24 Forensic Audit — 15 URLs -> 14 Unique Brand-New IDs (`1` Prompt Dup `donTJdjq04I` w/ `&t=626s`, `0` Prior KB Hits) (`2026-12-11 00:35 IST`) |
+| 221 | Section 221.5: Post-Audit Re-Check of `Section 221` & Live `Dec 11–16, 2026` Confirmations (`2026-12-16 21:50 IST`) |
+| 222 | Section 222: Multi-Domain, Quantum, DNA/RNA & Council of 24 Forensic Audit — 4 Unique Brand-New `Dec 16` Targets (`0oGf-rdRpi8`, `QtANmEen20M`, `TbmJlw1A5Fo`, `0BBtGfrwfSw`) (`2026-12-16 21:50 IST`) |
+| 222 | Section 222.5: Post-Audit Re-Check of `Section 222` & Live `Dec 17–18, 2026` Developments (`2026-12-18 23:14 IST`) |
+| 223 | Section 223: Multi-Domain, Quantum, DNA/RNA & Council of 24 Daily News & Between-the-Lines Audit — 5 Unique Brand-New Targets (`4Y5JkCw0rEM`, `Jab42QP8aT0`, `eedVlm5lbfA`, `pDxywm8GkTI`, `nUll0rs-4aQ`) (`2026-12-18 23:14 IST`) |
+| 223 | Section 223.5: Micro-Audit & Re-Check of `Section 223` (`2026-12-18 23:14 IST -> 23:45 IST`) |
+| 224 | Section 224: Deep Multi-Domain, Quantum, DNA/RNA & Council of 24 Audit (`1` Target — *MODI: From the Platform to the World*, `2026-12-18 23:45 IST`) |
+| 225 | Section 225: Multi-Domain Merit & Comparative Performance Evaluation — Indira Gandhi (`1966–1977`, `1980–1984`, `2026-12-18 23:59 IST`) |
+| 225 | Section 225.5: Self-Audit Errata & Methodology Revision on `Section 225` (`2026-12-19 00:15 IST`) |
+| 226 | Section 226: Duration-Neutral Side-by-Side Contribution Audit — Indira Gandhi (`1966–77`, `1980–84`) vs. Narendra Modi (`2014–2026`) |

@@ -1264,6 +1264,7 @@ synthetic lens defaults never manufacture false-positive espionage panics.
 
 from __future__ import annotations
 
+import re
 from typing import Any, Dict, List, Optional, Tuple
 
 
@@ -1290,7 +1291,7 @@ class ChanakyaOpticsEvaluator:
             regime = str(explicit_regime).strip().upper()
         elif any(k in txt for k in ("iran", "ayatollah", "vilayat", "khamenei", "pezeshkian", "theocratic", "irgc", "sharia")):
             regime = "CLERICAL_THEOCRATIC"
-        elif any(k in txt for k in ("ccp", "politburo", "xi jinping", "tianxia", "beijing", "united front", "pla")):
+        elif any(re.search(pat, txt) for pat in (r"\bccp\b", r"\bpolitburo\b", r"\bxi jinping\b", r"\btianxia\b", r"\bbeijing\b", r"\bunited front\b", r"\bpla\b")):
             regime = "LENINIST_PARTY_STATE"
         elif any(k in txt for k in ("bharat", "sanatan", "dharma", "rishi", "swayambhu", "temple", "chanakya", "hindu")):
             regime = "CIVILIZATIONAL_DHARMIC"
@@ -6858,7 +6859,11 @@ def audit_cross_video_batch_integrity(
         )
         if (
             not is_host_intro_dialogue
-            and re.search(r"\b(?:shamika|priya|ananya|sunita|meera|kavita)\b", title, re.I)
+            and re.search(
+                r"\b(?:shamika|priya|ananya|sunita|meera|kavita|palki|smita|nirmala|smriti|shreya|neha|divya|pooja|rekha|radhika|anjali|gayatri|maya|seema|ritu|sonia|mamata|rohini|swati)\b",
+                title,
+                re.I,
+            )
             and re.search(r"(?:कह रहा हूं|कोशिश करूंगा|बता रहा हूं)", spoken)
         ):
             gender_mismatches.append(str(a.get("media_id") or title))

@@ -248,6 +248,7 @@ class EvidentiaryTriangulator:
         domestic_civilizational_mobilization: float = 0.50,
         stance_flip_velocity: float = 0.0,
         abuse_density: float = 0.0,
+        telemetry_provided: bool = True,
     ) -> Dict[str, Any]:
         """Phase 467 Verification Route: Modulates media source credibility using creator stylometry & A/B drift without bloating SRM."""
         from geo_engine.lenses.propaganda import CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor
@@ -263,6 +264,7 @@ class EvidentiaryTriangulator:
             domestic_civilizational_mobilization=domestic_civilizational_mobilization,
             stance_flip_velocity=stance_flip_velocity,
             abuse_density=abuse_density,
+            telemetry_provided=telemetry_provided,
         )
         base_w = max(0.10, min(1.0, float(base_source_weight)))
         modulator = 0.45 + 0.55 * stylometry["creator_ab_drift_sponsor_censorship_and_orthogonality_score"]

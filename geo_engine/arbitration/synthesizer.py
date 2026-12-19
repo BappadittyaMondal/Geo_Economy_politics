@@ -2205,7 +2205,11 @@ def audit_cross_video_batch_integrity(
         )
         if (
             not is_host_intro_dialogue
-            and re.search(r"\b(?:shamika|priya|ananya|sunita|meera|kavita)\b", title, re.I)
+            and re.search(
+                r"\b(?:shamika|priya|ananya|sunita|meera|kavita|palki|smita|nirmala|smriti|shreya|neha|divya|pooja|rekha|radhika|anjali|gayatri|maya|seema|ritu|sonia|mamata|rohini|swati)\b",
+                title,
+                re.I,
+            )
             and re.search(r"(?:कह रहा हूं|कोशिश करूंगा|बता रहा हूं)", spoken)
         ):
             gender_mismatches.append(str(a.get("media_id") or title))

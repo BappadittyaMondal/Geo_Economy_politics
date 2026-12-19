@@ -524,7 +524,7 @@ class DiscourseDecompositionEngine:
         disc_text = EvidenceSanitizer.strip_published_book_titles(norm_text)
         disc_text = re.sub(r"(?i)\b(?:on\s+(?:its\s+|the\s+)?|final\s+)merits\b|\bmerits\s+of\s+the\b", " [LEGAL_MERITS] ", disc_text)
         disc_text = re.sub(r"(?i)\b(?:498a|section\s*\d+[a-z]*|law|process|misuse\s+and)\s+abuse\b|\babuse\s+of\s+(?:law|process|power|section\s*\d+[a-z]*)\b", " [STATUTORY_ABUSE] ", disc_text)
-        disc_text = re.sub(r"(?i)\b(?:strike\s+(?:down|a\s+distinction|a\s+balance|out)|struck\s+down|(?:surgical|drone|air|missile|counter|precision|preemptive)[-\s]+strikes?)\b", " [NON_MOBILIZATION_STRIKE] ", disc_text)
+        disc_text = re.sub(r"(?i)\b(?:strikes?\s+(?:down|a\s+distinction|a\s+balance|out|a\s+terror|across\s+the\s+border|inside|targets?)|struck\s+down|(?:surgical|drone|air|missile|counter|precision|preemptive)[-\s]+strikes?|airstrikes?)\b", " [NON_MOBILIZATION_STRIKE] ", disc_text)
         text_lower = norm_text.lower()
 
         astro_res = EvidenceSanitizer.detect_astro_fear_and_self_harm(norm_text)
@@ -617,7 +617,7 @@ class DiscourseDecompositionEngine:
             dom_ideol = "APOCALYPTIC_FEAR_MONETIZATION"
         elif any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("merit", "taxpayer", "savarna", "blunder")):
             dom_ideol = "TRADITIONALIST_MERITOCRACY"
-        elif has_juris_context or (any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("temple", "मंदिर")) and not is_prophetic_doom):
+        elif has_juris_context:
             dom_ideol = "INDIC_DECOLONIAL_JURISPRUDENCE"
         elif any(EvidenceSanitizer.contains_boundary_term(disc_text, w, case_sensitive=(w == "STEM")) for w in ("STEM", "semi-conductor", "semiconductor", "avionics", "stem dilution", "stem education")):
             dom_ideol = "DEEP_TECH_NATIONALISM"
@@ -738,7 +738,14 @@ class AudioStreamConnector:
         target = cls.parse_media_target(url_or_id)
         media_id = target["media_id"]
         start_seconds = float(target["start_seconds"] or 0.0)
-        langs = preferred_languages or ["en", "hi"]
+        langs = (
+            list(preferred_languages)
+            if preferred_languages
+            else VideoTranscriptEngine.infer_preferred_languages(
+                title=str((metadata_fallback or {}).get("title") or ""),
+                description=str((metadata_fallback or {}).get("description") or ""),
+            )
+        )
 
         result: TranscriptResult = VideoTranscriptEngine.fetch_transcript(
             video_id=media_id,
@@ -965,9 +972,16 @@ class AudioStreamConnector:
                 f"{fb_title} {raw_spoken_text[:400]}",
             )
         )
+        # Exempt autobiographical career/residence timelines (e.g., '2004 से 2014 तक ... रहा') from staleness mismatch
+        is_personal_career_span = bool(
+            re.search(
+                r"(?i)(?:\b(?:lived|worked|posted|served|studied)\s+(?:in|at)\b.{0,45}\b(?:19|20)\d{2}\b|(?:19|20)\d{2}\s*(?:से|-|to)\s*(?:19|20)\d{2}\s*तक.{0,45}(?:रहा|रही|थे|काम|नौकरी|पढ़ा|अफ्रीका))",
+                raw_spoken_text,
+            )
+        )
         if up_date_parsed is not None and not is_explicitly_archival and len(raw_spoken_text) >= 400:
             up_yr = up_date_parsed.year
-            if (not is_historical_explainer) and up_yr >= 2025 and str(up_yr) not in raw_spoken_text and str(up_yr - 1) not in raw_spoken_text:
+            if (not is_historical_explainer) and (not is_personal_career_span) and up_yr >= 2025 and str(up_yr) not in raw_spoken_text and str(up_yr - 1) not in raw_spoken_text:
                 span_matches = re.findall(r"(?:from\s+(?:19|20)\d{2}\s+to\s+|(?:19|20)\d{2}\s*(?:से|-)\s*)(20\d{2})", raw_spoken_text, re.I)
                 if any(int(y) <= up_yr - 2 for y in span_matches):
                     spoken_content_staleness_mismatch = True
@@ -1109,6 +1123,9 @@ class AudioStreamConnector:
         )
         bribery_audit = EvidenceSanitizer.detect_bribery_normalization(full_text_clean)
         quote_fab_audit = EvidenceSanitizer.check_quote_fabrication(full_text_clean)
+        rhetoric_funnel_audit = EvidenceSanitizer.detect_rhetoric_and_funnel_anomalies(full_text_clean)
+        if rhetoric_funnel_audit["flags"]:
+            media_integrity_flags.extend(rhetoric_funnel_audit["flags"])
         stat_eval = StatisticalManipulationSieve.evaluate(full_text_clean)
         statistical_audit = stat_eval.model_dump()
         ent_priming_audit = PropagandaLens.audit_entertainment_adversary_priming(full_text_clean)
@@ -1179,28 +1196,98 @@ class AudioStreamConnector:
         if description_entity_omission:
             media_integrity_flags.append("[DESCRIPTION_ENTITY_OMISSION]")
 
-        # Queue 18.3: Dynamic hashtag / currency metric omission, SEO tag stuffing & sovereign macro sanity checks
+        # Unified EntityTagAligner: bilingual Latin<->Devanagari aliases, English number-words->digits,
+        # >=75% token-bag overlap, and raw description #hashtag spam extraction (Queues 18.3, 19.1, 20.2, 21.2c)
         headline_metric_omission = False
         seo_tag_stuffing_detected = False
         fabricated_macro_claim = False
-        if len(raw_spoken_text) >= 200 and not transcript.is_degraded and fb_title:
+        if len(raw_spoken_text) >= 200 and not transcript.is_degraded:
             raw_sp_l = raw_spoken_text.lower()
-            hashtag_tokens = re.findall(r"#([a-zA-Z\u0900-\u097F]{3,24})", fb_title)
-            for ht in hashtag_tokens:
-                ht_l = ht.lower()
-                if ht_l not in raw_sp_l and not (ht_l == "rupee" and ("रुपया" in raw_sp_l or "रुपये" in raw_sp_l or "rupee" in raw_sp_l)):
-                    headline_metric_omission = True
-                    break
-            title_nums = re.findall(r"(\d+(?:\.\d+)?)\s*(?:लाख\s*cr|लाख\s*करोड़|lakh\s*cr)", fb_title, re.I)
-            for tn in title_nums:
-                if tn not in raw_sp_l:
-                    headline_metric_omission = True
-                    break
+            _num_word_norm = raw_sp_l
+            for nw_pat, nw_dig in (
+                (r"\btwenty\s+forty[-\s]?seven\b", "2047"),
+                (r"\btwenty\s+twenty[-\s]?six\b", "2026"),
+                (r"\btwenty\s+twenty[-\s]?five\b", "2025"),
+                (r"\btwenty\s+thirty\b", "2030"),
+                (r"\btwenty\s+forty\b", "2040"),
+                (r"\btwo\s+thousand\s+(?:and\s+)?one\b", "2001"),
+                (r"\btwo\s+thousand\s+(?:and\s+)?fourteen\b", "2014"),
+                (r"\btwo\s+thousand\s+(?:and\s+)?twenty[-\s]?six\b", "2026"),
+            ):
+                _num_word_norm = re.sub(nw_pat, nw_dig, _num_word_norm)
+
+            _bilingual_aliases = {
+                "rupee": ("रुपया", "रुपये", "रुपए", "rupee", "inr"),
+                "india": ("india", "भारत", "हिंदुस्तान"),
+                "plus": ("plus", "प्लस"),
+                "imec": ("imec", "आईएमईसी", "आईmक", "आईक", "इंडिया मिडिल ईस्ट"),
+                "cbam": ("cbam", "सीबीएम", "कार्बन बॉर्डर"),
+                "fta": ("fta", "एफटीए", "यूएफटीए", "मुक्त व्यापार"),
+                "gsp": ("gsp", "जीएसपी", "जीएसपी प्लस"),
+                "ai": ("ai", "एआई", "आर्टिफिशियल इंटेलिजेंस"),
+                "eu": ("eu", "ईयू", "यूरोपियन यूनियन", "यूरोपीय संघ"),
+                "upi": ("upi", "यूपीआई"),
+                "rbi": ("rbi", "आरबीआई", "रिजर्व बैंक"),
+                "drdo": ("drdo", "डीआरडीओ"),
+                "modi": ("modi", "मोदी"),
+                "von der leyen": ("von der leyen", "वंडरलाइन", "वॉन डेर लेयेन"),
+                "leyen": ("leyen", "वंडरलाइन", "von der leyen", "लेयेन"),
+                "pakistan": ("pakistan", "पाकिस्तान"),
+                "bangladesh": ("bangladesh", "बांग्लादेश"),
+            }
+            _stop_toks = {"to", "of", "in", "on", "the", "a", "an", "and", "for", "with", "from", "by", "vs", "von", "der"}
+
+            def _term_grounded(term: str) -> bool:
+                t_clean = re.sub(r"[_#]+", " ", str(term or "").strip().lower()).strip()
+                if not t_clean:
+                    return True
+                if t_clean in _num_word_norm:
+                    return True
+                if t_clean in _bilingual_aliases and any(al in _num_word_norm for al in _bilingual_aliases[t_clean]):
+                    return True
+                for phrase_k, phrase_vals in _bilingual_aliases.items():
+                    if " " in phrase_k and phrase_k in t_clean and any(al in _num_word_norm for al in phrase_vals):
+                        t_clean = t_clean.replace(phrase_k, "").strip()
+                if not t_clean:
+                    return True
+                toks = [tk for tk in re.split(r"[\s\-/]+", t_clean) if len(tk) >= 2 and tk not in _stop_toks]
+                if not toks:
+                    return True
+                hits = 0
+                for tk in toks:
+                    if tk in _num_word_norm:
+                        hits += 1
+                    elif tk in _bilingual_aliases and any(al in _num_word_norm for al in _bilingual_aliases[tk]):
+                        hits += 1
+                return (hits / float(len(toks))) >= 0.75
+
+            if fb_title:
+                hashtag_tokens = re.findall(r"#([a-zA-Z\u0900-\u097F][a-zA-Z0-9_\u0900-\u097F]{1,28})", fb_title)
+                for ht in hashtag_tokens:
+                    if not _term_grounded(ht):
+                        headline_metric_omission = True
+                        break
+                title_nums = re.findall(r"(\d+(?:\.\d+)?)\s*(?:लाख\s*cr|लाख\s*करोड़|lakh\s*cr)", fb_title, re.I)
+                for tn in title_nums:
+                    if tn not in _num_word_norm:
+                        headline_metric_omission = True
+                        break
+
             seo_tags = (metadata_fallback or {}).get("tags") or []
             if isinstance(seo_tags, list) and len(seo_tags) >= 3:
-                absent_tags = [str(tg) for tg in seo_tags if str(tg).strip() and str(tg).lower() not in raw_sp_l]
-                if len(absent_tags) >= 3:
+                absent_tags = [str(tg) for tg in seo_tags if str(tg).strip() and not _term_grounded(str(tg))]
+                if len(absent_tags) >= 3 and (len(absent_tags) / float(len(seo_tags))) >= 0.50:
                     seo_tag_stuffing_detected = True
+
+            # Queue 20.2: Audit trailing/embedded #hashtag spam inside RAW description (before boilerplate strip)
+            if not seo_tag_stuffing_detected and raw_fb_desc:
+                desc_hashtags = list(dict.fromkeys(
+                    h.lower() for h in re.findall(r"#([a-zA-Z\u0900-\u097F][a-zA-Z0-9_\u0900-\u097F]{2,30})", raw_fb_desc)
+                ))
+                if len(desc_hashtags) >= 5:
+                    absent_dh = [dh for dh in desc_hashtags if not _term_grounded(dh)]
+                    if len(absent_dh) >= 5 and (len(absent_dh) / float(len(desc_hashtags))) >= 0.60:
+                        seo_tag_stuffing_detected = True
 
         # Date-scoped macro fabrication sanity anchors (Temporal Guardrail: valid for 2026 baseline cohorts only)
         macro_year = up_date_parsed.year if up_date_parsed is not None else 2026
@@ -1247,6 +1334,51 @@ class AudioStreamConnector:
         if has_affiliate_funnel and has_crisis_alarmism:
             promotional_coi_detected = True
             media_integrity_flags.append("[PROMOTIONAL_CONFLICT_OF_INTEREST]")
+
+        # Queue 19.2: Intra-video verbatim loop padding detector (rolling 40-word shingle repetition > 30%)
+        repetitive_loop_padding = False
+        repetitive_loop_ratio = 0.0
+        _sp_words = raw_spoken_text.lower().split()
+        if len(_sp_words) >= 80:
+            _win = 18
+            _shingles: Dict[tuple, int] = {}
+            _total_w = len(_sp_words) - _win + 1
+            _dup_w = 0
+            for _i in range(_total_w):
+                _sh = tuple(_sp_words[_i:_i + _win])
+                _cnt = _shingles.get(_sh, 0)
+                if _cnt >= 1:
+                    _dup_w += 1
+                _shingles[_sh] = _cnt + 1
+            repetitive_loop_ratio = round(_dup_w / float(max(1, _total_w)), 4)
+            if repetitive_loop_ratio > 0.30:
+                repetitive_loop_padding = True
+                media_integrity_flags.append("[REPETITIVE_LOOP_PADDING]")
+
+        # Queue 21.1: AI-narrated / state-archive B-roll biography disclosure check (inspect RAW description)
+        ai_narrated_state_broll = False
+        if raw_fb_desc:
+            _has_ai_voice_note = bool(
+                re.search(r"(?i)(?:narrator\s+voice\s+is\s+ai|ai[- ]generated\s+voice|ai[- ]narrated|voiceover\s+(?:is|by)\s+ai)", raw_fb_desc)
+            )
+            _state_sources = re.findall(r"(?i)\b(?:narendramodi\.in|pmo(?:\s+india)?|pib|doordarshan|sansad\s*tv|bjp(?:\s+youtube)?|white\s+house|dd\s+news)\b", raw_fb_desc)
+            if _has_ai_voice_note and len(set(s.lower() for s in _state_sources)) >= 2:
+                ai_narrated_state_broll = True
+                media_integrity_flags.append("[AI_NARRATED_STATE_BROLL_BIOGRAPHY]")
+
+        # Queue 19.4: Inline additive trade-sum discrepancy audit (e.g., €118B goods + €67B services != €180B)
+        arithmetic_sum_discrepancy = False
+        for _sm in re.finditer(
+            r"(?:€|\$|£|₹)?\s*(\d+(?:\.\d+)?)\s*(b|bn|billion|t|trillion|cr|crore)?\s*(?:in\s+)?goods.{0,35}?(?:€|\$|£|₹)?\s*(\d+(?:\.\d+)?)\s*(b|bn|billion|t|trillion|cr|crore)?\s*(?:in\s+)?services.{0,50}?(?:total(?:ing|ling)?|sum(?:ming)?|combined|=|is|at|of)\s*(?:about|around|roughly|~)?\s*(?:€|\$|£|₹)?\s*(\d+(?:\.\d+)?)",
+            full_text_clean,
+            re.I,
+        ):
+            _v1, _v2, _vt = float(_sm.group(1)), float(_sm.group(3)), float(_sm.group(5))
+            _exp = _v1 + _v2
+            if _exp > 0 and (abs(_exp - _vt) / _exp) > 0.02:
+                arithmetic_sum_discrepancy = True
+                media_integrity_flags.append("[ARITHMETIC_SUM_DISCREPANCY]")
+                break
 
         # Queue 15.4: Silent-minute partial ASR caption drop tracking on long (>= 20 min) streams
         if transcript.segments:
@@ -1683,11 +1815,24 @@ class AudioStreamConnector:
         if headline_entity_omission or description_entity_omission:
             empirical_support = min(empirical_support, 0.56)
             phi_ideological = min(1.0, max(phi_ideological, 0.38) + (0.12 if (headline_entity_omission and description_entity_omission) else 0.0))
+        if repetitive_loop_padding:
+            empirical_support = min(empirical_support, 0.45)
+            phi_ideological = max(phi_ideological, 0.40)
+        if ai_narrated_state_broll:
+            empirical_support = min(empirical_support, 0.62)
+            phi_ideological = max(phi_ideological, 0.42)
+        if arithmetic_sum_discrepancy:
+            empirical_support = min(empirical_support, 0.58)
+            phi_pseudoscience = max(phi_pseudoscience, 0.35)
+        if rhetoric_funnel_audit["flags"]:
+            empirical_support = min(empirical_support, 0.50)
+            phi_ideological = max(phi_ideological, 0.52)
         if bribery_audit["bribery_normalization_detected"]:
             phi_ideological = min(1.0, phi_ideological + 0.25)
 
         creator_stylometry_audit = CreatorChannelStylometryABDriftAndSponsorSelfCensorshipTensor.evaluate(
-            abuse_density=discourse_audit.abusive_vitriol_density
+            abuse_density=discourse_audit.abusive_vitriol_density,
+            telemetry_provided=False,
         )
 
         # 4. Compute closed-form Evidence-Distortion Tensor
@@ -1813,6 +1958,10 @@ class AudioStreamConnector:
             "headline_metric_omission": headline_metric_omission,
             "seo_tag_stuffing_detected": seo_tag_stuffing_detected,
             "fabricated_macro_claim": fabricated_macro_claim,
+            "repetitive_loop_padding": repetitive_loop_padding,
+            "repetitive_loop_ratio": repetitive_loop_ratio,
+            "ai_narrated_state_broll": ai_narrated_state_broll,
+            "arithmetic_sum_discrepancy": arithmetic_sum_discrepancy,
             "asr_anomalies_detected": asr_anomalies_detected,
             "repaired_spoken_text": repaired_spoken_text,
             "partial_asr_caption_drop": partial_asr_caption_drop,
@@ -2893,6 +3042,28 @@ class VideoTranscriptEngine:
         ),
     ]
 
+    @staticmethod
+    def infer_preferred_languages(
+        title: str = "",
+        description: str = "",
+        default: Optional[List[str]] = None,
+    ) -> List[str]:
+        """Infer native caption language order from title + description script ratio."""
+        sample = f"{title or ''} {(description or '')[:600]}".strip()
+        if not sample:
+            return list(default) if default else ["en", "hi"]
+        ascii_alpha = sum(1 for ch in sample if ("a" <= ch.lower() <= "z"))
+        devanagari = sum(1 for ch in sample if "\u0900" <= ch <= "\u097f")
+        bengali = sum(1 for ch in sample if "\u0980" <= ch <= "\u09ff")
+        total = ascii_alpha + devanagari + bengali
+        if total < 8:
+            return list(default) if default else ["en", "hi"]
+        if bengali > ascii_alpha and bengali >= devanagari:
+            return ["bn", "en", "hi"]
+        if devanagari > ascii_alpha * 0.45:
+            return ["hi", "en"]
+        return ["en", "hi"]
+
     @classmethod
     def fetch_transcript(
         cls,
@@ -2952,7 +3123,14 @@ class VideoTranscriptEngine:
 
         try:
             from youtube_transcript_api import YouTubeTranscriptApi
-            langs = list(preferred_languages) if preferred_languages else ["en", "hi"]
+            langs = (
+                list(preferred_languages)
+                if preferred_languages
+                else cls.infer_preferred_languages(
+                    title=str((metadata_fallback or {}).get("title") or ""),
+                    description=str((metadata_fallback or {}).get("description") or ""),
+                )
+            )
             fetched = None
             detected_lang = langs[0]
 
@@ -3024,7 +3202,26 @@ class VideoTranscriptEngine:
                 player_data = json.loads(pr_match.group(1))
                 caption_tracks = player_data.get("captions", {}).get("playerCaptionsTracklistRenderer", {}).get("captionTracks", [])
                 if caption_tracks:
-                    cap_url = caption_tracks[0].get("baseUrl")
+                    # Select caption track matching inferred/preferred languages instead of blindly grabbing caption_tracks[0]
+                    target_langs = (
+                        list(preferred_languages)
+                        if preferred_languages
+                        else cls.infer_preferred_languages(
+                            title=str((metadata_fallback or {}).get("title") or ""),
+                            description=str((metadata_fallback or {}).get("description") or ""),
+                        )
+                    )
+                    chosen_track = None
+                    for tl in target_langs:
+                        tl_base = tl.split("-")[0].lower()
+                        for tr in caption_tracks:
+                            lc = str(tr.get("languageCode") or "").lower()
+                            if lc == tl.lower() or lc.startswith(tl_base):
+                                chosen_track = tr
+                                break
+                        if chosen_track is not None:
+                            break
+                    cap_url = (chosen_track or caption_tracks[0]).get("baseUrl")
                     if cap_url:
                         cap_req = urllib.request.Request(cap_url, headers={"User-Agent": "Mozilla/5.0"})
                         with urllib.request.urlopen(cap_req, timeout=10) as c_resp:

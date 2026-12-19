@@ -10,6 +10,7 @@ synthetic lens defaults never manufacture false-positive espionage panics.
 
 from __future__ import annotations
 
+import re
 from typing import Any, Dict, List, Optional, Tuple
 
 
@@ -36,7 +37,7 @@ class ChanakyaOpticsEvaluator:
             regime = str(explicit_regime).strip().upper()
         elif any(k in txt for k in ("iran", "ayatollah", "vilayat", "khamenei", "pezeshkian", "theocratic", "irgc", "sharia")):
             regime = "CLERICAL_THEOCRATIC"
-        elif any(k in txt for k in ("ccp", "politburo", "xi jinping", "tianxia", "beijing", "united front", "pla")):
+        elif any(re.search(pat, txt) for pat in (r"\bccp\b", r"\bpolitburo\b", r"\bxi jinping\b", r"\btianxia\b", r"\bbeijing\b", r"\bunited front\b", r"\bpla\b")):
             regime = "LENINIST_PARTY_STATE"
         elif any(k in txt for k in ("bharat", "sanatan", "dharma", "rishi", "swayambhu", "temple", "chanakya", "hindu")):
             regime = "CIVILIZATIONAL_DHARMIC"

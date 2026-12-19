@@ -82,6 +82,28 @@ class VideoTranscriptEngine:
         ),
     ]
 
+    @staticmethod
+    def infer_preferred_languages(
+        title: str = "",
+        description: str = "",
+        default: Optional[List[str]] = None,
+    ) -> List[str]:
+        """Infer native caption language order from title + description script ratio."""
+        sample = f"{title or ''} {(description or '')[:600]}".strip()
+        if not sample:
+            return list(default) if default else ["en", "hi"]
+        ascii_alpha = sum(1 for ch in sample if ("a" <= ch.lower() <= "z"))
+        devanagari = sum(1 for ch in sample if "\u0900" <= ch <= "\u097f")
+        bengali = sum(1 for ch in sample if "\u0980" <= ch <= "\u09ff")
+        total = ascii_alpha + devanagari + bengali
+        if total < 8:
+            return list(default) if default else ["en", "hi"]
+        if bengali > ascii_alpha and bengali >= devanagari:
+            return ["bn", "en", "hi"]
+        if devanagari > ascii_alpha * 0.45:
+            return ["hi", "en"]
+        return ["en", "hi"]
+
     @classmethod
     def fetch_transcript(
         cls,
@@ -141,7 +163,14 @@ class VideoTranscriptEngine:
 
         try:
             from youtube_transcript_api import YouTubeTranscriptApi
-            langs = list(preferred_languages) if preferred_languages else ["en", "hi"]
+            langs = (
+                list(preferred_languages)
+                if preferred_languages
+                else cls.infer_preferred_languages(
+                    title=str((metadata_fallback or {}).get("title") or ""),
+                    description=str((metadata_fallback or {}).get("description") or ""),
+                )
+            )
             fetched = None
             detected_lang = langs[0]
 
@@ -213,7 +242,26 @@ class VideoTranscriptEngine:
                 player_data = json.loads(pr_match.group(1))
                 caption_tracks = player_data.get("captions", {}).get("playerCaptionsTracklistRenderer", {}).get("captionTracks", [])
                 if caption_tracks:
-                    cap_url = caption_tracks[0].get("baseUrl")
+                    # Select caption track matching inferred/preferred languages instead of blindly grabbing caption_tracks[0]
+                    target_langs = (
+                        list(preferred_languages)
+                        if preferred_languages
+                        else cls.infer_preferred_languages(
+                            title=str((metadata_fallback or {}).get("title") or ""),
+                            description=str((metadata_fallback or {}).get("description") or ""),
+                        )
+                    )
+                    chosen_track = None
+                    for tl in target_langs:
+                        tl_base = tl.split("-")[0].lower()
+                        for tr in caption_tracks:
+                            lc = str(tr.get("languageCode") or "").lower()
+                            if lc == tl.lower() or lc.startswith(tl_base):
+                                chosen_track = tr
+                                break
+                        if chosen_track is not None:
+                            break
+                    cap_url = (chosen_track or caption_tracks[0]).get("baseUrl")
                     if cap_url:
                         cap_req = urllib.request.Request(cap_url, headers={"User-Agent": "Mozilla/5.0"})
                         with urllib.request.urlopen(cap_req, timeout=10) as c_resp:
