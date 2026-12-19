@@ -1582,6 +1582,80 @@ class EvidenceSanitizer:
             "requires_primary_archive_check": suspected or has_works_ref,
         }
 
+    # ── Phase 231: Rebuttal-safe offshore-funnel, AI-slop & prophecy clickbait checks ──
+    _OFFSHORE_FUNNEL_TOKENS: Tuple[str, ...] = (
+        "exness", "zuperior", "fortressfx", "legionfunding",
+        "tradeify", "bybit", "blofin", "tradefxbook", ".manus.space",
+    )
+    _FUNNEL_CTA_RE = re.compile(
+        r"(?i)(?:https?://|partner\.|/r/|/ref/|promo|coupon|code|discount|%\s*off|zoom|register|sign\s*up|join\s+(?:now|free)|vip\s+signal|instant\s+flash|blow\s+as\s+many)"
+    )
+    _REBUTTAL_CONTEXT_RE = re.compile(
+        r"(?i)(?:warning|warn(?:s|ed)?|scam|fraud|quarantine|blacklist|avoid|unregulated|illegal|fema\s+(?:risk|red\s+flag|violation)|debunk(?:ed|s|ing)?|mislead(?:s|ing)?|false\s+claim|condemn(?:s|ed)?|audit\s+of|critique|fake\s+claim|not\s+authorized)"
+    )
+    _AI_TTS_LEAK_RE = re.compile(
+        r"(?i)(?:slow\s+emotional\s+build\s*up|with\s+background\s+tone|chapter\s+(?:one|two|three|four|five)\s*[:\-]\s*(?:slow|dramatic|emotional)|स्लो\s+इमोशनल\s+बिल्ड\s+अप|बैकग्राउंड\s+टोन)"
+    )
+    _PROPHECY_CLICKBAIT_RE = re.compile(
+        r"(?i)(?:\bbaba\s+vanga\b|बाबा\s+वंगा|\b72\s+hours\s*!|\bsecret\s+orders\b|\bglobal\s+emergency\s+alert\b|\bww\s*3\b|world\s+war\s*3)"
+    )
+
+    @classmethod
+    def detect_offshore_and_ai_slop_signals(
+        cls,
+        text: str,
+        description: str = "",
+    ) -> Dict[str, Any]:
+        """Rebuttal-safe detection of FEMA-risk offshore broker/prop funnels, AI-TTS/brief leaks, and prophecy clickbait."""
+        combined = cls.normalize_bilingual_text(f"{text or ''}\n{description or ''}")
+        low = combined.lower()
+        is_rebuttal = bool(cls._REBUTTAL_CONTEXT_RE.search(combined))
+
+        # 1. Offshore broker / prop-firm / unverified P&L CTA context (ignore bare debunk mentions)
+        offshore_hits = [tok for tok in cls._OFFSHORE_FUNNEL_TOKENS if tok in low]
+        has_cta = bool(cls._FUNNEL_CTA_RE.search(combined))
+        offshore_flagged = bool(offshore_hits and has_cta and not is_rebuttal)
+
+        # 2. AI-TTS stage-direction leak or stacked LLM A/B title drafts in description
+        ai_tts_leak = bool(cls._AI_TTS_LEAK_RE.search(combined)) and not is_rebuttal
+        desc_top_lines = [ln.strip() for ln in (description or "").splitlines()[:12] if ln.strip()]
+        ab_title_bullets = sum(
+            1 for ln in desc_top_lines
+            if re.match(r"^(?:[\*\-•]\s+)?[A-Z₹$][^\n]{18,95}[!?]$", ln) or re.match(r"^[\*\-•]\s+.{15,95}$", ln)
+        )
+        ai_brief_leak = ab_title_bullets >= 3
+
+        # 3. Prophecy / countdown clickbait (skip debunking/risk-warning commentary)
+        prophecy_hits = [m.group(0) for m in cls._PROPHECY_CLICKBAIT_RE.finditer(combined)]
+        prophecy_flagged = bool(prophecy_hits and not is_rebuttal)
+
+        flags: List[str] = []
+        if offshore_flagged:
+            flags.append("[FEMA_OFFSHORE_CFD_PROP_FUNNEL]")
+        if ai_tts_leak:
+            flags.append("[AI_TTS_STAGE_DIRECTION_LEAK]")
+        if ai_brief_leak:
+            flags.append("[AI_BRIEF_AB_TITLE_LEAK]")
+        if prophecy_flagged:
+            flags.append("[PROPHECY_COUNTDOWN_CLICKBAIT]")
+
+        cap = 1.0
+        if offshore_flagged or ai_tts_leak:
+            cap = 0.0
+        elif ai_brief_leak or prophecy_flagged:
+            cap = 0.35
+
+        return {
+            "fema_offshore_cta_detected": offshore_flagged,
+            "offshore_tokens": offshore_hits if offshore_flagged else [],
+            "ai_tts_stage_leak_detected": ai_tts_leak,
+            "ai_brief_ab_title_leak_detected": ai_brief_leak,
+            "prophecy_clickbait_detected": prophecy_flagged,
+            "rebuttal_context_exempted": bool(is_rebuttal and (offshore_hits or prophecy_hits or cls._AI_TTS_LEAK_RE.search(combined))),
+            "epistemic_reliability_cap": cap,
+            "flags": flags,
+        }
+
 ```
 
 ## Module: `geo_engine/verification/triangulator.py`

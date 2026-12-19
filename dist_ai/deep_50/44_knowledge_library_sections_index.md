@@ -1,7 +1,7 @@
 # KNOWLEDGE LIBRARY SECTIONS INDEX (SECTIONS 1 TO 226)
 
-- **Total Indexed Sections:** 127
-- **Source Size (bytes):** 1743034
+- **Total Indexed Sections:** 128
+- **Source Size (bytes):** 1756477
 
 | Section # | Heading |
 | :--- | :--- |
@@ -132,3 +132,4 @@
 | 225 | Section 225: Multi-Domain Merit & Comparative Performance Evaluation — Indira Gandhi (`1966–1977`, `1980–1984`, `2026-12-18 23:59 IST`) |
 | 225 | Section 225.5: Self-Audit Errata & Methodology Revision on `Section 225` (`2026-12-19 00:15 IST`) |
 | 226 | Section 226: Duration-Neutral Side-by-Side Contribution Audit — Indira Gandhi (`1966–77`, `1980–84`) vs. Narendra Modi (`2014–2026`) |
+| 226 | Section 226: Batch 10 — Conspiratorial Macro Quarantine, Dark-Psychology Forensics (`Sparkman 1978`), AI-TTS Leak Detection & Dec 2026 Verified Macro State (`2026-12-19 16:35 IST`) |

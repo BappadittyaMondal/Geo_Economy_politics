@@ -1,6 +1,6 @@
 # MASTER AUDIT PROTOCOL, RUNTIME RUNBOOK & QUEUE OPS
 
-- **Canonical Commit:** `b1b151a`
+- **Canonical Commit:** `a8c338a`
 
 
 ## Document: `MASTER_MULTI_DOMAIN_AUDIT_PROMPT.md`
@@ -85,64 +85,7 @@ Structure your report in **two cleanly separated sections**:
 
 ## Document: `UPGRADE_PLANING`
 
-## Queue Item 19: Post-Batch-222 Cross-Script Acronym Normalization, Broadcast Loop Detection, Goalpost-Shift & Ledger-Panic Guard (`2026-12-16 21:50 IST` — STRICTLY NON-DUPLICATE OF IMPLEMENTED `Queues 16–18` / `Sections 156–162`)
-
-> **Verdict on Project Evolution (`BIG & NECESSARY UPGRADE` — ZERO WHEEL-SPINNING):** Commit `b1b151a` (`Sections 160–162`) landed `Queues 16–18` (`819 tests passed`), successfully catching `[SEO_TAG_STUFFING]` (`Owaisi` `5x` spam in `QtANmEen20M`) and `SUPPRESSED_DENOMINATOR_AND_GROSS_LOSS_BIAS` (`0oGf-rdRpi8`). However, running this `Dec 15` build live against **Dec `16` Batch `222` (`4` videos)** exposed **`4` brand-new precision/recall blind spots** (`including falsely crashing PM Modi's Brussels speech to 38.5% SAD-BHASA!` and missing a `3.5x` News9 video loop). Defer code changes per user rule; **ZERO codebase files modified here.**
-
-1. **`BUG 19.1 [MEDIUM-HIGH]` Cross-Script Acronym/Entity Omission & False `[SEO_TAG_STUFFING]` on Hindi ASR (`geo_engine/video/audio_stream.py`):**
-   - **Verified Live Evidence:** `TbmJlw1A5Fo` (*News9 PM Modi Brussels statement*) contains Hindi ASR transliterations **`"आईmक / आईक"`** (`IMEC`), **`"एआई"`** (`AI`), and **`"यूएफटीए / एफटीए"`** (`FTA`), yet `GeoEngine` dropped the video to **`38.5% SAD-BHASA`** emitting **false `[HEADLINE_ENTITY_OMISSION]`, `[DESCRIPTION_ENTITY_OMISSION]`, and `[SEO_TAG_STUFFING]`**. Likewise, `0BBtGfrwfSw` (*World Affairs / Kinjal Choudhary*) verbally explained all English tags (`CBAM India` -> `"कार्बन बॉर्डर"`, `Modi von der Leyen` -> `"वंडरलाइन"`, `Bangladesh/Pakistan GSP plus`), yet received a false `[SEO_TAG_STUFFING]` penalty because ASCII tags failed cross-script Devanagari matching!
-   - **Real Fix:** Add bilingual Latin <-> Devanagari acronym & proper-noun transliteration equivalents (`IMEC <-> आईएमईसी|आईmक|आईक`, `CBAM <-> सीबीएम|कार्बन बॉर्डर`, `FTA <-> एफटीए`, `von der Leyen <-> वंडरलाइन`, `GSP <-> जीएसपी`) before firing omission or SEO-stuffing flags.
-
-2. **`BUG 19.2 [BIG — CRITICAL]` Intra-Video Verbatim Loop Padding Detector (`geo_engine/video/audio_stream.py`):**
-   - **Verified Live Evidence:** `TbmJlw1A5Fo` (`252s`) repeats the **exact same `~65`-second Modi Brussels soundbite `3.5` times back-to-back** (`[00:00]`, `[01:05]`, `[02:15]`, `[03:20]` `"कीजिए जब इतना बड़ा सामूहिक सामर्थ्य..."`) to pad duration past `4` minutes for ad monetization, with **`0` loop penalties** detected by `GeoEngine`! (Also caught minor `2`-sentence duplication in `Section 221`'s `C7GxLX0_WAE`.)
-   - **Real Fix:** Compute rolling `45–60s` sliding-window text Jaccard/n-gram overlap within `full_text` and emit `[REPETITIVE_LOOP_PADDING]` when verified repeated speech blocks exceed `30%` of transcript runtime.
-
-3. **`BUG 19.3 [BIG — CRITICAL]` Retrospective Goalpost-Shifting, Apocalyptic Panic-to-Real-Estate Funnel & Pop-Culture Divination (`geo_engine/video/audio_stream.py` / `sanitizer.py` / `lenses/civilizational.py`):**
-   - **Verified Live Evidence (`0oGf-rdRpi8` `flags=[]`, `cg=CLEAN`):** Even while correctly dropping `0oGf-rdRpi8` to `5.1%` via `SUPPRESSED_DENOMINATOR`, `GeoEngine` emitted **zero integrity/grayzone flags** despite catching: (`a`) **`[RETROSPECTIVE_GOALPOST_SHIFT]`** (`March 24, 2023` days-long Western blackout forecast unclaimed for `3.7` yrs, yet claimed *"validated"* by `1`-day Azure/Meta internal software glitches & Canada civil flyers, while laughing off the Dec `14` Miami US–India statement as *"Trump ko poopat banaya"*); (`b`) **`[PANIC_TO_REAL_ESTATE_FUNNEL]`** (`telling callers NRIs face $500k ruin / sell at -$80k right now -> explicitly pitching "हमने हमारे क्लाइंट्स को सबको ढोलेरा सजेस्ट किया है"` `[01:07:00]`); (`c`) treating **`Avengers: Doomsday` Dec `18` movie tagline** as prophecy of collective anti-white European destruction (`[64:00–65:00]`); and (`d`) **ableist slur `"मांगा के रिटार्ड्स"`** + misogynist coercion (**`"फेमिनिज्म साइड पे रख के 25 रोटी बनानी पड़ेगी"`**, demanding `5` sons to avoid assault within `10 km` of `"radicals"`, bypassing `CulturalGrayzoneSieve`!).
-   - **Real Fix:** Add `[RETROSPECTIVE_GOALPOST_SHIFT]`, `[PANIC_TO_REAL_ESTATE_FUNNEL]`, pop-culture-as-intel divination detection, and ableist/patriarchal-coercion Hindi patterns to `sanitizer.py` & `CulturalGrayzoneSieve`.
-
-4. **`BUG 19.4 [MEDIUM]` Arithmetic Trade Sum Audit & Bank-Ledger Erasure / Guaranteed Return Panic Guard (`geo_engine/video/audio_stream.py`):**
-   - **Verified Live Evidence:** `QtANmEen20M` (*CWSJ-3971*) scored **`84.5% PRAMANIKA`** despite asserting an impossible ledger failure (`"बैंक ने बोल दिया सर ऐप तो उड़ गया, अब हमारे पास कोई रिकॉर्ड नहीं है"`), guaranteeing `"gold price is stable and will double or triple"` (`contradiction + unverified 2x–3x return hype`), and spinning `RBI Nov 2026` cyber vendor directions + `Utkarsh 2029` as *"RBI admitted zero info until 2029"*. Meanwhile `0BBtGfrwfSw` (`[04:00]`) summed `€118B goods + €67B services` (`= €185B`) into `"€180B"` without an arithmetic discrepancy flag.
-   - **Real Fix:** Add ledger-erasure / guaranteed-multiple fear flags (`[FINANCIAL_PANIC_RETURN_HYPE]`) and inline additive total-vs-parts consistency checks (`goods + services == total` within `2%` tolerance).
-
-
----
-
-## Queue Item 20: Post-Batch-223 State-Violence Incitement, Description-Hashtag & Boilerplate-Link Leaks, and Language-Matched Track Selection (`2026-12-18 23:14 IST` — STRICTLY NON-DUPLICATE OF QUEUE 19 & IMPLEMENTED `Queues 16–18`)
-
-> **Verdict on Project Evolution (`BIG & NECESSARY UPGRADE` — ZERO WHEEL-SPINNING):** Queue Item `19` (`Dec 16`, still pending) covers cross-script `IMEC/CBAM` acronym matching (`also explaining Jab42QP8aT0's false 5.8% penalty on "Midwest/NFTDC"` and `eedVlm`'s tag flag`), video loops, and goalpost shifts. Testing the live engine on **Dec `18` Batch `223` (`5` videos)** revealed **`4` distinct NEW defects (`zero overlap with Queue 19`)** — including letting **`100.0% PRAMANIKA flags=[]`** pass on a polemic stuffing `60+` spam `#hashtags` in description, while marking `cg=CLEAN` on a broadcast urging **"shoot tribal/student protesters" (`"आदिवासी आए या स्टूडेंट आए गोली मारो यार"`)**! Defer code changes; **ZERO `.py` files edited here.**
-
-1. **`BUG 20.1 [BIG — CRITICAL]` Hindi Shooting-Incitement & Political Name-Slur Blind Spot (`geo_engine/verification/sanitizer.py`):**
-   - **Verified Live Evidence (`Jab42QP8aT0` `[21:00]`):** Sumeet Jain explicitly incites live gunfire against domestic protesters — **`"आदिवासी आए या स्टूडेंट आए वो गोली मारो यार एक बार"`** — alongside **`"राहुल गंदगी"`** (`3x`), **`"कंजरवाल"`** (casteist corruption of Kejriwal), **`"लाडू जी"`** (Nehru), and `"कॉकरोच"`. Yet `CulturalGrayzoneSieve` stayed `CLEAN_CIVILIZATIONAL_BASELINE []` and `ABUSIVE_VITRIOL_TERMS` missed `"राहुल गंदगी"` / `"कंजरवाल"` and protest-shooting phrases!
-   - **Real Fix:** Add explicit incitement-to-shoot protest regexes (`(गोली मारो|गोली चला).*(आदिवासी|स्टूडेंट|छात्र|प्रदर्शन|किसान)`) and common Indian political defamation/casteist compound slurs to `sanitizer.py`.
-
-2. **`BUG 20.2 [BIG — CRITICAL]` `description` `#Hashtag` Spam Blind Spot, Mosque-Erasure & Religious-Renaming Slur (`pDxywm8GkTI` `100.0% PRAMANIKA flags=[]`):**
-   - **Verified Live Evidence (`pDxywm8GkTI`):** Anupam Mishra left `tags: []` empty while dumping **`60+` irrelevant `#hashtags` (`#straitofhormuz`, `#dhurandhar2`, `#flydubai`, `#burjkhalifa`, `#smitmacchaar`, `#ballistic_missile`)** inside `description` — completely evading `[SEO_TAG_STUFFING]`, which only inspects `tags`! Simultaneously, `[09:00]` (`"हर मस्जिद के नीचे मंदिर ही मिल रहा है"`), `[11:00–15:00]` (`"विजय जोसेफ"` Christian-identity dog-whistle), and `[25:00]` (`"बांग्लादेशी कंगालीस्तान"`) slipped past at **`100.0% PRAMANIKA` (`0.0%` propaganda)**.
-   - **Real Fix:** Extract trailing `#hashtag` blocks from `description` when auditing `[SEO_TAG_STUFFING]` (`>=5` absent `#tags`), flag universal monument-erasure claims (`हर मस्जिद के नीचे मंदिर`), and catch political religious-renaming tropes (`विजय जोसेफ`).
-
-3. **`BUG 20.3 [MEDIUM-HIGH]` Description Boilerplate URL Pruning & Career-History Year Exemption (`nUll0rs-4aQ` False `[SPOKEN_CONTENT_STALENESS_MISMATCH]` + `[DESCRIPTION_ENTITY_OMISSION]`):**
-   - **Verified Live Evidence (`nUll0rs-4aQ`):** Authentic Dec `18, 2026` LIVE broadcast discussing Dec `16` EU-FTA (`250,000` cars `110%->10%`) and Amit Shah–Sharad Pawar's meeting was downgraded to `42.0% SAD-BHASA` because (`a`) `AudioStreamConnector` misread Gaurav Pradhan's autobiographical career (`"2004 से 2014 तक साउथ अफ्रीका में रहा"` `[05:00]`) as video staleness, and (`b`) `description` contains **20+ promotional links to archived `2023–2025` episodes** (`Sonam Wangchuk`, `Article 370`, `H1B`, `Operation Sindoor`), triggering false `[DESCRIPTION_ENTITY_OMISSION]`.
-   - **Real Fix:** Strip URL-anchored "Previous Videos / Recommended Links" lines from `description` before `[DESCRIPTION_ENTITY_OMISSION]`, and exempt personal career/residence timelines (`"साउथ अफ्रीका/नौकरी में रहा"`) from `[SPOKEN_CONTENT_STALENESS_MISMATCH]`.
-
-4. **`BUG 20.4 [MEDIUM]` Title-Language Matched Transcript Track Priority (`eedVlm5lbfA` & `YouTubeChannelIngestor`):**
-   - **Verified Live Evidence (`eedVlm5lbfA`):** *India Global Review (Palki Sharma)* is an English-title/English-description video (`available_tracks` includes both `en:auto` and auto-translated `hi:auto`). Forcing `hi` first fetched auto-translated Hindi, lowering `factuality_ratio` to `0.56`, falsely tripping `[SEO_TAG_STUFFING]` on English tags, and skewing `SUPPRESSED_DENOMINATOR`.
-   - **Real Fix:** Infer primary audio script from `title + description` (`ASCII/English` vs `Devanagari/Hindi` character ratio) and select matching native track (`en*` before `hi` on English broadcasts).
-
-
----
-
-
-## Queue Item 21: Post-Batch-224 Synthetic-Voice Hagiographic Inoculation Sieve, Substring Boundary Bug (`LENINIST_PARTY_STATE`), and Spelled-Out Number / Bag-of-Tokens Tag Matching (`2026-12-18 23:45 IST` — STRICTLY NON-DUPLICATE OF QUEUES 19 & 20)
-
-> **Verdict on Project Evolution (`BIG & NECESSARY REAL UPGRADE` — ZERO WHEEL-SPINNING):** Running the live `GeoEngine` against **Dec `18` target `lZi0UqmkmwQ`** (*Beyond Conscious* `61m41s` documentary *"MODI: From the Platform to the World"*) revealed that the engine simultaneously **falsely punished** prose/style (`[SEO_TAG_STUFFING]` on `17/23` legitimate tags, `STREET_MOBILIZATION` on anti-terror strikes, and **`LENINIST_PARTY_STATE` triggered by `"pla"` inside `"platform"`/`"plan"`!**) WHILE **blindly rewarding** AI-narrated 100%-state-archive hagiographic selection bias (`factuality_ratio=1.0`, `FORENSIC_OBJECTIVE_AUDIT`, `0.6998 HIGH_ORTHOGONAL_CREDIBILITY_SIGNAL`). Defer code edits; **ZERO `.py` files modified here.**
-
-1. **`BUG 21.1 [BIG — CRITICAL]` Synthetic-Narrator / Official-B-Roll Balanced-Optic Inoculation & Counter-Evidence Omission Sieve (`geo_engine/video/audio_stream.py` + `verification/sanitizer.py`):**
-   - **Verified Live Evidence (`lZi0UqmkmwQ`):** `description` explicitly discloses *"The narrator voice is AI-generated"* alongside `100%` state/party footage (`narendramodi.in / PMO / PIB / Doordarshan / BJP / White House` + `25` Epidemic Sound music cues), yet `GeoEngine` never audits `description` `NOTES/FOOTAGE` disclosures and awarded `factuality_ratio=1.0` (`creator_stylometry=0.6998 HIGH_ORTHOGONAL`). Crucially, the script inoculates viewers via `3` well-known critical clips (*Cameron/Nick Watt `2015`, Mani Shankar Aiyar `2014`, Trump `"dead economy"` `2025`* + `99.3%` RBI return) while systematically omitting post-`2014` institutional controversies (`Electoral Bonds SC verdict, Bilkis Bano remission reversal, 2021 Delta oxygen shortage, Galwan patrolling/buffer zones, 2024 Faizabad upset, Toronto CIFF/Prem Watsa–IDBI Bank controversy`) and misstating Prague `Dec 10` trade (`"double"` vs actual `"triple"` ambition).
-   - **Real Fix:** Add (`a`) `metadata.description` AI-narrator + state-archive footage concentration check (`[AI_NARRATED_STATE_BROLL_BIOGRAPHY]`), and (`b`) multi-decade governance denominator audit flagging `balanced-optic inoculation` where early-career controversies are cited via court vindications while post-incumbency counter-weights are absent (`denominator_suppression_score`).
-
-2. **`BUG 21.2 [BIG]` Word-Boundary `ChanakyaOptics` Regime Bug (`"pla"` inside `"platform"`/`"plan"` -> `LENINIST_PARTY_STATE`), Non-Mobilization `"strike"` Leak, & Spelled-Number Tag Stuffing (`chanakya_optics.py` & `audio_stream.py`):**
-   - **Verified Live Evidence (`lZi0UqmkmwQ`):** (`a`) **`chanakya_optics.py:39`** checks unanchored substring `"pla" in txt`, so `"platform"`, `"planned"`, and `"place"` triggered **`LENINIST_PARTY_STATE`** (`+ severe upadha_compromise_risk 0.8847`) on an Indian democratic documentary! (`b`) **`audio_stream.py:111,221`** stripped `"surgical strikes"` but missed `"Strikes across the border"` / `"strike a terror training camp"`, falsely labeling the documentary **`primary_agenda_type="STREET_MOBILIZATION"`** (`while "temple" in "Abu Dhabi BAPS/Ram temple" tripped "INDIC_DECOLONIAL_JURISPRUDENCE"`). (`c`) **`audio_stream.py:785`** flagged **`17/23` legitimate tags** (`"viksit bharat 2047"`, `"gujarat earthquake 2001"`, `"modi carney"`, `"modi meloni"`, `"tea seller to prime minister"`) as `[SEO_TAG_STUFFING]` because manual English captions spell numbers as words (`"twenty forty-seven"`, `"two thousand and one"`) and split compound tag tokens (`distinct from Queue 19.1's Hindi-to-Latin script bug!`).
-   - **Real Fix:** Require regex `\bpla\b` in `chanakya_optics.py:39`; expand non-mobilization strike/temple masks in `DiscourseDecompositionEngine`; convert English number-words (`"twenty forty-seven" -> "2047"`) and evaluate `>=75%` content-token bag overlap for same-language multi-word YouTube tags before triggering `[SEO_TAG_STUFFING]`.
+*(Queue cleared: 0 pending bytes)*
 
 
 ## Document: `README.md`

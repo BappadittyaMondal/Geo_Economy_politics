@@ -710,6 +710,12 @@ class AudioStreamConnector:
         rhetoric_funnel_audit = EvidenceSanitizer.detect_rhetoric_and_funnel_anomalies(full_text_clean)
         if rhetoric_funnel_audit["flags"]:
             media_integrity_flags.extend(rhetoric_funnel_audit["flags"])
+        offshore_ai_slop_audit = EvidenceSanitizer.detect_offshore_and_ai_slop_signals(
+            full_text_clean,
+            description=str((metadata_fallback or {}).get("description", "")),
+        )
+        if offshore_ai_slop_audit["flags"]:
+            media_integrity_flags.extend(offshore_ai_slop_audit["flags"])
         stat_eval = StatisticalManipulationSieve.evaluate(full_text_clean)
         statistical_audit = stat_eval.model_dump()
         ent_priming_audit = PropagandaLens.audit_entertainment_adversary_priming(full_text_clean)
@@ -1556,6 +1562,7 @@ class AudioStreamConnector:
             "synthetic_visual_contamination_detected": synth_vis_audit["synthetic_visual_contamination_detected"],
             "bribery_normalization_detected": bribery_audit["bribery_normalization_detected"],
             "quote_fabrication_audit": quote_fab_audit,
+            "offshore_ai_slop_audit": offshore_ai_slop_audit,
             "statistical_audit": statistical_audit,
             "entertainment_priming_audit": ent_priming_audit,
             "creator_stylometry_audit": creator_stylometry_audit,
