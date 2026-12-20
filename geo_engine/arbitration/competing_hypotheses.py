@@ -414,12 +414,24 @@ class StatisticalManipulationSieve:
         has_primary_macro_cite = bool(re.search(r"\b(?:mea|rbi|treasury|imf|world\s+bank|bis|pib|gazette|ministry\s+of\s+finance)\b", macro_check_txt))
         has_tier2_macro_implaus = bool(has_surplus_sovereign and has_bailout_loan_claim and not has_primary_macro_cite)
 
-        # Queue Item 12.3: LLM / Macro Oracle Hallucination Guard (e.g. "Claude $93 trillion gap" without primary institutional backing)
-        has_llm_oracle = bool(re.search(r"\b(?:claude|chatgpt|gpt-?4|grok|ai\s+model|oracle|llm)\b", text_lower))
+        # Queue Item 12.3 & 23.3: Proximity-scoped LLM / Macro Oracle Hallucination Guard (±25 words around numeric trillion claim)
+        _llm_pat = r"\b(?:claude|chatgpt|gpt-?4|grok|ai\s+model|oracle|llm)\b"
+        _oracle_num_pat = r"\$?\s*\d{2,3}\s*(?:t\b|trillion)(?:\s*(?:gap|deficit|loss|crash|bubble))?"
+        _toks_oracle = re.findall(r"\$?\w+(?:-\w+)?", text_lower)
+        _llm_idx = [i for i, tk in enumerate(_toks_oracle) if re.search(r"^(?:claude|chatgpt|gpt-?4|grok|oracle|llm)$", tk)]
         has_trillion_oracle_jump = bool(
             re.search(r"(?:\$?\s*93\s*(?:t\b|trillion)|\$?\s*\d{2,3}\s*(?:t\b|trillion)\s*(?:gap|deficit|loss|crash|bubble))", text_lower)
         )
-        has_llm_macro_oracle_halluc = bool((has_llm_oracle and (has_trillion_oracle_jump or "gap" in text_lower)) or re.search(r"\$?\s*93\s*(?:t\b|trillion)\s*(?:claude|gap)", text_lower)) and not has_primary_macro_cite
+        has_proximal_llm_oracle = False
+        if _llm_idx and has_trillion_oracle_jump:
+            for _li in _llm_idx:
+                _win_txt = " ".join(_toks_oracle[max(0, _li - 25):min(len(_toks_oracle), _li + 26)])
+                if re.search(_oracle_num_pat, _win_txt):
+                    has_proximal_llm_oracle = True
+                    break
+        has_llm_macro_oracle_halluc = bool(
+            has_proximal_llm_oracle or re.search(r"\$?\s*93\s*(?:t\b|trillion)\s*(?:claude|gap)", text_lower)
+        ) and not has_primary_macro_cite
 
         denom_score = 0.85 if (is_suppressed_denom or has_base_rate_fallacy) else (0.45 if has_magnitude and not denom_hits and not has_constitutional_cap_context else 0.10)
         gross_distortion = 2.50 if (is_gross_without_net and is_suppressed_denom) else (2.10 if has_base_rate_fallacy else (1.75 if is_gross_without_net else 1.0))

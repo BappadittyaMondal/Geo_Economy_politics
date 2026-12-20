@@ -632,7 +632,11 @@ class DiscourseDecompositionEngine:
         is_retro_memoir = bool(re.search(r"\b(?:197[0-9]|2013)\b|जब\s+मैं|याद\s+है|memoir", norm_text, re.I)) and not any(
             EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("protest", "mobilize", "strike")
         )
-        if any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("boycott", "not vote", "we will not vote", "बहिष्कार")):
+        # Queue 23.3: Distinguish consumer/import product boycotts from electoral voting boycotts
+        is_consumer_boycott = bool(
+            re.search(r"(?i)\bboycott\s+(?:of\s+|against\s+)?(?:chinese|foreign|imported|us|western)?\s*(?:goods|products|brands|apps|imports)\b", disc_text)
+        )
+        if any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("boycott", "not vote", "we will not vote", "बहिष्कार")) and not is_consumer_boycott:
             agenda_type = "ELECTORAL_BOYCOTT_AND_DISCIPLINARY_PRESSURE"
         elif any(EvidenceSanitizer.contains_boundary_term(disc_text, w) for w in ("protest", "mobilize", "strike", "आंदोलन")) and not is_retro_memoir:
             agenda_type = "STREET_MOBILIZATION"
@@ -994,17 +998,37 @@ class AudioStreamConnector:
                     buckets.setdefault(b_idx, []).append(getattr(seg, "text", ""))
                 late_text = " ".join(" ".join(v) for k, v in buckets.items() if k >= 1)
                 early_text = " ".join(buckets.get(0, []))
+                # Queue 24.3: Exclude comparative political-era benchmarks ('2014 के बाद', 'since 2014', 'pre-1991', 'since 1947')
+                late_text_clean = re.sub(
+                    r"(?i)(?:\b(?:since|before|after|post[-\s]?|pre[-\s]?)\s*(?:1947|1991|2014)\b|2014\s*(?:के\s*बाद|से\s*पहले|से\s*अब\s*तक))",
+                    " ",
+                    late_text,
+                )
                 stale_splice_cue = bool(
-                    re.search(r"(?i)(?:46\s*(?:इयर्स|years)\s*(?:हो\s*चुके|ago)|maussan|alien\s*mumm(?:y|ies)\s*2023)", late_text)
+                    re.search(r"(?i)(?:46\s*(?:इयर्स|years)\s*(?:हो\s*चुके|ago)|maussan|alien\s*mumm(?:y|ies)\s*2023)", late_text_clean)
                     or (
                         str(up_yr) in early_text
-                        and re.search(rf"\b20(?:1\d|2[0-{min(9, (up_yr % 10) - 2)}])\b", late_text)
-                        and str(up_yr) not in late_text
+                        and re.search(rf"\b20(?:1\d|2[0-{min(9, (up_yr % 10) - 2)}])\b", late_text_clean)
+                        and str(up_yr) not in late_text_clean
                         and not is_historical_explainer
                     )
                 )
                 if stale_splice_cue:
                     mid_video_recycled_splice = True
+
+        # Queue 23.4: Optional informational festival-date conference lag flag (zero reality penalty)
+        delayed_event_upload_lag = False
+        if up_date_parsed is not None and up_date_parsed.year == 2026:
+            from datetime import date as _date
+            _fest_2026 = (
+                (r"(?i)\b(?:karwa\s*chauth|karwachauth)\b|करवा\s*चौथ", _date(2026, 10, 29)),
+                (r"(?i)\bdiwali\b|दीपावली|दिवाली", _date(2026, 11, 8)),
+                (r"(?i)\bholi\b|होली", _date(2026, 3, 4)),
+            )
+            for _fpat, _fdt in _fest_2026:
+                if re.search(_fpat, raw_spoken_text[:4000]) and (up_date_parsed - _fdt).days >= 14:
+                    delayed_event_upload_lag = True
+                    break
 
         # Queue Item 8: Clickbait Headline vs Spoken-Body Negation Check
         title_claim_triggers = ("seized", "closing", "hacked", "bankrupt", "collapsing", "banned", "arrested", "जब्त", "बंद", "हैक", "डूब")
@@ -1021,6 +1045,20 @@ class AudioStreamConnector:
             media_integrity_flags.append("[MID_VIDEO_RECYCLED_SPLICE]")
         if headline_body_contradiction:
             media_integrity_flags.append("[HEADLINE_BODY_CONTRADICTION_DETECTED]")
+        if delayed_event_upload_lag:
+            media_integrity_flags.append("[DELAYED_EVENT_UPLOAD_LAG]")
+
+        # Queue 22.1–22.3: Read-only metadata hygiene checks run BEFORE HTTP 429 fail-closed return
+        metadata_hygiene_flags = EvidenceSanitizer.detect_metadata_hygiene_signals(
+            title=fb_title,
+            description=raw_fb_desc,
+            spoken_text=raw_spoken_text,
+        )
+        media_integrity_flags.extend(metadata_hygiene_flags)
+        _pre_offshore_audit = EvidenceSanitizer.detect_offshore_and_ai_slop_signals(
+            text="" if transcript.is_degraded else raw_spoken_text,
+            description=raw_fb_desc,
+        )
 
         # Queue Items 5, 10, 13.1, 15.4: Fail-Closed T_UNTRANSCRIBED / HTTP 429 / Empty Transcript Guard
         has_untranscribed_block = bool(
@@ -1038,6 +1076,9 @@ class AudioStreamConnector:
                 else ("TRANSCRIPTS_DISABLED" if transcript.transcripts_disabled else "DEGRADED_OR_EMPTY_TRANSCRIPT")
             )
             media_integrity_flags.append(f"[{block_reason}]")
+            for _fl in _pre_offshore_audit.get("flags", []):
+                if _fl not in media_integrity_flags:
+                    media_integrity_flags.append(_fl)
             chanakya_optics_unverified = ChanakyaOpticsEvaluator.evaluate(
                 narrative_context="",
                 claims_count=0,
@@ -1092,6 +1133,8 @@ class AudioStreamConnector:
                 "bribery_normalization_detected": False,
                 "statistical_audit": None,
                 "entertainment_priming_audit": None,
+                "offshore_ai_slop_audit": _pre_offshore_audit,
+                "metadata_hygiene_flags": metadata_hygiene_flags,
                 "creator_stylometry_audit": None,
                 "media_integrity_flags": media_integrity_flags,
                 "timestamp_focus": {
@@ -1126,6 +1169,12 @@ class AudioStreamConnector:
         rhetoric_funnel_audit = EvidenceSanitizer.detect_rhetoric_and_funnel_anomalies(full_text_clean)
         if rhetoric_funnel_audit["flags"]:
             media_integrity_flags.extend(rhetoric_funnel_audit["flags"])
+        offshore_ai_slop_audit = EvidenceSanitizer.detect_offshore_and_ai_slop_signals(
+            full_text_clean,
+            description=str((metadata_fallback or {}).get("description", "")),
+        )
+        if offshore_ai_slop_audit["flags"]:
+            media_integrity_flags.extend(offshore_ai_slop_audit["flags"])
         stat_eval = StatisticalManipulationSieve.evaluate(full_text_clean)
         statistical_audit = stat_eval.model_dump()
         ent_priming_audit = PropagandaLens.audit_entertainment_adversary_priming(full_text_clean)
@@ -1335,12 +1384,12 @@ class AudioStreamConnector:
             promotional_coi_detected = True
             media_integrity_flags.append("[PROMOTIONAL_CONFLICT_OF_INTEREST]")
 
-        # Queue 19.2: Intra-video verbatim loop padding detector (rolling 40-word shingle repetition > 30%)
+        # Queue 19.2 & 24.1: Robust intra-video / livestream loop padding detector (12-word shingle + non-adjacent 60s bucket Jaccard)
         repetitive_loop_padding = False
         repetitive_loop_ratio = 0.0
         _sp_words = raw_spoken_text.lower().split()
-        if len(_sp_words) >= 80:
-            _win = 18
+        if len(_sp_words) >= 60:
+            _win = 12
             _shingles: Dict[tuple, int] = {}
             _total_w = len(_sp_words) - _win + 1
             _dup_w = 0
@@ -1351,6 +1400,24 @@ class AudioStreamConnector:
                     _dup_w += 1
                 _shingles[_sh] = _cnt + 1
             repetitive_loop_ratio = round(_dup_w / float(max(1, _total_w)), 4)
+            if transcript.segments and len(transcript.segments) >= 6:
+                _min_sets: Dict[int, set] = {}
+                for _sg in transcript.segments:
+                    _b = int(float(getattr(_sg, "start", 0.0)) // 60.0)
+                    _toks = [w for w in str(getattr(_sg, "text", "")).lower().split() if len(w) >= 3]
+                    if _toks:
+                        _min_sets.setdefault(_b, set()).update(_toks)
+                _keys = sorted(_min_sets.keys())
+                _max_j = 0.0
+                for _ai in range(len(_keys)):
+                    for _bi in range(_ai + 2, len(_keys)):
+                        _s1, _s2 = _min_sets[_keys[_ai]], _min_sets[_keys[_bi]]
+                        if len(_s1) >= 12 and len(_s2) >= 12:
+                            _j = len(_s1 & _s2) / float(len(_s1 | _s2))
+                            if _j > _max_j:
+                                _max_j = _j
+                if _max_j >= 0.55 and _max_j > repetitive_loop_ratio:
+                    repetitive_loop_ratio = round(_max_j, 4)
             if repetitive_loop_ratio > 0.30:
                 repetitive_loop_padding = True
                 media_integrity_flags.append("[REPETITIVE_LOOP_PADDING]")
@@ -1392,13 +1459,29 @@ class AudioStreamConnector:
                     partial_asr_caption_drop = True
                     media_integrity_flags.append("[PARTIAL_ASR_CAPTION_DROP]")
 
-        # Queue 13.3: New-Age Pseudoscience / Hypnagogic Manifestation Detection (never flags bare physics 'frequency')
+        # Queue 13.3 & 23.2: New-Age Pseudoscience Guard (exempts classical Advaita/Darśana 'apparent manifestation' & mocked astrology critique)
+        _is_darsana_phil = bool(
+            re.search(r"(?i)\b(?:apparent\s+manifestation|self[-\s]?manifestation|vivarta|advaita|vedanta|darshana|orthodox\s+vedic\s+schools|brahman|upanishad)\b", full_text_clean)
+            and not re.search(r"(?i)\b(?:hypnagogic|solfeggio|432\s*hz|21[-\s]?day|bend\s+your\s+reality|subconscious\s+reprogramming)\b", full_text_clean)
+        )
+        _is_horoscope_critique = bool(
+            re.search(r"(?i)(?:lucky\s+number|horoscope|राशिफल).{0,50}(?:nonsense|critici|mock|scam|myth|बकवास|गलत|नहीं\s*मान)", full_text_clean)
+        )
         has_new_age_pseudoscience = bool(
-            re.search(r"(?i)\b(?:manifestation|hypnagogic|cymatics|thought\s+gardening|bend\s+your\s+reality|subconscious\s+reprogramming|theta\s+state|manifest\s+your)\b", full_text_clean)
+            not _is_darsana_phil
+            and not _is_horoscope_critique
+            and re.search(r"(?i)\b(?:manifestation|hypnagogic|cymatics|thought\s+gardening|bend\s+your\s+reality|subconscious\s+reprogramming|theta\s+state|manifest\s+your)\b", full_text_clean)
             and re.search(r"(?i)\b(?:frequency|vibration|quantum|resonance|nalanda|vedic|21[-\s]?day|432\s*hz|solfeggio)\b", full_text_clean)
         )
         if has_new_age_pseudoscience:
             media_integrity_flags.append("[PSEUDOSCIENCE_SYNTHETIC_HISTORY_PIVOT]")
+
+        # Queue 24.2a: Core-chronology revisionism anchor (>500-yr Chandragupta Maurya/Ashoka shift without Hellenistic/epigraphic reconciliation)
+        if (
+            re.search(r"(?i)(?:chandragupta\s+maurya|चंद्रगुप्त\s+मौर्य|ashoka|अशोक).{0,80}\b(?:1[4-9]\d{2}|2\d{3})\s*bce\b", full_text_clean)
+            and not re.search(r"(?i)(?:sandrokottus|hellenistic|antiochus|epigraphic\s+reconcil|rejected\s+by\s+historians|critique\s+of)", full_text_clean)
+        ):
+            media_integrity_flags.append("[CHRONOLOGY_REVISIONISM_UNRECONCILED]")
 
         astro_fear_audit = EvidenceSanitizer.detect_astro_fear_and_self_harm(full_text_clean)
         if astro_fear_audit["flags"]:
@@ -1816,8 +1899,8 @@ class AudioStreamConnector:
             empirical_support = min(empirical_support, 0.56)
             phi_ideological = min(1.0, max(phi_ideological, 0.38) + (0.12 if (headline_entity_omission and description_entity_omission) else 0.0))
         if repetitive_loop_padding:
-            empirical_support = min(empirical_support, 0.45)
-            phi_ideological = max(phi_ideological, 0.40)
+            empirical_support = min(empirical_support, 0.30 if repetitive_loop_ratio > 0.50 else 0.45)
+            phi_ideological = max(phi_ideological, 0.48 if repetitive_loop_ratio > 0.50 else 0.40)
         if ai_narrated_state_broll:
             empirical_support = min(empirical_support, 0.62)
             phi_ideological = max(phi_ideological, 0.42)
@@ -1972,6 +2055,7 @@ class AudioStreamConnector:
             "synthetic_visual_contamination_detected": synth_vis_audit["synthetic_visual_contamination_detected"],
             "bribery_normalization_detected": bribery_audit["bribery_normalization_detected"],
             "quote_fabrication_audit": quote_fab_audit,
+            "offshore_ai_slop_audit": offshore_ai_slop_audit,
             "statistical_audit": statistical_audit,
             "entertainment_priming_audit": ent_priming_audit,
             "creator_stylometry_audit": creator_stylometry_audit,
@@ -3063,6 +3147,24 @@ class VideoTranscriptEngine:
         if devanagari > ascii_alpha * 0.45:
             return ["hi", "en"]
         return ["en", "hi"]
+
+    @staticmethod
+    def should_try_secondary_track(
+        language_code: str,
+        full_text: str,
+        duration_seconds: float,
+    ) -> Optional[List[str]]:
+        """Queue 24.4: Flag low-density regional tracks (<250 chars/min) so callers merge/fallback to hi/en."""
+        lang = str(language_code or "").split("-")[0].lower()
+        if lang not in ("mr", "bn", "ta", "te", "gu"):
+            return None
+        dur_min = max(0.0, float(duration_seconds or 0.0)) / 60.0
+        if dur_min < 2.0:
+            return None
+        chars_per_min = len((full_text or "").strip()) / dur_min
+        if chars_per_min < 250.0:
+            return ["hi", "en"]
+        return None
 
     @classmethod
     def fetch_transcript(

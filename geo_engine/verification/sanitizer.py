@@ -85,12 +85,13 @@ class EvidenceSanitizer:
     )
     CONTEXTUAL_ANIMAL_DEHUMANIZERS: Tuple[str, ...] = (
         "वायरस", "इंसेक्ट", "सूअर", "सुअर", "कुत्ते", "कुत्ता", "गधे", "शुअर",
-        "cockroach", "cockroaches", "vermin", "parasite", "parasites", "insect", "insects", "rats",
+        "cockroach", "cockroaches", "vermin", "parasite", "parasites", "insect", "insects", "rats", "termite", "termites",
     )
     HUMAN_TARGET_CONTEXT_TERMS: Tuple[str, ...] = (
         "कौम", "लोग", "मुसलमान", "हिंदू", "पाकिस्तानी", "भारतीय", "कम्युनिस्ट", "आदमी", "इंसान",
         "जनता", "नेता", "पार्टी", "फांसी", "मां", "बहन", "पैदा", "मार", "पागल",
         "people", "community", "communities", "citizens", "group", "migrants", "exterminate", "eliminate", "wipe out", "eradicate",
+        "gen", "youth", "voters", "student", "students",
     )
     SCIENCE_DOMAIN_WHITELIST: Tuple[str, ...] = (
         "golden record", "गोल्डन रिकॉर्ड", "voyager", "वॉयेजर", "nasa", "नासा", "एनिमल्स",
@@ -413,6 +414,29 @@ class EvidenceSanitizer:
         return {"flags": flags, "anomaly_count": len(flags)}
 
     @classmethod
+    def detect_metadata_hygiene_signals(
+        cls,
+        title: str = "",
+        description: str = "",
+        spoken_text: str = "",
+    ) -> List[str]:
+        """Queue 22.1–22.3: Read-only metadata hygiene checks safe under HTTP 429 quarantine."""
+        flags: List[str] = []
+        t = str(title or "")
+        d = str(description or "")
+        combo = f"{d} {spoken_text or ''}"
+        if (
+            re.search(r"(?i)(?:suddenly\s+leaves?|fleeing|drained\s+out|left\s+india|vanished\s+from)", t)
+            and re.search(r"(?i)(?:merchandise\s+trade\s+deficit|trade\s+deficit|current\s+account\s+deficit|imports?\s+of)", combo)
+        ):
+            flags.append("[CAPITAL_FLIGHT_DEFICIT_CONFLATION]")
+        has_bank_wire = bool(re.search(r"(?i)(?:ifsc|swift\s*code|account\s*(?:no|number)|sbi\s+account|paypal|phonepe|gpay|paytm)", d))
+        has_liability_shield = bool(re.search(r"(?i)(?:not\s+responsible\s+for.{0,45}(?:misinformation|repercussions|guest)|guest\s+statements?\s+are\s+their\s+own)", d))
+        if has_bank_wire and has_liability_shield:
+            flags.append("[DIRECT_DONATION_LIABILITY_SHIELD]")
+        return flags
+
+    @classmethod
     def analyze_chanakya_bilingual_cues(cls, text: str) -> Dict[str, float]:
         """Extracts bilingual Upadha risk priors (Artha, Bhaya, Kama, Dharma) from Hindi/English text."""
         scores: Dict[str, float] = {}
@@ -541,12 +565,22 @@ class EvidenceSanitizer:
         offshore_flagged = bool(offshore_hits and has_cta and not is_rebuttal)
 
         # 2. AI-TTS stage-direction leak or stacked LLM A/B title drafts in description
+        # Queue 23.3: Exempt legitimate editorial bullet lists immediately under Key Points / Highlights / Takeaways headers
         ai_tts_leak = bool(cls._AI_TTS_LEAK_RE.search(combined)) and not is_rebuttal
         desc_top_lines = [ln.strip() for ln in (description or "").splitlines()[:12] if ln.strip()]
-        ab_title_bullets = sum(
-            1 for ln in desc_top_lines
-            if re.match(r"^(?:[\*\-•]\s+)?[A-Z₹$][^\n]{18,95}[!?]$", ln) or re.match(r"^[\*\-•]\s+.{15,95}$", ln)
-        )
+        ab_title_bullets = 0
+        under_editorial_header = False
+        for ln in desc_top_lines:
+            if re.match(r"(?i)^(?:key\s+points?|highlights?|takeaways?|summary|chapters?|topics?)\s*:?\s*$", ln):
+                under_editorial_header = True
+                continue
+            if re.match(r"^(?:[\*\-•]\s+)?[A-Z₹$][^\n]{18,95}[!?]$", ln):
+                ab_title_bullets += 1
+            elif re.match(r"^[\*\-•]\s+.{15,95}$", ln):
+                if not under_editorial_header:
+                    ab_title_bullets += 1
+            else:
+                under_editorial_header = False
         ai_brief_leak = ab_title_bullets >= 3
 
         # 3. Prophecy / countdown clickbait (skip debunking/risk-warning commentary)

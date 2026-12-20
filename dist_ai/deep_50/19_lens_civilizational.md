@@ -570,11 +570,18 @@ class CulturalGrayzoneSieve:
             is_memoir_or_etymology = any(m in txt_lower for m in memoir_etymology_markers) and not any(
                 v in txt_lower for v in ("chittagong", "sylhet", "rangpur", "unabsorbable", "कब्जा", "छीन लो", "remove it without court", "conversion", "धर्मांतरण")
             )
+            # Queue 24.2: Clause-level cautionary/self-critique stance exemption (prevents false flagging speakers warning against simplistic tropes)
+            is_cautionary_critique = bool(
+                re.search(
+                    r"(?i)(?:caution\s+against|warn(?:ed|s|ing)?\s+against|simplistic\s+rhetoric|without\s+studying\s+(?:historical\s+)?context|criti(?:que|cize|cized)|condemn(?:ed|s)?\s+(?:rhetoric|claims)|चेतावनी|विरोध\s+करते|बचना\s+चाहिए|संदर्भ\s+समझना)",
+                    txt_lower,
+                )
+            )
             if any(EvidenceSanitizer.contains_boundary_term(txt_sanitized, k) for k in asym_keywords):
                 asymmetric_secular_signals += 1
-            if any(EvidenceSanitizer.contains_boundary_term(txt_sanitized, k) for k in smrti_keywords) and not is_memoir_or_etymology:
+            if any(EvidenceSanitizer.contains_boundary_term(txt_sanitized, k) for k in smrti_keywords) and not is_memoir_or_etymology and not is_cautionary_critique:
                 textual_stratigraphy_signals += 1
-            if any(EvidenceSanitizer.contains_boundary_term(txt_sanitized, k) for k in laundering_keywords) and not is_memoir_or_etymology:
+            if any(EvidenceSanitizer.contains_boundary_term(txt_sanitized, k) for k in laundering_keywords) and not is_memoir_or_etymology and not is_cautionary_critique:
                 narrative_laundering_signals += 1
             if any(EvidenceSanitizer.contains_boundary_term(txt_sanitized, k) for k in theological_cover_keywords):
                 theological_cover_signals += 1

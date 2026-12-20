@@ -104,6 +104,24 @@ class VideoTranscriptEngine:
             return ["hi", "en"]
         return ["en", "hi"]
 
+    @staticmethod
+    def should_try_secondary_track(
+        language_code: str,
+        full_text: str,
+        duration_seconds: float,
+    ) -> Optional[List[str]]:
+        """Queue 24.4: Flag low-density regional tracks (<250 chars/min) so callers merge/fallback to hi/en."""
+        lang = str(language_code or "").split("-")[0].lower()
+        if lang not in ("mr", "bn", "ta", "te", "gu"):
+            return None
+        dur_min = max(0.0, float(duration_seconds or 0.0)) / 60.0
+        if dur_min < 2.0:
+            return None
+        chars_per_min = len((full_text or "").strip()) / dur_min
+        if chars_per_min < 250.0:
+            return ["hi", "en"]
+        return None
+
     @classmethod
     def fetch_transcript(
         cls,

@@ -1,7 +1,7 @@
-# KNOWLEDGE LIBRARY SECTIONS INDEX (SECTIONS 1 TO 226)
+# KNOWLEDGE LIBRARY SECTIONS INDEX (SECTIONS 1 TO 230)
 
-- **Total Indexed Sections:** 128
-- **Source Size (bytes):** 1756477
+- **Total Indexed Sections:** 134
+- **Source Size (bytes):** 1799544
 
 | Section # | Heading |
 | :--- | :--- |
@@ -133,3 +133,9 @@
 | 225 | Section 225.5: Self-Audit Errata & Methodology Revision on `Section 225` (`2026-12-19 00:15 IST`) |
 | 226 | Section 226: Duration-Neutral Side-by-Side Contribution Audit — Indira Gandhi (`1966–77`, `1980–84`) vs. Narendra Modi (`2014–2026`) |
 | 226 | Section 226: Batch 10 — Conspiratorial Macro Quarantine, Dark-Psychology Forensics (`Sparkman 1978`), AI-TTS Leak Detection & Dec 2026 Verified Macro State (`2026-12-19 16:35 IST`) |
+| 227 | Section 227.5: Re-Check of `Section 227`, Codebase Commit Verification & `HTTP 429` Extraction Boundary (`2026-12-19 23:03 IST`) |
+| 228 | Section 228: Multi-Domain, Quantum, DNA/RNA & Council of 24 Forensic Audit (`21` Links / `19` Unique / `17` New — `Dec 16–19, 2026` Event Cluster, `2026-12-19 23:03 IST`) |
+| 228 | Section 228.5: Overnight `HTTP 429` Recovery, `8_gE8g6kAT8` Full-Transcript Upgrade & **`riXxf0__314` `$85T` Origin Solved** (`2026-12-20 08:32 IST`) |
+| 229 | Section 229: Deep Multi-Domain, Quantum, DNA/RNA & Council of 24 Audit (`6` Full Transcripts, `11,011` Segments, `442` Min — `2026-12-20 08:32 IST`) |
+| 229 | Section 229.5: Re-Check & Cross-Batch Verification of `Section 229` (`2026-12-20 10:18 IST`) |
+| 230 | Section 230: Deep Multi-Domain, Quantum, DNA/RNA & Council of 24 Audit — **WHC 2026 Mumbai (`Day 1 + Day 2`), Chronology Revisionism & Bilingual Debate** (`13` Links -> `9` Unique Underlying Contents, `13/13` Full Transcripts — `2026-12-20 10:18 IST`) |

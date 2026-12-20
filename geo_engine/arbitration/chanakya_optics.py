@@ -35,11 +35,11 @@ class ChanakyaOpticsEvaluator:
         warnings: List[str] = []
         if explicit_regime and str(explicit_regime).strip().upper() in cls.CULTURAL_FRAMEWORK_REGIMES:
             regime = str(explicit_regime).strip().upper()
-        elif any(k in txt for k in ("iran", "ayatollah", "vilayat", "khamenei", "pezeshkian", "theocratic", "irgc", "sharia")):
+        elif any(re.search(pat, txt) for pat in (r"\biran\b", r"\bayatollah\b", r"\bvilayat\b", r"\bkhamenei\b", r"\bpezeshkian\b", r"\btheocratic\b", r"\birgc\b", r"\bsharia\b")):
             regime = "CLERICAL_THEOCRATIC"
         elif any(re.search(pat, txt) for pat in (r"\bccp\b", r"\bpolitburo\b", r"\bxi jinping\b", r"\btianxia\b", r"\bbeijing\b", r"\bunited front\b", r"\bpla\b")):
             regime = "LENINIST_PARTY_STATE"
-        elif any(k in txt for k in ("bharat", "sanatan", "dharma", "rishi", "swayambhu", "temple", "chanakya", "hindu")):
+        elif any(re.search(pat, txt) for pat in (r"\bbharat\b", r"\bsanatan\b", r"\bdharma\b", r"\brishi\b", r"\bswayambhu\b", r"\btemple\b", r"\bchanakya\b", r"\bhindu\b")):
             regime = "CIVILIZATIONAL_DHARMIC"
         else:
             regime = "WESTPHALIAN_ELECTORAL"
